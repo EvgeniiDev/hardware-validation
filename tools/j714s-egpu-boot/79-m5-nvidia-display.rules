@@ -1,0 +1,2 @@
+# A tunnel may enumerate later than the display-manager transaction.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0300??|0x0302??", TAG+="systemd", ENV{SYSTEMD_WANTS}+="m5-egpu-nvidia.service"
