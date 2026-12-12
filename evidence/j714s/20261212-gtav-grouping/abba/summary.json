@@ -1,0 +1,171 @@
+{
+  "game": "GTA V Enhanced",
+  "machine": "J714s",
+  "kernel": "7.3.0-m5-fast",
+  "resolution": "2560x1440",
+  "quiet_wait_s": 25,
+  "shader_cache_mode": "shared",
+  "VKD3D_CONFIG": "dxr",
+  "arms": [
+    {
+      "label": "wbufa1",
+      "mesa": {
+        "head": "701e42f73ba9c9e60097855c7075756aeebe71c5",
+        "tree": "91452f131556acb49bfccde22729b90962857c5a",
+        "library_sha256": "c1d570dc37b0bbfe679f2fd6d88732139ef93fc7fddc9a84a18d89799913f1c5"
+      },
+      "runtime_sha256": {
+        "win32u.so": "3bce0789dc451f32b1aff9a867d91b7afa11c21654c242dac561a18ad3bca504",
+        "winex11.so": "c8238861d7e36bd535d409b4ef69f4162242052afc338dc14cc3a1f41134c9ae",
+        "d3d12.dll": "46ca58e58620f55af4065ce0329b03cdfa79e99d7f15dc74ffd3b603e1109edd",
+        "d3d12core.dll": "36969a436c6472590c8c0b3650f98f3f26b42f61919a48ac1f29dd9c8290d0b5"
+      },
+      "fps": [
+        68.609596,
+        78.040421,
+        79.383858,
+        96.314957,
+        86.474968
+      ],
+      "fps_mean_exact": 81.76476,
+      "frame_counts": [
+        628,
+        734,
+        742,
+        901,
+        9705
+      ],
+      "scanout_hits": 47,
+      "scanout_samples": 48,
+      "settings_sha256": "f8bd14e4dff3b44d1de9a49e6dab394d369fbe53cc82821f852682cce2b235ad",
+      "game_exit": 0,
+      "wrapper_exit": 0,
+      "new_gpu_faults": 0,
+      "clamp_s": 0,
+      "tcmb_start": 55.784,
+      "tcmb_max": 105.293,
+      "busy_mhz_mean": 1608.7,
+      "busy_util_mean_pct": 88.5
+    },
+    {
+      "label": "wbufb1",
+      "mesa": {
+        "base": "701e42f73ba9c9e60097855c7075756aeebe71c5",
+        "tree": "b54b7aa2727d1e35ecd2ade5718d5aab24ddd4a9",
+        "library_sha256": "67a8ac24fe65825171085656d4e9762be539351ee8c3922405cbe01de8961ee6"
+      },
+      "runtime_sha256": {
+        "win32u.so": "3bce0789dc451f32b1aff9a867d91b7afa11c21654c242dac561a18ad3bca504",
+        "winex11.so": "c8238861d7e36bd535d409b4ef69f4162242052afc338dc14cc3a1f41134c9ae",
+        "d3d12.dll": "46ca58e58620f55af4065ce0329b03cdfa79e99d7f15dc74ffd3b603e1109edd",
+        "d3d12core.dll": "36969a436c6472590c8c0b3650f98f3f26b42f61919a48ac1f29dd9c8290d0b5"
+      },
+      "fps": [
+        69.755539,
+        78.31443,
+        80.135979,
+        97.638863,
+        86.998695
+      ],
+      "fps_mean_exact": 82.568701,
+      "frame_counts": [
+        641,
+        737,
+        750,
+        908,
+        9795
+      ],
+      "scanout_hits": 47,
+      "scanout_samples": 49,
+      "settings_sha256": "f8bd14e4dff3b44d1de9a49e6dab394d369fbe53cc82821f852682cce2b235ad",
+      "game_exit": 0,
+      "wrapper_exit": 0,
+      "new_gpu_faults": 0,
+      "clamp_s": 0,
+      "tcmb_start": 57.674,
+      "tcmb_max": 104.778,
+      "busy_mhz_mean": 1605.1,
+      "busy_util_mean_pct": 85.86
+    },
+    {
+      "label": "wbufb2",
+      "mesa": {
+        "base": "701e42f73ba9c9e60097855c7075756aeebe71c5",
+        "tree": "b54b7aa2727d1e35ecd2ade5718d5aab24ddd4a9",
+        "library_sha256": "67a8ac24fe65825171085656d4e9762be539351ee8c3922405cbe01de8961ee6"
+      },
+      "runtime_sha256": {
+        "win32u.so": "3bce0789dc451f32b1aff9a867d91b7afa11c21654c242dac561a18ad3bca504",
+        "winex11.so": "c8238861d7e36bd535d409b4ef69f4162242052afc338dc14cc3a1f41134c9ae",
+        "d3d12.dll": "46ca58e58620f55af4065ce0329b03cdfa79e99d7f15dc74ffd3b603e1109edd",
+        "d3d12core.dll": "36969a436c6472590c8c0b3650f98f3f26b42f61919a48ac1f29dd9c8290d0b5"
+      },
+      "fps": [
+        69.394653,
+        78.071396,
+        79.627686,
+        98.230537,
+        86.381248
+      ],
+      "fps_mean_exact": 82.341104,
+      "frame_counts": [
+        635,
+        735,
+        744,
+        917,
+        9618
+      ],
+      "scanout_hits": 47,
+      "scanout_samples": 48,
+      "settings_sha256": "f8bd14e4dff3b44d1de9a49e6dab394d369fbe53cc82821f852682cce2b235ad",
+      "game_exit": 0,
+      "wrapper_exit": 0,
+      "new_gpu_faults": 0,
+      "clamp_s": 0,
+      "tcmb_start": 57.815,
+      "tcmb_max": 104.134,
+      "busy_mhz_mean": 1608.3,
+      "busy_util_mean_pct": 85.89
+    },
+    {
+      "label": "wbufa2",
+      "mesa": {
+        "head": "701e42f73ba9c9e60097855c7075756aeebe71c5",
+        "tree": "91452f131556acb49bfccde22729b90962857c5a",
+        "library_sha256": "c1d570dc37b0bbfe679f2fd6d88732139ef93fc7fddc9a84a18d89799913f1c5"
+      },
+      "runtime_sha256": {
+        "win32u.so": "3bce0789dc451f32b1aff9a867d91b7afa11c21654c242dac561a18ad3bca504",
+        "winex11.so": "c8238861d7e36bd535d409b4ef69f4162242052afc338dc14cc3a1f41134c9ae",
+        "d3d12.dll": "46ca58e58620f55af4065ce0329b03cdfa79e99d7f15dc74ffd3b603e1109edd",
+        "d3d12core.dll": "36969a436c6472590c8c0b3650f98f3f26b42f61919a48ac1f29dd9c8290d0b5"
+      },
+      "fps": [
+        68.920555,
+        77.907616,
+        79.86338,
+        93.798798,
+        86.594276
+      ],
+      "fps_mean_exact": 81.416925,
+      "frame_counts": [
+        630,
+        733,
+        748,
+        875,
+        9703
+      ],
+      "scanout_hits": 47,
+      "scanout_samples": 48,
+      "settings_sha256": "f8bd14e4dff3b44d1de9a49e6dab394d369fbe53cc82821f852682cce2b235ad",
+      "game_exit": 0,
+      "wrapper_exit": 0,
+      "new_gpu_faults": 0,
+      "clamp_s": 0,
+      "tcmb_start": 57.862,
+      "tcmb_max": 105.621,
+      "busy_mhz_mean": 1599.5,
+      "busy_util_mean_pct": 86.21
+    }
+  ]
+}

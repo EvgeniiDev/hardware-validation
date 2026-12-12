@@ -1,0 +1,148 @@
+diff --git a/src/asahi/compiler/agx_nir_lower_texture.c b/src/asahi/compiler/agx_nir_lower_texture.c
+index bea67aee815ba8794f35745c48d91d9a44d63170..2e6a0f4ebf1ed05fc5621bfcdf52d28e028ae4b4 100644
+--- a/src/asahi/compiler/agx_nir_lower_texture.c
++++ b/src/asahi/compiler/agx_nir_lower_texture.c
+@@ -960,7 +960,8 @@ buffer_format_group_src(nir_src *src, void *data)
+ 
+ static unsigned
+ lower_buffer_format_group(nir_shader *shader, nir_tex_instr *first,
+-                          const struct agx_texture_lower_options *options)
++                          const struct agx_texture_lower_options *options,
++                          unsigned min_reads)
+ {
+    nir_tex_instr *tex[32];
+    unsigned count = 0;
+@@ -989,7 +990,7 @@ lower_buffer_format_group(nir_shader *shader, nir_tex_instr *first,
+       }
+    }
+ 
+-   if (count < 4)
++   if (count < min_reads)
+       return 0;
+ 
+    for (nir_instr *instr = nir_instr_next(&first->instr); instr != last;) {
+@@ -1051,10 +1052,17 @@ static bool
+ lower_buffer_format_groups(nir_shader *shader,
+                            const struct agx_texture_lower_options *options)
+ {
+-   if (!options->gen9 || !options->buffer_metadata ||
++   /* M5 uses the same size, tail, address and RGB32 sideband fields as
++    * Gen9. Group triples too: three independent index fetches can share
++    * one format branch and issue together before the first use.
++    */
++   const bool m5 = options->gen10 && !options->g18g &&
++                   !options->buffer_metadata_cb;
++   if ((!options->gen9 && !m5) || !options->buffer_metadata ||
+        options->sparse_buffer_residency || shader->info.stage != MESA_SHADER_COMPUTE)
+       return false;
+ 
++   const unsigned min_reads = m5 ? 3 : 4;
+    bool progress = false;
+    nir_foreach_function_impl(impl, shader) {
+       struct util_dynarray candidates;
+@@ -1064,16 +1072,19 @@ lower_buffer_format_groups(nir_shader *shader,
+             if (instr->type != nir_instr_type_tex)
+                continue;
+             nir_tex_instr *tex = nir_instr_as_tex(instr);
++            if (m5 && ((tex->backend_flags & AGX_TEXTURE_FLAG_BUFFER_METADATA) ||
++                       nir_tex_instr_src_index(tex, nir_tex_src_texture_handle) < 0))
++               continue;
+             if (buffer_format_group_tex(tex, tex))
+                util_dynarray_append(&candidates, tex);
+          }
+       }
+ 
+       unsigned total = util_dynarray_num_elements(&candidates, nir_tex_instr *);
+-      for (unsigned i = 0; total >= 4 && i < total;) {
++      for (unsigned i = 0; total - i >= min_reads;) {
+          nir_tex_instr *tex =
+             *util_dynarray_element(&candidates, nir_tex_instr *, i);
+-         unsigned count = lower_buffer_format_group(shader, tex, options);
++         unsigned count = lower_buffer_format_group(shader, tex, options, min_reads);
+          if (count) {
+             assert(count <= total - i);
+             progress = true;
+diff --git a/src/asahi/compiler/test/test-buffer-format-groups.cpp b/src/asahi/compiler/test/test-buffer-format-groups.cpp
+index 2f0f966d749d4b819404195eaadf9708ecefefb7..5af4629b9a734242c782c9ad489a253b5b3dcc99 100644
+--- a/src/asahi/compiler/test/test-buffer-format-groups.cpp
++++ b/src/asahi/compiler/test/test-buffer-format-groups.cpp
+@@ -96,11 +96,12 @@ count_path(struct exec_list *list, bool raw)
+ }
+ 
+ static void
+-lower_buffer_shader(nir_shader *shader, bool sparse_feature = false)
++lower_buffer_shader(nir_shader *shader, bool sparse_feature = false,
++                    unsigned generation = 9)
+ {
+    nir_validate_shader(shader, "before buffer format groups");
+    EXPECT_TRUE(agx_nir_lower_texture_with_buffer_metadata(
+-      shader, 9, false, 0, sparse_feature));
++      shader, generation, false, 0, sparse_feature));
+    bool progress;
+    do {
+       progress = nir_opt_constant_folding(shader);
+@@ -273,7 +274,9 @@ struct BufferGraphEvaluator {
+ 
+ TEST(BufferFormatGroups, GroupsIndependentReadsAndPreservesBothReadPaths)
+ {
+-   for (unsigned count : {4u, 16u, 32u, 33u}) {
++   for (unsigned count : {3u, 4u, 16u, 32u, 33u}) {
++      const unsigned generation =
++         count == 3 ? (10u | AGX_NIR_TEXTURE_HW_TXF_BOUNDS) : 9u;
+       for (nir_alu_type type : {nir_type_uint32, nir_type_int32, nir_type_float32}) {
+          SCOPED_TRACE(::testing::Message() << count << " type " << type);
+          nir_builder b = nir_builder_init_simple_shader(
+@@ -287,7 +290,7 @@ TEST(BufferFormatGroups, GroupsIndependentReadsAndPreservesBothReadPaths)
+                                          lod, type)->def);
+          for (unsigned i = 0; i < count; ++i)
+             nir_store_global(&b, reads[i], nir_imm_int64(&b, 0x200000 + 16 * i));
+-         lower_buffer_shader(b.shader);
++         lower_buffer_shader(b.shader, false, generation);
+          auto choices = format_choices(b.shader);
+          ASSERT_EQ(choices.size(), 1u);
+          EXPECT_EQ(count_path(&choices[0]->then_list, true), 2 * std::min(count, 32u));
+@@ -334,6 +337,44 @@ TEST(BufferFormatGroups, GroupsIndependentReadsAndPreservesBothReadPaths)
+    }
+ }
+ 
++TEST(BufferFormatGroups, M5NonUniformTriples)
++{
++   enum class Case { Independent, Dependent, Sparse, G18G };
++   for (Case test : {Case::Independent, Case::Dependent, Case::Sparse, Case::G18G}) {
++      SCOPED_TRACE(unsigned(test));
++      nir_builder b = nir_builder_init_simple_shader(
++         MESA_SHADER_COMPUTE, &agx_nir_options, "non-uniform index fetches");
++      nir_def *input = nir_channel(&b, nir_load_global_invocation_id(&b, 32), 0);
++      nir_def *handle = nir_bindless_image_agx(&b, input, .desc_set = 1);
++      nir_def *base = nir_imul_imm(&b, input, 3);
++      nir_def *lod = nir_imm_int(&b, 0);
++      nir_def *reads[3];
++      for (unsigned i = 0; i < 3; ++i) {
++         nir_def *coord = test == Case::Dependent && i == 2
++                            ? nir_channel(&b, reads[0], 0)
++                            : nir_iadd_imm(&b, base, i);
++         nir_tex_instr *tex = buffer_fetch(&b, handle, coord, lod);
++         tex->texture_non_uniform = true;
++         reads[i] = &tex->def;
++      }
++      for (unsigned i = 0; i < 3; ++i)
++         nir_store_global(&b, reads[i], nir_imm_int64(&b, 0x200000 + 16 * i));
++
++      unsigned generation = 10 | AGX_NIR_TEXTURE_HW_TXF_BOUNDS;
++      if (test == Case::G18G)
++         generation |= AGX_NIR_TEXTURE_GENERATION_G18G;
++      lower_buffer_shader(b.shader, test == Case::Sparse, generation);
++      EXPECT_EQ(format_choices(b.shader).size(), test == Case::Independent ? 1u : 0u);
++      nir_foreach_block(block, nir_shader_get_entrypoint(b.shader)) {
++         nir_foreach_instr(instr, block) {
++            if (instr->type == nir_instr_type_tex)
++               EXPECT_TRUE(nir_instr_as_tex(instr)->texture_non_uniform);
++         }
++      }
++      ralloc_free(b.shader);
++   }
++}
++
+ enum class BufferGroupControl {
+    Three, Dependent, Store, Atomic, Barrier, DifferentResource,
+    DifferentType, SparseOpcode, SparseFeature

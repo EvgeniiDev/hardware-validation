@@ -1,0 +1,209 @@
+Frames Per Second (Higher is better) Min, Max, Avg
+Pass 0, 1.971682, 90.030067, 68.609596
+Pass 1, 34.577789, 93.652245, 78.040421
+Pass 2, 22.481409, 93.689980, 79.383858
+Pass 3, 29.724306, 155.216843, 96.314957
+Pass 4, 14.797759, 171.215286, 86.474968
+
+Time in milliseconds(ms). (Lower is better). Min, Max, Avg
+Pass 0, 11.107400, 507.181091, 14.575221
+Pass 1, 10.677801, 28.920300, 12.813872
+Pass 2, 10.673500, 44.481197, 12.597019
+Pass 3, 6.442600, 33.642502, 10.382604
+Pass 4, 5.840600, 67.577797, 11.564040
+
+Frames under 16ms (for 60fps): 
+Pass 0: 472/628 frames (75.16%)
+Pass 1: 730/734 frames (99.46%)
+Pass 2: 737/742 frames (99.33%)
+Pass 3: 895/901 frames (99.33%)
+Pass 4: 9254/9705 frames (95.35%)
+
+Frames under 33ms (for 30fps): 
+Pass 0: 623/628 frames (99.20%)
+Pass 1: 734/734 frames (100.00%)
+Pass 2: 739/742 frames (99.60%)
+Pass 3: 900/901 frames (99.89%)
+Pass 4: 9702/9705 frames (99.97%)
+
+Percentiles in ms for pass 0
+50%,	13.00
+75%,	15.00
+80%,	17.00
+85%,	17.00
+90%,	18.00
+91%,	18.00
+92%,	18.00
+93%,	18.00
+94%,	19.00
+95%,	19.00
+96%,	19.00
+97%,	19.00
+98%,	20.00
+99%,	21.00
+
+Percentiles in ms for pass 1
+50%,	12.00
+75%,	13.00
+80%,	13.00
+85%,	13.00
+90%,	13.00
+91%,	13.00
+92%,	14.00
+93%,	14.00
+94%,	14.00
+95%,	14.00
+96%,	14.00
+97%,	14.00
+98%,	14.00
+99%,	14.00
+
+Percentiles in ms for pass 2
+50%,	12.00
+75%,	13.00
+80%,	13.00
+85%,	13.00
+90%,	13.00
+91%,	13.00
+92%,	13.00
+93%,	13.00
+94%,	13.00
+95%,	14.00
+96%,	14.00
+97%,	14.00
+98%,	14.00
+99%,	14.00
+
+Percentiles in ms for pass 3
+50%,	10.00
+75%,	10.00
+80%,	10.00
+85%,	11.00
+90%,	11.00
+91%,	11.00
+92%,	11.00
+93%,	11.00
+94%,	11.00
+95%,	12.00
+96%,	12.00
+97%,	12.00
+98%,	12.00
+99%,	13.00
+
+Percentiles in ms for pass 4
+50%,	11.00
+75%,	13.00
+80%,	14.00
+85%,	14.00
+90%,	15.00
+91%,	15.00
+92%,	15.00
+93%,	15.00
+94%,	15.00
+95%,	15.00
+96%,	16.00
+97%,	16.00
+98%,	16.00
+99%,	17.00
+
+=== SYSTEM ===
+Graphics Card Vendor Id 0x5 with Device ID 0x6050
+
+=== SETTINGS ===
+Display: 2560x1440 (FullScreen) @ 60Hz VSync OFF
+Tessellation: 2
+LodScale: 0.000000
+PedLodBias: 0.200000
+VehicleLodBias: 0.150000
+ShadowQuality: 2
+ReflectionQuality: 2
+SSAOType: 2
+AnisotropicFiltering: 4
+ResScalingType: 1
+FrameGenType: 0
+SamplingMode: 2
+TextureQuality: 2
+ParticleQuality: 3
+WaterQuality: 2
+GrassQuality: 2
+ShaderQuality: 2
+Shadow_SoftShadows: 2
+UltraShadows_Enabled: false
+Shadow_ParticleShadows: true
+Shadow_Distance: 1.000000
+Shadow_LongShadows: false
+Shadow_SplitZStart: 0.930000
+Shadow_SplitZEnd: 0.890000
+Shadow_aircraftExpWeight: 0.990000
+Shadow_DisableScreenSizeCheck: false
+Reflection_MipBlur: true
+AAType: 2
+TAA_Quality: 1
+TAA_SharpenIntensity: 1.000000
+fsrQuality: 2
+fsrSharpen: 0.200000
+fsr3Quality: 2
+fsr3Sharpen: 0.800000
+fsr3FrameGenMode: 1
+dlssQuality: 2
+dlssSharpen: 0.800000
+dlssFrameGenMode: 1
+Lighting_FogVolumes: false
+Shader_SSA: true
+CityDensity: 0.900000
+PedVarietyMultiplier: 0.900000
+VehicleVarietyMultiplier: 0.900000
+VehicleHeadlightDistanceMultiplier: 1.000000
+PostFX: 2
+DoF: 1
+HdStreamingInFlight: true
+MaxLodScale: 0.000000
+MotionBlurStrength: 1.000000
+VehicleDamageCacheSize: 80
+VehicleDamageTextureSize: 128
+PedOverlayTextureSize: 512
+PedOverlayCloseUpTextureSize: 1024
+HDTextureSwapsPerFrame: 100
+LensFlare_HalfRes: false
+LensArtefacts_HalfRes: false
+Raytracing_Enabled: true
+Raytracing_StaticBvhEnabled: true
+Raytracing_StaticBvhRadius: 256.000000
+Raytracing_StaticBvhAngularThreshold: 0.750000
+Raytracing_DynamicBvhEnabled: true
+Raytracing_DynamicBvhRadius: 64.000000
+Raytracing_DynamicBvhAngularThreshold: 1.500000
+Raytracing_HDVehicleBvhRadius: 32.000000
+Raytracing_VehicleBvhRadius: 256.000000
+Raytracing_TreeBvhEnabled: true
+Raytracing_TreeBvhRadius: 256.000000
+Raytracing_TreeBvhAngularThreshold: 1.000000
+Raytracing_TreeBvhAnimRadius: 64.000000
+Raytracing_TreeBvhAnimScThreshold: 0.030000
+Raytracing_TreeBvhAxisScThreshold: 0.200000
+Raytracing_GrassBvhEnabled: false
+Raytracing_GrassBvhRadius: 96.000000
+Raytracing_GrassBvhAngularThreshold: 3.000000
+Raytracing_GrassBvhDensity: 1.750000
+DeferredReflectionsEnabled: true
+DeferredCubeReflectionsEnabled: true
+DeferredWaterReflectionsEnabled: true
+DeferredMirrorReflectionsEnabled: true
+DeferredCubeReflectionsComputeEnabled: true
+DeferredWaterReflectionsComputeEnabled: true
+DeferredMirrorReflectionsComputeEnabled: true
+RTShadows_Enabled: true
+RTShadows_Quality: 3
+RTAmbientOcclusion_Enabled: true
+RTAmbientOcclusion_Quality: 3
+RTReflection_Enabled: true
+RTReflection_Quality: 3
+RTIndirectDiffuse_Enabled: true
+RTIndirectDiffuse_Quality: 3
+RTCharacterShadow_Enabled: true
+RTApplyAOToFillLights: false
+RTIndirectDiffuse_SecondBounce_Enabled: false
+RTReflection_FullRes_Enabled: false
+PlayerHeadlightShadowsQuality: 0
+NetPlayerHeadlightsCastShadows: false
+AllVehicleHeadlightShadowsQuality: 0
