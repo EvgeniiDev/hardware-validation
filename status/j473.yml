@@ -97,16 +97,13 @@ features:
       NVMe O_DIRECT + btrfs, tg3 GbE, BT, audio restored.'
     state: working
   display-audio:
-    aura: dev-b8c198bdd3c1
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/issues/5973#issuecomment-7669724880
-    kernel: 421d31d215d7
-    note: 'Saved promoted EDGE 421d31d215d7 (linux#5986 merged, appledrm 4531e570)
-      + Aura dev-b8c198bdd3c1: both HDMI (QG270 S3, card8 SIO 0x64) and USB-C DP (MPG
-      325CQRXF, card9 SIO 0x66) EDID/ELD matched; GNOME Output Device switch/restore
-      PASS (MPG 325CQRXF – DisplayPort, card=9 peer=8 jack=0 eld=0); 620 s silent
-      stereo soak PASS (619 RUNNING / 617.986 s, 47999.868 fps, 0 ERR, 0 XRUN, 14533
-      cycles, peak_avail 6144/8192, boot_success=1, 0 oops); linux#5973 closed.'
+    aura: dev-048369eb64c8
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md
+    kernel: 735485e60c8c
+    note: 'Apple HDMI card 8: Jack on, PCM ELD populated (QG270 S3), PipeWire sink
+      QG270 S3, silent 3s /dev/zero pw-play + aplay rc=0, 0 DCP audio errors on promoted
+      EDGE 735485e6'
     state: working
   egpu:
     aura: 1.0.0b19
@@ -377,11 +374,10 @@ features:
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md
     kernel: 735485e60c8c
-    note: >-
-      Stub 27.2. Direct 40 Gb/s USB4 link to J616s. IPv4 and IPv6 passed 5/5
-      each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from
-      J616s with retransmissions. J616s logged a GRO warning. After module reload
-      the first ping test failed (0/5). A separate repeat passed 5/5 each way.
+    note: Stub 27.2. Direct 40 Gb/s USB4 link to J616s. IPv4 and IPv6 passed 5/5 each
+      way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from J616s
+      with retransmissions. J616s logged a GRO warning. After module reload the first
+      ping test failed (0/5). A separate repeat passed 5/5 each way.
     state: working
   touchid-external:
     aura: dev-12e72d8212bb
@@ -466,14 +462,13 @@ features:
       pm_wakeup_irq=136 (PCIe PME)
     state: working
   wifi:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-night-r2.log
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265: transient WPA2/3 association on wld0 at 5745 MHz
-      (-58 dBm, 400 MBit/s VHT-MCS 9 40MHz NSS 2), DHCP IPv4, 3/3 gateway pings (3.186
-      ms avg, 0% loss); transient profile removed, end0 stayed connected'
+    aura: dev-048369eb64c8
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md
+    kernel: 735485e60c8c
+    note: 'brcmfmac fw 01-875a2d8a: 2.4/5 GHz scan (8 BSSes), transient 5 GHz WPA2-PSK
+      join (5745 MHz, -54 dBm, 360 Mbps VHT-MCS 9 NSS 2), 5/5 gateway ping 0% loss,
+      clean teardown on promoted EDGE 735485e6'
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
