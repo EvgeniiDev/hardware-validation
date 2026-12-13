@@ -9,7 +9,7 @@
 | Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md) |
 | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md) |
-| External display (USB-C/TB/HDMI) | [⚠️](https://github.com/aurora-silicon/linux/issues/6019) |
+| External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-linux-6026-h2-dock.md) |
 | Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-msi-audio.md) |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-graphics.md) |
@@ -60,11 +60,10 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
 | Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ |
 
-47 of 53 applicable cells working (0 not applicable).
+48 of 53 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
-- ⚠️ **j700** External display (USB-C/TB/HDMI): 27.2. Acer SDR washed out at 1080p180. Dock unplug removed the Acer and Ethernet cleanly. Wi-Fi stayed connected. MSI hot-plug reached 1440p144 with HDR and VRR. (https://github.com/aurora-silicon/linux/issues/6019)
 - ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): 27.2 Acer DP-1 active. Content Protection Undesired, HDCP Content Type 0. No authentication requested. Type 1 and HDCP 2.2 operation remain unverified. (https://github.com/aurora-silicon/linux/issues/4990)
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 dEQP API smoke passed 8/8 and mesh passed 2/2. rayQuery absent on installed Mesa e186063e44. The ray test could not run. https://github.com/aurora-silicon/linux/issues/5996 (https://github.com/aurora-silicon/linux/issues/5996)
 - ⚠️ **j700** Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused): 27.2 advisory only. Five measurements, development Stage 1 with enforcement off and UEFI Secure Boot off. No rejection test. (https://github.com/aurora-silicon/aurora-platform/issues/57)
