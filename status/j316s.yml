@@ -1,4 +1,3 @@
-# Status for j316s. Edit with tools/hv set; history: git log -p status/j316s.yml
 features:
   ane:
     aura: dev-b93a92cf49ae
@@ -175,14 +174,17 @@ features:
       once the active J316s AVE test slot releases.
     state: untested
   gpu:
-    aura: dev-b93a92cf49ae
+    aura: dev-34a4a24dbbea
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
-    issue: https://github.com/aurora-silicon/linux/issues/6031
-    kernel: 8b06c2bae9f9
-    note: Stub 27.2. Live GPU node disabled, no render node. External display works.
-    state: broken
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-gpu-ave.md
+    kernel: 811d66a93321
+    note: 'Stub 27.2 (merged aura#831 34a4a24dbbea + merged linux#6034 8d4d2eaa7262):
+      G13S C0 firmware 27.2 running (/dev/dri/renderD128), OpenGL 4.6 / GLES 3.2 /
+      Vulkan 1.4.363 Borealis, glmark2-es2-gbm 7501, glmark2-gbm 8320, vkcube PASS,
+      dEQP-VK.api.smoke 8/8, dEQP-VK.draw.renderpass.simple_draw 4/4, gpubench-vk
+      compute.heavy 4458.2 GFLOP/s, gpubench-gl 28/28 ok, 0 faults.'
+    state: working
   hdcp:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
@@ -220,12 +222,14 @@ features:
       unit); non-panel features are validated normally.
     state: na
   headphones:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-headphones.log
-    kernel: f5f6446c0265
-    note: plug detect + auto-switch to Headphones, correct L/R, inline buttons (Ryan)
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-h3-headphones-272.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2 (H3 hands-on, CS42L84 rev 36): jack detected immediately (Headphones
+      sink 209, default vol 1.00), 3 left then 3 right tones heard clearly at vol
+      0.60, unplug routed cleanly back to sgv2.voicing.j316.'
     state: working
   headphones-hiz:
     date: '2026-12-08'
@@ -524,14 +528,15 @@ features:
       30-frame 720p decode PASS, 0 faults.'
     state: working
   video-enc:
-    aura: dev-b93a92cf49ae
+    aura: dev-34a4a24dbbea
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
-    issue: https://github.com/aurora-silicon/linux/issues/6031
-    kernel: 8b06c2bae9f9
-    note: Stub 27.2. AVE probe fails with EINVAL before encoding starts.
-    state: broken
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-gpu-ave.md
+    kernel: 811d66a93321
+    note: 'Stub 27.2 (merged linux#6035 141847e9c0c0): apple-ave 26B123 (/dev/video18,
+      ave_dart0 dapf save/replay), 720p30 + 1080p30 h264_v4l2m2m & hevc_v4l2m2m 60/60
+      frames each decoded cleanly across runtime PM suspend/restart, 0 faults.'
+    state: working
   vrr:
     by: RyanTheTide
     date: '2026-12-14'
