@@ -1,0 +1,15 @@
+K114s headphones (HANDS-ON H3), Ryan present, 2026-12-14 09:38-09:41, saved EDGE 735485e6 + Stage 2 048369eb, lane MAC-K114S.
+09:38:07 7.3.0-735485e60c8c-49092825627.1-aurora-edge start; default sink: sgv2.voicing.k114; hp: 
+09:38:07 waiting up to 60 min for headphones (plug them in now)
+09:39:14 PLUGGED: card port available; jack values=1
+09:39:14 headphones sink: alsa_output.platform-sound.HiFi__Headphones__sink default=alsa_output.platform-sound.HiFi__Headphones__sink card profile=['HiFi']
+09:39:14 ROUTE PASS: default switched to headphones
+09:39:25 TONES: played L then R x3 (440 Hz, 1 s, -15 dBFS, sink volume 20%) on alsa_output.platform-sound.HiFi__Headphones__sink only -> ask Ryan: heard L then R?
+09:39:25 waiting up to 300 s for unplug
+09:41:20 UNPLUGGED: port=not available hp_sink= default=sgv2.voicing.k114
+09:41:20 ROUTE-BACK PASS: default left headphones
+09:41:20 DONE
+
+ORCH5 09:40 replay at sink volume 0.50 (660 Hz, -10 dBFS, headphones sink only).
+RYAN 09:41: H3 K114s PASS: heard left x3 then right x3 clearly at 0.50.
+Note: the first beeps were at 0.20 because h3.sh set that volume itself (not a system default). WirePlumber stores the route at 0.50 now.
