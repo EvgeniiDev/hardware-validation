@@ -88,13 +88,14 @@ features:
     state: working
   capture-privacy-overlay:
     aura: dev-048369eb64c8
-    by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: capture_privacy_indicator=kernel
-      active on card1-eDP-1 and video0; DT apple,camera-indicator + apple,hpai/lpai-indicator
-      active with 0 errors during camera and mic capture.'
+    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7676885762
+    kernel: 49cfa2995edc7a5d5b15b9502297aff497a7401c
+    note: 'linux#5295 merged at 49cfa2995edc (exact-head 6daadb0cab1c PROLED pill
+      row PASS: mode=1 camera=auto style=auto panel_off=revoke, card1-eDP-1/video0/pcmC0D{0,1}c=kernel,
+      admission+mixed+style flip+panel-off revoke+dark reopen refusal+relight PASS,
+      24 dcp_capture_indicator events / 13 presents, GPU smoke PASS, uncovered=0;
+      eye-checked at 71f306d9).'
     state: working
   center-stage:
     aura: dev-10f2289c6eb7

@@ -82,15 +82,14 @@ features:
       5/5 PASS (covered laptop), 0 ISP errs.'
     state: working
   capture-privacy-overlay:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
+    aura: dev-048369eb64c8
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7668890653
-    kernel: 71f306d9082cddc4227a07e1adb0bc0e6ee3273c
-    note: 'linux#5295 head 71f306d9082c (GNOME + Sway): strict-mode camera LED auto
-      vs camera=on, HQ/LP/mixed admission after dcp_capture_indicator present (206
-      GNOME, 13 Sway), style flip, panel-off revoke + dark reopen refusal (-19) +
-      relight, raise-only lock 1->2, uncovered=0.'
+    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7676885762
+    kernel: 49cfa2995edc7a5d5b15b9502297aff497a7401c
+    note: 'linux#5295 merged at 49cfa2995edc (exact-head 6daadb0cab1c notch+LED row
+      PASS: mode=1 camera=auto->on style=auto panel_off=revoke, default+opt-in admission+mixed+style
+      flip+panel-off revoke+dark reopen refusal+relight PASS, 29 dcp_capture_indicator
+      events / 15 presents, GPU smoke PASS, uncovered=0; eye-checked at 71f306d9).'
     state: working
   center-stage:
     aura: dev-048369eb64c8
