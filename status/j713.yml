@@ -193,12 +193,11 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-refresh.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb + signed mesa-aurora 26.3.0-46
-      (git-e186063e44, Borealis): Apple M4 (G16G B0) Vulkan 1.4, gpubench-rt-vk rt.rays
-      533 Mray/s (1065.45 Mray/s GPU, 1257 submits, 0 faults); 3/3 vkcube 300-frame
-      smoke PASS on promotion.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-mesa-aurora-comparison.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
+      Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M4 (G16G B0) matched
+      both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
