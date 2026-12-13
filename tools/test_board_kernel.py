@@ -30,11 +30,11 @@ class BoardKernelTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root, patch.object(infobase, "ROOT", root):
             infobase.render_boards([board], [], [], features, lambda _: status, {}, lambda _: "state")
             page = (Path(root) / "Boards/j700.md").read_text()
-        rows = [line for line in page.splitlines() if line.startswith("| Check ")]
+        rows = [line for line in page.splitlines() if line.startswith("| <a id=")]
         self.assertEqual(len(rows), len(cases))
         for i, (label, expected) in enumerate(cases):
             with self.subTest(kernel=label):
-                self.assertEqual(rows[i], f"| Check {i} | state | {expected} |  |  |")
+                self.assertEqual(rows[i], f"| <a id=\"{i}\"></a>Check {i} | state | {expected} |  |  |")
 
 
 if __name__ == "__main__":

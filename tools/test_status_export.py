@@ -90,6 +90,7 @@ class StatusExportTest(unittest.TestCase):
 
         b = data["boards"]["j700"]
         # 6 applicable features on j700 (hdmi-out excluded), 1 na => 5 applicable
+        self.assertEqual(b["applicable_features"], ["boot", "gpu", "deep-sleep", "nvram", "nfc", "usb"])
         self.assertEqual(b["counts"], {
             "working": 1,
             "partial": 1,
@@ -103,6 +104,10 @@ class StatusExportTest(unittest.TestCase):
 
         boot = b["features"]["boot"]
         self.assertEqual(boot["date"], "2026-12-14")
+        self.assertEqual(
+            boot["page"],
+            "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot",
+        )
         self.assertEqual(
             boot["evidence"],
             "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/boot.log",
@@ -119,6 +124,59 @@ class StatusExportTest(unittest.TestCase):
             s2r["evidence"],
             "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/s2r.log",
         )
+        self.assertEqual(data["feature_reports"], {})
+
+    def test_feature_reports_export_and_validation(self):
+        sample_yml = (
+            "reports:\n"
+            "  j700:\n"
+            "    boot:\n"
+            "      - date: 2026-12-14\n"
+            "        title: Boot test\n"
+            "        detail: Clean boot.\n"
+            "        url: evidence/j700/boot.log\n"
+        )
+        with tempfile.TemporaryDirectory() as root, patch.object(infobase, "ROOT", root):
+            (Path(root) / "feature-reports.yml").write_text(sample_yml)
+            errs = []
+            infobase._validate_feature_reports({"j700"}, errs)
+            self.assertEqual(errs, [])
+
+            infobase.export_feature_reports()
+            exported = json.loads((Path(root) / "data/feature-reports.json").read_text())
+            self.assertEqual(exported, {
+                "j700": {
+                    "boot": [{
+                        "date": "2026-12-14",
+                        "title": "Boot test",
+                        "detail": "Clean boot.",
+                        "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/boot.log",
+                    }]
+                }
+            })
+
+            # Reject unknown board and stale discussions URL
+            bad_yml = (
+                "reports:\n"
+                "  j999:\n"
+                "    wifi:\n"
+                "      - date: 2026-12-14\n"
+                "        title: Bad\n"
+                "        detail: Bad\n"
+                "        url: https://github.com/aurora-silicon/linux/discussions/99\n"
+                "  j700:\n"
+                "    wifi:\n"
+                "      - date: 2026-12-14\n"
+                "        title: Stale\n"
+                "        detail: Stale\n"
+                "        url: https://github.com/aurora-silicon/linux/discussions/129\n"
+            )
+            (Path(root) / "feature-reports.yml").write_text(bad_yml)
+            errs = []
+            infobase._validate_feature_reports({"j700"}, errs)
+            self.assertEqual(len(errs), 2)
+            self.assertTrue(any("unknown board j999" in e for e in errs))
+            self.assertTrue(any("stale GitHub discussion URL" in e for e in errs))
 
 
 if __name__ == "__main__":

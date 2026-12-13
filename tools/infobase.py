@@ -46,6 +46,46 @@ def boards():
     return _load("boards.yml", "boards")
 
 
+def feature_reports():
+    p = os.path.join(ROOT, "feature-reports.yml")
+    if not os.path.exists(p):
+        return {}
+    with open(p) as f:
+        return (yaml.safe_load(f) or {}).get("reports") or {}
+
+
+def _validate_feature_reports(bids, errs):
+    reports = feature_reports()
+    if not isinstance(reports, dict):
+        errs.append("feature-reports.yml: reports must be a map of board id -> feature reports")
+        return
+    disc_re = re.compile(r"https?://github\.com/aurora-silicon/[^/]+/discussions/")
+    for bid, feats in reports.items():
+        w = f"feature-reports.yml:{bid}"
+        if bids and bid not in bids:
+            errs.append(f"{w}: unknown board {bid}")
+            continue
+        if not isinstance(feats, dict):
+            errs.append(f"{w}: must map feature keys to report lists")
+            continue
+        for fkey, items in feats.items():
+            if not isinstance(items, list):
+                errs.append(f"{w}.{fkey}: must be a list of reports")
+                continue
+            for idx, item in enumerate(items):
+                iw = f"{w}.{fkey}[{idx}]"
+                if not isinstance(item, dict):
+                    errs.append(f"{iw}: report entry must be a mapping")
+                    continue
+                for req in ("date", "title", "detail", "url"):
+                    val = item.get(req)
+                    if val is None or not str(val).strip():
+                        errs.append(f"{iw}: missing {req}")
+                url = str(item.get("url") or "").strip()
+                if disc_re.match(url):
+                    errs.append(f"{iw}: stale GitHub discussion URL ({url}); link to hardware-validation or a PR/issue instead")
+
+
 def _leaves(d, prefix=""):
     """Field paths of filled values (dicts recurse; lists and scalars are leaves)."""
     for k, v in d.items():
@@ -122,6 +162,8 @@ def validate():
         elif cl and not b.get("easter_egg"):
             errs.append(f"{w}: missing chip (chips.yml id)")
         _check_src(w, b, errs)
+    bids = {b.get("id") for b in bl if b.get("id")}
+    _validate_feature_reports(bids, errs)
     return errs
 
 
@@ -327,7 +369,7 @@ def render_boards(bl, cl, gl, feats, st_reader, states, cell):
                 if f.get("boards") and b["id"] not in f["boards"]:
                     continue
                 e = st.get(f["id"]) or {}
-                page.append(f"| {f['name']} | {cell(e)} | {_kernel_label(e.get('kernel', ''))} | {e.get('date', '')} | "
+                page.append(f"| <a id=\"{f['id']}\"></a>{f['name']} | {cell(e)} | {_kernel_label(e.get('kernel', ''))} | {e.get('date', '')} | "
                             f"{str(e.get('note', '')).replace('|', '/')} |")
             page.append("")
             if b["id"] in ("k114s", "j413"):
@@ -393,6 +435,46 @@ def export(cl, gl, bl, feats, st_reader):
         fh.write("\n")
 
 
+def _resolved_feature_reports():
+    """Normalize feature-reports.yml for JSON exports (deterministic dates and resolved URLs)."""
+    raw = feature_reports()
+    out = {}
+    if not isinstance(raw, dict):
+        return out
+    for bid, feats in raw.items():
+        if not isinstance(feats, dict):
+            continue
+        b_out = {}
+        for fkey, items in feats.items():
+            if not isinstance(items, list):
+                continue
+            resolved = []
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                entry = {
+                    "date": _export_date(item.get("date")) or "",
+                    "title": str(item.get("title") or "").strip(),
+                    "detail": str(item.get("detail") or "").strip(),
+                    "url": _resolve_link(item.get("url")) or "",
+                }
+                resolved.append(entry)
+            if resolved:
+                b_out[fkey] = resolved
+        if b_out:
+            out[bid] = b_out
+    return out
+
+
+def export_feature_reports():
+    """data/feature-reports.json: historical dated device/feature reports for the website and tools."""
+    out = _resolved_feature_reports()
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    with open(os.path.join(ROOT, "data", "feature-reports.json"), "w") as fh:
+        json.dump(out, fh, indent=2, ensure_ascii=False, sort_keys=False)
+        fh.write("\n")
+
+
 def export_status(bl, feats, st_reader):
     """data/status.json: per-board feature validation rows, deterministic and ready for live consumers."""
     feat_catalog = []
@@ -406,6 +488,7 @@ def export_status(bl, feats, st_reader):
         if b.get("easter_egg"):
             continue
         bid = b["id"]
+        board_page = f"{REPO_URL}/blob/main/Boards/{bid}.md"
         st = st_reader(bid) or {}
         app_feats = [f for f in feats if not f.get("boards") or bid in f["boards"]]
         counts = {k: 0 for k in VALID_STATES}
@@ -419,7 +502,7 @@ def export_status(bl, feats, st_reader):
             counts[state] += 1
             if not raw or not isinstance(raw, dict) or raw.get("state") not in counts:
                 continue
-            row = {"state": state}
+            row = {"state": state, "page": f"{board_page}#{fid}"}
             date = _export_date(raw.get("date"))
             if date:
                 row["date"] = date
@@ -447,7 +530,8 @@ def export_status(bl, feats, st_reader):
             "name": b["name"],
             "group": b["group"],
             "soc": b["soc"],
-            "page": f"{REPO_URL}/blob/main/Boards/{bid}.md",
+            "page": board_page,
+            "applicable_features": [f["id"] for f in app_feats],
             "counts": counts,
             "features": feat_rows,
         }
@@ -456,6 +540,7 @@ def export_status(bl, feats, st_reader):
         "source": f"{REPO_URL} (generated by tools/hv render)",
         "features": feat_catalog,
         "boards": boards_out,
+        "feature_reports": _resolved_feature_reports(),
     }
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     with open(os.path.join(ROOT, "data", "status.json"), "w") as fh:
@@ -466,6 +551,7 @@ def export_status(bl, feats, st_reader):
 def render(feats, st_reader, states, cell):
     cl, gl, bl = chips(), gpus(), boards()
     export(cl, gl, bl, feats, st_reader)
+    export_feature_reports()
     export_status(bl, feats, st_reader)
     with open(os.path.join(ROOT, "Chips.md"), "w") as fh:
         fh.write(render_chips(cl, bl) + "\n")

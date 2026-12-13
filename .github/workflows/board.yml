@@ -42,7 +42,7 @@ jobs:
               exit 0
             fi
             data_changed=false
-            if ! git diff --cached --quiet -- data/status.json data/hardware.json; then
+            if ! git diff --cached --quiet -- data/status.json data/hardware.json data/feature-reports.json; then
               data_changed=true
             fi
             git commit -q -m "board: render generated pages"
