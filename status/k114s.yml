@@ -309,12 +309,15 @@ features:
       DP HDR (#4682) not re-checked on this kernel.'
     state: working
   headphones:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: evidence/k114s/20261206-headphones.log
-    kernel: f5f6446c0265
-    note: 3.5 mm jack detected on plug, L/R correct, volume control works (Ryan)
+    aura: 048369eb64c8
+    by: MAC-K114S
+    date: '2026-12-14'
+    evidence: evidence/k114s/20261214-headphones-h3-735485e6.log
+    kernel: 735485e60c8c
+    note: 'Ryan hands-on 12-14 on saved EDGE 735485e6: plug detected (Headphone Jack
+      on), card profile off->HiFi and default sink switched to the headphones sink,
+      L then R x3 heard clearly (Ryan), unplug -> route back to the SGv2 speaker sink.
+      Speakers never targeted. hi-Z not tested (no >150 ohm headphones).'
     state: working
   headphones-hiz:
     date: '2026-12-08'
