@@ -191,12 +191,13 @@ features:
     state: working
   gpu:
     aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb + Borealis Mesa 26.3.0-devel
-      (07d1abe6e6, Vulkan 1.4.363): Apple M4 Pro (G16S B1) glmark2-es2-wayland Score
-      4741 (4742 FPS).'
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-aurora-comparison.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
+      Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M4 Pro (G16S B1)
+      matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
