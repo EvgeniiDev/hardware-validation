@@ -183,12 +183,11 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: Borealis signed Mesa 26.3.0-46 (git-e186063e44), Vulkan 1.4.363, Apple M2
-      (G14G B0); VK_KHR_acceleration_structure, VK_KHR_cooperative_matrix, VK_KHR_ray_query;
-      gpubench-vk render.light 305.34 us, gpubench-gl 346.60 us, gpubench-rt-vk rt.rays
-      66.90 Mray/s (73.65 Mray/s GPU), 0 GPU faults.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-mesa-aurora-comparison.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
+      Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M2 (G14G B0) matched
+      both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
     state: working
   hdcp:
     aura: dev-048369eb64c8
