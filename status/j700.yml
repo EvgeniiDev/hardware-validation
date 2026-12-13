@@ -409,15 +409,16 @@ features:
       ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2, built-in reader with an existing enrolment. After the first password
-      unlock and relock, an unenrolled finger was rejected. The enrolled finger unlocked
-      the session and authenticated sudo -k true. No new enrolment or external reader
-      test.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-touchid.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: '27.2 saved boot 6ead6ef5 (post deep sleep): SEP ready 1456 ms (12 endpoints),
+      apple-mesa spi1.0 IRQ 177, sbio restored 3 enrolled identities (unlock preflight
+      passed, lockout clear, waits for first password since boot), fprintd active
+      with Device/0 and 3 enrolled prints. Retains 2026-12-13 hands-on finger match
+      evidence/j700/20261213-edge-453da1d9-input-lid.md; live finger repeat queued.'
     state: working
   touchid-lid-disable:
     aura: dev-b8c198bdd3c1
