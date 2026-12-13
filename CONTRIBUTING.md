@@ -43,7 +43,7 @@ Ryan 2026-12-03: everyone runs a quick CPU-Z-style check and Geekbench 6 CPU + G
 
 This repo is also the team's single source of hardware facts. `tools/hv render` turns it into [Chips.md](Chips.md),
 [GPUs.md](GPUs.md) and [Boards/](Boards/README.md) (one page per Mac: chip, GPU, display, ports and its validation
-rows), plus `data/hardware.json` for other tools (the website syncs its device facts from it). CI renders them; never
+rows), plus `data/hardware.json` and `data/status.json` for other tools (the website syncs its device facts and feature support from them). CI renders them; never
 edit generated pages by hand.
 
 - `chips.yml`: every Apple silicon chip (id = slug such as `m4-pro`). `soc` is the kernel DT SoC id; ids used elsewhere

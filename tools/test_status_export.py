@@ -1,0 +1,125 @@
+"""Regression tests for data/status.json export in tools/infobase.py."""
+import datetime
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import infobase
+
+
+class StatusExportTest(unittest.TestCase):
+    def test_resolve_link(self):
+        cases = [
+            ("https://github.com/aurora-silicon/linux/pull/123", "https://github.com/aurora-silicon/linux/pull/123"),
+            ("http://example.com/log", "http://example.com/log"),
+            ("evidence/j700/20261214.log", "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214.log"),
+            ("./evidence/j700/20261214.log", "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214.log"),
+            ("linux#4117", "https://github.com/aurora-silicon/linux/issues/4117"),
+            ("mesa#2644", "https://github.com/aurora-silicon/mesa/issues/2644"),
+            ("", None),
+            (None, None),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(infobase._resolve_link(raw), expected)
+
+    def test_export_status_schema_counts_links_and_determinism(self):
+        boards = [
+            {"id": "j700", "name": "MacBook Neo", "group": "A18 Pro", "soc": "T8140"},
+            {"id": "j273a", "name": "DTK", "group": "DTK", "soc": "T8027", "easter_egg": True},
+        ]
+        features = [
+            {"id": "boot", "name": "Boot to desktop"},
+            {"id": "hdmi-out", "name": "HDMI output", "boards": ["j473"]},
+            {"id": "gpu", "name": "GPU"},
+            {"id": "deep-sleep", "name": "Deep sleep"},
+            {"id": "nvram", "name": "NVRAM"},
+            {"id": "nfc", "name": "NFC"},
+            {"id": "usb", "name": "USB"},
+        ]
+        statuses = {
+            "j700": {
+                "boot": {
+                    "state": "working",
+                    "date": datetime.date(2026, 12, 14),
+                    "evidence": "evidence/j700/boot.log",
+                    "kernel": "735485e60c8c",
+                    "aura": "1.0.0b20",
+                    "note": "Boots cleanly.",
+                },
+                "hdmi-out": {
+                    "state": "working",
+                    "evidence": "https://example.com/ignored-inapplicable",
+                },
+                "gpu": {
+                    "state": "partial",
+                    "date": "2026-12-13",
+                    "evidence": "https://github.com/aurora-silicon/mesa/pull/10",
+                    "issue": "mesa#99",
+                    "note": "rayQuery missing",
+                },
+                "deep-sleep": {
+                    "state": "broken",
+                    "issue": "linux#4117",
+                    "evidence": "evidence/j700/s2r.log",
+                    "note": "Resets on resume",
+                },
+                "nvram": {
+                    "state": "untested",
+                    "note": "Pending test",
+                },
+                "nfc": {
+                    "state": "na",
+                    "note": "Not fitted",
+                },
+            }
+        }
+        with tempfile.TemporaryDirectory() as root, patch.object(infobase, "ROOT", root):
+            infobase.export_status(boards, features, lambda bid: statuses.get(bid, {}))
+            first = (Path(root) / "data/status.json").read_text()
+            infobase.export_status(boards, features, lambda bid: statuses.get(bid, {}))
+            second = (Path(root) / "data/status.json").read_text()
+
+        self.assertEqual(first, second)
+        data = json.loads(first)
+        self.assertEqual(data["schema_version"], 1)
+        self.assertNotIn("j273a", data["boards"])
+        self.assertIn("j700", data["boards"])
+
+        b = data["boards"]["j700"]
+        # 6 applicable features on j700 (hdmi-out excluded), 1 na => 5 applicable
+        self.assertEqual(b["counts"], {
+            "working": 1,
+            "partial": 1,
+            "broken": 1,
+            "untested": 2,  # nvram (explicit) + usb (absent)
+            "na": 1,
+            "applicable": 5,
+        })
+        self.assertNotIn("hdmi-out", b["features"])
+        self.assertNotIn("usb", b["features"])
+
+        boot = b["features"]["boot"]
+        self.assertEqual(boot["date"], "2026-12-14")
+        self.assertEqual(
+            boot["evidence"],
+            "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/boot.log",
+        )
+        self.assertEqual(boot["url"], boot["evidence"])
+
+        gpu = b["features"]["gpu"]
+        self.assertEqual(gpu["url"], "https://github.com/aurora-silicon/mesa/pull/10")
+        self.assertEqual(gpu["issue"], "https://github.com/aurora-silicon/mesa/issues/99")
+
+        s2r = b["features"]["deep-sleep"]
+        self.assertEqual(s2r["url"], "https://github.com/aurora-silicon/linux/issues/4117")
+        self.assertEqual(
+            s2r["evidence"],
+            "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/s2r.log",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
