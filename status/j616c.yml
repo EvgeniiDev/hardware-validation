@@ -1,14 +1,14 @@
 # Status for j616c. Edit with tools/hv set; history: git log -p status/j616c.yml
 features:
   ane:
-    aura: 1.0.0b20
+    aura: 1.0.0b20-g048369eb
     by: AxxzyWasTaken
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
-    kernel: ccdbe862f560
-    note: 'ane_t6021 /dev/accel/accel0: H16 27.2 26B123 J616C 32-core accepted, perf
-      floor attached (requires unmerged linux PRs #5144, #5231, #5512)'
-    state: partial
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261213-edge-735485e6-validation.md
+    kernel: 735485e60c8c
+    note: '27.2 stub (26B123), stock main 735485e60c8c: ane_t6021 484000000.ane /dev/accel/accel0
+      H16 accel node ready (ABI 3), programs switch within one firmware boot'
+    state: working
   av1:
     aura: 1.0.0b20
     by: AxxzyWasTaken
@@ -68,14 +68,14 @@ features:
       MHz, 5P1 @ 4512 MHz)'
     state: working
   cpufreq:
-    aura: 1.0.0b20
+    aura: 1.0.0b20-g048369eb
     by: AxxzyWasTaken
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
-    kernel: ccdbe862f560
-    note: 'schedutil scales all 3 clusters to max under load: E 1020->2592 MHz, P0
-      1260->4512 MHz, P1 1260->4512 MHz (requires unmerged linux PR #5231)'
-    state: partial
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261213-edge-735485e6-validation.md
+    kernel: 735485e60c8c
+    note: '27.2 stub (26B123), stock main 735485e60c8c: 14 cores online across all
+      3 clusters; policy0 and policy9 reach 4512 MHz, policy1 reaches 2592 MHz'
+    state: working
   cpuidle:
     aura: 1.0.0b20
     by: AxxzyWasTaken
@@ -112,15 +112,35 @@ features:
     note: card2-eDP-1 3456x2234 connected/enabled; apple-panel-bl backlight 400/1000
     state: working
   gpu:
-    aura: 1.0.0b20
+    aura: 1.0.0b20-g048369eb
     by: AxxzyWasTaken
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
-    kernel: ccdbe862f560
-    note: 'Mesa 27.0.0-devel (git-cc0e688867) Vulkan 1.4.370; gpubench-vk compute.light
-      17.95 us/sub, render.light 26.85 us/sub, render.deferred 11.76 Gpix/s (CRC exact),
-      compress.bw 1418 GB/s (CRC exact), 0 faults (requires unmerged linux PRs #5146,
-      #5240)'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261213-edge-735485e6-validation.md
+    kernel: 735485e60c8c
+    note: '27.2 stub (26B123), Mesa 53d0ae50e0 on 32-core G17P: 1,067/1,067 supported
+      CTS PASS (22 NotSupported, 0 Fail); gpubench-vk compute.light 89.30/21.22 us
+      (d1/d4), render.light 97.71/31.22 us, render.deferred 285.06/135.70 us (7,369
+      fps, 15.28 Gpix/s, CRC 2cfe9a54 valid), 0 GPU faults'
+    state: working
+  gpu-rt-mesh:
+    aura: 1.0.0b20-g048369eb
+    by: AxxzyWasTaken
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261213-edge-735485e6-validation.md
+    kernel: 735485e60c8c
+    note: '27.2 stub (26B123), Mesa 53d0ae50e0: exposes VK_KHR_ray_query, VK_KHR_ray_tracing_pipeline,
+      VK_KHR_acceleration_structure, VK_EXT_mesh_shader; dEQP-VK.ray_query.builtin.*
+      516/516 (100.0%, 0 Fail); dEQP-VK.mesh_shader.ext.smoke.* 61/61 supported (6
+      NotSupported, 0 Fail)'
+    state: working
+  hdmi-cec:
+    aura: 1.0.0b20-g048369eb
+    by: AxxzyWasTaken
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261213-edge-735485e6-validation.md
+    kernel: 735485e60c8c
+    note: '27.2 stub (26B123): device /dev/cec0 registered (apple-dcp, 3a2e00000.dcp,
+      CEC 2.0, card 2 connector 114), no HDMI sink attached'
     state: partial
   input:
     aura: 1.0.0b19-g70d844e3
@@ -145,6 +165,15 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
     kernel: ccdbe862f560
     note: apple::kbd_backlight (max=255) brightness round-trip 64->59->64 PASS
+    state: working
+  magsafe:
+    aura: 1.0.0b20-g048369eb
+    by: AxxzyWasTaken
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261213-edge-735485e6-validation.md
+    kernel: 735485e60c8c
+    note: '27.2 stub (26B123): macsmc-ac online (27.93 V, 5.28 W), tps6598x-source-psy-1-08
+      C [PD] online, macsmc-battery Full; charge LED colour not visually inspected'
     state: working
   mics:
     aura: 1.0.0b20
@@ -258,6 +287,16 @@ features:
     note: macsmc_hwmon + macsmc_battery + macsmc_ac live (62 temp sensors, 2 fans,
       AC online, rtc1 RTC wake verified)
     state: working
+  sme:
+    aura: 1.0.0b20-g048369eb
+    by: AxxzyWasTaken
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/6008#issuecomment-7669320352
+    kernel: 32e972a891cf
+    note: '27.2 stub (26B123): default cmdline keeps SME disabled on Apple SoCs without
+      SVE per aurora-silicon/linux#6008; explicit id_aa64pfr1.sme=2 opt-in exposes
+      SME2 (64 B vector length) cleanly'
+    state: partial
   speakers:
     aura: 1.0.0b20
     by: AxxzyWasTaken
