@@ -2386,7 +2386,7 @@
    "chip_name": "M4 Max",
    "gpu_gen": "G16C",
    "validation": {
-    "working": 35,
+    "working": 40,
     "applicable": 71,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616c.md"
    }

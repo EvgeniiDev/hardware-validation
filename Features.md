@@ -19,8 +19,8 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | HDMI 8K 60 Hz / 4K 240 Hz / VRR (48 Gbps HDMI 2.1) (only j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j604, j773g, j614s, j773s, j614c, j616c, j575c, k114s, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g) | `hdmi-hfr` |  | 0/8 | 0/7 | 1/8 | 1/12 | 0/2 |  |  |
 | Audio over HDMI / DisplayPort (incl. multichannel) | `display-audio` | 1/11 | 2/12 | 1/12 | 3/12 | 1/14 | 0/3 | 1/1 |  |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | `hdcp` | 1/11 | 1/12 | 0/12 | 2/12 | 0/14 | 1/3 | 0/1 |  |
-| GPU full clocks + GL/Vulkan | `gpu` | 3/11 | 2/12 | 3/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
-| GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `gpu-rt-mesh` |  |  | 3/12 | 3/12 | 5/14 | 0/3 | 0/1 |  |
+| GPU full clocks + GL/Vulkan | `gpu` | 3/11 | 2/12 | 3/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
+| GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `gpu-rt-mesh` |  |  | 3/12 | 4/12 | 5/14 | 0/3 | 0/1 |  |
 | GPU Neural Accelerators (per-core matrix units, compute) (only k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `gpu-neural` |  |  |  |  | 4/14 | 0/3 |  |  |
 | Speakers (speakerguardd v2) | `speakers` | 3/11 | 2/12 | 4/12 | 4/12 | 2/14 | 1/3 | 1/1 |  |
 | Headphone jack | `headphones` | 2/11 | 1/12 | 1/12 | 1/12 | 3/14 | 0/3 | 1/1 |  |
@@ -44,10 +44,10 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | `secure-boot` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | `smc` | 4/11 | 2/12 | 3/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
 | SMC battery + charging (incl. charge limit) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `battery` | 3/6 | 1/7 | 4/9 | 3/7 | 3/11 | 0/1 | 1/1 |  |
-| MagSafe 3 charging + charge LED (amber/green) (only j316s, j314s, j314c, j316c, j413, j415, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `magsafe` | 2/4 | 1/6 | 3/9 | 2/7 | 1/11 | 0/1 |  |  |
+| MagSafe 3 charging + charge LED (amber/green) (only j316s, j314s, j314c, j316c, j413, j415, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804) | `magsafe` | 2/4 | 1/6 | 3/9 | 3/7 | 1/11 | 0/1 |  |  |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | `usb-pd` | 4/11 | 2/12 | 2/12 | 3/12 | 2/14 | 1/3 | 1/1 |  |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | `power-profiles` | 3/11 | 2/12 | 4/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
-| CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 4/11 | 2/12 | 4/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
+| CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 4/11 | 2/12 | 4/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
 | CPU idle states (deep idle, residency) | `cpuidle` | 4/11 | 2/12 | 5/12 | 4/12 | 4/14 | 1/3 | 1/1 |  |
 | CPU performance counters (perf on every core type) | `perf-pmu` | 4/11 | 2/12 | 4/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
 | Arm SME matrix unit (M4 / A18 Pro and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `sme` |  |  |  | 3/12 | 3/14 | 1/3 | 1/1 |  |
@@ -57,7 +57,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Reboot, power off, watchdog | `reboot` | 2/11 | 2/12 | 3/12 | 4/12 | 4/14 | 0/3 | 1/1 |  |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | `nvram` | 2/11 | 2/12 | 2/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | `nvme` | 4/11 | 2/12 | 4/12 | 4/12 | 4/14 | 1/3 | 1/1 |  |
-| Neural Engine | `ane` | 4/11 | 2/12 | 3/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
+| Neural Engine | `ane` | 4/11 | 2/12 | 3/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 4/11 | 2/12 | 4/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
 | AV1 hardware decode (M3 / A18 Pro and later) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `av1` |  |  | 4/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | `video-enc` | 2/11 | 2/12 | 3/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
