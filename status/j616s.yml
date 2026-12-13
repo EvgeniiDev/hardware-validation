@@ -259,12 +259,15 @@ features:
       modesets (direct s2idle follow-up tracked on #5890).'
     state: working
   headphones:
-    aura: 1.0.0b19
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: evidence/j616s/20261206-headphones.log
-    kernel: f5f6446c0265
-    note: 3.5 mm jack detected and active, playback passes (Ryan)
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-headphones-h3-735485e6.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): 3.5 mm jack plug/unplug
+      detected (AppleJack Headphone Jack + Headset Mic Jack off->on->off, CS42L84
+      Jack Impedance 0->63->0 ohm), PipeWire auto-switched sgv2.voicing.j616 <-> alsa_output.platform-sound-jack.HiFi__Headphones__sink,
+      stereo L/R/both tone heard cleanly on headphones (Ryan), 0 errors.'
     state: working
   headphones-hiz:
     date: '2026-12-08'
@@ -500,11 +503,10 @@ features:
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md
     kernel: 735485e60c8c
-    note: >-
-      Stub 27.2. Direct 40 Gb/s USB4 link to J473. IPv4 and IPv6 passed 5/5
-      each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from
-      J616s with retransmissions. J616s logged a GRO warning. After module reload
-      the first ping test failed (0/5). A separate repeat passed 5/5 each way.
+    note: Stub 27.2. Direct 40 Gb/s USB4 link to J473. IPv4 and IPv6 passed 5/5 each
+      way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from J616s
+      with retransmissions. J616s logged a GRO warning. After module reload the first
+      ping test failed (0/5). A separate repeat passed 5/5 each way.
     state: working
   tb5:
     by: MAC-J616S
