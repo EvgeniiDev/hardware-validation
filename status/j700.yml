@@ -164,13 +164,13 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-msi-audio.md
-    issue: https://github.com/aurora-silicon/linux/issues/6019
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2. Acer SDR washed out at 1080p180. Dock unplug removed the Acer and
-      Ethernet cleanly. Wi-Fi stayed connected. MSI hot-plug reached 1440p144 with
-      HDR and VRR.
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-linux-6026-h2-dock.md
+    kernel: d4f502d471e02f3bbc24c436d035f4c8cf67dde8
+    note: 27.2 + merged linux#6026 (tested on 3f26bc6a 7.3.0-n272sdr, identical 5-file
+      diff). Plugable dock Acer 1080p180 SDR fixed (no longer washed out), HDR ON
+      fine, hot-unplug/replug SDR+HDR recovery fine (Ryan), 0 kernel errors. MSI 1440p144
+      HDR+VRR also verified.
+    state: working
   factory-data:
     date: '2026-12-13'
     note: Existing pre-#399 ESP lacked fallback archive on 2026-12-13 INSTALLER-CAL
