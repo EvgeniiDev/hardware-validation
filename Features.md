@@ -86,4 +86,4 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | `cpu-info` | 4/11 | 2/12 | 5/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |
 | Geekbench 6 CPU (single / multi) | `bench-cpu` | 2/11 | 2/12 | 4/12 | 3/12 | 3/14 | 0/3 | 1/1 |  |
 | Geekbench 6 GPU (Vulkan + OpenCL) | `bench-gpu` | 2/11 | 2/12 | 3/12 | 4/12 | 3/14 | 0/3 | 1/1 |  |
-| Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | `factory-data` | 0/11 | 1/12 | 1/12 | 2/12 | 1/14 | 0/3 | 0/1 |  |
+| Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | `factory-data` | 0/11 | 2/12 | 1/12 | 2/12 | 1/14 | 0/3 | 0/1 |  |
