@@ -182,10 +182,12 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-graphics.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-mesa-aurora-comparison.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Installed Mesa e186063e44. Four-scene glmark2 13139, down 11.95% from
-      14922. vkmark 11781. GL and Vulkan gpubench completed. Peak 1470 MHz.
+    note: 27.2 installed Mesa e186063e44. Four-scene glmark2 13139, down 11.95% from
+      14922. vkmark 11781. GL and Vulkan gpubench completed. Peak 1470 MHz. Same boot
+      overlays 3b7c4d81836c and 92830932f301 matched all 624 short CTS outcomes and
+      both readbacks. Existing DRM 1.0.0.
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
