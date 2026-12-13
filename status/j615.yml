@@ -176,10 +176,13 @@ features:
     state: working
   gpu:
     aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-aurora-comparison.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
+      Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M3 (G15G C0) matched
+      both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
