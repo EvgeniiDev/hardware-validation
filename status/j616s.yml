@@ -494,6 +494,18 @@ features:
       linux#3265 (merged 12-04): 11/11 DPMS-off reboots lit, no-hands replug back
       in ~9.4 s, clean boot (0 WARN/BUG). Monitor audio level not shown.'
     state: working
+  tb-p2p:
+    aura: dev-048369eb64c8
+    by: MAC-J473
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md
+    kernel: 735485e60c8c
+    note: >-
+      Stub 27.2. Direct 40 Gb/s USB4 link to J473. IPv4 and IPv6 passed 5/5
+      each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from
+      J616s with retransmissions. J616s logged a GRO warning. After module reload
+      the first ping test failed (0/5). A separate repeat passed 5/5 each way.
+    state: working
   tb5:
     by: MAC-J616S
     date: '2026-12-13'

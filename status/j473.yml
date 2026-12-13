@@ -371,6 +371,18 @@ features:
     note: 'no TB/USB4 display path attached: the only USB4 peer is the J616s (XDomain);
       the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)'
     state: untested
+  tb-p2p:
+    aura: dev-048369eb64c8
+    by: MAC-J473
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md
+    kernel: 735485e60c8c
+    note: >-
+      Stub 27.2. Direct 40 Gb/s USB4 link to J616s. IPv4 and IPv6 passed 5/5
+      each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from
+      J616s with retransmissions. J616s logged a GRO warning. After module reload
+      the first ping test failed (0/5). A separate repeat passed 5/5 each way.
+    state: working
   touchid-external:
     aura: dev-12e72d8212bb
     by: MAC-J473
