@@ -208,12 +208,13 @@ features:
       No authentication requested. Type 1 and HDCP 2.2 operation remain unverified.
     state: partial
   headphones:
-    aura: 1.0.0b19
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log
-    kernel: f5f6446c0265
-    note: jack detect + correct L/R stereo (Ryan listened)
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 promoted EDGE. Jack detect (Headphones sink 123), 3 left then 3 right
+      heard (Ryan), clean route-back to sgv2.voicing.j700 on unplug, 0 kernel errors.
     state: working
   input:
     aura: dev-b8c198bdd3c1
