@@ -195,15 +195,15 @@ features:
       modeset and 2x deep-sleep resume on promoted EDGE 735485e60c8c
     state: working
   headphones:
-    aura: 1.0.0b19
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261206-headphones.log
-    issue: https://github.com/aurora-silicon/linux/issues/4678
-    kernel: f5f6446c0265
-    note: plays and detects on f5f6446c, mono/buttons bug fixed & merged in linux#4693
-      (2d7d7d16, in aurora-edge-20261207-1400 84734bd09c79) and replug crash fixed
-      in aurora-audio 4.1-23; awaits physical EarPods re-test on EDGE 84734bd0 (hands)
-    state: partial
+    aura: dev-048369eb64c8
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-headphones-h3-735485e6.md
+    kernel: 735485e60c8c
+    note: 'H3 hands-on PASS on promoted EDGE 735485e6 (Ryan confirmed 3x L then 3x
+      R stereo playback on rear 3.5 mm jack, sink 80; mono bug #4678 resolved; initial
+      0.00 muted default also verified fixed by ear with asahi-audio#66 coming up
+      unmuted at 0.50)'
+    state: working
   headphones-hiz:
     date: '2026-12-08'
     note: 'CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77,
