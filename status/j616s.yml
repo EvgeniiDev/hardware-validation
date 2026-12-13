@@ -468,14 +468,15 @@ features:
     note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: sme/sme2 features active, sme_default_vector_length=64.'
     state: working
   speakers:
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-speakers-login-screen.log
-    kernel: 876e1144deec
-    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
-      + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5: silent user -> gdm-greeter
-      -> autologin handover PASS; sgv2.voicing.j616 at 40 % on greeter, digital-zeros
-      protection granted on both legs, 0 trips, 0 AVC. Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log'
+    aura: dev-048369eb64c8
+    by: MAC-J616S
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-speakers-735485e6.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): speakerguardd-v2
+      0.75 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5; SGv2-guarded playback
+      via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified
+      via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR).'
     state: working
   stub-272:
     aura: dev-048369eb64c8
