@@ -475,15 +475,15 @@ features:
       protection granted on both legs, 0 trips, 0 AVC. Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261205-board-sync-rows.log'
     state: working
   stub-272:
-    aura: dev-b93a92cf49ae
-    by: M4-272
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-m4-272-saved-handoff.md
-    kernel: 876e1144deec58be2475d80f902029c0c0432b1a
-    note: 27.2 stub and system firmware on saved Edge. Upgraded from 26.6.2 on Dec
-      11 with Stage 1 1.0.0b20-104-ge0deac30. Two plain boots after the owner removed
-      the old stub. Dec 12 readback confirmed Stage 2 dev-b93a92cf49ae, GPU handoff
-      v2 and 13/13 PMGR offsets.
+    aura: dev-048369eb64c8
+    by: MAC-J616S
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-stub-272-735485e6.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura Stage 1 1.0.0b20-179-gb8c198bd / Stage
+      2 dev-048369eb64c8: 27.2 OS/system fw stub, saved default boot_success=1, next_entry
+      empty, trial_node=none, GPU handoff v2 (16-entry perf maps), 10 PMGR controllers
+      (247 domains), Enforcing, 0 failed, 0 oops.'
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
