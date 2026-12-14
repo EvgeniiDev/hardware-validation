@@ -206,7 +206,7 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/69a00cf72a9996feabead2bef68f52343f496e71/evidence/k114s/20261214-egpu-3050-580-196-07.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9c1d447a020f0ed3f46aa9be5f9c3324aed2f446/evidence/k114s/20261214-egpu-3050-580-196-07.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
@@ -215,8 +215,10 @@ features:
       10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak
       of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494.
       https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX
-      3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with local
-      MSI probe and Apple 101a changes passed bind and NVML Gen3 x4. No removal test.
+      3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI
+      and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195
+      frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty
+      EDID, fallback modes. No removal or suspend test.
     state: partial
   ext-display:
     aura: 1.0.0b19
