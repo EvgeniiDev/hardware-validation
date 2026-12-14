@@ -199,11 +199,10 @@ features:
   gpu:
     aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2744#issuecomment-7707131078
+    evidence: https://github.com/aurora-silicon/mesa/pull/2749#issuecomment-7710720347
     kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Borealis G16G B0 exact-head CTS A/B PASS: mesa#2744 (a12f86d5, VDM USC
-      inval elision + lazy sparse-buffer guards, 1685/1685 CTS, 0 diffs, 0 GPU/DART
-      faults)'
+    note: 'J713 G16G B0: mesa#2748r2/#2754/#2749r2 exact-head 1685/1685 Borealis CTS
+      A/B PASS (0 diffs, DMESG_NEW=0)'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
