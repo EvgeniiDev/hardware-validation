@@ -279,11 +279,14 @@ features:
     state: working
   notch:
     aura: dev-048369eb64c8
+    by: PRIVACY-V2
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261214-fractional-scaling-privacy-matrix.md
+    kernel: 735485e60c8c
+    note: 'EDGE 735485e60c8c + gnome-shell aurora13 + aurora-gnome-topbar 44-72: 100/125/150/175/200%
+      fractional & DCP-scaled sweep PASS (hardware-detiled EGL scanout PNGs: 0 lit
+      px inside physical notch [1286..1594], symmetric 17.0-18.0 log px date/time
+      gaps, invariant cutout_geometry, state=1.0, err='''').'
     state: working
   nvme:
     aura: dev-048369eb64c8
