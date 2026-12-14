@@ -168,10 +168,11 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-alarm-700-6e2ec3f5.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-icd-discovery-bd1b8d6a.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: Saved EDGE 27.2. ALARM 700 native package overlays verified 4096 GL pixels
-      and 65536 Vulkan bytes. Linked Mesa 1927 pair matched all 624 short CTS outcomes.
+    note: Saved EDGE 27.2. Hosted Mesa 1927 pair discovered both GLVND and Vulkan
+      under /usr in a clean namespace. Both readbacks correct. Previous ALARM 700
+      and 624-case comparison linked.
     state: working
   hdcp:
     aura: dev-b8c198bdd3c1
