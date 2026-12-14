@@ -203,12 +203,17 @@ features:
       interactively (haptic click strength not separately tuned).
     state: working
   jpeg:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave4-codecs.log
-    note: Both apple-jpeg engines (/dev/video10, /dev/video11) encode 1920x1080 NV12
-      -> 110068 B valid JFIF JPEG (SOI/EOI, ffprobe mjpeg 1920x1080 yuvj420p); no
-      hardware JPEG decode node wired.
-    state: partial
+    aura: 1.0.0b20-gfaaeed17
+    by: sithglan
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/linux/pull/6225
+    kernel: 79bf2c2b6f62
+    note: Both apple-jpeg engines (301000000/301060000.jpeg) encode and decode cleanly
+      (16/16 decode matrix bit-identical across both engines, Y/U/V max_diff <= 1,
+      PSNR 64.8-70.0 dB, 4:2:0/4:2:2/4:4:4/greyscale + cross-format + odd sizes up
+      to 4K; GStreamer v4l2jpegenc -> v4l2jpegdec 30-frame 1080p NV12 round-trip and
+      6-frame dynamic resolution change PASS; negative controls cleanly rejected).
+    state: working
   kbd-backlight:
     aura: 1.0.0b18-100-g99488019
     by: sithglan
