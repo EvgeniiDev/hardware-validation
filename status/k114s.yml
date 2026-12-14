@@ -247,10 +247,10 @@ features:
   gpu:
     aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2749#issuecomment-7708802626
+    evidence: https://github.com/aurora-silicon/mesa/pull/2753#issuecomment-7709405206
     kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'K114s G17S B1: mesa#2749 eee684e3bead 1685/1685 Borealis CTS A/B (0 diffs,
-      DMESG_NEW=0)'
+    note: 'K114s G17S B1: mesa#2750/#2713/#2751/#2753 exact-head 1685/1685 Borealis
+      CTS A/B PASS (0 diffs, DMESG_NEW=0)'
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
