@@ -14218,13 +14218,13 @@
     "egpu": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#egpu",
-     "date": "2026-12-12",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/5793",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/69a00cf72a9996feabead2bef68f52343f496e71/evidence/k114s/20261214-egpu-3050-580-196-07.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/5793",
-     "url": "https://github.com/aurora-silicon/linux/issues/5793",
-     "kernel": "3d1b89eef820",
-     "aura": "dev-10f2289c6eb7",
-     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876"
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/69a00cf72a9996feabead2bef68f52343f496e71/evidence/k114s/20261214-egpu-3050-580-196-07.md",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
+     "aura": "dev-048369eb64c8",
+     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX 3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with local MSI probe and Apple 101a changes passed bind and NVML Gen3 x4. No removal test."
     },
     "tb-display-tunnel": {
      "state": "partial",
