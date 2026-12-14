@@ -196,10 +196,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-rt-5996.md
     issue: https://github.com/aurora-silicon/linux/issues/5996
     kernel: 699f7a28af6ef68ba31a00916a52b7617860d8f7
-    note: '27.2 guarded trial, Linux #6127 GPU + Mesa #2662. All three RT features
-      and mesh/task. Original suite 74863 cases, 0 Fail. Revised GPU module passed
-      44022/44022 targeted cases and RT scene. Zero recoveries. Saved EDGE 735485e6
-      with e186063e44 still lacks RT.'
+    note: '27.2 trial, Linux #6127 GPU + Mesa #2662 at 42992ee0b7b2. RT, mesh and
+      task enabled. 44560/44560 targeted cases, CPU scene check, zero recoveries.
+      Original full run 74863 cases with 0 Fail. Saved EDGE 735485e6 + e186063e44
+      still lacks RT.'
     state: partial
   hdcp:
     aura: dev-048369eb64c8

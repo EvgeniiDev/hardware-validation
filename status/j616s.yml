@@ -200,12 +200,13 @@ features:
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb + Borealis (Vulkan 1.4.363):
-      advertises VK_EXT_mesh_shader, VK_KHR_acceleration_structure, VK_KHR_ray_query,
-      VK_KHR_ray_tracing_pipeline.'
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-rt-2662.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: '27.2 M4 Pro. Saved EDGE with Mesa #2662 overlay 42992ee0b7b2 passed 176/176
+      RT and mesh cases and the CPU scene check. Frame matched Neo. No GPU recoveries.
+      Prior default results linked in receipt.'
     state: working
   hdcp:
     aura: dev-048369eb64c8
