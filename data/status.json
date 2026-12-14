@@ -11222,9 +11222,9 @@
    ],
    "counts": {
     "working": 50,
-    "partial": 7,
+    "partial": 8,
     "broken": 1,
-    "untested": 7,
+    "untested": 6,
     "na": 0,
     "applicable": 65
    },
@@ -11484,6 +11484,14 @@
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
      "note": "Promoted EDGE 735485e60c8c: 5 measurements advisory mode, dev Stage 1 b8c198bd, UEFI Secure Boot off, SELinux Enforcing; enforcing Stage 1 enrolment and release keys remain open."
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#device-security",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-device-security.md",
+     "note": "Zero-reboot F45 runtime check on saved 735485e6 (fedora-aurora#802 6a59db3b staged in /run only): 19/19 distinct HSI IDs incl. all 6 Apple Silicon checks, gnome-control-center 51.1 OK, stock fwupd restored; stays partial until signed F45 RPMs install."
     },
     "boot-attestation": {
      "state": "broken",
