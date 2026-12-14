@@ -186,13 +186,12 @@ features:
   gpu:
     aura: dev-048369eb64c8
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2698#issuecomment-7695649759
+    evidence: https://github.com/aurora-silicon/mesa/pull/2699#issuecomment-7695851180
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: '27.2 saved EDGE (prior report evidence/j700/20261214-mesa-1927-bd1b8d6a.md).
-      Borealis Vulkan CTS A/B on Apple A18 Pro (G17P B1): mesa#2698 (2f4a2a4a2829)
-      452/462 PASS (incl. geometry.basic+layered) and mesa#2688 (49d76c39fca2, https://github.com/aurora-silicon/mesa/pull/2688#issuecomment-7695648955)
-      537/537 CTS (VSC 35/35 PASS; VSA no-init 14/41 Gen9 finding on mesa#2688), 0
-      dmesg.'
+      Borealis Vulkan Compiler CTS A/B on Apple A18 Pro (G17P B1): mesa#2699 (262bb439bf72)
+      412/414 PASS vs 2c052ecafefa (unit 312/313 PASS incl. test-signed-zero-fma),
+      0 diffs, 0 dmesg.'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
