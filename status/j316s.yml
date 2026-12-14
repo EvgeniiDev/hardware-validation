@@ -48,10 +48,12 @@ features:
       bluetooth.service active.'
     state: working
   boot:
+    aura: dev-0b0660152462
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
     note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
-      be03f864, Enforcing, 0 failed)
+      be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -150,10 +152,12 @@ features:
       eGPU attached on this lab unit (needs hands).
     state: untested
   ext-display:
+    aura: dev-0b0660152462
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
     note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
-      be03f864, Enforcing, 0 failed)
+      be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)
     state: working
   ext-display-max:
     by: RyanTheTide
@@ -161,10 +165,12 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
+    aura: dev-0b0660152462
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
     note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
-      be03f864, Enforcing, 0 failed)
+      be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)
     state: working
   hdcp:
     aura: dev-b93a92cf49ae
@@ -332,10 +338,12 @@ features:
       encode PASS (1688965 B), 0 faults.'
     state: working
   reboot:
+    aura: dev-0b0660152462
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
     note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
-      be03f864, Enforcing, 0 failed)
+      be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)
     state: working
   refresh:
     by: RyanTheTide
@@ -506,10 +514,12 @@ features:
       30-frame 720p decode PASS, 0 faults.'
     state: working
   video-enc:
+    aura: dev-0b0660152462
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
     note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
-      be03f864, Enforcing, 0 failed)
+      be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)
     state: working
   vrr:
     by: RyanTheTide
