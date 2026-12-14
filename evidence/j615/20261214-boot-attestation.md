@@ -111,3 +111,9 @@ Compared with the 04:27 read, the selected staging address moved down by 0x98800
 SecureBoot was 0, SetupMode was 1, lockdown was none, module signature enforcement was N and kexec_load_disabled was 0. Linux reported 27 IOMMU groups. The group count alone cannot establish isolation. No TPM device at /dev/tpm0 or binary event log was present. No quote or remote decision was possible.
 
 The running kernel matched the saved default on both reads, next_entry was empty, SELinux was Enforcing and zero units failed. This read-only check made no changes and did not reboot the Mac.
+
+## Saved boot on 15 December at 07:19:12 AEDT
+
+Stage 1 b8c198bd again reported running the image where it was staged. Relative to 06:48, the reported heap, top and payload end moved up by 0x14c4000 bytes. Staging, the firmware block and the high-water mark moved up by 0x14cc000. The distance from the reported heap to staging grew by 32,768 bytes while the aligned image span stayed at 4,718,592 bytes. Recheck the live layout on each boot. The retained 16 KiB Stage 2 log contained neither the fixed-layout base nor the refusal range. The runtime address remains unconfirmed.
+
+The saved 735485e60c8c kernel had SecureBoot 0, SetupMode 1, lockdown none, module signature enforcement N, kexec_load_disabled 0 and 27 IOMMU groups. Neither a TPM device nor the binary event log was present. No quote or remote decision was possible. This read-only check left the running kernel on the saved default, next_entry empty, SELinux Enforcing and zero failed units.
