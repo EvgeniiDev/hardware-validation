@@ -5430,11 +5430,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-mesa-1927-bd1b8d6a.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-mesa-1927-bd1b8d6a.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-alarm-700-6e2ec3f5.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-alarm-700-6e2ec3f5.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M2 (G14G B0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
+     "note": "Saved EDGE 27.2. ALARM 700 native package overlays verified 4096 GL pixels and 65536 Vulkan bytes. Linked Mesa 1927 pair matched all 624 short CTS outcomes."
     },
     "speakers": {
      "state": "working",
@@ -10731,11 +10731,11 @@
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#device-security",
      "date": "2026-12-14",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md",
-     "issue": "https://github.com/aurora-silicon/fedora-aurora/pull/801",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/724",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. Stock HSI disabled. Fedora 6eb441c temporary builds returned 18 distinct checks. Zero kernel errors, AVCs or failed units. Installed package test pending."
+     "note": "Fedora 45 ARM64 PR 802 RPM binaries ran temporarily on the saved boot. All 19 checks visible under Xvfb, no overall rating. Signed feed deployment and installed test pending."
     },
     "boot-attestation": {
      "state": "broken",
@@ -11282,11 +11282,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-mesa-aurora-comparison.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-mesa-aurora-comparison.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-mesa-1927-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-mesa-1927-bd1b8d6a.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M4 (G16G B0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
+     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M4 (G16G B0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -13946,11 +13946,11 @@
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#device-security",
      "date": "2026-12-14",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md",
-     "issue": "https://github.com/aurora-silicon/fedora-aurora/pull/801",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/724",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. Stock HSI disabled. Fedora 6eb441c temporary builds returned 18 distinct checks. Zero kernel errors, AVCs or failed units. Installed package test pending."
+     "note": "Fedora 44 ARM64 PR 802 RPM binaries ran temporarily on the saved boot. All 19 checks visible under Xvfb, no overall rating. Signed feed deployment and installed test pending."
     },
     "boot-attestation": {
      "state": "broken",
