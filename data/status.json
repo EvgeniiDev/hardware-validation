@@ -13768,10 +13768,10 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2731#issuecomment-7703065576",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2731#issuecomment-7703065576",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2733#issuecomment-7704351503",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2733#issuecomment-7704351503",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "note": "Borealis AGX3B exact-head CTS A/B PASS on G17S B1: mesa#2730 (930a1afa, 670/670), mesa#2731 (3d51a5e4, 387/427); 0 diffs, DMESG_NEW=0"
+     "note": "Borealis AGX3B exact-head CTS A/B PASS on G17S B1: mesa#2733 (8e24ff73, 1685/1685 CTS, 0 diffs, DMESG_NEW=0)"
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -17953,10 +17953,10 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2730#issuecomment-7703064675",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2730#issuecomment-7703064675",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2733#issuecomment-7704351503",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2733#issuecomment-7704351503",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "note": "Borealis AGX3B exact-head CTS A/B PASS on G17P B1: mesa#2730 (930a1afa, 670/670 + 313/314 unit), mesa#2731 (3d51a5e4, 387/427 + 312/313 unit); 0 diffs, DMESG_NEW=0"
+     "note": "Borealis AGX3B exact-head CTS A/B PASS on G17P B1: mesa#2733 (8e24ff73, VK_NV_raw_access_chains + VK_VALVE_shader_mixed_float_dot_product advertised, 313/314 unit, 1685/1685 CTS, 0 diffs, DMESG_NEW=0)"
     },
     "gpu-rt-mesh": {
      "state": "partial",
