@@ -178,10 +178,10 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-aurora-comparison.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-1927-bd1b8d6a.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
-      Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M3 (G15G C0) matched
+      Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M3 (G15G C0) matched
       both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
     state: working
   gpu-rt-mesh:
