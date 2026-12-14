@@ -206,7 +206,7 @@ def render_features():
             w = sum(1 for b in gb if (st[b["id"]].get(f["id"]) or {}).get("state") == "working")
             row.append(f"{w}/{len(gb)}")
         only = f" (only {', '.join(f['boards'])})" if f.get("boards") else ""
-        out.append(f"| {f['name']}{only} | `{f['id']}` | " + " | ".join(row) + " |")
+        out.append(f"| <a id=\"{f['id']}\"></a>{f['name']}{only} | `{f['id']}` | " + " | ".join(row) + " |")
     return "\n".join(out) + "\n"
 
 
