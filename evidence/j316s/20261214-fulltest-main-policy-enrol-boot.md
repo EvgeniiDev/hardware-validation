@@ -1,0 +1,33 @@
+# J316s Linux Full-Security Main + Paired-Recovery LocalPolicy Commit, 1TR Enrollment, and Direct Linux Boot
+
+On 14 December 2026 on J316s (MacBook Pro M1 Pro, T6000, system firmware 27.2), a fresh macOS 27.2 (`26B123`) Aurora stub (`Aurora 27.2 FullTest` on `p8`) was created from Linux, given **both** Full-Security main (`0x4E`, mode 1) and paired-recovery (`0x52`, mode 1) LocalPolicies committed from Linux (boot mode `0`) with atomic pre-commit `Preboot`/`Recovery` `boot/<nsih>` restitching against a live Apple TSS `snuf`-bound IM4M, enrolled in its own paired 27.2 One True recoveryOS (1TR) with **zero** iBoot startup-disk verification prompt, and directly booted into Linux.
+
+## Environment and kit
+
+| Field | Value |
+| --- | --- |
+| Machine | J316s (T6000, system firmware 27.2, stub OS 27.2 / 26B123) |
+| Saved Linux kernel / Stage 2 | `7.3.0-488bd03352d9-49145209430.1-aurora-edge`, `dev-0b0660152462`, Stage 1 `1.0.0b20-179-gb8c198bd` |
+| Kernel PR | [aurora-silicon/linux#6128](https://github.com/aurora-silicon/linux/pull/6128) (`apple-sep.ko` `337298fdd32b171c0a8965f73ce3891292068ba9899a38ef640a3e964fc1c287`) |
+| APFS / helper PR | [aurora-silicon/apfs#114](https://github.com/aurora-silicon/apfs/pull/114) + `feat/aurora-stub-main-policy-hook` (`ec7933b`, `aurora-stub` `31f10bedd626f68a55737a1dfc401577020a125b5a31732354e758b39698ba2b`) |
+| Tracking issue | [aurora-silicon/aurora-installer#466](https://github.com/aurora-silicon/aurora-installer/issues/466) |
+| Earlier transaction-only probe | [20261214-probe-main-full-4e.md](20261214-probe-main-full-4e.md) |
+
+## Observed steps (14 December 2026, Sydney time)
+
+| Time | Phase | Result |
+| --- | --- | --- |
+| 14:35–14:39 | Backup, offline image rehearsal, fresh `p8` stub creation | Verified byte-exact `p1`, `p8`, and GPT backups. Created fresh 27.2 (`26B123`) test stub (`Aurora 27.2 FullTest`) on `p8` with encrypted Data volume, owner-sync from `p2`, 16 KiB-aligned `b8c198bd` Stage 1, and armed `Finish Installation.app`. Original `p3` `Aurora` remained default and untouched. |
+| 15:08 | Commit attempt 1 (`aurora-stub` `139f1a5`) — pre-commit abort proof | SEP `0x41`, live TSS `snuf` IM4M (6,122 B), `0x52(1)`, `0x4E(1)`, `0x13`, `0x50`, and `0x44` all passed. `restitch_boot_bytes` inside `before_commit` refused `EEXIST` on the existing ECID `apticket` in `Restore/`, writing zero bytes to `iSCPreboot` and `p8` (checkpoint unchanged at `8`) and resetting SEP via `0x04`. Independent readback confirmed unchanged boot directories and valid pairing. |
+| 15:16 | Commit attempt 2 (`aurora-stub` `ec7933b`) — live Full-Security dual commit PASS | Swapped existing ECID `apticket` atomically via `.next`/`.prev` inside `before_commit`, updated and verified 19/19 stitched IMG4 objects on both Preboot and Recovery (`p8` checkpoints 9–12), wrote 13 files to `iSCPreboot`, committed `0x03`, and verified `policy-kind: full-main-and-recovery`. Both `<lpnh>.img4` (2,811 B, Full Security) and `<lpnh>.recovery.img4` (2,793 B, Full Security) matched `love "26.2.123.0.0,0"` and `nsih == Preboot/Recovery boot/active`. |
+| 15:19–15:22 | Stock `p3` `Aurora` return check + temporary `p8` startup selection | Restored `/boot/grub2/custom.cfg` byte-exact (`dd43e991...`) and booted stock `p3` `Aurora` (`boot_id=712c64e8`, `Enforcing`, 0 failed, stock `apple_sep`, `renderD128` active) under the newly committed `lpnh`. Selected `Aurora 27.2 FullTest` as temporary default, verified three ways (`--get-boot`, `--list-volumes`, raw `system:boot-volume`), independently checked over SSH, and powered off at 15:22:50. |
+| 15:42 | Physical trip — Boot 1 (no iBoot verification prompt; system Recovery routing) | Holding power -> `Aurora 27.2 FullTest` -> Continue showed **no** "verify startup disk" prompt. iBoot verified `lpol` (`30010`), then failed `ibot` (`40040008 40040023 4003000e(0)`, `recovery-reason=1`, `recovery-snag-key-pressed=0`) and booted system Recovery (`27.2.1 26B131`, `disk0s7`). The `step2.sh` pairing guard safely stopped with zero writes. |
+| 15:50 | Physical trip — Boot 2 (zero writes between Boot 1 and Boot 2; paired 1TR + enrol PASS) | Shutting down from Recovery and repeating hold power -> `Aurora 27.2 FullTest` -> Continue again showed **no** "verify startup disk" prompt, passed both `lpol` (`30010`) and `ibot` (`40029 -> 30010`, `recovery-snag-key-pressed=1`), and booted `Aurora 27.2 FullTest`'s own 27.2 (`26B123`) paired 1TR (`disk0s8`, `bputil`: `one true recoveryOS`, `Paired`, `Valid`). One owner password in `Finish Installation` lowered security to Permissive (`bputil -nc`), enrolled 917,504 B 16 KiB-aligned Stage 1 (`kmutil configure-boot`), disarmed markers, restored `Aurora` (`p3`) as default, and rebooted into Linux (`boot_id=4c4b5f4b` at 15:54:05). |
+| 15:55 | Direct one-shot Linux boot through `p8` PASS | `aurora-bless --set-boot "Aurora 27.2 FullTest" --next --yes` booted Linux directly through the new `p8` volume group (`boot_id=319dc237`, `os-fw=27.2`, `system-fw=27.2`, Stage 1 `b8c198bd`, Stage 2 `dev-0b0660152462`, `7.3.0-488bd03352d9`, `Enforcing`, 0 failed, `renderD128` active, `Aurora` persistent default unchanged). |
+| 15:56 | Production restore | Removed temporary `/var/lib/aurora-test/step2`, rebooted cleanly into saved default `p3` `Aurora` (`boot_id=95b67775`, `7.3.0-488bd03352d9`, stock `apple_sep`, `Enforcing`, 0 failed, `renderD128` active, `DP-1` connected, `custom.cfg` `dd43e991...`). |
+
+## Scope and remaining open items
+
+- **Proven:** Full-Security main (`0x4E`) + paired-recovery (`0x52`) LocalPolicy creation and atomic pre-commit `boot/<nsih>` restitching from Linux (boot mode `0`), acceptance by iBoot with zero startup-disk verification prompt, paired 1TR Stage 1 enrollment with one owner password, automatic restoration of the original default volume, and direct Linux boot through the Linux-created 27.2 stub.
+- **Open follow-up (separate from main-policy acceptance):** Boot 1 (the first cold boot after Linux `aurora-bless --set-boot`) hit `ibot` `40040008 40040023` (`recovery-snag-key-pressed=0`) and fell back to system Recovery (`disk0s7`), whereas Boot 2 from the identical on-disk state passed `ibot` (`40029`, `recovery-snag-key-pressed=1`) into `p8`'s own paired 1TR (`disk0s8`). Comparing full NVRAM and `iSCPreboot` state after Linux `aurora-bless --set-boot` versus macOS `bless --setBoot` remains to be investigated so the first cold boot routes directly into paired 1TR every time.
+- **Separate work:** Integrating `run_main_full_with_hook` into `upgrade-stub` (`apfs#107`) and landing `linux#6128`, `apfs#114`, and the follow-up hook PR remain tracked separately.
