@@ -305,7 +305,11 @@ features:
     note: 'EDGE 735485e60c8c + gnome-shell aurora13 + aurora-gnome-topbar 44-72: 100/125/150/175/200%
       fractional & DCP-scaled sweep PASS (hardware-detiled EGL scanout PNGs: 0 lit
       px inside physical notch [1125..1435], symmetric 17.0-18.5 log px date/time
-      gaps, invariant cutout_geometry, state=1.0, err='''').'
+      gaps, invariant cutout_geometry, state=1.0, err=''''). Supplemental linux#6121
+      (0739ec41a73b) panel_geometry + macro calibration + BLUE2 visual PASS overall
+      (16:46, corner_radius 34 34 0 0, 0 inset, 17,106 rendered px; qualified by
+      small dark gap under lower notch edge, width pending 1-px ruler check; no DT
+      change): evidence/j713/20261214-panel-geometry-6121-blue2.md.'
     state: working
   nvme:
     aura: dev-048369eb64c8
