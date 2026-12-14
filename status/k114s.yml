@@ -245,12 +245,13 @@ features:
       all CRTCs active, DPMS on, saved default.'
     state: working
   gpu:
+    aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2740#issuecomment-7706673334
+    evidence: https://github.com/aurora-silicon/mesa/pull/2741#issuecomment-7706801891
     kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Borealis AGX3B exact-head CTS A/B PASS on G17S B1: mesa#2737 (c65d942f,
-      1685/1685 CTS), mesa#2731-r2 (3027af43, 537/537 CTS), mesa#2740 (3f852749, 1685/1685
-      CTS; all 0 diffs, DMESG_NEW=0)'
+    note: 'Borealis AGX3B exact-head CTS A/B PASS on G17S B1: mesa#2741 (cf3069d4,
+      1685/1685 CTS), mesa#2737 (c65d942f, 1685/1685), mesa#2731-r2 (3027af43, 537/537),
+      mesa#2740 (3f852749, 1685/1685; all 0 diffs, DMESG_NEW=0)'
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
