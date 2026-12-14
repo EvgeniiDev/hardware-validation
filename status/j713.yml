@@ -200,12 +200,11 @@ features:
   gpu:
     aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: '27.2 saved EDGE (prior report evidence/j713/20261214-mesa-1927-bd1b8d6a.md).
-      Apple M4 (G16G B0): TRB-B1214B matched-DTB kernel 7.3.0-trb1214b (b543e7546b65,
-      linux#6166/#6169-#6178) T8132 MCC DCS 4ch + vkcube 3/3 + 551/551 CTS + 2/2 s2idle
-      + 8/8 post-s2idle PASS; preserves prior mesa#2711/#2704/#2702/#2698 PASS rows.'
+    evidence: https://github.com/aurora-silicon/mesa/pull/2744#issuecomment-7707131078
+    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
+    note: 'Borealis G16G B0 exact-head CTS A/B PASS: mesa#2744 (a12f86d5, VDM USC
+      inval elision + lazy sparse-buffer guards, 1685/1685 CTS, 0 diffs, 0 GPU/DART
+      faults)'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
