@@ -193,14 +193,14 @@ features:
     state: partial
   hdcp:
     aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-acer-active.md
-    issue: https://github.com/aurora-silicon/linux/issues/4990
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-hdcp-msi-735485e6.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Acer DP-1 active. Content Protection Undesired, HDCP Content Type 0.
-      No authentication requested. Type 1 and HDCP 2.2 operation remain unverified.
-    state: partial
+    note: '27.2 EDGE 735485e60c8c + Aura dev-048369eb64c8: active HDCP 2.2 on DP-1
+      (MSI MPG 325CQRXF, SEP ch 7, ep 0x29/0x2d): type0 Enabled 2.012 s, type1 Enabled
+      1.159 s, live switch 1.110/1.160 s, DPMS cycle 2.156 s, s2idle+deep (rtc0) auto-reauth
+      +4/+3 s and post-sleep fresh type0/1 Enabled, 0 errors.'
+    state: working
   headphones:
     aura: dev-048369eb64c8
     by: RyanTheTide
