@@ -64,5 +64,5 @@
 ## Not working / partial
 
 - ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): 27.2 Acer DP-1 active. Content Protection Undesired, HDCP Content Type 0. No authentication requested. Type 1 and HDCP 2.2 operation remain unverified. (https://github.com/aurora-silicon/linux/issues/4990)
-- ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 dEQP API smoke passed 8/8 and mesh passed 2/2. rayQuery absent on installed Mesa e186063e44. The ray test could not run. https://github.com/aurora-silicon/linux/issues/5996 (https://github.com/aurora-silicon/linux/issues/5996)
+- ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 trial passed with Linux #6127 GPU module and Mesa #2662. All three RT features, mesh 2/2, 74863 CTS cases with zero failures or recoveries, RT scene matched 2304 CPU samples. Saved EDGE 735485e6 with e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
 

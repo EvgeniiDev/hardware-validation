@@ -2168,11 +2168,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md",
-     "kernel": "7.3.0-488bd03352d9-49145209430.1-aurora-edge",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-aurora-comparison.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-aurora-comparison.md",
+     "kernel": "488bd03352d9604fe7fc4d70fd19891f556ecb0a",
      "aura": "dev-0b0660152462",
-     "note": "27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)"
+     "note": "27.2 saved EDGE. Installed graphics + 14:05 desktop feel PASS (20261214-edge-488bd033-gpu-ave.md, distinct from overlays, exact viewing boot unconfirmed) retained alongside linked report. Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M1 Pro (G13S C0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
     },
     "speakers": {
      "state": "working",
@@ -4659,11 +4659,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#notch",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-gdm-greeter-notch-735485e6.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-gdm-greeter-notch-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "chosen/asahi,show-notch present, DT apple,notch-height=0x40 (64px), eDP-1 2560x1664@60, aurora-gnome-topbar-44-67, mutter-51.1-31, gnome-shell-51.1-1.fc45.aurora12."
+     "note": "EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar 44-72: Ryan physical photo PASS (14:13) on GDM login greeter at 2.0x scale with date/time split cleanly around the 64 px notch (cutout_geometry 2560 1664 1125 0 310 58 0 20 64, state=1.0, err='', rpm -V clean)."
     },
     "ext-display": {
      "state": "partial",
@@ -7198,11 +7198,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#gpu-rt-mesh",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-2662-rt.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-2662-rt.md",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS (Enforcing, 0 failed)"
+     "note": "27.2, saved EDGE with Mesa #2662 overlay. Mesh 2/2, ray query 6/6, callable shader 12/12, RT scene matched 2304 CPU samples and the J700 frame. No GPU recoveries."
     },
     "speakers": {
      "state": "working",
@@ -10227,12 +10227,12 @@
     "notch": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#notch",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-desktop-notch-735485e6.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-desktop-notch-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-dcp 402e00000.dcp detects 74 px notch (shown) on eDP-1."
+     "note": "EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar 44-72: Ryan physical photo PASS (14:13) on 2.0x desktop Activities overview with date/time split cleanly around the 74 px notch (cutout_geometry 3456 2234 1544 0 368 63 0 20 74, state=1.0, err='', rpm -V clean)."
     },
     "ext-display": {
      "state": "working",
@@ -17499,12 +17499,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu-rt-mesh",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-graphics.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-rt-5996.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/5996",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-graphics.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-rt-5996.md",
+     "kernel": "9b3562b950d62d5b34c9007cbe7986d14bf8c178",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 dEQP API smoke passed 8/8 and mesh passed 2/2. rayQuery absent on installed Mesa e186063e44. The ray test could not run. https://github.com/aurora-silicon/linux/issues/5996"
+     "note": "27.2 trial passed with Linux #6127 GPU module and Mesa #2662. All three RT features, mesh 2/2, 74863 CTS cases with zero failures or recoveries, RT scene matched 2304 CPU samples. Saved EDGE 735485e6 with e186063e44 still lacks RT."
     },
     "speakers": {
      "state": "working",
