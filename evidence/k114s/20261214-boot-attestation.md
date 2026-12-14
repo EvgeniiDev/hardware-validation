@@ -81,3 +81,17 @@ At 10:43:54 AEDT the saved Linux boot ran `7.3.0-735485e60c8c-49092825627.1-auro
 The prerequisite check for ukify, sbsign and sbverify failed before image creation. No signing or verification result was obtained.
 
 Before and after the check the running kernel matched the saved selection, next_entry was empty, SELinux was Enforcing and zero units failed. No reboot, installation, boot-file change or policy change occurred.
+
+### Follow-up at 10:49:58 AEDT
+
+The installed system still lacked ukify, sbsign and sbverify. A second check used tools and an ARM64 EFI stub extracted from four signature-verified Fedora 44 packages in temporary memory. The packages were systemd-ukify and systemd-boot-unsigned 259.5-1, sbsigntools 0.9.5-14 and python3-pefile 2024.8.26-7. Nothing was installed.
+
+The test built a UKI with the running kernel, installed initramfs and a synthetic command line. It signed separate copies with two disposable keys. The publisher copy measured 123,127,744 bytes. All nine checks matched policy with native sbverify and aurora-secboot SHA-256 `c99aa7e064fc8786e94536dd4eae31ff2f4ddb11b77d14dd6e19c3f34f10cad2`.
+
+| KEY_OWNER | Owner signature | Publisher signature | Unsigned |
+|---|---|---|---|
+| owner | verified | refused | refused |
+| both | verified | verified | refused |
+| aurora | refused | verified | refused |
+
+Publisher mode refused verification with an empty trust directory. It also refused activation and preserved the temporary loader. The test root and temporary tools were removed. The saved kernel and Aura version above were unchanged, next_entry was empty, SELinux was Enforcing and zero units failed. No reboot or policy change occurred. The TPM and firmware event log remained absent, so there was no remote verdict.
