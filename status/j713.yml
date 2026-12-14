@@ -309,7 +309,9 @@ features:
       (0739ec41a73b) panel_geometry + macro calibration + BLUE2 visual PASS overall
       (16:46, corner_radius 34 34 0 0, 0 inset, 17,106 rendered px; qualified by
       small dark gap under lower notch edge, width pending 1-px ruler check; no DT
-      change): evidence/j713/20261214-panel-geometry-6121-blue2.md.'
+      change): evidence/j713/20261214-panel-geometry-6121-blue2.md. Supplemental linux#6141
+      (818206a56f79) panel_geometry safe_area_top_insets 34 34 + top_left/top_right
+      bands + corner_exponent 2000 PASS (evidence/fleet/20261214-panel-geometry-6141-safe-area.md).'
     state: working
   nvme:
     aura: dev-048369eb64c8

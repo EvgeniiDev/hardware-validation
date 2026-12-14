@@ -157,7 +157,10 @@ features:
       restored. Supplemental linux#6121 (0739ec41a73b) panel_geometry + v2 macro
       calibration (k=10 45-deg tick, 34/34/0/0, 0 inset) + BLUE2 visual PASS (17:50,
       15,684 rendered px, unbroken top edge, square bottom corners, circular R=34
-      top curves hugging edge): evidence/j700/20261214-panel-geometry-6121-blue2.md.'
+      top curves hugging edge): evidence/j700/20261214-panel-geometry-6121-blue2.md.
+      Supplemental linux#6141 (818206a56f79) panel_geometry safe_area_top_insets 34 34
+      + safe_area_top_left 34 0 2340 34 + corner_exponent 2000 PASS
+      (evidence/fleet/20261214-panel-geometry-6141-safe-area.md).'
     state: working
   display-audio:
     aura: dev-048369eb64c8
