@@ -36,3 +36,11 @@ Read-only follow-up on 14 December 2026 between 15:34 and 15:36 AEDT. Both chose
 | Running kernel matches default / SELinux / failed units / next entry | Yes / Enforcing / 0 / empty |
 
 No trial was armed. No reboot or recovery test took place. The [watchdog core](https://github.com/aurora-silicon/linux/blob/735485e60c8cc28bd195ea846793cd54a53c916c/drivers/watchdog/watchdog_dev.c#L70-L74) has no first-open deadline with this setting. Recovery through a Linux or network stall remains unverified.
+
+## Installed UKI inputs on 14 December
+
+The saved kernel image is 69,585,408 bytes and the matching initramfs is 58,989,230 bytes. The named EFI system partition had 260,452,352 free bytes. The TPM device and firmware log remain absent. The running kernel matched the saved default with SELinux Enforcing, no next entry and zero failed units.
+
+A native [aurora-platform 4d7812a5e2f9](https://github.com/aurora-silicon/aurora-platform/commit/4d7812a5e2f9d7c16ec289ac5d620fab31be5891) run used an isolated temporary root in memory, the installed ARM64 stub and an ephemeral db certificate from Python cryptography. The CLI built and verified a 128,714,160-byte signed UKI with ukify, sbsign and sbverify. SHA-256 comparisons matched the embedded kernel and initramfs to both source files. The synthetic command line included integrity lockdown, forced module signing, kexec disabled and IOMMU passthrough off.
+
+One cluster-rounded output would leave 131,735,552 bytes before directory overhead, rollback or any other staging needs. This is a size estimate. The test removed its keys and images and never published to the ESP or booted the UKI. No evidence of installed enforcement or remote acceptance follows.
