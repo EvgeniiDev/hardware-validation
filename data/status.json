@@ -11442,12 +11442,12 @@
     "input": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#input",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-mtp-keyboard-handoff.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-mtp-keyboard-handoff.md",
+     "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c: Apple MTP keyboard + Force Click trackpad live; 0019:05AC:035B.0004/click_strength 0,0 / 1,1 / 2,2 write+readback PASS, restored 0,0."
+     "note": "27.2 stub. Linux adopted three MTP buffers and registered the keyboard, trackpad and Force Click after U-Boot 86f81f143560 and again after restoring 5c0d5fe1a222. Earlier click strength readback is linked. Physical menu keys remain untested."
     },
     "touchid-internal": {
      "state": "working",
