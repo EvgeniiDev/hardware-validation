@@ -153,8 +153,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md
     issue: https://github.com/aurora-silicon/fedora-aurora/pull/801
     kernel: 735485e60c8c
-    note: 27.2 stub. Stock HSI disabled. Temporary Fedora builds displayed live checks
-      without a score. Installed package test pending.
+    note: 27.2 stub. Stock HSI disabled. Fedora 6eb441c temporary builds returned
+      18 distinct checks. Zero kernel errors, AVCs or failed units. Installed package
+      test pending.
     state: partial
   display:
     aura: dev-048369eb64c8
