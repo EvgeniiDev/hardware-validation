@@ -1,3 +1,4 @@
+# Status for j316s. Edit with tools/hv set; history: git log -p status/j316s.yml
 features:
   ane:
     aura: dev-b93a92cf49ae
@@ -47,13 +48,10 @@ features:
       bluetooth.service active.'
     state: working
   boot:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Stub 27.2 (Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-b93a92cf49ae): default
-      boot clean, SELinux Enforcing, 0 failed units, dmesg err delta 0.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
+      be03f864, Enforcing, 0 failed)
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -152,15 +150,10 @@ features:
       eGPU attached on this lab unit (needs hands).
     state: untested
   ext-display:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-ext-display.log
-    kernel: f5f6446c0265
-    note: 'MSI 2560x1440 @ 280 Hz, HDR correct (Ryan). Linux #5393 at d9074c81eadd
-      on 7.3.0-sharedrate brought up both 1080p60 dock displays at HBR2 after about
-      ten seconds of relinks, with zero DPTX FIFO errors, SELinux denials or failed
-      units. The baseline did not reproduce the bug with this display pair. https://github.com/aurora-silicon/linux/pull/5393'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
+      be03f864, Enforcing, 0 failed)
     state: working
   ext-display-max:
     by: RyanTheTide
@@ -174,16 +167,10 @@ features:
       once the active J316s AVE test slot releases.
     state: untested
   gpu:
-    aura: dev-34a4a24dbbea
-    by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-gpu-ave.md
-    kernel: 811d66a93321
-    note: 'Stub 27.2 (merged aura#831 34a4a24dbbea + merged linux#6034 8d4d2eaa7262):
-      G13S C0 firmware 27.2 running (/dev/dri/renderD128), OpenGL 4.6 / GLES 3.2 /
-      Vulkan 1.4.363 Borealis, glmark2-es2-gbm 7501, glmark2-gbm 8320, vkcube PASS,
-      dEQP-VK.api.smoke 8/8, dEQP-VK.draw.renderpass.simple_draw 4/4, gpubench-vk
-      compute.heavy 4458.2 GFLOP/s, gpubench-gl 28/28 ok, 0 faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
+      be03f864, Enforcing, 0 failed)
     state: working
   hdcp:
     aura: dev-b93a92cf49ae
@@ -351,13 +338,10 @@ features:
       encode PASS (1688965 B), 0 faults.'
     state: working
   reboot:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Stub 27.2: /dev/watchdog0 (Apple SoC Watchdog) active; clean 27.2 boot/shutdown
-      verified.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
+      be03f864, Enforcing, 0 failed)
     state: working
   refresh:
     by: RyanTheTide
@@ -528,14 +512,10 @@ features:
       30-frame 720p decode PASS, 0 faults.'
     state: working
   video-enc:
-    aura: dev-34a4a24dbbea
-    by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-gpu-ave.md
-    kernel: 811d66a93321
-    note: 'Stub 27.2 (merged linux#6035 141847e9c0c0): apple-ave 26B123 (/dev/video18,
-      ave_dart0 dapf save/replay), 720p30 + 1080p30 h264_v4l2m2m & hevc_v4l2m2m 60/60
-      frames each decoded cleanly across runtime PM suspend/restart, 0 faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
+    note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
+      be03f864, Enforcing, 0 failed)
     state: working
   vrr:
     by: RyanTheTide
