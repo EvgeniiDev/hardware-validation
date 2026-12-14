@@ -1,0 +1,110 @@
+EDGE cut c12150554-2a26332f on j615 (trial boot, PROMOTE=0): PASS (not promoted: PROMOTE=0) glmark2 10892->10785
+kernel 7.3.0-2a26332f75b4-49337344392.1-aurora-edge linux 2a26332f75b4cbea53255e4fb852742fe3d7018a CI run 49337344392
+aura release-49221262964-main-8785b07e (dev-8785b07e4bf4)
+mesa 1f64fff6dd06 (Vulkan overlay)
+uboot 5c0d5fe1
+uname: kernel=7.3.0-2a26332f75b4-49337344392.1-aurora-edge
+--- trial-info (pre-sleep) ---
+FEAT boot_id=80f3c1b0-ba62-4f92-99d3-32b60b19ddde
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=aura/edgetry.bin
+FEAT mesa=26.3.0-46.fc45.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.eDP-1=connected/enabled/2880x1864
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora-g16,
+FEAT dcp_bound=2/2
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=3
+FEAT typec_partners=3
+FEAT usb_hosts=0
+FEAT usb_devices_nonroot=0
+FEAT tb_domains=2
+FEAT gpu_render_driver=aurora-g16,
+FEAT vulkan_device=Apple M3 (G15G C0)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=11
+FEAT sound_cards=3
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=15
+FEAT cpus_online=0-7
+FEAT kerr_count=1
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-post-info (post-wake) ---
+FEAT boot_id=80f3c1b0-ba62-4f92-99d3-32b60b19ddde
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=aura/edgetry.bin
+FEAT mesa=26.3.0-46.fc45.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.eDP-1=connected/enabled/2880x1864
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora-g16,
+FEAT dcp_bound=2/2
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=3
+FEAT typec_partners=3
+FEAT usb_hosts=0
+FEAT usb_devices_nonroot=0
+FEAT tb_domains=2
+FEAT gpu_render_driver=aurora-g16,
+FEAT vulkan_device=Apple M3 (G15G C0)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=11
+FEAT sound_cards=3
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=15
+FEAT cpus_online=0-7
+FEAT kerr_count=1
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-gpu (pre-sleep) ---
+GPU-SMOKE PASS glmark2=10628 renderer=Apple M3 (G15G C0)
+GPU-SMOKE PASS glmark2=10785 renderer=Apple M3 (G15G C0)
+GPU-SMOKE PASS glmark2=10833 renderer=Apple M3 (G15G C0)
+--- trial-post-gpu (post-wake) ---
+boot_id=80f3c1b0-ba62-4f92-99d3-32b60b19ddde
+GPU-SMOKE PASS glmark2=10880 renderer=Apple M3 (G15G C0)
+--- trial-sleep ---
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS

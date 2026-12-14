@@ -1,0 +1,111 @@
+EDGE cut c12150554-2a26332f on k114s (trial boot, PROMOTE=0): FAIL failed=[speakerguardd-v2-switchtest.service] sgv2:speakerguardd-v2-seat.path,speakerguardd-v2.service,->speakerguardd-v2-seat.path, sgv2-unverified
+kernel 7.3.0-2a26332f75b4-49337344392.1-aurora-edge linux 2a26332f75b4cbea53255e4fb852742fe3d7018a CI run 49337344392
+aura release-49221262964-main-8785b07e (dev-8785b07e4bf4)
+mesa 1f64fff6dd06 (Vulkan overlay)
+uboot 5c0d5fe1
+NOTE: EG02 RTX 3050 dock attached (unbound). VERDICT FAIL on speakerguardd-v2-switchtest.service (sense capture ownership); follow-up by MAC-K114S proved this reproduces intermittently on saved 735485e6 too (aurora-silicon/speakerguardd#401), not a 2a26332f regression. Cleanly restored (PROMOTE=0).
+uname: kernel=7.3.0-2a26332f75b4-49337344392.1-aurora-edge
+--- trial-info (pre-sleep) ---
+FEAT boot_id=c72e6fb2-d9f7-43a8-9e8e-ccd018a888f1
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=26.3.0-46.fc44.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[speakerguardd-v2-switchtest.service]
+FEAT system=degraded
+FEAT aurora_sep=active/success
+FEAT conn.eDP-1=connected/enabled/3024x1986
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=5/5
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";"Apple MTP touch screen";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=apple_centauri_t6050
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=4
+FEAT typec_partners=3
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=3
+FEAT tb_domains=3
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=10
+FEAT sound_cards=6
+FEAT sgv2=speakerguardd-v2-seat.path,
+FEAT speakersafetyd=inactive
+FEAT hwmon=15
+FEAT cpus_online=0-17
+FEAT kerr_count=32
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-post-info (post-wake) ---
+FEAT boot_id=c72e6fb2-d9f7-43a8-9e8e-ccd018a888f1
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=26.3.0-46.fc44.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[speakerguardd-v2-switchtest.service]
+FEAT system=degraded
+FEAT aurora_sep=active/success
+FEAT conn.eDP-1=connected/enabled/3024x1986
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=5/5
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";"Apple MTP touch screen";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=apple_centauri_t6050
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=4
+FEAT typec_partners=3
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=3
+FEAT tb_domains=3
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=10
+FEAT sound_cards=6
+FEAT sgv2=speakerguardd-v2-seat.path,
+FEAT speakersafetyd=inactive
+FEAT hwmon=15
+FEAT cpus_online=0-17
+FEAT kerr_count=44
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-gpu (pre-sleep) ---
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=Apple M5 Pro (G17S B1)
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=Apple M5 Pro (G17S B1)
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=Apple M5 Pro (G17S B1)
+--- trial-post-gpu (post-wake) ---
+boot_id=c72e6fb2-d9f7-43a8-9e8e-ccd018a888f1
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=Apple M5 Pro (G17S B1)
+--- trial-sleep ---
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS

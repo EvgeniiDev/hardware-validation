@@ -1,0 +1,111 @@
+EDGE cut c12150554-2a26332f on j700 (trial boot, PROMOTE=0): PASS (not promoted: PROMOTE=0) glmark2 16794->17112
+kernel 7.3.0-2a26332f75b4-49337344392.1-aurora-edge linux 2a26332f75b4cbea53255e4fb852742fe3d7018a CI run 49337344392
+aura release-49221262964-main-8785b07e (dev-8785b07e4bf4)
+mesa 1f64fff6dd06 (Vulkan overlay)
+uboot 0eb95ea8
+NOTE: Composed with verified live Neo U-Boot 0eb95ea8 (not fleet 5c0d5fe1). Cleanly restored (PROMOTE=0).
+uname: kernel=7.3.0-2a26332f75b4-49337344392.1-aurora-edge
+--- trial-info (pre-sleep) ---
+FEAT boot_id=df8b39e6-7bbb-40ba-972e-92e184147864
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=26.3.0-46.fc45.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.eDP-1=connected/enabled/2408x1506
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=2/2
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=mt7932-fullmac
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=2
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=1
+FEAT tb_domains=0
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple A18 Pro (G17P B1)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=11
+FEAT sound_cards=3
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=7
+FEAT cpus_online=0-5
+FEAT kerr_count=0
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-post-info (post-wake) ---
+FEAT boot_id=df8b39e6-7bbb-40ba-972e-92e184147864
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=26.3.0-46.fc45.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.eDP-1=connected/enabled/2408x1506
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=2/2
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=mt7932-fullmac
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=2
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=1
+FEAT tb_domains=0
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple A18 Pro (G17P B1)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=11
+FEAT sound_cards=3
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=7
+FEAT cpus_online=0-5
+FEAT kerr_count=0
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-gpu (pre-sleep) ---
+GPU-SMOKE PASS glmark2=17329 renderer=zink Vulkan 1.4(Apple A18 Pro (G17P B1) (AURORA_BOREALIS))
+GPU-SMOKE PASS glmark2=17112 renderer=zink Vulkan 1.4(Apple A18 Pro (G17P B1) (AURORA_BOREALIS))
+GPU-SMOKE PASS glmark2=17030 renderer=zink Vulkan 1.4(Apple A18 Pro (G17P B1) (AURORA_BOREALIS))
+--- trial-post-gpu (post-wake) ---
+boot_id=df8b39e6-7bbb-40ba-972e-92e184147864
+GPU-SMOKE PASS glmark2=17095 renderer=zink Vulkan 1.4(Apple A18 Pro (G17P B1) (AURORA_BOREALIS))
+--- trial-sleep ---
+rtcwake_rc=0 wall=20s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS
