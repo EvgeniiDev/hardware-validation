@@ -144,6 +144,17 @@ features:
       0->1->2->3, 6 coprocessors stopped, success 1->2->3->4, fail 0->0, 0 resets,
       0 Btrfs errors.'
     state: working
+  device-security:
+    aura: dev-048369eb64c8
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-device-security.md
+    issue: https://github.com/aurora-silicon/fedora-aurora/pull/802
+    kernel: 735485e60c8c
+    note: '27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary
+      runtime build (/run staging) returned 19 distinct HSI checks including all 6
+      Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package
+      install test pending.'
+    state: partial
   display:
     aura: dev-048369eb64c8
     by: RyanTheTide
