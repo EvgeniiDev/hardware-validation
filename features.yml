@@ -39,6 +39,7 @@ features:
   - {id: touchid-lid-disable, name: "Touch ID disabled while the lid is closed (clamshell; re-enabled on open)", boards: [j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700]}
   - {id: sep, name: "Secure Enclave: mailbox, secure storage, TRNG"}
   - {id: secure-boot, name: "Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused)"}
+  - {id: device-security, name: "Device Security reporting in GNOME Settings (individual fwupd checks)"}
   - {id: boot-attestation, name: "Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote)"}
   - {id: smc, name: "SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake"}
   - {id: battery, name: "SMC battery + charging (incl. charge limit)", boards: [j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700]}
