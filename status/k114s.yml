@@ -427,7 +427,10 @@ features:
       44-72: 96 px PROLED pill cutout shown, Ryan visual PASS on fractional-scale
       pill placement (11:44, video kept private); earlier DisplayConfig readback showed
       Mutter scales 1.0/1.5/2.0 with invariant native cutout_geometry 3024 1986 1453
-      16 118 64 32 32 96.'
+      16 118 64 32 32 96. Supplemental linux#6121 (0739ec41a73b) panel_geometry +
+      macro corner calibration + BLUE2 visual PASS (16:37, corner_radius 62 62 62 62,
+      0 inset, pill 1453 16 118 64 32 32, inward 3-px curve stroke 20,812 lit px,
+      no DT change): evidence/k114s/20261214-panel-geometry-6121-blue2.md.'
     state: working
   nvme:
     aura: dev-048369eb64c8
