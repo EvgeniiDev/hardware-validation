@@ -4969,7 +4969,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved Linux has no monitor TPM or firmware log. Quote client 011c6a8 stopped with exit 1 before a challenge. No verifier verdict."
+     "note": "No monitor quote on saved Linux. Isolated native UKI build and verification passed with the installed kernel and initramfs. No boot change."
     },
     "smc": {
      "state": "working",
@@ -5539,7 +5539,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
+     "note": "No monitor quote on saved Linux. Isolated native UKI build and verification passed with the installed kernel and initramfs. No boot change."
     },
     "smc": {
      "state": "working",
@@ -7547,7 +7547,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
+     "note": "No monitor quote on saved Linux. Isolated native UKI build and verification passed with the installed kernel and initramfs. No boot change."
     },
     "smc": {
      "state": "working",
@@ -10735,7 +10735,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
+     "note": "No monitor quote on saved Linux. Isolated native UKI build and verification passed with the installed kernel and initramfs. No boot change."
     },
     "smc": {
      "state": "working",
@@ -11461,7 +11461,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
+     "note": "No monitor quote on saved Linux. Isolated native UKI build and verification passed with the installed kernel and initramfs. No boot change."
     },
     "smc": {
      "state": "working",
@@ -13950,7 +13950,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
+     "note": "No monitor quote on saved Linux. The default EFI stub and UKI build tools were missing. No boot change."
     },
     "smc": {
      "state": "working",
@@ -18066,7 +18066,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved Linux has no monitor TPM or firmware log. Quote client 011c6a8 stopped with exit 1 before a challenge. No verifier verdict."
+     "note": "No monitor quote on saved Linux. Isolated native UKI build and verification passed with the installed kernel and initramfs. No boot change."
     },
     "smc": {
      "state": "working",
