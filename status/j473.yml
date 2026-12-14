@@ -55,8 +55,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 735485e60c8c
-    note: 27.2 saved boot. Stage 2 runtime matched the staged address. TPM device
-      and event log absent. No remote quote.
+    note: Nine isolated UKI signature checks passed. No TPM device or event log on
+      saved Linux. No remote verdict.
     state: broken
   cpu-info:
     aura: dev-048369eb64c8

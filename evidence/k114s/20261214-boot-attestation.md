@@ -73,3 +73,11 @@ The saved kernel matched the running kernel before and after the check. The next
 At 04:27:17 AEDT a read-only check of the Aura logs on Linux found Stage 1 b8c198bd. Stage 1 staged the image and selected a separate run address for the first 4 MiB. The aligned image occupied 4,866,048 bytes from the staging address to the reported firmware block. Stage 2 reported a 4 MiB runtime range beginning at the selected address.
 
 The running kernel matched the saved default before and after the check, with no pending boot entry, SELinux Enforcing and zero failed units. Linux exposed neither /dev/tpm0 nor the binary firmware event log under securityfs. No TPM quote or verifier decision was obtained. This was a read of the existing boot. No candidate was installed or booted.
+
+## UKI verification on 15 December 2026
+
+At 10:43:54 AEDT the saved Linux boot ran `7.3.0-735485e60c8c-49092825627.1-aurora-edge` with Aura `dev-048369eb64c8`. Both `/dev/tpm0` and the binary firmware event log were absent. No quote or remote verdict was available.
+
+The prerequisite check for ukify, sbsign and sbverify failed before image creation. No signing or verification result was obtained.
+
+Before and after the check the running kernel matched the saved selection, next_entry was empty, SELinux was Enforcing and zero units failed. No reboot, installation, boot-file change or policy change occurred.
