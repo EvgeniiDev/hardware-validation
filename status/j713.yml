@@ -524,11 +524,11 @@ features:
       fell back to 60 s rtc1 alarm.'
     state: partial
   wifi:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   wifi-6ghz:
     aura: dev-048369eb64c8

@@ -56,14 +56,11 @@ features:
       test.
     state: working
   boot:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 default reached GNOME. Reachable in 41 s. Boot success set, no trial
-      or pending entry, SELinux enforcing, zero failed units and zero kernel errors
-      at both checks.
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-b8c198bdd3c1

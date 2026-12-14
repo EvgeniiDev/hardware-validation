@@ -53,12 +53,11 @@ features:
       yes.'
     state: working
   boot:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): clean default boot
-      (Enforcing, 0 failed, 0 oops, gdm active).'
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -398,12 +397,11 @@ features:
       4608x2980@120/60/50/48); HDMI-A-1 exposes 65 modes up to 4096x2160@120.'
     state: working
   s2idle:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: rtcwake -d rtc1 -m freeze PASS
-      (12 s, suspend_stats 1->2, 0 errors).'
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -608,12 +606,11 @@ features:
       WoWLAN enabled (wake up on magic packet).'
     state: working
   wifi:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: wld0 connected 5 GHz (5745
-      MHz, -51 dBm, 300/400 MBit/s).'
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   wifi-6ghz:
     aura: dev-048369eb64c8

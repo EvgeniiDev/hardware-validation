@@ -53,11 +53,11 @@ features:
       (Enforcing, 0 failed)
     state: working
   boot:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -334,11 +334,11 @@ features:
       (Enforcing, 0 failed)
     state: working
   s2idle:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -498,11 +498,11 @@ features:
       (Enforcing, 0 failed)
     state: working
   wifi:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

@@ -57,15 +57,11 @@ features:
       discovery returned 24 entries with 0 HCI errors.'
     state: working
   boot:
-    aura: 048369eb64c8
-    by: MAC-K114S
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-735485e6-promote.log
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd):
-      guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing,
-      0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK;
-      rtc1 deep 10/10 with O_DIRECT + fs check.'
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-10f2289c6eb7
@@ -485,15 +481,11 @@ features:
       including 3024x1986 and 5040x3312 with vrr_capable=1.'
     state: working
   s2idle:
-    aura: 048369eb64c8
-    by: MAC-K114S
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-735485e6-promote.log
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd):
-      guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing,
-      0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK;
-      rtc1 deep 10/10 with O_DIRECT + fs check.'
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -733,11 +725,11 @@ features:
       sleep, woke only at the rtc1 alarm (71.9 s). N1 wake path open (linux#3578).'
     state: partial
   wifi:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    aura: dev-0b0660152462
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md
+    kernel: 488bd03352d9
+    note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
