@@ -183,11 +183,13 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-graphics.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-rt-5996.md
     issue: https://github.com/aurora-silicon/linux/issues/5996
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 dEQP API smoke passed 8/8 and mesh passed 2/2. rayQuery absent on installed
-      Mesa e186063e44. The ray test could not run. https://github.com/aurora-silicon/linux/issues/5996
+    kernel: 9b3562b950d62d5b34c9007cbe7986d14bf8c178
+    note: '27.2 trial passed with Linux #6127 GPU module and Mesa #2662. All three
+      RT features, mesh 2/2, 74863 CTS cases with zero failures or recoveries, RT
+      scene matched 2304 CPU samples. Saved EDGE 735485e6 with e186063e44 still lacks
+      RT.'
     state: partial
   hdcp:
     aura: dev-048369eb64c8
