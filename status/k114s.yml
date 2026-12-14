@@ -206,7 +206,7 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/b3b4fd582d30b7ac574ac8d7507f0c029ed3f111/evidence/k114s/20261215-egpu-arc-a380.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f3095a14016a2f4ee0deb4167ca4cec3403b51cb/evidence/k114s/20261215-egpu-arc-a380.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
@@ -223,10 +223,10 @@ features:
       for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit
       PCIe DART timeouts immediately after Nouveau probe failure, then refused deep
       sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed
-      to resume. Arc A380 (stub 27.2, EG02 right) still declined by stock Xe. Development
-      modules recovered a failed probe and bound with a corrected SLPC length. Ten
-      Vulkan copies passed with a 256 MiB BAR. HDMI showed stripes and BCS0 timed
-      out. Normal attached reboot passed.
+      to resume. Arc A380 (stub 27.2, EG02 right) stock Xe declines 56a5. Two safety
+      backports recovered failed probe. SLPC length fix bound with 256 MiB BAR. Direct
+      cube moved only with noccs. Iris glmark2 stalled in BCS0, followed by DART faults
+      and a wedge. Attached reboot restored stock.
     state: partial
   ext-display:
     aura: 1.0.0b19
