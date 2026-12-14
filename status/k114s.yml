@@ -429,10 +429,9 @@ features:
       Mutter scales 1.0/1.5/2.0 with invariant native cutout_geometry 3024 1986 1453
       16 118 64 32 32 96. Supplemental linux#6121 (0739ec41a73b) panel_geometry +
       macro corner calibration + BLUE2 thickness PASS & flashlight macro (16:37-16:45,
-      corner_radius 62 62 62 62, 0 inset, pill 1453 16 118 64 32 32, inward 3-px
-      curve stroke 20,812 rendered px; slight ~45-deg gap noted, non-circular
-      corner shape pending 1-px diagonal ruler check; no DT change):
-      evidence/k114s/20261214-panel-geometry-6121-blue2.md.'
+      corner_radius 62 62 62 62, 0 inset, pill 1453 16 118 64 32 32, inward 3-px curve
+      stroke 20,812 rendered px; slight ~45-deg gap noted, non-circular corner shape
+      pending 1-px diagonal ruler check; no DT change): evidence/k114s/20261214-panel-geometry-6121-blue2.md.'
     state: working
   nvme:
     aura: dev-048369eb64c8
@@ -733,17 +732,15 @@ features:
       fullscreen (mutter policy).'
     state: working
   wake-on-lan:
-    aura: b93a92cf49ae
+    aura: 048369eb64c8
     by: MAC-K114S
-    date: '2026-12-12'
-    evidence: evidence/k114s/20261212-wowlan-487fee35.log
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-wowlan-s2idle-t6050.md
     issue: https://github.com/aurora-silicon/linux/issues/3578
-    kernel: 487fee35a842
-    note: 'Saved EDGE 487fee35: wired dock WoL (magic, Wake-on g) PASS from s2idle
-      (12-10 row). Wi-Fi: armed WoWLAN any deep sleep now keeps the association (same
-      wiphy/BSSID, gateway at +0 s; unarmed re-creates the wiphy and rejoins <30 s),
-      but Wi-Fi traffic does not wake the host: 40 pings during a 70 s armed deep
-      sleep, woke only at the rtc1 alarm (71.9 s). N1 wake path open (linux#3578).'
+    kernel: 735485e60c8c
+    note: 'WoWLAN any keeps association across s2idle+deep; no Wi-Fi traffic wake
+      on T6050 (stock or #6068-style port); needs N1 packet-filter/magic-packet wake
+      cmds'
     state: partial
   wifi:
     aura: dev-0b0660152462
