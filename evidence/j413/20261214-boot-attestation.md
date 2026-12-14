@@ -116,3 +116,11 @@ The saved kernel matched the running kernel before and after the check. The next
 At 04:27:15 AEDT a read-only check of the Aura logs on Linux found Stage 1 b8c198bd. Stage 1 ran the saved image at its staging address. The aligned image occupied 14,696,448 bytes from the staging address to the reported firmware block. Stage 2 reported a 4 MiB runtime range beginning at the selected address.
 
 The running kernel matched the saved default before and after the check, with no pending boot entry, SELinux Enforcing and zero failed units. Linux exposed neither /dev/tpm0 nor the binary firmware event log under securityfs. No TPM quote or verifier decision was obtained. This was a read of the existing boot. No candidate was installed or booted.
+
+## Repeat on 15 December at 06:48:10 AEDT
+
+Compared with the 04:27 read, the selected staging address moved up by 0x550000 bytes. The heap, payload end, firmware base and high-water mark moved by the same amount. The aligned image still occupied 14,696,448 bytes. Stage 2 again reported a 4 MiB runtime range at the staging address. The reported heap was 0x750000 bytes above the relay origin. These observations concern the saved boot. The printed heap does not establish the lower limit of retained display allocations.
+
+SecureBoot was 0, SetupMode was 1, lockdown was none, module signature enforcement was N and kexec_load_disabled was 0. Linux reported 24 IOMMU groups. The group count alone cannot establish isolation. No TPM device at /dev/tpm0 or binary event log was present. No quote or remote decision was possible.
+
+The running kernel matched the saved default on both reads, next_entry was empty, SELinux was Enforcing and zero units failed. This read-only check made no changes and did not reboot the Mac.
