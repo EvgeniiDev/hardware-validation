@@ -4978,7 +4978,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot. Stage 2 runtime matched the staged address. TPM device and event log absent. No remote quote."
+     "note": "27.2 saved boot at 06:48 AEDT. The staged address matched the runtime range. SecureBoot off. TPM and event log absent. No quote."
     },
     "smc": {
      "state": "working",
@@ -7578,7 +7578,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot. Stage 1 reported staging. Stage 2 range unconfirmed. TPM device and event log absent. No remote quote."
+     "note": "27.2 saved boot at 06:48 AEDT. Stage 1 reported staging. Runtime range unconfirmed. SecureBoot off. TPM and event log absent. No quote."
     },
     "smc": {
      "state": "working",
