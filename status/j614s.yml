@@ -229,6 +229,17 @@ features:
       kB/s, entropy 7.9972 bits/byte, 256 distinct bytes, zlib ratio 1.0004; mailbox
       exercised via Touch ID enrol/match; secure storage not tested.
     state: partial
+  smc:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#smc-fans-and-thermals
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. Fans on SMC auto policy: off below ~98 C die, minimum at 98.5
+      C, leave minimum at ~104 C, rising at 108 C (matches macOS curve, linux#579/#670);
+      sensors, AC online/offline on MagSafe replug and power key work; lid switch
+      and RTC wake not tested.'
+    state: partial
   sme:
     aura: 1.0.0b20-gfaaeed17
     by: obonhector

@@ -336,22 +336,33 @@ Commands: `/dev/accel` node check; `dmesg | grep -i ane`.
 Result: accel0 and H16 accel node ready; kernel log shows 484000000.ane added to IOMMU group 18.
 No inference workload was run.
 
-## Fans and thermals (observation)
+## SMC fans and thermals
 
-Commands: `sensors`; read-only fan sysfs reads; `stress-ng --cpu 6` on AC with 5 s samples
-(abort at 100 C); earlier 12-core `stress-ng` plus `glmark2` loop on AC (abort at 95 C);
-`cpufreq` and `cooling_device0` reads. `fan_control` was not touched (read-only sysfs).
+Commands: `sensors`; read-only fan sysfs reads (`fan*_input`, `fan*_target`) and
+`thermal_zone1` (cpu-die-thermal); `stress-ng --cpu 6` and `stress-ng --cpu 12` on AC with
+4-5 s samples; `cpufreq` and cooling-device reads; `libinput debug-events` for the power key.
+Manual fan control was not used (no writes to fan sysfs).
 
-Result: idle CPU die about 43-50 C, GPU about 45 C, battery about 31 C, both fans 0 RPM.
-Under 6-core stress-ng on AC the fans stayed at 0 RPM with fan targets 0 while the CPU die
-rose to about 97 C at 55 s; both fans then went only to their minimum targets (about 2317 /
-2502 RPM) while the die kept rising to 100 C at 100 s (test stopped there). The maximum
-7826 RPM was never requested. cpufreq stayed at 4512 MHz and cooling_device0 stayed in
-state 0. 30 s after stopping the die was 63 C (fans about 2305 / 2485 RPM). Earlier, under
-12-core CPU plus GPU load, the CPU die reached 97.3 C at 30 s with fans at 0 RPM (test
-stopped at the 95 C guard); 20 s later the fans were still 0 RPM and the die 61.7 C. A
-separate 90 s 12-core load drew about 40 W with fans still 0 RPM. No SMC row is claimed here.
+Result: idle CPU die about 43-50 C, GPU about 45 C, battery about 31 C, both fans off. The
+fans stay with the SMC's automatic policy:
 
+| CPU die | Fans (target, rpm) |
+| --- | --- |
+| below ~98 C | off (target 0) |
+| 98.5 C | targets go to the minimum, 2317 / 2502 |
+| 100-104 C | at the minimum |
+| 104.2 C | targets leave the minimum (2375 / 2565) |
+| 107.8-108.8 C | rising (2435-2511 / 2629-2711); test stopped at 108 C |
+
+This matches the macOS curve measured on the J616s (linux#579, linux#670: off below ~100 C,
+minimum at ~100 C, leaving the minimum at ~104.5 C). In the 12-core run (balanced profile)
+the P cores held 4512 MHz until the die passed ~107 C, when the CPU cooling devices stepped
+in (P cores 4416 MHz). Peak 108.8 C; 10 s after stopping the die was 71 C, and 20 s after
+stopping the fans were off again. `thermal_pressure_level` stayed 0.
+
+AC adapter: `macsmc-ac` online goes 0 on MagSafe unplug and 1 on replug. The power key
+reports KEY_POWER press/release through "Apple SMC power/lid events". The lid switch exists
+on that device but was not exercised, and RTC wake was not tested.
 ## Wi-Fi (observation)
 
 Commands: `nmcli device wifi list`; `iw phy phy0 info`; `iw dev wld0 link`.
