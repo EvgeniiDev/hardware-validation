@@ -1,0 +1,11 @@
+# Status for j714c. Edit with tools/hv set; history: git log -p status/j714c.yml
+features:
+  sdcard:
+    by: aciceri
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/linux/pull/2291#issuecomment-7693509695
+    kernel: 9f83eaf8b1d7
+    note: 'linux#2291 head 4d1c2d37 on main dfbb925c (not in main yet). GL9755 17a0:9755
+      bound to sdhci-pci, SDHC insert after boot, 16 MiB read OK, no DART faults.
+      Card was read-only: writes and card-across-suspend untested.'
+    state: working
