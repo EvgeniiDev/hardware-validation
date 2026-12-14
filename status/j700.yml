@@ -152,9 +152,12 @@ features:
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Internal CRTC 47 active. A framebuffer was present in 95/95 samples
+    note: '27.2 Internal CRTC 47 active. A framebuffer was present in 95/95 samples
       with 75 changes. Fixed levels 24, 38, 34 and 38 read back. Automatic brightness
-      restored.
+      restored. Supplemental linux#6121 (0739ec41a73b) panel_geometry + v2 macro
+      calibration (k=10 45-deg tick, 34/34/0/0, 0 inset) + BLUE2 visual PASS (17:50,
+      15,684 rendered px, unbroken top edge, square bottom corners, circular R=34
+      top curves hugging edge): evidence/j700/20261214-panel-geometry-6121-blue2.md.'
     state: working
   display-audio:
     aura: dev-048369eb64c8
