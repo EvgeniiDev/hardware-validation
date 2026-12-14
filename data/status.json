@@ -2394,13 +2394,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-attestation",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "488bd03352d9",
      "aura": "dev-0b0660152462",
-     "note": "27.2 saved boot. Stage 1 digest matches m1n1/boot.bin. No TPM or event log for a remote quote. Channel file and metadata keys absent."
+     "note": "27.2 saved custom GRUB entry verified. Secure Boot off, no TPM or measured boot log. No quote available."
     },
     "smc": {
      "state": "working",
@@ -11323,11 +11323,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2766#issuecomment-7714931977",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2766#issuecomment-7714931977",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "2026-12-15 Borealis G16G B0 1685/1685 CTS PASS on mesa#2766 6b30d585ebd8, #2765 9d43a66ed9cc, #2764 4b2cad702aa2 (DMESG_NEW=0)"
+     "note": "2026-12-15 Borealis G16G B0 1685/1685 CTS PASS on mesa#2768 c691971e37bd, #2722 a403ba96f2b1, #2724 504b29823f9c, #2753 09e9b471d363 (DMESG_NEW=0)"
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -13838,11 +13838,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2766#issuecomment-7714931977",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2766#issuecomment-7714931977",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2722#issuecomment-7715388874",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2722#issuecomment-7715388874",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "2026-12-15 Borealis G17S B1 (AGX3C) 1685/1685 CTS PASS on mesa#2766 6b30d585ebd8 (DMESG_NEW=0)"
+     "note": "2026-12-15 Borealis G17S B1 (AGX3C) 1685/1685 CTS PASS on mesa#2722 a403ba96f2b1, #2724 504b29823f9c (DMESG_NEW=0)"
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -18042,11 +18042,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2766#issuecomment-7714931977",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2766#issuecomment-7714931977",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "2026-12-15 Borealis G17P B1 1685/1685 CTS + 317/318 unit PASS on mesa#2766 6b30d585ebd8, #2765 9d43a66ed9cc, #2764 4b2cad702aa2 (DMESG_NEW=0)"
+     "note": "2026-12-15 Borealis G17P B1 1685/1685 CTS + 319/320 unit PASS on mesa#2768 c691971e37bd, #2722 a403ba96f2b1, #2724 504b29823f9c, #2753 09e9b471d363 (DMESG_NEW=0)"
     },
     "gpu-rt-mesh": {
      "state": "partial",
