@@ -4974,13 +4974,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#boot-attestation",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot. Stage 1 digest matches m1n1/boot.bin. No TPM or event log for a remote quote. Channel file and metadata keys absent."
+     "note": "27.2 saved boot. Stage 2 runtime matched the staged address. TPM device and event log absent. No remote quote."
     },
     "smc": {
      "state": "working",
@@ -5555,13 +5555,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#boot-attestation",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot. Stage 1 digest matches m1n1/boot.bin. No TPM or event log for a remote quote. Channel file and metadata keys absent."
+     "note": "27.2 saved boot. Stage 2 runtime matched the staged address. TPM device and event log absent. No remote quote."
     },
     "smc": {
      "state": "working",
@@ -7574,13 +7574,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-attestation",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot. Stage 1 digest matches aura/stage2.bin. No TPM or event log for a remote quote. Channel file and metadata keys absent."
+     "note": "27.2 saved boot. Stage 1 reported staging. Stage 2 range unconfirmed. TPM device and event log absent. No remote quote."
     },
     "smc": {
      "state": "working",
@@ -13996,13 +13996,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot-attestation",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot. Stage 1 digest matches m1n1/boot-ctxr.bin and m1n1/boot.bin. No TPM or event log for a remote quote. Channel file and metadata keys absent."
+     "note": "27.2 saved boot. Stage 2 runtime matched the split prefix address. TPM device and event log absent. No remote quote."
     },
     "smc": {
      "state": "working",
@@ -18140,13 +18140,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot-attestation",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot. Stage 1 digest matches m1n1/boot-ctxr.bin. No TPM or event log for a remote quote. Channel file and metadata keys absent."
+     "note": "27.2 saved boot. Stage 2 runtime matched the split prefix address. TPM device and event log absent. No remote quote."
     },
     "smc": {
      "state": "working",
