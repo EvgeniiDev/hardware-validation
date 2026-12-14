@@ -2123,8 +2123,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 46,
-    "partial": 1,
+    "working": 45,
+    "partial": 2,
     "broken": 2,
     "untested": 12,
     "na": 6,
@@ -2229,14 +2229,14 @@
      "note": "OS fw 27.2 saved EDGE 8b06c2bae9f9 + Stage 1 b8c198bd / Stage 2 b93a92cf: CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, 7/7 external connectors expose Content Protection + HDCP Content Type. Active DP-1 (MSI MPG 325CQRXF HDCP 2.2): type0 Enabled 2.263 s, type1 Enabled 1.159 s, live switch 1.159/1.159 s, DPMS off/on re-auth Enabled (4 s), s2idle (freeze, rtc1) re-auth Enabled (3 s), post-sleep fresh type0/1 1.159/1.110 s, 0 errors."
     },
     "gpu": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-aurora-comparison.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-aurora-comparison.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-1927-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-1927-bd1b8d6a.md",
      "kernel": "488bd03352d9604fe7fc4d70fd19891f556ecb0a",
      "aura": "dev-0b0660152462",
-     "note": "27.2 saved EDGE. Installed graphics + 14:05 desktop feel PASS (20261214-edge-488bd033-gpu-ave.md, distinct from overlays, exact viewing boot unconfirmed) retained alongside linked report. Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M1 Pro (G13S C0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
+     "note": "The saved kernel lost the GPU before testing. After recovery both Mesa revisions matched 624 cases and both readbacks. The earlier device loss remains unresolved."
     },
     "speakers": {
      "state": "working",
@@ -5430,11 +5430,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-mesa-aurora-comparison.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-mesa-aurora-comparison.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-mesa-1927-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-mesa-1927-bd1b8d6a.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M2 (G14G B0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
+     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M2 (G14G B0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
     },
     "speakers": {
      "state": "working",
@@ -7382,11 +7382,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-aurora-comparison.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-aurora-comparison.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-1927-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-1927-bd1b8d6a.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M3 (G15G C0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
+     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M3 (G15G C0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -13728,11 +13728,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-gpu-operating-points.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-gpu-operating-points.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-mesa-1927-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-mesa-1927-bd1b8d6a.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved 27.2 EDGE restored. Linux 6120 one-shot with drm/asahi used all three operating point tables. Native GL and Vulkan readbacks matched saved results before and after deep sleep. Prior Mesa and CTS evidence linked."
+     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M5 Pro (G17S B1) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -17915,11 +17915,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-mesa-aurora-comparison.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-mesa-aurora-comparison.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-mesa-1927-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-mesa-1927-bd1b8d6a.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 installed Mesa e186063e44. Four-scene glmark2 13139, down 11.95% from 14922. vkmark 11781. GL and Vulkan gpubench completed. Peak 1470 MHz. Same boot overlays 3b7c4d81836c and 92830932f301 matched all 624 short CTS outcomes and both readbacks. Existing DRM 1.0.0."
+     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple A18 Pro (G17P B1) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
     },
     "gpu-rt-mesh": {
      "state": "partial",
