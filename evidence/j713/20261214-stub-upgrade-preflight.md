@@ -57,3 +57,27 @@ firmware boot, the in-place upgrade, return boot and cleanup remain
 unproved on J713. Developer qualification overrides require manual
 verification and finalization. An unchanged shipping command and
 automatic cleanup require separate evidence.
+
+## Full-size Stage 1 preview on J713 at 21:04 AEDT
+
+The two earlier short wrappers demonstrated TSS personalization only.
+T8132 requires the Aura execute-window layout. See
+[installer issue 491](https://github.com/aurora-silicon/aurora-installer/issues/491).
+The saved enrollment decoded to exactly the independently configured and
+expanded b20 image. The older System boot.bin differs from that enrollment.
+
+Installed the arm64 developer helper from
+[APFS c877607](https://github.com/aurora-silicon/apfs/commit/c877607ff1e5dceb321e4508eaedf68d88620f98)
+after checking the old executable backup. Its SHA-256 was
+b11be051a7e152a9f60778e859f66d02e80c4fdccb7586076e47809f6ec42f1e.
+The service remained disabled. Live inspection found only the existing
+Aurora Fedora Remix stub at 27.2 (26B123). The proposed secondary name
+correctly failed exact selection.
+
+The new 25G83 create preview used a configured 153,190,400-byte b20
+Mach-O, a launcher requesting compression, matched Stage 2 and Apple TSS.
+The plan included 21 personalized objects, the application and the
+physical media marker. The sparse regular file remained at zero allocated
+blocks. This file uses plain Data. Encrypted APFS Data, owner enrollment,
+policy changes and startup on a real secondary stub remain untested.
+No partition layout, startup default or LocalPolicy changed.
