@@ -69,6 +69,16 @@ features:
     note: 27.2 saved boot. Stage 1 digest matches m1n1/boot-ctxr.bin. No TPM or event
       log for a remote quote. Channel file and metadata keys absent.
     state: broken
+  boot-kbd-internal:
+    aura: 1.0.0b20
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/u-boot/issues/104
+    issue: https://github.com/aurora-silicon/u-boot/issues/104
+    kernel: 84734bd09c79
+    note: Alpha 28 Arch KDE 47968682548, 26.6.2 stub, U-Boot 0eb95ea82e8a. Built-in
+      Up and Down failed in Limine 12.11.3 before kernel entry. Kernel ID identifies
+      the payload. USB and GRUB untested on this install.
+    state: broken
   cam-privacy-led:
     aura: dev-13ecd872706b
     by: NOTCH-PRIVACY
