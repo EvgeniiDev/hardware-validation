@@ -199,10 +199,10 @@ features:
   gpu:
     aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2688#issuecomment-7712558404
+    evidence: https://github.com/aurora-silicon/mesa/pull/2751#issuecomment-7712819056
     kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: '2026-12-15 Borealis G16G B0 1685/1685 CTS PASS on mesa#2688 594cf333ac90
-      (hold cleared), #2748 1a9f985d95b7, #2722 e7e6f6153ee2, #2724 f19a6b07bc7b (DMESG_NEW=0)'
+    note: '2026-12-15 Borealis G16G B0 1685/1685 CTS + 6/6 drm-shim PASS on mesa#2751
+      1e6abdac153f, #2753 3591b784568f, #2759 51387cd3ecbd (DMESG_NEW=0)'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
