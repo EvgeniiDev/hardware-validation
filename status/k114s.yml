@@ -73,6 +73,14 @@ features:
     note: Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No
       quote possible. Separate secure-boot trials are unchanged.
     state: broken
+  boot-kbd-internal:
+    aura: dev-048369eb64c8
+    date: '2026-12-14'
+    issue: https://github.com/aurora-silicon/u-boot/issues/100
+    kernel: 735485e60c8c
+    note: U-Boot 2026.07-g5c0d5fe1a222 skips MTP keyboard startup. Built-in arrows
+      cannot select a GRUB entry. Linux keyboard and touch input verified after restore.
+    state: broken
   cam-privacy-led:
     aura: dev-10f2289c6eb7
     by: PRIVACY-V2
