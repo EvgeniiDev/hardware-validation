@@ -199,13 +199,13 @@ features:
     state: working
   gpu:
     aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2711#issuecomment-7698246038
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: '27.2 saved EDGE (prior report evidence/j713/20261214-mesa-1927-bd1b8d6a.md).
-      Borealis Vulkan CTS A/B on Apple M4 (G16G B0): mesa#2711 (adce78a44330) 551/551
-      PASS; preserves prior mesa#2704/#2702/#2698/#2697/#2684 PASS rows, 0 diffs,
-      0 dmesg.'
+      Apple M4 (G16G B0): TRB-B1214B matched-DTB kernel 7.3.0-trb1214b (b543e7546b65,
+      linux#6166/#6169-#6178) T8132 MCC DCS 4ch + vkcube 3/3 + 551/551 CTS + 2/2 s2idle
+      + 8/8 post-s2idle PASS; preserves prior mesa#2711/#2704/#2702/#2698 PASS rows.'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8

@@ -11314,12 +11314,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#gpu",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2711#issuecomment-7698246038",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2711#issuecomment-7698246038",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390",
+     "url": "https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE (prior report evidence/j713/20261214-mesa-1927-bd1b8d6a.md). Borealis Vulkan CTS A/B on Apple M4 (G16G B0): mesa#2711 (adce78a44330) 551/551 PASS; preserves prior mesa#2704/#2702/#2698/#2697/#2684 PASS rows, 0 diffs, 0 dmesg."
+     "note": "27.2 saved EDGE (prior report evidence/j713/20261214-mesa-1927-bd1b8d6a.md). Apple M4 (G16G B0): TRB-B1214B matched-DTB kernel 7.3.0-trb1214b (b543e7546b65, linux#6166/#6169-#6178) T8132 MCC DCS 4ch + vkcube 3/3 + 551/551 CTS + 2/2 s2idle + 8/8 post-s2idle PASS; preserves prior mesa#2711/#2704/#2702/#2698 PASS rows."
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -17956,11 +17956,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2714#issuecomment-7700347448",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2714#issuecomment-7700347448",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390",
+     "url": "https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE (prior report evidence/j700/20261214-mesa-1927-bd1b8d6a.md). Borealis Vulkan 3D/2D-array texture+sync CTS A/B on Apple A18 Pro (G17P B1): mesa#2714 (97e341d9a1a3) 404/444 PASS (unit 312/313 incl. test-agx3-uniform-alu); preserves prior mesa#2711/#2704/#2702/#2701/#2698/#2700/#2699/#2697/#2684 PASS rows, 0 diffs, 0 dmesg."
+     "note": "27.2 saved EDGE (prior report evidence/j700/20261214-mesa-1927-bd1b8d6a.md). Apple A18 Pro (G17P B1): TRB-B1214B matched-DTB kernel 7.3.0-trb1214b (b543e7546b65, linux#6166/#6169-#6178) aurora_g17_rt_ev CPU5 SCHED_FIFO + glmark2 3/3 + 551/551 CTS + 2/2 s2idle + 8/8 post-s2idle PASS; preserves prior mesa#2714/#2711/#2704/#2702/#2701/#2698 PASS rows."
     },
     "gpu-rt-mesh": {
      "state": "partial",
