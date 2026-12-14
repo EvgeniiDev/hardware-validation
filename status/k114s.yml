@@ -238,12 +238,12 @@ features:
   gpu:
     aura: dev-048369eb64c8
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2699#issuecomment-7695851180
+    evidence: https://github.com/aurora-silicon/mesa/pull/2700#issuecomment-7696232962
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: '27.2 saved EDGE (prior report evidence/k114s/20261214-mesa-move-eeb8935e.md).
-      Borealis Vulkan Compiler CTS A/B on Apple M5 Pro (G17S B1): mesa#2699 (262bb439bf72)
-      412/414 PASS vs 2c052ecafefa (unit 312/313 PASS incl. test-signed-zero-fma),
-      0 diffs, 0 dmesg.'
+      Borealis Vulkan RA CTS A/B on Apple M5 Pro (G17S B1): mesa#2700 (4b1240be9d4a)
+      412/414 PASS vs f5e290cddab3 (unit 312/313 PASS incl. test-ra-early-kill), 0
+      diffs, 0 dmesg.'
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
