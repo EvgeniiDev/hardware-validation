@@ -4732,9 +4732,9 @@
    ],
    "counts": {
     "working": 46,
-    "partial": 6,
+    "partial": 7,
     "broken": 1,
-    "untested": 7,
+    "untested": 6,
     "na": 0,
     "applicable": 60
    },
@@ -4959,6 +4959,17 @@
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
      "note": "Read-only check on 735485e60c8c: SecureBoot disabled (Setup Mode), lockdown [none], SELinux Enforcing; prior enforce-chain proof in aura#710; enforcing Stage 1 enrolment and release keys still open."
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#device-security",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-device-security.md",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/pull/802",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-device-security.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary runtime build (/run staging) returned 19 distinct HSI checks including all 6 Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package install test pending."
     },
     "boot-attestation": {
      "state": "broken",
