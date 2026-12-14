@@ -46,3 +46,21 @@ The two images together would leave -15,077,376 bytes from 237,637,632 bytes fre
 The private root was removed. The saved default matched the running kernel, next entry was empty, SELinux was Enforcing and no units had failed. There was no live EFI write, package installation, reboot or TPM quote.
 
 The saved kernel matched the single image in the selected custom GRUB entry. The GRUB environment listing and custom menu contents were unchanged after the rehearsal. The live system still exposed neither a TPM device nor the TPM binary event log. Module enforcement was off, lockdown was inactive and kexec remained enabled.
+
+### Compressed kernel in a signed UKI
+
+The installed kernel matched the unpacked EDGE archive by SHA-256. The [Linux EFI zboot wrapper](https://github.com/aurora-silicon/linux/blob/488bd03352d9604fe7fc4d70fd19891f556ecb0a/drivers/firmware/efi/libstub/Makefile.zboot) decompresses to that image plus the zero padding specified by the kernel header. The wrapper was assembled separately from the release using its configuration and System.map.
+
+[aurora-platform ae58d46682f0](https://github.com/aurora-silicon/aurora-platform/pull/74) built two versions with the installed initramfs in a private temporary root using a disposable owner key. We checked both embedded inputs and the signatures, updated the mock loader, restored the earlier UKI, confirmed last-image removal was refused and restored the placeholder on disable.
+
+| Measure | Bytes |
+| --- | ---: |
+| Signed UKI with original kernel | 126,356,488 |
+| Signed UKI with compressed kernel | 74,581,000 |
+| Installed ESP free when sampled | 237,637,632 |
+| Margin with original and compressed versions | 36,696,064 |
+| Margin with both compressed versions | 88,469,504 |
+
+A separate host test capped tmpfs at the sampled free space. It used the CLI's atomic copy routine with synthetic files rounded up to 4,096 bytes per allocation unit. The original pair ran out of space and preserved the original loader. Transition, return, compressed update and rollback passed. These margins exclude directory growth and future package changes. The test does not cover FAT power loss or firmware boot.
+
+The saved kernel still matched the default, next entry was empty, SELinux was Enforcing and there were zero failed units. Scratch was removed. The real ESP and boot policy were unchanged. No monitor TPM or event log was present, so physical attestation remains unverified.
