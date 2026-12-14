@@ -2793,8 +2793,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 30,
-    "partial": 5,
+    "working": 32,
+    "partial": 3,
     "broken": 0,
     "untested": 21,
     "na": 0,
@@ -2891,14 +2891,13 @@
      "note": "hci_bcm4377 powered, 2 paired, 5s scan discovered 20 devices (no active HID/audio pairing run)"
     },
     "input": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#input",
-     "date": "2026-12-08",
+     "date": "2026-12-14",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "Apple SPI Keyboard and Apple SPI Trackpad bound via apple-spi in active KDE Plasma Wayland session (haptic Force Click not separately exercised)"
+     "kernel": "60cc64e8b308",
+     "note": "Apple SPI Keyboard, Apple SPI Trackpad, and Apple SPI Trackpad Force Click bound via apple-spi in active KDE Plasma Wayland and Hyprland sessions (live SPI trackpad contact reporting 59 intentional / 30 palm paths also checked in evidence/j313/20261214-spi-contact-tools.md; haptic click strength not separately tuned)."
     },
     "touchid-internal": {
      "state": "partial",
@@ -3091,14 +3090,13 @@
      "note": "apple-scaler 263000000.scaler (MSR10, id 0xb001c) passes V4L2 M2M NV12->AB24 1:1 (640x480), 2x downscale (320x240), and NV12->BA24 upscale (1280x720) with exact output pixels and zero DART faults."
     },
     "usb": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#usb",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "kernel": "7.3.0-7-aurora",
-     "aura": "1.0.0b19-gb226aae1",
-     "note": "thunderbolt-apple-acio 381ac0000.cio Gen2/3 lanes 0+1 trained to CL0 with USB4 peer host enumerated (thunderbolt 0-1); plain USB-C mass-storage data transfer not separately exercised"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-usb-usbc-data.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-usb-usbc-data.md",
+     "kernel": "7.3.0-10-aurora",
+     "note": "Stub 27.2.1: Realtek USB-C Ethernet (r8152) enumerates over xHCI and sustains DHCP/SSH/build traffic on stock 7.3.0-10-aurora; USB4 peer link (thunderbolt-apple-acio 381ac0000.cio Gen2/3 CL0, thunderbolt 0-1) verified in evidence/j313/20261209-board-rows.log."
     },
     "sensors-aop": {
      "state": "working",
@@ -13769,11 +13767,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2748#issuecomment-7708224162",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2748#issuecomment-7708224162",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2749#issuecomment-7708802626",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2749#issuecomment-7708802626",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "Borealis AGX3B/M5 exact-head CTS A/B PASS on G17S B1: mesa#2747 (97c31591, 1685/1685), mesa#2748 (3d958814, 1685/1685), mesa#2745 (454a3b18, 1685/1685), mesa#2746 (014deec2, 1685/1685), mesa#2721 (986daf21 M5 RT, 1685/1685; all 0 diffs, DMESG_NEW=0)"
+     "note": "K114s G17S B1: mesa#2749 eee684e3bead 1685/1685 Borealis CTS A/B (0 diffs, DMESG_NEW=0)"
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -14488,8 +14486,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 32,
-    "partial": 7,
+    "working": 35,
+    "partial": 4,
     "broken": 0,
     "untested": 30,
     "na": 0,
@@ -14635,24 +14633,24 @@
      "note": "Stub 27.2; btcentauri (hci0, PCI) powered automatically on boot (SSP, BR/EDR, LE, secure-conn), 6 s btmgmt scan discovered 13 devices with 0 HCI errors."
     },
     "input": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#input",
-     "date": "2026-12-09",
+     "date": "2026-12-14",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log",
      "kernel": "e89765077333",
      "aura": "1.0.0b18-100-g99488019",
-     "note": "Apple MTP keyboard, multi-touch trackpad, Force Click, and SMC power/lid events bound (haptic Force Click not separately exercised)."
+     "note": "Apple MTP keyboard, Apple MTP multi-touch, Apple MTP multi-touch Force Click, Apple SMC power/lid events, and Headphone Jack input devices bound and used interactively (haptic click strength not separately tuned)."
     },
     "touchid-internal": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#touchid-internal",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261210-gpu-camera-touchid.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261210-gpu-camera-touchid.log",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/1732#issuecomment-7051560676",
+     "url": "https://github.com/aurora-silicon/linux/pull/1732#issuecomment-7051560676",
      "kernel": "e89765077333",
      "aura": "1.0.0b18-100-g99488019",
-     "note": "Stub 27.2; apple-sep (30a600000.sep) reports touchid=ready, sensor=online, sensor_attach=attached and fprintd exposes /net/reactivated/Fprint/Device/0 (37 enroll stages); interactive finger enrolment/unlock not exercised remotely."
+     "note": "Merged linux#1732 daily-driver verified on J813 (fprintd enrolment, verify-match, reboot persistence, post-deep-sleep swaylock unlock, 0 xART guard refusals); stock e89765077333 on stub 27.2 also confirmed apple-sep touchid=ready, sensor=online, sensor_attach=attached, fprintd /net/reactivated/Fprint/Device/0 (evidence/j813/20261210-gpu-camera-touchid.log)."
     },
     "sep": {
      "state": "working",
@@ -14825,14 +14823,13 @@
      "note": "Stub 27.2; apple-scaler 305000000.scaler (MSR23, /dev/video16) via GStreamer v4l2convert passes NV12 640x480 -> BGRA 1:1 (640x480), 2x downscale (320x240), and upscale (1280x720) with non-zero output frames and 0 DART/scaler faults."
     },
     "usb": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#usb",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log",
-     "kernel": "e89765077333",
-     "aura": "1.0.0b19-g4d795572",
-     "note": "Dual xHCI USB 2.0/3.0 root hubs bound (Bus 001..004); peripheral throughput not separately benchmarked."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-usb-usbc-usb4.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-usb-usbc-usb4.md",
+     "kernel": "7.3.0-10-aurora",
+     "note": "Stub 27.2.1: dual xHCI USB 2.0/3.0 hubs + Realtek USB-C Ethernet (r8152) verified over USB-C on stock 7.3.0-10-aurora; both front (acio0) and rear (acio1) USB4 40 Gbps (20.0 Gb/s x2) NVMe links (3.0-3.3 GB/s, replug, flipped cable, s2idle/deep-sleep) verified in merged linux#2238."
     },
     "sensors-aop": {
      "state": "working",
@@ -17974,11 +17971,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2748#issuecomment-7708224162",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2748#issuecomment-7708224162",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2749#issuecomment-7708802626",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2749#issuecomment-7708802626",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "Borealis AGX3B exact-head CTS A/B PASS on G17P B1: mesa#2747 (97c31591, 314/315 unit, 1685/1685), mesa#2748 (3d958814, 314/315 unit, 1685/1685), mesa#2745 (454a3b18, 1685/1685), mesa#2746 (014deec2, 1685/1685), mesa#2721 (986daf21, 1685/1685; all 0 diffs, DMESG_NEW=0)"
+     "note": "J700 G17P B1: mesa#2749 eee684e3bead 314/316 asahi unit + 1685/1685 Borealis CTS A/B (0 diffs, DMESG_NEW=0)"
     },
     "gpu-rt-mesh": {
      "state": "partial",
