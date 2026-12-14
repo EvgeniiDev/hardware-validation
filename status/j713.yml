@@ -191,13 +191,13 @@ features:
     state: working
   gpu:
     aura: dev-048369eb64c8
-    by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-mesa-1927-bd1b8d6a.md
+    evidence: https://github.com/aurora-silicon/mesa/pull/2684#issuecomment-7695052690
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
-      Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M4 (G16G B0) matched
-      both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
+    note: '27.2 saved EDGE (prior ICD report evidence/j713/20261214-mesa-1927-bd1b8d6a.md).
+      Borealis Vulkan CTS A/B on Apple M4 (G16G B0): mesa#2684 (1cc1de4fd631) 537/537
+      PASS and mesa#2697 (1caef5927b96, https://github.com/aurora-silicon/mesa/pull/2697#issuecomment-7695053487)
+      352/352 PASS vs 2c052ecafefa, 0 diffs, 0 dmesg.'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
