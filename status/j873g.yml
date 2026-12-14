@@ -207,6 +207,16 @@ features:
       Gallium OpenGL colour-free spilling remains outside this test.
       https://github.com/aurora-silicon/mesa/pull/2369'
     state: working
+  gpu-rt-mesh:
+    by: sithglan
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/mesa/pull/2614#issuecomment-7677544326
+    kernel: 7.3.0-10-aurora
+    note: 'Borealis M5-format AS + software BVH traversal (mesa#2614, 17e007aeb19c)
+      on Apple M6 G18G B1: Vulkan CTS 1.4.7.2 passed 45/45 targeted RT subgroups (incl.
+      2,607/2,607 executed PASS in 18-subgroup regression sweep), 0 failures, 0 GPU
+      faults.'
+    state: working
   hdcp:
     aura: 1.0.0b19-g4d795572
     date: '2026-12-09'
@@ -418,6 +428,15 @@ features:
       HEVC VBR 480p30 57.47 dB / 1080p30 44.25 dB, H.264 480p30 49.38 dB / 1080p30
       41.17 dB, and T8152 MCTF 30/30 frames @ 45.8 fps (noise ratio 0.38, dart_audit
       clean).'
+    state: working
+  wake-on-lan:
+    by: sithglan
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/aurora-silicon.github.io/pull/101
+    kernel: 7.3.0-10-aurora
+    note: 'Ethernet magic-packet wake from s2idle over on-board Realtek RTL8127A (r8169)
+      via PCIe PME (linux#2297): 3/3 wakes in 6.9-8.4 s after packet before 60 s RTC
+      fallback (control run woke at 27.8 s with 0 PME IRQs).'
     state: working
   wifi:
     aura: 1.0.0b19-g4d795572
