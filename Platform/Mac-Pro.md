@@ -25,6 +25,7 @@
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ |
 | Secure Enclave: mailbox, secure storage, TRNG | ⬜ |
 | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | ⬜ |
+| Device Security reporting in GNOME Settings (individual fwupd checks) | ⬜ |
 | Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote) | ⬜ |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | ⬜ |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | ⬜ |
@@ -60,5 +61,5 @@
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 
-0 of 53 applicable cells working (0 not applicable).
+0 of 54 applicable cells working (0 not applicable).
 
