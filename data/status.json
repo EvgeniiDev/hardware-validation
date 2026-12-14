@@ -2124,9 +2124,9 @@
    ],
    "counts": {
     "working": 45,
-    "partial": 2,
+    "partial": 3,
     "broken": 2,
-    "untested": 12,
+    "untested": 11,
     "na": 6,
     "applicable": 61
    },
@@ -2380,6 +2380,16 @@
      "kernel": "f5f6446c",
      "aura": "698ae1db",
      "note": "Enforce chain proven (audit Stage 1 + enforcing Stage 2 trial + owner keys) on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open."
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#device-security",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-device-security.md",
+     "kernel": "7.3.0-488bd03352d9-49145209430.1-aurora-edge",
+     "aura": "dev-0b0660152462",
+     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary runtime build (/run staging) returned 18 distinct HSI checks (19 entries, incl. Apple.Sep, Apple.Stage1Manifest, Iommu enabled, UEFI BootserviceVars/MemoryProtection locked). Signed RPM install pending."
     },
     "boot-attestation": {
      "state": "broken",
