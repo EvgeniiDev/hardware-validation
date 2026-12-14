@@ -444,13 +444,13 @@ features:
     state: working
   stub-272:
     aura: dev-0b0660152462
-    by: RyanTheTide
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/9ca7daf30878be36271cbc6b53c6dbf53c0acdae/evidence/j316s/20261214-fulltest-main-policy-enrol-boot.md
     kernel: 488bd03352d9
     note: OS and system firmware 27.2. FullTest booted directly with Stage 1 b8c198bd.
       Reboot returned to the original Aurora default. Earlier in-place upgrade at
       https://github.com/aurora-silicon/hardware-validation/blob/8545c90c80ccd84527644a8f1883d04697c80c99/evidence/j316s/20261213-upgrade-272.md
+      . Later read-only dual-stub selection at https://github.com/aurora-silicon/hardware-validation/blob/7b8ff4183399618a7e6032b4e4e1648913befa4e/evidence/j316s/20261214-upgrade-target-selection.md
     state: working
   tb-display-tunnel:
     by: RyanTheTide
