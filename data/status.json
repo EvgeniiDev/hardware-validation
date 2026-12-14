@@ -2149,7 +2149,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/9ca7daf30878be36271cbc6b53c6dbf53c0acdae/evidence/j316s/20261214-fulltest-main-policy-enrol-boot.md",
      "kernel": "488bd03352d9",
      "aura": "dev-0b0660152462",
-     "note": "OS and system firmware 27.2. FullTest booted directly with Stage 1 b8c198bd. Reboot returned to the original Aurora default. Earlier in-place upgrade at https://github.com/aurora-silicon/hardware-validation/blob/8545c90c80ccd84527644a8f1883d04697c80c99/evidence/j316s/20261213-upgrade-272.md"
+     "note": "OS and system firmware 27.2. FullTest booted directly with Stage 1 b8c198bd. Reboot returned to the original Aurora default. Earlier in-place upgrade at https://github.com/aurora-silicon/hardware-validation/blob/8545c90c80ccd84527644a8f1883d04697c80c99/evidence/j316s/20261213-upgrade-272.md . Later read-only dual-stub selection at https://github.com/aurora-silicon/hardware-validation/blob/7b8ff4183399618a7e6032b4e4e1648913befa4e/evidence/j316s/20261214-upgrade-target-selection.md"
     },
     "display": {
      "state": "na",
@@ -5349,9 +5349,9 @@
    ],
    "counts": {
     "working": 42,
-    "partial": 1,
+    "partial": 2,
     "broken": 2,
-    "untested": 5,
+    "untested": 4,
     "na": 2,
     "applicable": 50
    },
@@ -5529,6 +5529,17 @@
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
      "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8: 5 DT boot-security measurements, dev Stage 1/2, policy=off, uefi-secure-boot=off, SELinux Enforcing. Enforcing Stage 1 enrolment, release keys, installer option and read-only root still open (preserves 2026-12-07 enforcing Stage 2 trial)."
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#device-security",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-device-security.md",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/pull/801",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-device-security.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #801 6eb441cc temporary runtime build returned 18 distinct HSI checks and rendered live GNOME Settings Device Security page on HDMI-A-1; 0 kernel errors, 0 AVCs, 0 failed units. Installed package test pending."
     },
     "boot-attestation": {
      "state": "broken",
