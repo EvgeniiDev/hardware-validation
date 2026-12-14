@@ -7310,9 +7310,9 @@
    ],
    "counts": {
     "working": 52,
-    "partial": 5,
+    "partial": 6,
     "broken": 1,
-    "untested": 5,
+    "untested": 4,
     "na": 0,
     "applicable": 63
    },
@@ -7559,6 +7559,17 @@
      "kernel": "f5f6446c",
      "aura": "698ae1db",
      "note": "Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open."
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#device-security",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-device-security.md",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/pull/802",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-device-security.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary runtime build (/run staging) returned 19 distinct HSI checks including all 6 Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package install test pending."
     },
     "boot-attestation": {
      "state": "broken",
@@ -10425,11 +10436,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
-     "kernel": "488bd03352d9",
-     "aura": "dev-0b0660152462",
-     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-arch-kde-first-boot.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-arch-kde-first-boot.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20",
+     "note": "Alpha 28 encrypted Arch KDE 47968682548 reached desktop. Stub 26.6.2, system firmware 27.2, both stages b20, zero failed units. Limine keyboard tracked separately."
     },
     "stub-272": {
      "state": "working",
@@ -14238,12 +14249,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#egpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/c0591d4c523aef557582284b968925b3cb570382/evidence/k114s/20261214-egpu-3050-580-196-07.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/9b98627f2cc927eababcb5caf7186afc64deea3c/evidence/k114s/20261214-egpu-3050-580-196-07.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/5793",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/c0591d4c523aef557582284b968925b3cb570382/evidence/k114s/20261214-egpu-3050-580-196-07.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/9b98627f2cc927eababcb5caf7186afc64deea3c/evidence/k114s/20261214-egpu-3050-580-196-07.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX 3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195 frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty EDID, fallback modes. No removal or suspend test. Attached reboot with stock Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161 for related work."
+     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX 3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195 frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty EDID, fallback modes. No Open removal or suspend test. Attached reboot with stock Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161 for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit PCIe DART timeouts immediately after Nouveau probe failure, then refused deep sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed to resume."
     },
     "tb-display-tunnel": {
      "state": "partial",
