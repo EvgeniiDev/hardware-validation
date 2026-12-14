@@ -120,62 +120,48 @@ features:
     note: 'G17G C0 Vulkan 1.4.363 (Borealis 4f45b40fcb) on /dev/dri/renderD128: 823/823
       supported dEQP cases PASS (color_write_enable, early_fragment, glsl.demote,
       sample_mask, alpha_to_coverage, dynamic_rendering local_read) + standalone R32_UINT
-      readback, 0 GPU faults.
-      Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-aurora-j813-mlvnr+:
+      readback, 0 GPU faults. Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-aurora-j813-mlvnr+:
       D32/S8 renderpass2 dedicated and suballocation each passed 129/129, and D32
-      and D16 each passed 45/45. Zero GPU faults or admission rejections.
-      https://github.com/aurora-silicon/mesa/pull/2347
-      Mesa #2358 at exact c2b23060882c on 7.3.0-aurora-j813-mlvnr+: five
-      render-pass coherence cases passed, including 3,200 stress-loop renders
-      with zero mismatches. Vulkan CTS had 1,910 passes and 93 unsupported
-      cases, with zero failures or GPU faults.
-      https://github.com/aurora-silicon/mesa/pull/2358
-      Mesa #2361 exact 2eb1338dc8c9: 1,239/1,308 Vulkan CTS passed, with 69
-      unsupported cases and zero failures or GPU faults. The run included
-      vertex and fragment gradient sampling, robustness and Vulkan smoke.
-      https://github.com/aurora-silicon/mesa/pull/2361
-      Mesa #2363 exact 10ea7f452c97c68acf945ad88da36b3ad476cd82: 2D fragment
-      image-robustness CTS passed 720/880, with zero failures and 160 unsupported cases.
-      The two targeted packing and texture-core tests passed.
-      https://github.com/aurora-silicon/mesa/pull/2363
-      Mesa #2364 exact 8a12761a630cd117bb96d7217975d973fb2802f5: sampled-image
-      compute robustness CTS passed 324/396, with zero failures and 72 unsupported cases.
-      The targeted packing test passed.
-      https://github.com/aurora-silicon/mesa/pull/2364
-      Mesa #2366 exact 4686a62c0561c7d42d3a96bcb0500e293ef29d86: sampled-image
-      compute robustness CTS passed 324/396 again according to the contributor,
-      with zero failures and 72 unsupported cases. The contributor also reported
-      2/2 targeted tests. Hosted CI on this commit failed to compile the new
-      packing test, so the hosted packing result is unresolved.
-      https://github.com/aurora-silicon/mesa/pull/2366
+      and D16 each passed 45/45. Zero GPU faults or admission rejections. https://github.com/aurora-silicon/mesa/pull/2347
+      Mesa #2358 at exact c2b23060882c on 7.3.0-aurora-j813-mlvnr+: five render-pass
+      coherence cases passed, including 3,200 stress-loop renders with zero mismatches.
+      Vulkan CTS had 1,910 passes and 93 unsupported cases, with zero failures or
+      GPU faults. https://github.com/aurora-silicon/mesa/pull/2358 Mesa #2361 exact
+      2eb1338dc8c9: 1,239/1,308 Vulkan CTS passed, with 69 unsupported cases and zero
+      failures or GPU faults. The run included vertex and fragment gradient sampling,
+      robustness and Vulkan smoke. https://github.com/aurora-silicon/mesa/pull/2361
+      Mesa #2363 exact 10ea7f452c97c68acf945ad88da36b3ad476cd82: 2D fragment image-robustness
+      CTS passed 720/880, with zero failures and 160 unsupported cases. The two targeted
+      packing and texture-core tests passed. https://github.com/aurora-silicon/mesa/pull/2363
+      Mesa #2364 exact 8a12761a630cd117bb96d7217975d973fb2802f5: sampled-image compute
+      robustness CTS passed 324/396, with zero failures and 72 unsupported cases.
+      The targeted packing test passed. https://github.com/aurora-silicon/mesa/pull/2364
+      Mesa #2366 exact 4686a62c0561c7d42d3a96bcb0500e293ef29d86: sampled-image compute
+      robustness CTS passed 324/396 again according to the contributor, with zero
+      failures and 72 unsupported cases. The contributor also reported 2/2 targeted
+      tests. Hosted CI on this commit failed to compile the new packing test, so the
+      hosted packing result is unresolved. https://github.com/aurora-silicon/mesa/pull/2366
       https://github.com/aurora-silicon/mesa/actions/runs/48619561366/job/149413784556
-      Mesa #2366 update bdf679b9e7edb67e09ccb7e4c05316d3fab246f1: the
-      contributor repeated sampled-image compute CTS with 324/396 passes, zero
-      failures and 72 unsupported cases. The corrected targeted packing test
-      passed 1/1 in the contributor run.
-      https://github.com/aurora-silicon/mesa/pull/2366
-      Mesa #2367 exact 166134d53f0336db7d29871114bbfd0cefa48cb5: storage-image
-      compute robustness CTS passed 1296/1584, with zero failures and 288 unsupported.
-      The contributor reported 8/8 targeted RAUniformPhi tests, and 287 passes
-      with one skip in the Asahi suite.
-      Hosted CI aborted in the new texture-sample register allocation fixture.
-      https://github.com/aurora-silicon/mesa/pull/2367
+      Mesa #2366 update bdf679b9e7edb67e09ccb7e4c05316d3fab246f1: the contributor
+      repeated sampled-image compute CTS with 324/396 passes, zero failures and 72
+      unsupported cases. The corrected targeted packing test passed 1/1 in the contributor
+      run. https://github.com/aurora-silicon/mesa/pull/2366 Mesa #2367 exact 166134d53f0336db7d29871114bbfd0cefa48cb5:
+      storage-image compute robustness CTS passed 1296/1584, with zero failures and
+      288 unsupported. The contributor reported 8/8 targeted RAUniformPhi tests, and
+      287 passes with one skip in the Asahi suite. Hosted CI aborted in the new texture-sample
+      register allocation fixture. https://github.com/aurora-silicon/mesa/pull/2367
       https://github.com/aurora-silicon/mesa/actions/runs/48620647633/job/149417651863
-      Mesa #2367 update e27bd88a6a7e7232e3c1ad84db94f24087760b26: the
-      contributor reported 1296/1584 storage-image robustness passes, zero
-      failures and 288 unsupported cases. The revised RAUniformPhi tests
-      passed 8/8 and the Asahi suite reported 287 passes and one skip.
-      https://github.com/aurora-silicon/mesa/pull/2367
-      Mesa #2368 exact 619e185fd07c48ee6d603fa80ba32d45b3216a41: sampled-image
-      compute robustness CTS passed 324/396 again, with zero failures and
-      72 unsupported cases. The contributor reported both targeted image-write
-      packing tests passing.
-      https://github.com/aurora-silicon/mesa/pull/2368
-      Mesa #2369 exact 0bb368ee3f4753b73957be28eed7a75c7620cea7 passed 5005/7899
-      simple transform-feedback cases and 2012/2168 fuzz cases. There were
-      zero failures, with 2894 and 156 unsupported respectively. The contributor
-      reported 287 Asahi suite passes and one skip.
-      https://github.com/aurora-silicon/mesa/pull/2369'
+      Mesa #2367 update e27bd88a6a7e7232e3c1ad84db94f24087760b26: the contributor
+      reported 1296/1584 storage-image robustness passes, zero failures and 288 unsupported
+      cases. The revised RAUniformPhi tests passed 8/8 and the Asahi suite reported
+      287 passes and one skip. https://github.com/aurora-silicon/mesa/pull/2367 Mesa
+      #2368 exact 619e185fd07c48ee6d603fa80ba32d45b3216a41: sampled-image compute
+      robustness CTS passed 324/396 again, with zero failures and 72 unsupported cases.
+      The contributor reported both targeted image-write packing tests passing. https://github.com/aurora-silicon/mesa/pull/2368
+      Mesa #2369 exact 0bb368ee3f4753b73957be28eed7a75c7620cea7 passed 5005/7899 simple
+      transform-feedback cases and 2012/2168 fuzz cases. There were zero failures,
+      with 2894 and 156 unsupported respectively. The contributor reported 287 Asahi
+      suite passes and one skip. https://github.com/aurora-silicon/mesa/pull/2369'
     state: working
   gpu-neural:
     aura: 1.0.0b18-100-g99488019
@@ -239,15 +225,15 @@ features:
     note: Internal microphone works on -56.
     state: working
   notch:
-    aura: 1.0.0b18-100-g99488019
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave3-rows.log
-    kernel: e89765077333
-    note: 'apple,notch-height=0x40 (64 px), asahi,show-notch=0: apple-dcp detects
-      64 px notch (hidden) and drives eDP-1 at 2560x1600@60; shown-notch mode not
-      exercised.'
-    state: partial
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-notch-shown.md
+    kernel: 7.3.0-10-aurora
+    note: 'Stub 27.2: apple-dcp detects 64 px notch in both hidden (2560x1600@60,
+      evidence/j813/20261209-board-rows.log) and shown mode (Detected display with
+      notch of 64 pixel (shown) on stock 7.3.0-10-aurora default boot).'
+    state: working
   nvme:
     aura: 1.0.0b18-100-g99488019
     by: sithglan
