@@ -106,6 +106,17 @@ features:
       DCP swap timeouts/retrain-limit hits on HDMI-A-1 1920x1080@120); GPU Vulkan,
       NVMe O_DIRECT + btrfs, tg3 GbE, BT, audio restored.'
     state: working
+  device-security:
+    aura: dev-048369eb64c8
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-device-security.md
+    issue: https://github.com/aurora-silicon/fedora-aurora/pull/801
+    kernel: 735485e60c8c
+    note: '27.2 stub. Stock F45 fwupd HSI disabled. Fedora #801 6eb441cc temporary
+      runtime build returned 18 distinct HSI checks and rendered live GNOME Settings
+      Device Security page on HDMI-A-1; 0 kernel errors, 0 AVCs, 0 failed units. Installed
+      package test pending.'
+    state: partial
   display-audio:
     aura: dev-048369eb64c8
     date: '2026-12-14'
