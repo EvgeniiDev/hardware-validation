@@ -12777,10 +12777,10 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 4,
-    "partial": 2,
+    "working": 22,
+    "partial": 8,
     "broken": 1,
-    "untested": 67,
+    "untested": 43,
     "na": 0,
     "applicable": 74
    },
@@ -12805,6 +12805,26 @@
      "aura": "1.0.0b17",
      "note": "Receipt 2026-11-30: internal panel at 120 Hz under Plasma Wayland, unaffected by a USB-C display unplug/replug. kernel-aurora 7.3.0-47 = 844781f1."
     },
+    "refresh": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#refresh",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. eDP-1 3024x1964: 120 -> 60 -> 120 Hz switch clean, panel active each time, no DCP crash/DRM error; other ProMotion rates advertised but not switched."
+    },
+    "notch": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#notch",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. 74 px notch shown on 3024x1964 panel (kscreen geometry 1779x1156 at scale 1.7, full panel); desktop safe area below camera housing not visually verified."
+    },
     "ext-display": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#ext-display",
@@ -12817,9 +12837,14 @@
      "note": "Receipt 2026-11-30: USB-C DP alt mode 3840x2160@60, unplug and replug restores 4K60, no LogicalQueue refusals or GPU errors in that cycle. Partial: J614s external-display bugs linux#6159 (hard hang on modeset with lid closed) and linux#3314 are still open."
     },
     "gpu": {
-     "state": "untested",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#gpu",
-     "date": "2026-12-03"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. Apple M4 Pro (G16S B1), Mesa 26.3.0-devel git-73256d5c5e: GL 4.6 + GLES 3.2 accelerated, Vulkan 1.4.363 Borealis enumerates rayQuery/meshShader; glmark2 800x600 score 5746."
     },
     "speakers": {
      "state": "working",
@@ -12831,6 +12856,36 @@
      "aura": "1.0.0b18.r20261203-1",
      "note": "Receipt 2026-12-11: speakerguardd v2 AID34 gate row (speakerguardd#386): 420 s protected-playback ladder plus supervisor kill failover PASS, 0 amp/TDM/DART errors."
     },
+    "headphones": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#headphones",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. 3.5 mm jack detect switches on plug, PipeWire default sink -> Headphones, tone audible, clean route back to speakers on unplug."
+    },
+    "mics": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#mics",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. Default source sgv2.mic.j614 (AppleJ614HPAI v2 graph) captures: near-field 440 Hz tone peaks jump ~-40 to -33.7/-34.6/-16.4 dB at sec 6-8; LP not exposed in PipeWire (raw ALSA still lists lpai)."
+    },
+    "camera": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#camera",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. /dev/video0 NV12 1920x1080 capture OK; after 1.5 s warm-up frame non-blank (YAVG 132.7, YMIN 3, YMAX 255, 78 KB JPEG); dmesg notes no ispane afpp ANE endpoint/MLVNR."
+    },
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#wifi",
@@ -12840,6 +12895,106 @@
      "kernel": "844781f1",
      "aura": "1.0.0b17-g5a244b5b",
      "note": "Receipt 2026-11-30: BCM4388 at 5 GHz / 80 MHz on the Nightly install. kernel-aurora 7.3.0-47 = 844781f1 per linux#3619."
+    },
+    "bluetooth": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#bluetooth",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. Controller powered; Bluetooth audio headset paired/trusted/connected, A2DP sink active (AAC) 48 kHz stereo tone played, HFP/HSP available."
+    },
+    "touchid-internal": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#touchid-internal",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#touch-id",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#touch-id",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. Built-in Touch ID: right index enrolled (5 stages) and fprintd-verify matched; sudo authorised via pam_fprintd without a password; KDE lock screen rejected a non-enrolled finger via the SEP and unlocked with the enrolled finger; polkit prompts also via pam_fprintd."
+    },
+    "sep": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#sep",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#secure-enclave",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#secure-enclave",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. apple-sep is current hwrng; 64 KiB /dev/hwrng read at 12.1 kB/s, entropy 7.9972 bits/byte, 256 distinct bytes, zlib ratio 1.0004; mailbox exercised via Touch ID enrol/match; secure storage not tested."
+    },
+    "smc": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#smc",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#smc-fans-and-thermals",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#smc-fans-and-thermals",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. Fans on SMC auto policy: off below ~98 C die, minimum at 98.5 C, leave minimum at ~104 C, rising at 108 C (matches macOS curve, linux#579/#670); sensors, AC online/offline on MagSafe replug and power key work; lid switch and RTC wake not tested."
+    },
+    "battery": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#battery",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. macsmc-battery telemetry live and AC online; end threshold 80 stopped charging at 97% (Not charging), restore 100 resumed Charging."
+    },
+    "magsafe": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#magsafe",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#magsafe",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#magsafe",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. MagSafe 3: unplug -> macsmc-ac online 0 / battery Discharging, replug -> online 1; LED green at 100% (user observed); amber charging LED not observed."
+    },
+    "cpufreq": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#cpufreq",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. apple-cpufreq schedutil 3 policies: 8P max 4512 MHz + 4E max 2592 MHz; single-core 4512 MHz, all-core burst 4512 then sustained ~2616/2592 MHz for 90 s."
+    },
+    "cpuidle": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#cpuidle",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-idle",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-idle",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. apple_idle (menu governor): two WFI states, both CPU clock-gated 1 us; only clock-gated idle states."
+    },
+    "perf-pmu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#perf-pmu",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-performance-counters",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-performance-counters",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. apple_t6040_pmu registered; perf stat counted cycles/instructions/branches/branch-misses on P (cpu0) and E (cpu1) cores for the same workload (user-space only, perf_event_paranoid=2)."
+    },
+    "sme": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#sme",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#sme",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#sme",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. HWCAP2 SME and SME2 set; smstart/rdsvl/zero {za}/smstop executed in a test program, streaming vector length 512 bits."
     },
     "deep-sleep": {
      "state": "broken",
@@ -12858,6 +13013,86 @@
      "kernel": "844781f1",
      "aura": "1.0.0b17",
      "note": "Receipt 2026-11-30: boot NOR NVRAM writes admitted, panel brightness persisted across reboot. Startup-disk switch (aurora-bless) and reboot to macOS/recovery not exercised."
+    },
+    "video": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#video",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-decode",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-decode",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. AVD 1080p HW decode via GStreamer V4L2 stateless (v4l2slh264dec/h265dec/vp9dec) bit-exact vs ffmpeg software decode (PSNR inf) for H.264, HEVC, VP9; VA-API (libva v4l2-request) HEVC/VP9 via avd. H.264 VA-API refusal was a Baseline-profile test clip, which ffmpeg does not accelerate via VA-API by design."
+    },
+    "av1": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#av1",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#av1-decode",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#av1-decode",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. AV1 1080p HW decode bit-exact vs software (GStreamer v4l2slav1dec, PSNR inf) and VA-API AV1 via avd."
+    },
+    "video-enc": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#video-enc",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-encode",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-encode",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. AVE v4l2h264enc/v4l2h265enc produced valid 1080p streams (120/120 frames, visually correct vs source); MCTF pre-filter not exercised."
+    },
+    "scaler": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#scaler",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#scaler",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#scaler",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. v4l2convert (apple-scaler) 1920x1080 NV12 -> 1280x720, output frame verified correct (dimensions 1280x720, image content correct)."
+    },
+    "sensors-aop": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#sensors-aop",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#aop-sensors",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#aop-sensors",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. All 6 AOP IIO devices present: ALS ~458 lux, colour temp ~5370 K, lid angle 113 deg (~1.97 rad), accel Z ~-9.70 m/s^2 at rest (gravity), gyro near zero at 50 Hz; als-temp ~26.8 C and devmotion6 quaternion present."
+    },
+    "kbd-backlight": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#kbd-backlight",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#keyboard-backlight",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#keyboard-backlight",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. apple::kbd_backlight range 0-255; brightness set to 255 via sysfs, readback 255, keys visibly lit (user observed)."
+    },
+    "cam-privacy-led": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#cam-privacy-led",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. Green LED on notch lit during camera capture (user observed); dmesg calls it best-effort software camera indicator via DCP, not a privacy guarantee."
+    },
+    "cpu-info": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#cpu-info",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "stub 26.6.2. cpu-x --dump + lscpu: 12/12 CPUs online (8P 1260-4512 MHz, 4E 1020-2592 MHz), Apple M4 Pro J614s, 24 GiB."
     }
    }
   },
@@ -14318,12 +14553,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#egpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/b3b4fd582d30b7ac574ac8d7507f0c029ed3f111/evidence/k114s/20261215-egpu-arc-a380.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/f3095a14016a2f4ee0deb4167ca4cec3403b51cb/evidence/k114s/20261215-egpu-arc-a380.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/5793",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/b3b4fd582d30b7ac574ac8d7507f0c029ed3f111/evidence/k114s/20261215-egpu-arc-a380.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/f3095a14016a2f4ee0deb4167ca4cec3403b51cb/evidence/k114s/20261215-egpu-arc-a380.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX 3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195 frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty EDID, fallback modes. No Open removal or suspend test. Attached reboot with stock Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161 for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit PCIe DART timeouts immediately after Nouveau probe failure, then refused deep sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed to resume. Arc A380 (stub 27.2, EG02 right) still declined by stock Xe. Development modules recovered a failed probe and bound with a corrected SLPC length. Ten Vulkan copies passed with a 256 MiB BAR. HDMI showed stripes and BCS0 timed out. Normal attached reboot passed."
+     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX 3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195 frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty EDID, fallback modes. No Open removal or suspend test. Attached reboot with stock Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161 for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit PCIe DART timeouts immediately after Nouveau probe failure, then refused deep sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed to resume. Arc A380 (stub 27.2, EG02 right) stock Xe declines 56a5. Two safety backports recovered failed probe. SLPC length fix bound with 256 MiB BAR. Direct cube moved only with noccs. Iris glmark2 stalled in BCS0, followed by DART faults and a wedge. Attached reboot restored stock."
     },
     "tb-display-tunnel": {
      "state": "partial",

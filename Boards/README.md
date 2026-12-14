@@ -48,7 +48,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
 | [`j773g`](j773g.md) | Mac mini M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores |  | [40/54 working](../Series/M4.md) |
 | [`j623`](j623.md) | iMac 24" M4 (2 ports) | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 24" 4480x2520 60 Hz | [0/59 working](../Series/M4.md) |
 | [`j624`](j624.md) | iMac 24" M4 (4 ports) | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 24" 4480x2520 60 Hz | [0/59 working](../Series/M4.md) |
-| [`j614s`](j614s.md) | MacBook Pro 14" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 14.2" 3024x1964 120 Hz | [4/74 working](../Series/M4.md) |
+| [`j614s`](j614s.md) | MacBook Pro 14" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 14.2" 3024x1964 120 Hz | [22/74 working](../Series/M4.md) |
 | [`j773s`](j773s.md) | Mac mini M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores |  | [0/56 working](../Series/M4.md) |
 | [`j614c`](j614c.md) | MacBook Pro 14" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 14.2" 3024x1964 120 Hz | [0/74 working](../Series/M4.md) |
 | [`j616c`](j616c.md) | MacBook Pro 16" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 16.2" 3456x2234 120 Hz | [40/74 working](../Series/M4.md) |
