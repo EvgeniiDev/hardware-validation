@@ -247,10 +247,12 @@ features:
   gpu:
     aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2744#issuecomment-7707131078
+    evidence: https://github.com/aurora-silicon/mesa/pull/2748#issuecomment-7708224162
     kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Borealis AGX3B exact-head CTS A/B PASS on G17S B1: mesa#2744 (a12f86d5,
-      1685/1685 CTS, 0 diffs, DMESG_NEW=0)'
+    note: 'Borealis AGX3B/M5 exact-head CTS A/B PASS on G17S B1: mesa#2747 (97c31591,
+      1685/1685), mesa#2748 (3d958814, 1685/1685), mesa#2745 (454a3b18, 1685/1685),
+      mesa#2746 (014deec2, 1685/1685), mesa#2721 (986daf21 M5 RT, 1685/1685; all 0
+      diffs, DMESG_NEW=0)'
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
