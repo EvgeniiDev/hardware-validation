@@ -36,3 +36,13 @@ Read-only follow-up on 14 December 2026 between 15:58 and 15:59 AEDT. Both chose
 | Running kernel matches default / SELinux / failed units / next entry | Yes / Enforcing / 0 / empty |
 
 No trial was armed. No reboot or recovery test took place. The [watchdog core](https://github.com/aurora-silicon/linux/blob/488bd03352d9604fe7fc4d70fd19891f556ecb0a/drivers/watchdog/watchdog_dev.c#L70-L74) has no first-open deadline with this setting. Recovery through a Linux or network stall remains unverified.
+
+### Root store update and rollback in memory
+
+[aurora-platform ae58d46682f0](https://github.com/aurora-silicon/aurora-platform/commit/ae58d46682f05837e4a8d2af43ee8352dde429ef) ran natively with a disposable owner certificate and a temporary root. The first signed UKI (126,356,488 bytes) contained the installed kernel and initramfs, checked by SHA-256. A second build (126,356,488 bytes) used the same inputs and a synthetic newer version. With `UKI_STORE=root`, `hook add` installed the distinct verified image as the mock loader. `hook remove` restored the first image byte for byte. Verification passed on both versions and the restored loader. Removing the last version failed as expected. Disable restored the original placeholder. The mock ESP had no EFI/Linux directory.
+
+The two images together would leave -15,077,376 bytes from 237,637,632 bytes free on the installed ESP, after rounding each to 4,096 bytes. A negative margin means an atomic refresh would exceed that budget. This estimate excludes directory growth and other updates.
+
+The private root was removed. The saved default matched the running kernel, next entry was empty, SELinux was Enforcing and no units had failed. There was no live EFI write, package installation, reboot or TPM quote.
+
+The saved kernel matched the single image in the selected custom GRUB entry. The GRUB environment listing and custom menu contents were unchanged after the rehearsal. The live system still exposed neither a TPM device nor the TPM binary event log. Module enforcement was off, lockdown was inactive and kexec remained enabled.
