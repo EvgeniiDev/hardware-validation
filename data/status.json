@@ -7578,7 +7578,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved boot at 06:48 AEDT. Stage 1 reported staging. Runtime range unconfirmed. SecureBoot off. TPM and event log absent. No quote."
+     "note": "27.2 saved boot at 07:19 AEDT. Heap to staging distance grew by 32 KiB. Runtime unconfirmed. SecureBoot off. No TPM, event log or quote."
     },
     "smc": {
      "state": "working",
