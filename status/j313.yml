@@ -288,15 +288,16 @@ features:
       updating this J313 to macOS 27.2.1 in installer PR #204.'
     state: working
   touchid-internal:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: apple-mesa spi1.0 bound (8 MHz), sbio master/owner catacombs restored (status
-      0), fprintd exposes /net/reactivated/Fprint/Device/0; interactive finger enrolment/unlock
-      not exercised remotely
-    state: partial
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-touchid-enroll-verify.md
+    kernel: 7.3.0-10-aurora
+    note: apple-mesa spi1.0 (8 MHz) and apple_sep (factory calibration from iBoot
+      System Container) verified interactively via fprintd-enroll (right-index-finger,
+      user/master catacomb persisted) and fprintd-verify (verify-match, SCRD unlock
+      policy satisfied)
+    state: working
   usb:
     by: sithglan
     date: '2026-12-14'
