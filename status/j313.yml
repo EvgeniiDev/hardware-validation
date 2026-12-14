@@ -124,14 +124,16 @@ features:
       case statuses match. No GPU faults, new kernel messages or failed units.'
     state: working
   input:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
+    by: sithglan
+    date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: Apple SPI Keyboard and Apple SPI Trackpad bound via apple-spi in active
-      KDE Plasma Wayland session (haptic Force Click not separately exercised)
-    state: partial
+    kernel: 60cc64e8b308
+    note: Apple SPI Keyboard, Apple SPI Trackpad, and Apple SPI Trackpad Force Click
+      bound via apple-spi in active KDE Plasma Wayland and Hyprland sessions (live
+      SPI trackpad contact reporting 59 intentional / 30 palm paths also checked in
+      evidence/j313/20261214-spi-contact-tools.md; haptic click strength not separately
+      tuned).
+    state: working
   jpeg:
     aura: 1.0.0b20
     by: Yasuno-5555
@@ -296,15 +298,14 @@ features:
       not exercised remotely
     state: partial
   usb:
-    aura: 1.0.0b19-gb226aae1
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: thunderbolt-apple-acio 381ac0000.cio Gen2/3 lanes 0+1 trained to CL0 with
-      USB4 peer host enumerated (thunderbolt 0-1); plain USB-C mass-storage data transfer
-      not separately exercised
-    state: partial
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-usb-usbc-data.md
+    kernel: 7.3.0-10-aurora
+    note: 'Stub 27.2.1: Realtek USB-C Ethernet (r8152) enumerates over xHCI and sustains
+      DHCP/SSH/build traffic on stock 7.3.0-10-aurora; USB4 peer link (thunderbolt-apple-acio
+      381ac0000.cio Gen2/3 CL0, thunderbolt 0-1) verified in evidence/j313/20261209-board-rows.log.'
+    state: working
   usb-pd:
     aura: 1.0.0b20
     by: Yasuno-5555
