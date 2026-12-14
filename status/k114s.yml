@@ -206,15 +206,6 @@ features:
       DP alt mode), DP-6 1920x1080@180 (dock behind the EG02 TB5 enclosure), eDP 3024x1986@120,
       all CRTCs active, DPMS on, saved default.'
     state: working
-  factory-data:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/aurora-installer/pull/399#issuecomment-7644502401
-    kernel: 3d1b89eef820
-    note: 27.2 stub, saved boot. All 37 raw records matched this Mac’s Hardware cache,
-      including 0 iCCl. Separate ISP check against 26B8125 matched 10/10.
-    state: working
   gpu:
     aura: dev-048369eb64c8
     by: RyanTheTide

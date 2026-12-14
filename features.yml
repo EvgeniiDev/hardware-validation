@@ -83,4 +83,3 @@ features:
   - {id: cpu-info, name: "CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks"}
   - {id: bench-cpu, name: "Geekbench 6 CPU (single / multi)"}
   - {id: bench-gpu, name: "Geekbench 6 GPU (Vulkan + OpenCL)"}
-  - {id: factory-data, name: "Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache"}

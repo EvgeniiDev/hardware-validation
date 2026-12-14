@@ -168,13 +168,6 @@ features:
       fine, hot-unplug/replug SDR+HDR recovery fine (Ryan), 0 kernel errors. MSI 1440p144
       HDR+VRR also verified.
     state: working
-  factory-data:
-    date: '2026-12-13'
-    note: Existing pre-#399 ESP lacked fallback archive on 2026-12-13 INSTALLER-CAL
-      read-only check during J700 R7 trial d482936e (raw_archive=absent, 0/28 local,
-      0/10 vendor vs 26B123); stays untested pending J700 27.2 handover and fresh
-      aurora-installer#399 ESP check.
-    state: untested
   gpu:
     aura: dev-048369eb64c8
     by: RyanTheTide

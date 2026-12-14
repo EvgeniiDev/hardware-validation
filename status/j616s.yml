@@ -178,16 +178,6 @@ features:
     date: '2026-12-05'
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
-  factory-data:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/aurora-installer/pull/399#issuecomment-7644502401
-    kernel: 876e1144deec
-    note: 27.2 stub, saved boot. All 25 raw records matched this Mac’s Hardware cache,
-      including 1 iCCl. Separate ISP check against 26B123 matched 8/10. 2 ISP files
-      missing from this existing installation.
-    state: working
   gpu:
     aura: dev-048369eb64c8
     by: RyanTheTide

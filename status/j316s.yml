@@ -160,12 +160,6 @@ features:
     date: '2026-12-05'
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
-  factory-data:
-    by: RyanTheTide
-    date: '2026-12-13'
-    note: Pending saved-ESP FactoryData comparison (https://github.com/aurora-silicon/aurora-installer/pull/399)
-      once the active J316s AVE test slot releases.
-    state: untested
   gpu:
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md

@@ -143,17 +143,6 @@ features:
     note: Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors
       disconnected. A second active display is required for the two-sink row.
     state: untested
-  factory-data:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: '27.2 stub, saved boot. Read-only comparison of active ESP all_firmware.tar.gz
-      against internal iBootSystemContainer Hardware APFS volume (slot 2): 12/12 raw
-      FactoryData files matched SHA-256 (0 missing, 0 extra, 0 differing, 0 invalid,
-      0 iCCl).'
-    state: working
   gpu:
     aura: dev-048369eb64c8
     by: RyanTheTide
