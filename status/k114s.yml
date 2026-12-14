@@ -205,8 +205,8 @@ features:
   egpu:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9b98627f2cc927eababcb5caf7186afc64deea3c/evidence/k114s/20261214-egpu-3050-580-196-07.md
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1a6384b87ddc162a7fe8ab044e9fab92cefa9db2/evidence/k114s/20261215-egpu-arc-a380.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
@@ -223,7 +223,9 @@ features:
       for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit
       PCIe DART timeouts immediately after Nouveau probe failure, then refused deep
       sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed
-      to resume.
+      to resume. Arc A380 (stub 27.2, EG02 right) enumerated but stock Xe declined
+      56a5. Development probe got 256 MiB BAR2, GuC PC startup failure and reset worker
+      Oops during unwind. Tether recovery with card attached.
     state: partial
   ext-display:
     aura: 1.0.0b19
