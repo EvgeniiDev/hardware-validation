@@ -7170,12 +7170,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "EDGE cut c12132246-735485e6 guarded one-shot"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "stub-272": {
      "state": "working",
@@ -7326,12 +7326,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#wifi",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "EDGE cut c12132246-735485e6 guarded one-shot"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -7493,12 +7493,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#s2idle",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "EDGE cut c12132246-735485e6 guarded one-shot"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "deep-sleep": {
      "state": "working",
@@ -10243,12 +10243,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): clean default boot (Enforcing, 0 failed, 0 oops, gdm active)."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "stub-272": {
      "state": "working",
@@ -10467,12 +10467,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#wifi",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: wld0 connected 5 GHz (5745 MHz, -51 dBm, 300/400 MBit/s)."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -10649,12 +10649,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#s2idle",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: rtcwake -d rtc1 -m freeze PASS (12 s, suspend_stats 1->2, 0 errors)."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "deep-sleep": {
      "state": "working",
@@ -11194,12 +11194,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#wifi",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12132246-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12132246-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "EDGE cut c12132246-735485e6 guarded one-shot"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -13382,12 +13382,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-735485e6-promote.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-735485e6-promote.log",
-     "kernel": "735485e60c8c",
-     "aura": "048369eb64c8",
-     "note": "Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd): guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT + fs check."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "stub-272": {
      "state": "working",
@@ -13621,12 +13621,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#wifi",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "EDGE cut c12132246-735485e6 guarded one-shot"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -13830,12 +13830,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#s2idle",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-735485e6-promote.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-735485e6-promote.log",
-     "kernel": "735485e60c8c",
-     "aura": "048369eb64c8",
-     "note": "Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd): guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT + fs check."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "deep-sleep": {
      "state": "working",
@@ -17561,12 +17561,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 default reached GNOME. Reachable in 41 s. Boot success set, no trial or pending entry, SELinux enforcing, zero failed units and zero kernel errors at both checks."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-c12141127-488bd033.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-c12141127-488bd033.md",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
     },
     "stub-272": {
      "state": "working",
