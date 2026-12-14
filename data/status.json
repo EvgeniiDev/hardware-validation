@@ -7421,7 +7421,7 @@
     "headphones": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#headphones",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-headphones-h3-735485e6.md",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-headphones-h3-735485e6.md",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
