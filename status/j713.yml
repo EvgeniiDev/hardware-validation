@@ -151,12 +151,11 @@ features:
       success 2->3, fail 0->0, post-wake mic capture PASS, 0 faults).'
     state: working
   device-security:
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-device-security.md
-    note: 'Zero-reboot F45 runtime check on saved 735485e6 (fedora-aurora#802 6a59db3b
-      staged in /run only): 19/19 distinct HSI IDs incl. all 6 Apple Silicon checks,
-      gnome-control-center 51.1 OK, stock fwupd restored; stays partial until signed
-      F45 RPMs install.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md
+    note: fedora-aurora#805 (b8e9a66229ed) F45 runtime fwupd 2.1.10-1.fc45.aurora3
+      + Settings 51.1-1.fc45.aurora7 verified on saved 735485e6 (19 HSI checks + Xvfb
+      panel screenshot); partial pending signed RPM install
     state: partial
   display:
     aura: dev-048369eb64c8
