@@ -1,5 +1,32 @@
 # Status for j614s. Edit with tools/hv set; history: git log -p status/j614s.yml
 features:
+  av1:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#av1-decode
+    kernel: 84734bd09c79
+    note: stub 26.6.2. AV1 1080p HW decode bit-exact vs software (GStreamer v4l2slav1dec,
+      PSNR inf) and VA-API AV1 via avd.
+    state: working
+  battery:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: stub 26.6.2. macsmc-battery telemetry live and AC online; end threshold
+      80 stopped charging at 97% (Not charging), restore 100 resumed Charging.
+    state: working
+  bluetooth:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: stub 26.6.2. Controller powered; Bluetooth audio headset paired/trusted/connected,
+      A2DP sink active (AAC) 48 kHz stereo tone played, HFP/HSP available.
+    state: working
   boot:
     aura: 1.0.0b17-g5a244b5b
     by: e-fu
@@ -10,6 +37,54 @@ features:
       27 on macOS 27.2.1, first boot to Plasma. os-fw 26.6.2, system-fw 27.2. kernel-aurora
       7.3.0-47 = 844781f1 per linux#3619 (same tester and Mac).'
     state: working
+  cam-privacy-led:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: stub 26.6.2. Green LED on notch lit during camera capture (user observed);
+      dmesg calls it best-effort software camera indicator via DCP, not a privacy
+      guarantee.
+    state: working
+  camera:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: stub 26.6.2. /dev/video0 NV12 1920x1080 capture OK; after 1.5 s warm-up
+      frame non-blank (YAVG 132.7, YMIN 3, YMAX 255, 78 KB JPEG); dmesg notes no ispane
+      afpp ANE endpoint/MLVNR.
+    state: working
+  cpu-info:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. cpu-x --dump + lscpu: 12/12 CPUs online (8P 1260-4512 MHz,
+      4E 1020-2592 MHz), Apple M4 Pro J614s, 24 GiB.'
+    state: working
+  cpufreq:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. apple-cpufreq schedutil 3 policies: 8P max 4512 MHz + 4E max
+      2592 MHz; single-core 4512 MHz, all-core burst 4512 then sustained ~2616/2592
+      MHz for 90 s.'
+    state: working
+  cpuidle:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-idle
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. apple_idle (menu governor): two WFI states, both CPU clock-gated
+      1 us; only clock-gated idle states.'
+    state: partial
   deep-sleep:
     by: DjDeveloperr
     date: '2026-12-03'
@@ -39,9 +114,63 @@ features:
       open.'
     state: partial
   gpu:
-    by: DjDeveloperr
-    date: '2026-12-03'
-    state: untested
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. Apple M4 Pro (G16S B1), Mesa 26.3.0-devel git-73256d5c5e:
+      GL 4.6 + GLES 3.2 accelerated, Vulkan 1.4.363 Borealis enumerates rayQuery/meshShader;
+      glmark2 800x600 score 5746.'
+    state: working
+  headphones:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: stub 26.6.2. 3.5 mm jack detect switches on plug, PipeWire default sink
+      -> Headphones, tone audible, clean route back to speakers on unplug.
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#keyboard-backlight
+    kernel: 84734bd09c79
+    note: stub 26.6.2. apple::kbd_backlight range 0-255; brightness set to 255 via
+      sysfs, readback 255, keys visibly lit (user observed).
+    state: working
+  magsafe:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#magsafe
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. MagSafe 3: unplug -> macsmc-ac online 0 / battery Discharging,
+      replug -> online 1; LED green at 100% (user observed); amber charging LED not
+      observed.'
+    state: partial
+  mics:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. Default source sgv2.mic.j614 (AppleJ614HPAI v2 graph) captures:
+      near-field 440 Hz tone peaks jump ~-40 to -33.7/-34.6/-16.4 dB at sec 6-8; LP
+      not exposed in PipeWire (raw ALSA still lists lpai).'
+    state: working
+  notch:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: stub 26.6.2. 74 px notch shown on 3024x1964 panel (kscreen geometry 1779x1156
+      at scale 1.7, full panel); desktop safe area below camera housing not visually
+      verified.
+    state: partial
   nvram:
     aura: 1.0.0b17
     by: e-fu
@@ -52,6 +181,74 @@ features:
       across reboot. Startup-disk switch (aurora-bless) and reboot to macOS/recovery
       not exercised.'
     state: partial
+  perf-pmu:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#cpu-performance-counters
+    kernel: 84734bd09c79
+    note: stub 26.6.2. apple_t6040_pmu registered; perf stat counted cycles/instructions/branches/branch-misses
+      on P (cpu0) and E (cpu1) cores for the same workload (user-space only, perf_event_paranoid=2).
+    state: working
+  refresh:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. eDP-1 3024x1964: 120 -> 60 -> 120 Hz switch clean, panel active
+      each time, no DCP crash/DRM error; other ProMotion rates advertised but not
+      switched.'
+    state: working
+  scaler:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#scaler
+    kernel: 84734bd09c79
+    note: stub 26.6.2. v4l2convert (apple-scaler) 1920x1080 NV12 -> 1280x720, output
+      frame verified correct (dimensions 1280x720, image content correct).
+    state: working
+  sensors-aop:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#aop-sensors
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. All 6 AOP IIO devices present: ALS ~458 lux, colour temp ~5370
+      K, lid angle 113 deg (~1.97 rad), accel Z ~-9.70 m/s^2 at rest (gravity), gyro
+      near zero at 50 Hz; als-temp ~26.8 C and devmotion6 quaternion present.'
+    state: working
+  sep:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#secure-enclave
+    kernel: 84734bd09c79
+    note: stub 26.6.2. apple-sep is current hwrng; 64 KiB /dev/hwrng read at 12.1
+      kB/s, entropy 7.9972 bits/byte, 256 distinct bytes, zlib ratio 1.0004; mailbox
+      exercised via Touch ID enrol/match; secure storage not tested.
+    state: partial
+  smc:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#smc-fans-and-thermals
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. Fans on SMC auto policy: off below ~98 C die, minimum at 98.5
+      C, leave minimum at ~104 C, rising at 108 C (matches macOS curve, linux#579/#670);
+      sensors, AC online/offline on MagSafe replug and power key work; lid switch
+      and RTC wake not tested.'
+    state: partial
+  sme:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#sme
+    kernel: 84734bd09c79
+    note: stub 26.6.2. HWCAP2 SME and SME2 set; smstart/rdsvl/zero {za}/smstop executed
+      in a test program, streaming vector length 512 bits.
+    state: working
   speakers:
     aura: 1.0.0b18.r20261203-1
     by: maralcbr
@@ -62,6 +259,37 @@ features:
       420 s protected-playback ladder plus supervisor kill failover PASS, 0 amp/TDM/DART
       errors.'
     state: working
+  touchid-internal:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#touch-id
+    kernel: 84734bd09c79
+    note: 'stub 26.6.2. Built-in Touch ID: right index enrolled (5 stages) and fprintd-verify
+      matched; sudo authorised via pam_fprintd without a password; KDE lock screen
+      rejected a non-enrolled finger via the SEP and unlocked with the enrolled finger;
+      polkit prompts also via pam_fprintd.'
+    state: working
+  video:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-decode
+    kernel: 84734bd09c79
+    note: stub 26.6.2. AVD 1080p HW decode via GStreamer V4L2 stateless (v4l2slh264dec/h265dec/vp9dec)
+      bit-exact vs ffmpeg software decode (PSNR inf) for H.264, HEVC, VP9; VA-API
+      (libva v4l2-request) HEVC/VP9 via avd. H.264 VA-API refusal was a Baseline-profile
+      test clip, which ffmpeg does not accelerate via VA-API by design.
+    state: working
+  video-enc:
+    aura: 1.0.0b20-gfaaeed17
+    by: obonhector
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261214-obonhector-12c16g-default-install.md#video-encode
+    kernel: 84734bd09c79
+    note: stub 26.6.2. AVE v4l2h264enc/v4l2h265enc produced valid 1080p streams (120/120
+      frames, visually correct vs source); MCTF pre-filter not exercised.
+    state: partial
   wifi:
     aura: 1.0.0b17-g5a244b5b
     by: e-fu
