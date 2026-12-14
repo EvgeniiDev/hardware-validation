@@ -154,13 +154,12 @@ features:
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: '27.2 Internal CRTC 47 active. A framebuffer was present in 95/95 samples
       with 75 changes. Fixed levels 24, 38, 34 and 38 read back. Automatic brightness
-      restored. Supplemental linux#6121 (0739ec41a73b) panel_geometry + v2 macro
-      calibration (k=10 45-deg tick, 34/34/0/0, 0 inset) + BLUE2 visual PASS (17:50,
-      15,684 rendered px, unbroken top edge, square bottom corners, circular R=34
-      top curves hugging edge): evidence/j700/20261214-panel-geometry-6121-blue2.md.
-      Supplemental linux#6141 (818206a56f79) panel_geometry safe_area_top_insets 34 34
-      + safe_area_top_left 34 0 2340 34 + corner_exponent 2000 PASS
-      (evidence/fleet/20261214-panel-geometry-6141-safe-area.md).'
+      restored. Supplemental linux#6121 (0739ec41a73b) panel_geometry + v2 macro calibration
+      (k=10 45-deg tick, 34/34/0/0, 0 inset) + BLUE2 visual PASS (17:50, 15,684 rendered
+      px, unbroken top edge, square bottom corners, circular R=34 top curves hugging
+      edge): evidence/j700/20261214-panel-geometry-6121-blue2.md. Supplemental linux#6141
+      (818206a56f79) panel_geometry safe_area_top_insets 34 34 + safe_area_top_left
+      34 0 2340 34 + corner_exponent 2000 PASS (evidence/fleet/20261214-panel-geometry-6141-safe-area.md).'
     state: working
   display-audio:
     aura: dev-048369eb64c8
@@ -188,12 +187,11 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-mesa-aurora-comparison.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-mesa-1927-bd1b8d6a.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 installed Mesa e186063e44. Four-scene glmark2 13139, down 11.95% from
-      14922. vkmark 11781. GL and Vulkan gpubench completed. Peak 1470 MHz. Same boot
-      overlays 3b7c4d81836c and 92830932f301 matched all 624 short CTS outcomes and
-      both readbacks. Existing DRM 1.0.0.
+    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
+      Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple A18 Pro (G17P B1)
+      matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
