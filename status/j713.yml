@@ -56,9 +56,9 @@ features:
   boot:
     aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/u-boot/pull/115#issuecomment-7710167227
+    evidence: https://github.com/aurora-silicon/u-boot/pull/116#issuecomment-7710930722
     kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'J713 T8132: u-boot#115 e3ff700401ce Stage 2 aura-try PASS (46/46 feats,
+    note: 'J713 T8132: u-boot#116 970ff2f2dc2b Stage 2 aura-try PASS (46/46 feats,
       vkcube 3/3, 0 oops/DART, byte-identical restore 504183f4)'
     state: working
   boot-attestation:
