@@ -138,6 +138,16 @@ features:
     note: Stub 27.2. No suspend return on 18-second rtc1 mem test. Boot ID changed
       by 23:19:16 AEDT.
     state: broken
+  device-security:
+    aura: dev-0b0660152462
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-device-security.md
+    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
+    note: '27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary
+      runtime build (/run staging) returned 18 distinct HSI checks (19 entries, incl.
+      Apple.Sep, Apple.Stage1Manifest, Iommu enabled, UEFI BootserviceVars/MemoryProtection
+      locked). Signed RPM install pending.'
+    state: partial
   display:
     by: RyanTheTide
     date: '2026-12-14'
