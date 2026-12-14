@@ -226,19 +226,15 @@ features:
       f5f6446c0265 native 3/3 fp16/sint8/uint8 receipt in 20261208-hw-validate-night-r2.log).'
     state: working
   gpu-rt-mesh:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-default-487fee35-gpu-rt-mesh.log
-    kernel: 487fee35a842
-    note: 'Signed default EDGE 487fee35a842 + signed Fedora 44 mesa-aurora-vulkan-drivers-26.3.0-45
-      (git-07d1abe6e6, rpm -V clean), Borealis ICD only (Apple M5 Pro G17S B1): all
-      4 extensions and features exposed (VK_EXT_mesh_shader rev 1 taskShader/meshShader/meshShaderQueries,
-      VK_KHR_acceleration_structure rev 13, VK_KHR_ray_query rev 1, VK_KHR_ray_tracing_pipeline
-      rev 1). dEQP-VK.mesh_shader.ext.smoke.* 61/67 PASS (0 FAIL); gpubench-rt-vk
-      --test rt.rays 1669.33 Mray/s median (4926.78 Mray/s GPU); rt.scene trace=query
-      463.7 fps (3371.99 Mray/s) and trace=pipeline 460.2 fps (3291.75 Mray/s); dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.*
-      30/30 PASS (0 FAIL); 0 kernel GPU errors.'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-rt-6127.md
+    kernel: 699f7a28af6ef68ba31a00916a52b7617860d8f7
+    note: '27.2 M5 Pro. Linux #6127 GPU module with Mesa #2662 overlay retained all
+      RT extensions and mesh/task. 176/176 targeted cases passed. RT scene matched
+      2304 pixels and 708 rays. No GPU recoveries. Prior signed default results linked
+      in receipt.'
     state: working
   hdcp:
     aura: dev-048369eb64c8
