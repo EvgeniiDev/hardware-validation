@@ -2232,7 +2232,7 @@
    "chip_name": "M4 Pro",
    "gpu_gen": "G16S",
    "validation": {
-    "working": 0,
+    "working": 4,
     "applicable": 74,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md"
    }

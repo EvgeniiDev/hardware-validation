@@ -12767,18 +12767,69 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 0,
-    "partial": 0,
+    "working": 4,
+    "partial": 2,
     "broken": 1,
-    "untested": 73,
+    "untested": 67,
     "na": 0,
     "applicable": 74
    },
    "features": {
+    "boot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#boot",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/aurora-installer/issues/286",
+     "url": "https://github.com/aurora-silicon/aurora-installer/issues/286",
+     "kernel": "844781f1",
+     "aura": "1.0.0b17-g5a244b5b",
+     "note": "Receipt 2026-11-30: Fedora Aurora Remix 45 Nightly KDE installed with Alpha 27 on macOS 27.2.1, first boot to Plasma. os-fw 26.6.2, system-fw 27.2. kernel-aurora 7.3.0-47 = 844781f1 per linux#3619 (same tester and Mac)."
+    },
+    "display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#display",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150",
+     "url": "https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150",
+     "kernel": "844781f1",
+     "aura": "1.0.0b17",
+     "note": "Receipt 2026-11-30: internal panel at 120 Hz under Plasma Wayland, unaffected by a USB-C display unplug/replug. kernel-aurora 7.3.0-47 = 844781f1."
+    },
+    "ext-display": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#ext-display",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150",
+     "issue": "https://github.com/aurora-silicon/linux/issues/6159",
+     "url": "https://github.com/aurora-silicon/linux/issues/3314#issuecomment-7294746150",
+     "kernel": "844781f1",
+     "aura": "1.0.0b17",
+     "note": "Receipt 2026-11-30: USB-C DP alt mode 3840x2160@60, unplug and replug restores 4K60, no LogicalQueue refusals or GPU errors in that cycle. Partial: J614s external-display bugs linux#6159 (hard hang on modeset with lid closed) and linux#3314 are still open."
+    },
     "gpu": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#gpu",
      "date": "2026-12-03"
+    },
+    "speakers": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#speakers",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261211-speakerguardd386-protected-playback.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614s/20261211-speakerguardd386-protected-playback.md",
+     "kernel": "7.3.0-labe2b8d904-e63b",
+     "aura": "1.0.0b18.r20261203-1",
+     "note": "Receipt 2026-12-11: speakerguardd v2 AID34 gate row (speakerguardd#386): 420 s protected-playback ladder plus supervisor kill failover PASS, 0 amp/TDM/DART errors."
+    },
+    "wifi": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#wifi",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/aurora-installer/issues/286",
+     "url": "https://github.com/aurora-silicon/aurora-installer/issues/286",
+     "kernel": "844781f1",
+     "aura": "1.0.0b17-g5a244b5b",
+     "note": "Receipt 2026-11-30: BCM4388 at 5 GHz / 80 MHz on the Nightly install. kernel-aurora 7.3.0-47 = 844781f1 per linux#3619."
     },
     "deep-sleep": {
      "state": "broken",
@@ -12787,6 +12838,16 @@
      "issue": "https://github.com/aurora-silicon/linux/pull/4158",
      "url": "https://github.com/aurora-silicon/linux/pull/4158",
      "note": "node disabled; 26.6.2 test of the bare node reset the Mac, #4158 carries the rest of the J616s wiring"
+    },
+    "nvram": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614s.md#nvram",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/linux/issues/3315#issuecomment-7294745545",
+     "url": "https://github.com/aurora-silicon/linux/issues/3315#issuecomment-7294745545",
+     "kernel": "844781f1",
+     "aura": "1.0.0b17",
+     "note": "Receipt 2026-11-30: boot NOR NVRAM writes admitted, panel brightness persisted across reboot. Startup-disk switch (aurora-bless) and reboot to macOS/recovery not exercised."
     }
    }
   },
