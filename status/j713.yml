@@ -61,6 +61,16 @@ features:
     note: 'Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8: default cmdline, boot_success=1,
       SELinux Enforcing, 0 failed units, 0 dmesg faults.'
     state: working
+  boot-attestation:
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-boot-attestation.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 735485e60c8c
+    note: Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No
+      quote possible. Separate secure-boot trials are unchanged.
+    state: broken
   cam-privacy-led:
     by: RyanTheTide
     date: '2026-12-10'

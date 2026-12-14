@@ -55,6 +55,16 @@ features:
     note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
       be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)
     state: working
+  boot-attestation:
+    aura: dev-0b0660152462
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 488bd03352d9
+    note: Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No
+      quote possible. Separate secure-boot trials are unchanged.
+    state: broken
   cam-privacy-led:
     by: RyanTheTide
     date: '2026-12-06'

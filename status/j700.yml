@@ -62,6 +62,16 @@ features:
     kernel: 488bd03352d9
     note: EDGE cut c12141127-488bd033 guarded one-shot
     state: working
+  boot-attestation:
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 735485e60c8c
+    note: Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No
+      quote possible. Separate secure-boot trials are unchanged.
+    state: broken
   cam-privacy-led:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
