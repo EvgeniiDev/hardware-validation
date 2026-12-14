@@ -58,6 +58,16 @@ features:
       default cmdline (arm64.nosme absent), saved_entry match, next_entry empty, SELinux
       Enforcing, 0 failed units, 0 oops, rpm -V 0 diffs.
     state: working
+  boot-attestation:
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
+    kernel: 735485e60c8c
+    note: The saved EDGE sweep recorded UEFI Secure Boot off and no lockdown. No current
+      saved-boot quote tested. The Dec 7 TPM guest trial used a separate one-shot
+      image.
+    state: untested
   cam-privacy-led:
     aura: dev-048369eb64c8
     by: RyanTheTide
