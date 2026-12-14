@@ -17956,11 +17956,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390",
-     "url": "https://github.com/aurora-silicon/linux/pull/6166#issuecomment-7701629390",
+     "evidence": "https://github.com/aurora-silicon/mesa/pull/2715#issuecomment-7701848993",
+     "url": "https://github.com/aurora-silicon/mesa/pull/2715#issuecomment-7701848993",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE (prior report evidence/j700/20261214-mesa-1927-bd1b8d6a.md). Apple A18 Pro (G17P B1): TRB-B1214B matched-DTB kernel 7.3.0-trb1214b (b543e7546b65, linux#6166/#6169-#6178) aurora_g17_rt_ev CPU5 SCHED_FIFO + glmark2 3/3 + 551/551 CTS + 2/2 s2idle + 8/8 post-s2idle PASS; preserves prior mesa#2714/#2711/#2704/#2702/#2701/#2698 PASS rows."
+     "note": "27.2 saved EDGE (prior report evidence/j700/20261214-mesa-1927-bd1b8d6a.md). Apple A18 Pro (G17P B1): mesa#2715 (743b7013665b) Gallium/GLES3 32-FBO pure-clear coalescing 32/32 PASS (agx_aurora_submit OK, 0 dmesg); preserves TRB-B1214B matched-DTB kernel 7.3.0-trb1214b (linux#6166/#6173) and mesa#2714/#2711/#2704/#2702/#2701/#2698 PASS rows."
     },
     "gpu-rt-mesh": {
      "state": "partial",
