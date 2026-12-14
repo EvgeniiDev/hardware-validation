@@ -1,0 +1,21 @@
+# J700 · Borealis direct geometry-shader draw 32-bit overflow guard (`aurora-silicon/mesa#2666`)
+
+- **Date:** 2026-12-14
+- **Machine:** J700 (Apple A18 Pro, GPU `G17P B1`, Gen9)
+- **Kernel:** `7.3.0-735485e60c8c-49092825627.1-aurora-edge` (`#1797154114`, Fedora 45, saved-only silent, zero reboots or package installs)
+- **PR / Issue:** [aurora-silicon/mesa#2666](https://github.com/aurora-silicon/mesa/pull/2666) (Fixes [aurora-silicon/mesa#2665](https://github.com/aurora-silicon/mesa/issues/2665))
+- **Candidate head:** `b5797a01c763c1c0e34defa93c78074f1a79bd8b` (native Fedora 45 aarch64 `clang 23.1.6` release `-Db_ndebug=true` overlay `libvulkan_asahi.so` SHA-256 `8f213254671cbb3fd81230dfdf255e8adcca0277b6dca81883f6f68d54369424`, driver string `Mesa 27.0.0-devel (git-b5797a01c7)`)
+- **Baseline:** Stock installed Borealis (`Mesa 26.3.0-devel (git-e186063e44)`)
+- **Workload:** Standalone Vulkan geometry-shader reproducer (`repro_2665`): valid direct dynamic-indexed GS draw + readback control and 3 record-only 32-bit overflow cases (`OVERFLOW_GS_COUNT_INDEX`, `OVERFLOW_VS_OUTPUT`, `OVERFLOW_INPUT_PRIMS`).
+
+## Results
+
+| Subtest | Stock (`git-e186063e44`) | PR `#2666` (`b5797a01c763`) | Verdict |
+| --- | --- | --- | --- |
+| `CONTROL_GS_DRAW` | `rgba=(0,255,0,255)` PASS | `rgba=(0,255,0,255)` PASS | PASS (no regression) |
+| `OVERFLOW_GS_COUNT_INDEX` | `vkEndCommandBuffer = VK_SUCCESS (0)` (wrapped) | `vkEndCommandBuffer = VK_ERROR_OUT_OF_DEVICE_MEMORY (-2)` (`hk_cmd_draw.c:9194`) | PASS |
+| `OVERFLOW_VS_OUTPUT` | `vkEndCommandBuffer = VK_SUCCESS (0)` (wrapped) | `vkEndCommandBuffer = VK_ERROR_OUT_OF_DEVICE_MEMORY (-2)` (`hk_cmd_draw.c:9059`) | PASS |
+| `OVERFLOW_INPUT_PRIMS` | `vkEndCommandBuffer = VK_SUCCESS (0)` (wrapped) | `vkEndCommandBuffer = VK_ERROR_OUT_OF_DEVICE_MEMORY (-2)` (`hk_cmd_draw.c:9194`) | PASS |
+
+- **Kernel log (`sudo dmesg`):** `1,294 -> 1,294` total lines, `1 -> 1` GPU lines (delta `0`).
+- **Overall:** PASS (`b5797a01c763` on J700).
