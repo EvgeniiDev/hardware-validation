@@ -151,11 +151,11 @@ features:
     by: RyanTheTide
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/pull/801
+    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
     kernel: 735485e60c8c
-    note: 27.2 stub. Stock HSI disabled. Fedora 6eb441c temporary builds returned
-      18 distinct checks. Zero kernel errors, AVCs or failed units. Installed package
-      test pending.
+    note: Fedora 45 ARM64 PR 802 RPM binaries ran temporarily on the saved boot. All
+      19 checks visible under Xvfb, no overall rating. Signed feed deployment and
+      installed test pending.
     state: partial
   display:
     aura: dev-048369eb64c8
