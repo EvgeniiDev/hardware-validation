@@ -54,7 +54,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
 | [`j616c`](j616c.md) | MacBook Pro 16" M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores | 16.2" 3456x2234 120 Hz | [40/74 working](../Series/M4.md) |
 | [`j575c`](j575c.md) | Mac Studio M4 Max | [M4 Max](../Chips.md#m4-max) | [G16C](../GPUs.md#g16c) / [G17P](../GPUs.md#g17p) AGX3B, 32/40 cores |  | [0/58 working](../Series/M4.md) |
 | [`k114s`](k114s.md) | MacBook Pro 14" M5 Pro (OLED) | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1986 120 Hz | [62/79 working](../Series/M5.md) |
-| [`j813`](j813.md) | MacBook Air 13" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 13.6" 2560x1664 60 Hz | [36/69 working](../Series/M5.md) |
+| [`j813`](j813.md) | MacBook Air 13" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 13.6" 2560x1664 60 Hz | [37/69 working](../Series/M5.md) |
 | [`j815`](j815.md) | MacBook Air 15" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/69 working](../Series/M5.md) |
 | [`j704`](j704.md) | MacBook Pro 14" M5 | [M5](../Chips.md#m5) | [G17G](../GPUs.md#g17g) AGX3C, 8/10 cores | 14.2" 3024x1964 120 Hz | [29/75 working](../Series/M5.md) |
 | [`j714s`](j714s.md) | MacBook Pro 14" M5 Pro | [M5 Pro](../Chips.md#m5-pro) | [G17S](../GPUs.md#g17s) AGX3C, 16/20 cores | 14.2" 3024x1964 120 Hz | [1/78 working](../Series/M5.md) |
