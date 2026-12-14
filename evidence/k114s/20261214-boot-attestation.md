@@ -42,3 +42,11 @@ No trial was armed. No reboot or recovery test took place. The [watchdog core](h
 The saved kernel image is 69,585,408 bytes and the matching initramfs is 53,446,631 bytes. The named EFI system partition had 175,411,200 free bytes. The TPM device and firmware log remain absent. The running kernel matched the saved default with SELinux Enforcing, no next entry and zero failed units.
 
 The ARM64 systemd EFI stub was absent from its default location. ukify, sbsign, sbverify and aurora-secboot were absent from the privileged command path. No signing attempt, install or boot took place.
+
+## EFI space check, 14 December
+
+On the saved 27.2 boot the named EFI partition had 175,411,200 bytes available, with 4,096-byte clusters. The allocated file and directory sizes accounted for 347,721,728 bytes in use. The installed initramfs measured 53,446,631 bytes.
+
+Read-only metadata check only. The systemd ARM64 EFI stub was still absent at the standard path. The privileged command path still lacked ukify, sbsign, sbverify and aurora-secboot. No signing, compression, installation or trial was attempted.
+
+The installed ESP, initramfs and boot policy were unchanged. The saved kernel matched, next entry was empty, SELinux was Enforcing and zero units failed. No TPM or firmware event log was present for attestation.

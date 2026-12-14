@@ -86,3 +86,13 @@ The saved kernel still matched the default, next entry was empty, SELinux was En
 On the saved 27.2 installation, [aurora-platform 1f8deff999cb](https://github.com/aurora-silicon/aurora-platform/commit/1f8deff999cbac59755052e0103f502a25b4b190) signed and verified two compressed UKIs in a private temporary root. Each was 72,216,584 bytes. Selection, update, rollback, refusal to remove the last image and restoration of the placeholder loader passed. Scratch was removed. The saved kernel matched, next entry was empty, SELinux was Enforcing and zero units failed. No real EFI partition or boot policy changes. No TPM or event log was present.
 
 A separate x86-64 Linux guest tested synthetic files at the sampled sizes on FAT32 with 4,096-byte clusters. At peak allocation, direct activation left 133,758,976 bytes free and an update left 62,586,880 bytes free. A one-cluster-short write kept the current loader and saved copy. Stopping the guest immediately after the copy returned left a dirty volume. A read-only remount confirmed the replacement and saved copy by SHA-256. This simulation cannot establish physical power-loss recovery or remote attestation.
+
+## EFI space check, 14 December
+
+On the saved 27.2 boot the named EFI partition had 207,028,224 bytes available, with 4,096-byte clusters. The allocated file and directory sizes accounted for 316,104,704 bytes in use. The installed initramfs measured 54,308,115 bytes.
+
+The installed Zstandard archive expanded to 195,306,496 bytes. Recompressing the complete archive with single-threaded XZ level 6 and CRC32 produced 43,001,984 bytes. Decompression reproduced every input byte. Nothing was removed. In a private tmpfs root, [aurora-platform 1f8deff999cb](https://github.com/aurora-silicon/aurora-platform/commit/1f8deff999cbac59755052e0103f502a25b4b190) built and verified two 60,910,600-byte UKIs with the same compressed EFI kernel. Selection, update, fallback, last-image refusal and restoration of the placeholder loader passed. Scratch was removed.
+
+A separate FAT32 guest simulated these sizes. At peak allocation, replacing the prior Zstandard-initramfs UKI left 73,895,936 bytes and updating between the new versions left 85,204,992 bytes. A one-cluster-short update preserved the loader and its saved copy. The cleanly unmounted volume passed fsck.fat -n. Both operations fall below the 100 MB lab reserve. No physical boot with this archive or package upgrade was tested.
+
+The installed ESP, initramfs and boot policy were unchanged. The saved kernel matched, next entry was empty, SELinux was Enforcing and zero units failed. No TPM or firmware event log was present for attestation.
