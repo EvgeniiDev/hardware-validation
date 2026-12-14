@@ -66,12 +66,12 @@ features:
   boot-attestation:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-14'
+    date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 735485e60c8c
-    note: 27.2 saved boot. Stage 1 digest matches m1n1/boot-ctxr.bin and m1n1/boot.bin.
-      No TPM or event log for a remote quote. Channel file and metadata keys absent.
+    note: 27.2 saved boot. Stage 2 runtime matched the split prefix address. TPM device
+      and event log absent. No remote quote.
     state: broken
   boot-kbd-internal:
     aura: dev-048369eb64c8
