@@ -14249,13 +14249,13 @@
     "wake-on-lan": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#wake-on-lan",
-     "date": "2026-12-12",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-wowlan-487fee35.log",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-wowlan-s2idle-t6050.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/3578",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-wowlan-487fee35.log",
-     "kernel": "487fee35a842",
-     "aura": "b93a92cf49ae",
-     "note": "Saved EDGE 487fee35: wired dock WoL (magic, Wake-on g) PASS from s2idle (12-10 row). Wi-Fi: armed WoWLAN any deep sleep now keeps the association (same wiphy/BSSID, gateway at +0 s; unarmed re-creates the wiphy and rejoins <30 s), but Wi-Fi traffic does not wake the host: 40 pings during a 70 s armed deep sleep, woke only at the rtc1 alarm (71.9 s). N1 wake path open (linux#3578)."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-wowlan-s2idle-t6050.md",
+     "kernel": "735485e60c8c",
+     "aura": "048369eb64c8",
+     "note": "WoWLAN any keeps association across s2idle+deep; no Wi-Fi traffic wake on T6050 (stock or #6068-style port); needs N1 packet-filter/magic-packet wake cmds"
     },
     "sensors-aop": {
      "state": "working",
