@@ -13443,11 +13443,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#notch",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-fractional-pill-topbar-735485e6.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-fractional-pill-topbar-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-dcp 48ae00000.dcp detected 96 px notch (shown); DT panel-cutout and notch-height present."
+     "note": "EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar 44-72: 96 px PROLED pill cutout shown, Ryan visual PASS on fractional-scale pill placement (11:44, video kept private); earlier DisplayConfig readback showed Mutter scales 1.0/1.5/2.0 with invariant native cutout_geometry 3024 1986 1453 16 118 64 32 32 96."
     },
     "ext-display": {
      "state": "working",
