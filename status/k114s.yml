@@ -223,11 +223,11 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb + signed mesa-aurora 26.3.0-46
-      (git-e186063e44, Borealis): gpubench-vk render.light 3/3 PASS (19.38 us/submit,
-      CRC valid, 0 GPU faults).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-mesa-aurora-comparison.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
+      Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M5 Pro (G17S B1)
+      matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
