@@ -11242,11 +11242,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/u-boot/pull/114#issuecomment-7709697126",
-     "url": "https://github.com/aurora-silicon/u-boot/pull/114#issuecomment-7709697126",
+     "evidence": "https://github.com/aurora-silicon/aura/pull/849#issuecomment-7709895124",
+     "url": "https://github.com/aurora-silicon/aura/pull/849#issuecomment-7709895124",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "J713 T8132: u-boot#114 3c34ae6f2b88 Stage 2 aura-try PASS (46/46 feats, vkcube 3/3, 0 oops/DART, byte-identical restore 504183f4)"
+     "note": "J713 T8132: aura#849 bf8f6f2af83e Stage 2 aura-try PASS (1.0.0b21-gbf8f6f2a, 46/46 feats, vkcube 3/3, 0 oops/DART, byte-identical restore 504183f4)"
     },
     "stub-272": {
      "state": "working",
@@ -17910,11 +17910,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/u-boot/pull/114#issuecomment-7709697126",
-     "url": "https://github.com/aurora-silicon/u-boot/pull/114#issuecomment-7709697126",
+     "evidence": "https://github.com/aurora-silicon/aura/pull/849#issuecomment-7709895124",
+     "url": "https://github.com/aurora-silicon/aura/pull/849#issuecomment-7709895124",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "J700 T8140: u-boot#114 3c34ae6f2b88 Stage 2 aura-try PASS (46/46 feats, glmark2 3/3, kerr=0, 0 oops/DART, byte-identical restore 278026f9)"
+     "note": "J700 T8140: aura#849 bf8f6f2af83e Stage 2 aura-try PASS (1.0.0b21-gbf8f6f2a, 46/46 feats, glmark2 3/3, kerr=0, 0 oops/DART, byte-identical restore 278026f9)"
     },
     "stub-272": {
      "state": "working",
