@@ -53,11 +53,12 @@ features:
       yes.'
     state: working
   boot:
-    aura: dev-0b0660152462
+    aura: 1.0.0b20
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-arch-kde-first-boot.md
+    kernel: 84734bd09c79
+    note: Alpha 28 encrypted Arch KDE 47968682548 reached desktop. Stub 26.6.2, system
+      firmware 27.2, both stages b20, zero failed units. Limine keyboard tracked separately.
     state: working
   boot-attestation:
     aura: dev-048369eb64c8
