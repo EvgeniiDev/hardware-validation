@@ -4135,8 +4135,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 21,
-    "partial": 3,
+    "working": 22,
+    "partial": 2,
     "broken": 0,
     "untested": 25,
     "na": 0,
@@ -4214,14 +4214,14 @@
      "note": "Apple M1 (G13G B1, /dev/dri/renderD128): EGL 1.5 / OpenGL ES 3.2 Mesa 26.3.0~devel FBO shader render verified exact pixels (bg=00 00 ff ff, fg=00 ff 00 ff) and Vulkan 1.4.363 vkCmdFillBuffer 64x 0xcafebabe PASS. Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9 on 7.3.0-j274-sleep+: the 4x MSAA two-tile split direct-resolve probe passed 7/7. All 2,048 pixels matched in each case, including the diagonal edge against the unsplit resolve. https://github.com/aurora-silicon/mesa/pull/2362"
     },
     "wifi": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#wifi",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261210-wifi-bluetooth.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261210-wifi-bluetooth.log",
-     "kernel": "5e681293b7fb",
-     "aura": "1.0.0b20",
-     "note": "brcmfmac (01:00.0, BCM4378/3, fw 18.20.383.15.7.8.150 FWID 01-b37727a5, TxCap + platform calibration blobs loaded, wld0): active scan discovered 20 BSSes (9 on 2.4 GHz, 11 on 5 GHz) with 0 driver errors; AP association not exercised on Ethernet-connected host."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261214-wifi-assoc.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261214-wifi-assoc.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "Stub 27.2: brcmfmac (BCM4378/3, fw 18.20.511.0.7.8.207 FWID 01-2606388a, TxCap + cal blobs, regulatory.db-upstream) associated wld0 to WPA2 AP via NetworkManager, obtained IPv4/IPv6 leases, and passed 5/5 gateway pings (0% loss, avg 8.65 ms)."
     },
     "bluetooth": {
      "state": "working",
@@ -14486,8 +14486,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 35,
-    "partial": 4,
+    "working": 36,
+    "partial": 3,
     "broken": 0,
     "untested": 30,
     "na": 0,
@@ -14523,14 +14523,14 @@
      "note": "Stub 27.2; linux#4715 (312df2d12fd3): apple-dcp sets opaque X property 0x4f with 0 refusals, Primary plane 35 advertises XR24/XB24, Sway actively scans out XR24 2560x1600@60 Hz on eDP-1, apple-panel-bl 250->200->250/500 verified."
     },
     "notch": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#notch",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave3-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave3-rows.log",
-     "kernel": "e89765077333",
-     "aura": "1.0.0b18-100-g99488019",
-     "note": "apple,notch-height=0x40 (64 px), asahi,show-notch=0: apple-dcp detects 64 px notch (hidden) and drives eDP-1 at 2560x1600@60; shown-notch mode not exercised."
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-notch-shown.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-notch-shown.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "Stub 27.2: apple-dcp detects 64 px notch in both hidden (2560x1600@60, evidence/j813/20261209-board-rows.log) and shown mode (Detected display with notch of 64 pixel (shown) on stock 7.3.0-10-aurora default boot)."
     },
     "gpu": {
      "state": "working",
