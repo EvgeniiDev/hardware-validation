@@ -146,6 +146,16 @@ features:
     note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: rtcwake -d rtc1 -m mem PASS
       (11 s, suspend_stats 2->3, 0 errors).'
     state: working
+  device-security:
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md
+    issue: https://github.com/aurora-silicon/fedora-aurora/pull/801
+    kernel: 735485e60c8c
+    note: 27.2 stub. Stock HSI disabled. Temporary Fedora builds displayed live checks
+      without a score. Installed package test pending.
+    state: partial
   display:
     aura: dev-048369eb64c8
     date: '2026-12-13'
