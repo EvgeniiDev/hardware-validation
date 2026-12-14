@@ -245,14 +245,12 @@ features:
       all CRTCs active, DPMS on, saved default.'
     state: working
   gpu:
-    aura: dev-048369eb64c8
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2714#issuecomment-7700347448
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: '27.2 saved EDGE (prior report evidence/k114s/20261214-mesa-move-eeb8935e.md).
-      Borealis Vulkan 3D/2D-array texture+sync CTS A/B on Apple M5 Pro (G17S B1):
-      mesa#2714 (97e341d9a1a3) 404/444 PASS; preserves prior mesa#2704/#2702/#2701/#2698/#2700/#2699/#2697/#2684
-      PASS rows, 0 diffs, 0 dmesg.'
+    evidence: https://github.com/aurora-silicon/mesa/pull/2709#issuecomment-7702697555
+    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
+    note: 'Borealis AGX3/AGX3B exact-head CTS A/B PASS on G17S B1: mesa#2729 (58fcf056,
+      1685/1685), mesa#2709 (911136b3, 1685/1685), mesa#2713 (591b4a5e, 412/414);
+      0 diffs, DMESG_NEW=0'
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
