@@ -1993,6 +1993,58 @@
   {
    "id": "bench-gpu",
    "name": "Geekbench 6 GPU (Vulkan + OpenCL)"
+  },
+  {
+   "id": "boot-kbd-internal",
+   "name": "Bootloader keyboard: internal (U-Boot and GRUB)",
+   "boards": [
+    "j316s",
+    "j313",
+    "j293",
+    "j314s",
+    "j314c",
+    "j316c",
+    "j413",
+    "j415",
+    "j493",
+    "j414s",
+    "j414c",
+    "j416s",
+    "j416c",
+    "j613",
+    "j615",
+    "j504",
+    "j514s",
+    "j516s",
+    "j514c",
+    "j516c",
+    "j514m",
+    "j516m",
+    "j616s",
+    "j713",
+    "j604",
+    "j715",
+    "j614s",
+    "j614c",
+    "j616c",
+    "k114s",
+    "j813",
+    "j815",
+    "j704",
+    "j714s",
+    "j714c",
+    "j716s",
+    "j716c",
+    "k114c",
+    "k116s",
+    "k116c",
+    "j804",
+    "j700"
+   ]
+  },
+  {
+   "id": "boot-kbd-usb",
+   "name": "Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock)"
   }
  ],
  "boards": {
@@ -2066,15 +2118,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 46,
     "partial": 1,
     "broken": 2,
-    "untested": 10,
+    "untested": 12,
     "na": 6,
-    "applicable": 59
+    "applicable": 61
    },
    "features": {
     "boot": {
@@ -2734,15 +2788,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 30,
     "partial": 5,
     "broken": 0,
-    "untested": 19,
+    "untested": 21,
     "na": 0,
-    "applicable": 54
+    "applicable": 56
    },
    "features": {
     "boot": {
@@ -3156,15 +3212,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 1,
     "partial": 0,
     "broken": 0,
-    "untested": 54,
+    "untested": 56,
     "na": 0,
-    "applicable": 55
+    "applicable": 57
    },
    "features": {
     "deep-sleep": {
@@ -3249,15 +3307,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 2,
     "partial": 3,
     "broken": 0,
-    "untested": 60,
+    "untested": 62,
     "na": 0,
-    "applicable": 65
+    "applicable": 67
    },
    "features": {
     "ext-display": {
@@ -3382,15 +3442,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 65,
+    "untested": 67,
     "na": 0,
-    "applicable": 65
+    "applicable": 67
    },
    "features": {}
   },
@@ -3464,15 +3526,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 43,
     "partial": 6,
     "broken": 2,
-    "untested": 13,
+    "untested": 15,
     "na": 1,
-    "applicable": 64
+    "applicable": 66
    },
    "features": {
     "boot": {
@@ -4069,15 +4133,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 21,
     "partial": 3,
     "broken": 0,
-    "untested": 24,
+    "untested": 25,
     "na": 0,
-    "applicable": 48
+    "applicable": 49
    },
    "features": {
     "boot": {
@@ -4378,15 +4443,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51
+    "applicable": 52
    },
    "features": {}
   },
@@ -4446,15 +4512,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51
+    "applicable": 52
    },
    "features": {}
   },
@@ -4514,15 +4581,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51
+    "applicable": 52
    },
    "features": {}
   },
@@ -4582,15 +4650,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51
+    "applicable": 52
    },
    "features": {}
   },
@@ -4657,15 +4726,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 46,
     "partial": 6,
     "broken": 1,
-    "untested": 5,
+    "untested": 7,
     "na": 0,
-    "applicable": 58
+    "applicable": 60
    },
    "features": {
     "boot": {
@@ -5273,15 +5344,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 42,
     "partial": 1,
     "broken": 2,
-    "untested": 4,
+    "untested": 5,
     "na": 2,
-    "applicable": 49
+    "applicable": 50
    },
    "features": {
     "boot": {
@@ -5845,15 +5917,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 58,
+    "untested": 60,
     "na": 0,
-    "applicable": 58
+    "applicable": 60
    },
    "features": {}
   },
@@ -5919,15 +5993,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 1,
     "broken": 0,
-    "untested": 56,
+    "untested": 58,
     "na": 0,
-    "applicable": 57
+    "applicable": 59
    },
    "features": {
     "touchid-internal": {
@@ -6013,15 +6089,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 2,
     "partial": 0,
     "broken": 0,
-    "untested": 65,
+    "untested": 67,
     "na": 0,
-    "applicable": 67
+    "applicable": 69
    },
    "features": {
     "stub-272": {
@@ -6118,15 +6196,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 67,
+    "untested": 69,
     "na": 0,
-    "applicable": 67
+    "applicable": 69
    },
    "features": {}
   },
@@ -6202,15 +6282,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 67,
+    "untested": 69,
     "na": 0,
-    "applicable": 67
+    "applicable": 69
    },
    "features": {}
   },
@@ -6286,15 +6368,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 67,
+    "untested": 69,
     "na": 0,
-    "applicable": 67
+    "applicable": 69
    },
    "features": {}
   },
@@ -6355,15 +6439,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 52,
+    "untested": 53,
     "na": 0,
-    "applicable": 52
+    "applicable": 53
    },
    "features": {}
   },
@@ -6425,15 +6510,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 53,
+    "untested": 54,
     "na": 0,
-    "applicable": 53
+    "applicable": 54
    },
    "features": {}
   },
@@ -6495,15 +6581,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 53,
+    "untested": 54,
     "na": 0,
-    "applicable": 53
+    "applicable": 54
    },
    "features": {}
   },
@@ -6566,15 +6653,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 54,
+    "untested": 55,
     "na": 0,
-    "applicable": 54
+    "applicable": 55
    },
    "features": {}
   },
@@ -6644,15 +6732,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 38,
     "partial": 9,
     "broken": 0,
-    "untested": 14,
+    "untested": 16,
     "na": 0,
-    "applicable": 61
+    "applicable": 63
    },
    "features": {
     "boot": {
@@ -7192,15 +7282,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 52,
     "partial": 5,
     "broken": 1,
-    "untested": 3,
+    "untested": 5,
     "na": 0,
-    "applicable": 61
+    "applicable": 63
    },
    "features": {
     "boot": {
@@ -7873,15 +7965,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 68,
+    "untested": 70,
     "na": 0,
-    "applicable": 68
+    "applicable": 70
    },
    "features": {}
   },
@@ -7946,15 +8040,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 56,
+    "untested": 57,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {}
   },
@@ -8019,15 +8114,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 56,
+    "untested": 57,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {}
   },
@@ -8105,15 +8201,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 19,
     "partial": 21,
     "broken": 2,
-    "untested": 27,
+    "untested": 29,
     "na": 0,
-    "applicable": 69
+    "applicable": 71
    },
    "features": {
     "boot": {
@@ -8614,15 +8712,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 51,
     "partial": 8,
     "broken": 0,
-    "untested": 10,
+    "untested": 12,
     "na": 0,
-    "applicable": 69
+    "applicable": 71
    },
    "features": {
     "boot": {
@@ -9286,15 +9386,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 69,
+    "untested": 71,
     "na": 0,
-    "applicable": 69
+    "applicable": 71
    },
    "features": {}
   },
@@ -9372,15 +9474,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 31,
     "partial": 10,
     "broken": 14,
-    "untested": 14,
+    "untested": 16,
     "na": 0,
-    "applicable": 69
+    "applicable": 71
    },
    "features": {
     "boot": {
@@ -10029,15 +10133,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 69,
+    "untested": 71,
     "na": 0,
-    "applicable": 69
+    "applicable": 71
    },
    "features": {}
   },
@@ -10115,15 +10221,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 69,
+    "untested": 71,
     "na": 0,
-    "applicable": 69
+    "applicable": 71
    },
    "features": {}
   },
@@ -10188,15 +10296,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 56,
+    "untested": 57,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {}
   },
@@ -10277,15 +10386,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 63,
     "partial": 5,
     "broken": 2,
-    "untested": 2,
+    "untested": 4,
     "na": 0,
-    "applicable": 72
+    "applicable": 74
    },
    "features": {
     "boot": {
@@ -11072,15 +11183,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 50,
     "partial": 7,
     "broken": 1,
-    "untested": 5,
+    "untested": 7,
     "na": 0,
-    "applicable": 63
+    "applicable": 65
    },
    "features": {
     "boot": {
@@ -11764,15 +11877,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 71,
+    "untested": 73,
     "na": 0,
-    "applicable": 71
+    "applicable": 73
    },
    "features": {}
   },
@@ -11844,15 +11959,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 63,
+    "untested": 65,
     "na": 0,
-    "applicable": 63
+    "applicable": 65
    },
    "features": {}
   },
@@ -11915,15 +12032,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 40,
     "partial": 3,
     "broken": 0,
-    "untested": 10,
+    "untested": 11,
     "na": 1,
-    "applicable": 53
+    "applicable": 54
    },
    "features": {
     "boot": {
@@ -12428,15 +12546,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 58,
+    "untested": 59,
     "na": 0,
-    "applicable": 58
+    "applicable": 59
    },
    "features": {}
   },
@@ -12503,15 +12622,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 58,
+    "untested": 59,
     "na": 0,
-    "applicable": 58
+    "applicable": 59
    },
    "features": {}
   },
@@ -12592,15 +12712,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 1,
-    "untested": 71,
+    "untested": 73,
     "na": 0,
-    "applicable": 72
+    "applicable": 74
    },
    "features": {
     "gpu": {
@@ -12678,15 +12800,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 55,
+    "untested": 56,
     "na": 0,
-    "applicable": 55
+    "applicable": 56
    },
    "features": {}
   },
@@ -12767,15 +12890,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 72,
+    "untested": 74,
     "na": 0,
-    "applicable": 72
+    "applicable": 74
    },
    "features": {}
   },
@@ -12856,15 +12981,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 40,
     "partial": 2,
     "broken": 0,
-    "untested": 30,
+    "untested": 32,
     "na": 0,
-    "applicable": 72
+    "applicable": 74
    },
    "features": {
     "boot": {
@@ -13347,15 +13474,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 57,
+    "untested": 58,
     "na": 0,
-    "applicable": 57
+    "applicable": 58
    },
    "features": {}
   },
@@ -13441,15 +13569,17 @@
     "touchscreen",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 62,
     "partial": 8,
-    "broken": 4,
-    "untested": 3,
+    "broken": 5,
+    "untested": 4,
     "na": 0,
-    "applicable": 77
+    "applicable": 79
    },
    "features": {
     "boot": {
@@ -14216,6 +14346,16 @@
      "kernel": "0bb278a539f2",
      "aura": "20261210-main-10f2289c",
      "note": "Geekbench 6.7.1 OpenCL (rusticl, https://browser.geekbench.com/v6/compute/7011563) and Vulkan (https://browser.geekbench.com/v6/compute/7011565) both PASS with 0 MESA errors and 0 GPU faults on promoted 0bb278a539f2 + signed mesa-aurora 26.3.0-45.fc44.aurora (git-07d1abe6e6). Log: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-bench-gpu-mesa45-0bb278a5.log"
+    },
+    "boot-kbd-internal": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot-kbd-internal",
+     "date": "2026-12-14",
+     "issue": "https://github.com/aurora-silicon/u-boot/issues/100",
+     "url": "https://github.com/aurora-silicon/u-boot/issues/100",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "U-Boot 2026.07-g5c0d5fe1a222 skips MTP keyboard startup. Built-in arrows cannot select a GRUB entry. Linux keyboard and touch input verified after restore."
     }
    }
   },
@@ -14291,15 +14431,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 32,
     "partial": 7,
     "broken": 0,
-    "untested": 28,
+    "untested": 30,
     "na": 0,
-    "applicable": 67
+    "applicable": 69
    },
    "features": {
     "boot": {
@@ -14754,15 +14896,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 67,
+    "untested": 69,
     "na": 0,
-    "applicable": 67
+    "applicable": 69
    },
    "features": {}
   },
@@ -14844,15 +14988,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 29,
     "partial": 15,
     "broken": 2,
-    "untested": 27,
+    "untested": 29,
     "na": 0,
-    "applicable": 73
+    "applicable": 75
    },
    "features": {
     "boot": {
@@ -15405,15 +15551,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 1,
     "partial": 0,
     "broken": 0,
-    "untested": 75,
+    "untested": 77,
     "na": 0,
-    "applicable": 76
+    "applicable": 78
    },
    "features": {
     "stub-272": {
@@ -15507,15 +15655,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 76,
+    "untested": 78,
     "na": 0,
-    "applicable": 76
+    "applicable": 78
    },
    "features": {}
   },
@@ -15600,15 +15750,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 1,
     "broken": 0,
-    "untested": 75,
+    "untested": 77,
     "na": 0,
-    "applicable": 76
+    "applicable": 78
    },
    "features": {
     "wifi": {
@@ -15704,15 +15856,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 76,
+    "untested": 78,
     "na": 0,
-    "applicable": 76
+    "applicable": 78
    },
    "features": {}
   },
@@ -15780,15 +15934,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 59,
+    "untested": 60,
     "na": 0,
-    "applicable": 59
+    "applicable": 60
    },
    "features": {}
   },
@@ -15858,15 +16013,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 33,
     "partial": 0,
     "broken": 0,
-    "untested": 28,
+    "untested": 29,
     "na": 0,
-    "applicable": 61
+    "applicable": 62
    },
    "features": {
     "boot": {
@@ -16266,15 +16422,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 32,
     "partial": 6,
     "broken": 0,
-    "untested": 23,
+    "untested": 24,
     "na": 0,
-    "applicable": 61
+    "applicable": 62
    },
    "features": {
     "boot": {
@@ -16739,15 +16896,17 @@
     "touchscreen",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 77,
+    "untested": 79,
     "na": 0,
-    "applicable": 77
+    "applicable": 79
    },
    "features": {}
   },
@@ -16833,15 +16992,17 @@
     "touchscreen",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 77,
+    "untested": 79,
     "na": 0,
-    "applicable": 77
+    "applicable": 79
    },
    "features": {}
   },
@@ -16927,15 +17088,17 @@
     "touchscreen",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 77,
+    "untested": 79,
     "na": 0,
-    "applicable": 77
+    "applicable": 79
    },
    "features": {}
   },
@@ -17019,15 +17182,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 1,
     "partial": 3,
     "broken": 0,
-    "untested": 71,
+    "untested": 73,
     "na": 0,
-    "applicable": 75
+    "applicable": 77
    },
    "features": {
     "input": {
@@ -17134,15 +17299,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 31,
     "partial": 6,
     "broken": 0,
-    "untested": 21,
+    "untested": 22,
     "na": 0,
-    "applicable": 58
+    "applicable": 59
    },
    "features": {
     "boot": {
@@ -17578,15 +17744,16 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 62,
+    "untested": 63,
     "na": 0,
-    "applicable": 62
+    "applicable": 63
    },
    "features": {}
   },
@@ -17649,15 +17816,17 @@
     "nfc",
     "cpu-info",
     "bench-cpu",
-    "bench-gpu"
+    "bench-gpu",
+    "boot-kbd-internal",
+    "boot-kbd-usb"
    ],
    "counts": {
     "working": 50,
     "partial": 1,
     "broken": 1,
-    "untested": 2,
+    "untested": 4,
     "na": 0,
-    "applicable": 54
+    "applicable": 56
    },
    "features": {
     "boot": {

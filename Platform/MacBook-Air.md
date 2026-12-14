@@ -73,8 +73,10 @@
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-refresh.md) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19592883) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19569385) | [✅](https://browser.geekbench.com/v6/cpu/19592868) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7014920) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7009471) | [✅](https://browser.geekbench.com/v6/compute/7014903) | ⬜ | ⬜ | ⬜ |
+| Bootloader keyboard: internal (U-Boot and GRUB) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-248 of 552 applicable cells working (0 not applicable).
+248 of 570 applicable cells working (0 not applicable).
 
 ## Not working / partial
 

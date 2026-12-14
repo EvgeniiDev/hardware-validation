@@ -60,8 +60,10 @@
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md) |
 | Geekbench 6 CPU (single / multi) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
+| Bootloader keyboard: internal (U-Boot and GRUB) | ⬜ |
+| Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 
-50 of 54 applicable cells working (0 not applicable).
+50 of 56 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
