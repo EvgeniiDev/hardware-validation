@@ -2390,7 +2390,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "488bd03352d9",
      "aura": "dev-0b0660152462",
-     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
+     "note": "Saved Linux still has no monitor TPM, TPM device or EFI event log. Default kernel verified via the custom GRUB menu. No fresh quote."
     },
     "smc": {
      "state": "working",
