@@ -24,3 +24,19 @@ Group types alone do not establish isolation of the monitor. A SEP device node a
 ## Client behavior on the saved kernel
 
 Ran the [quote client at 011c6a8](https://github.com/aurora-silicon/aurora-platform/blob/011c6a8012eee031207f2675930e837a14f5e49f/attestation/aurora-quote) with the system Python in isolated mode. The resource manager and firmware log were absent. The client printed `TPM or firmware log unavailable` and exited 1 before requesting a challenge. There was no quote or verifier verdict. The saved kernel matched the running kernel, with SELinux enforcing, zero failed units and no pending boot.
+
+## Trial readiness on saved Linux
+
+Read-only follow-up on 14 December 2026 between 15:34 and 15:36 AEDT. Both chosen EFI partition names resolved to the same mounted ESP. Checked the backing device against the mount and used statvfs for free space. Read the watchdog policy through sysfs and the system manager. The watchdog device stayed unopened by this check.
+
+| Check | Observation |
+| --- | --- |
+| OS firmware version reported by Aura | 27.2 |
+| Named ESP free / capacity in bytes | 207028224 / 524288000 |
+| Trial marker, trial payload and isolated EFI directory | All absent |
+| Watchdog state / timeout | inactive / 30 seconds |
+| Watchdog handle_boot_enabled / open_timeout | Y / 0 |
+| System manager runtime watchdog interval | 0 |
+| Running kernel matches default / SELinux / failed units / next entry | Yes / Enforcing / 0 / empty |
+
+No trial was armed. No reboot or recovery test took place. The [watchdog core](https://github.com/aurora-silicon/linux/blob/735485e60c8cc28bd195ea846793cd54a53c916c/drivers/watchdog/watchdog_dev.c#L70-L74) has no first-open deadline with this setting. Recovery through a Linux or network stall remains unverified.
