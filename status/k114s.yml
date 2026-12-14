@@ -206,7 +206,7 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f3095a14016a2f4ee0deb4167ca4cec3403b51cb/evidence/k114s/20261215-egpu-arc-a380.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/278116eace39608bc96798502fe22b9acc98d27e/evidence/k114s/20261215-egpu-arc-a380.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
@@ -226,7 +226,7 @@ features:
       to resume. Arc A380 (stub 27.2, EG02 right) stock Xe declines 56a5. Two safety
       backports recovered failed probe. SLPC length fix bound with 256 MiB BAR. Direct
       cube moved only with noccs. Iris glmark2 stalled in BCS0, followed by DART faults
-      and a wedge. Attached reboot restored stock.
+      and a wedge on 90964ad3. Normal attached reboot to 3715bb48 verified.
     state: partial
   ext-display:
     aura: 1.0.0b19
