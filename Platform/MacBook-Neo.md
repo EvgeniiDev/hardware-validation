@@ -58,9 +58,8 @@
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md) |
 | Geekbench 6 CPU (single / multi) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
-| Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ |
 
-48 of 53 applicable cells working (0 not applicable).
+48 of 52 applicable cells working (0 not applicable).
 
 ## Not working / partial
 

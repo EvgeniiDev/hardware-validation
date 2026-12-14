@@ -71,9 +71,8 @@
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md) | ⬜ | [✅](https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7366657144) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-refresh.md) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log) | ⬜ |
 | Geekbench 6 CPU (single / multi) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19592883) | ⬜ | [✅](https://browser.geekbench.com/v6/cpu/19550737) | [✅](https://browser.geekbench.com/v6/cpu/19569385) | [✅](https://browser.geekbench.com/v6/cpu/19592868) | ⬜ | ⬜ | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7014920) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7000665) | [✅](https://browser.geekbench.com/v6/compute/7009471) | [✅](https://browser.geekbench.com/v6/compute/7014903) | ⬜ | ⬜ | ⬜ |
-| Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ | [✅](https://github.com/aurora-silicon/aurora-installer/pull/399#issuecomment-7644502401) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/aurora-installer/pull/399#issuecomment-7644502401) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md) | ⬜ | ⬜ | ⬜ |
 
-251 of 543 applicable cells working (0 not applicable).
+248 of 534 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
