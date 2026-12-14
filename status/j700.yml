@@ -334,12 +334,17 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-272-secure-boot-enforce.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 advisory only. Five measurements, development Stage 1 with enforcement
-      off and UEFI Secure Boot off. No rejection test.
-    state: partial
+    note: '27.2 full enforcing chain proven on saved EDGE 735485e60c8c via guarded
+      aura-try (Aura 048369eb SECBOOT=enforce secure + owner keys + signed UKI + vendorfw
+      digest): SecureBoot=1, lockdown=integrity, 30/30 DMA IOMMU, signed addon applied,
+      unsigned/stranger addons excluded, 7/7 runtime refusals (unsigned/tampered module,
+      kexec_file_load/kexec_load, lockdown lift, /dev/mem, kexec re-enable) PASS.
+      All 4 negative trials (unsigned/stranger/tampered UKI, tampered Stage 2 payload)
+      refused and self-reverted in 50-52 s; re-signed tampered DTB control booted
+      cleanly. Restored saved default verified.'
+    state: working
   sensors-aop:
     aura: dev-048369eb64c8
     by: RyanTheTide
