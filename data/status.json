@@ -10415,8 +10415,8 @@
    "counts": {
     "working": 63,
     "partial": 5,
-    "broken": 2,
-    "untested": 4,
+    "broken": 3,
+    "untested": 3,
     "na": 0,
     "applicable": 74
    },
@@ -11134,6 +11134,17 @@
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19",
      "note": "Geekbench 6.7.1 Vulkan (Borealis Mesa d1c183b2c3) https://browser.geekbench.com/v6/compute/7008675 and OpenCL (rusticl) https://browser.geekbench.com/v6/compute/7008680 both rc 0 on AC; sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log"
+    },
+    "boot-kbd-internal": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot-kbd-internal",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/u-boot/issues/104",
+     "issue": "https://github.com/aurora-silicon/u-boot/issues/104",
+     "url": "https://github.com/aurora-silicon/u-boot/issues/104",
+     "kernel": "84734bd09c79",
+     "aura": "1.0.0b20",
+     "note": "Alpha 28 Arch KDE 47968682548, 26.6.2 stub, U-Boot 0eb95ea82e8a. Built-in Up and Down failed in Limine 12.11.3 before kernel entry. Kernel ID identifies the payload. USB and GRUB untested on this install."
     }
    }
   },
