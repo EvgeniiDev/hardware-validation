@@ -206,7 +206,7 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/c0591d4c523aef557582284b968925b3cb570382/evidence/k114s/20261214-egpu-3050-580-196-07.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9b98627f2cc927eababcb5caf7186afc64deea3c/evidence/k114s/20261214-egpu-3050-580-196-07.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
@@ -218,9 +218,12 @@ features:
       3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI
       and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195
       frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty
-      EDID, fallback modes. No removal or suspend test. Attached reboot with stock
-      Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161 for
-      related work.
+      EDID, fallback modes. No Open removal or suspend test. Attached reboot with
+      stock Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161
+      for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit
+      PCIe DART timeouts immediately after Nouveau probe failure, then refused deep
+      sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed
+      to resume.
     state: partial
   ext-display:
     aura: 1.0.0b19
