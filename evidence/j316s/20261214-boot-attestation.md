@@ -94,3 +94,11 @@ This is a local consistency check. Linux cannot authenticate the reporting loade
 The channel file at `/etc/aurora/channel` and all four Stage 1 metadata public key files under `/usr/share/aurora-stub/keys/stage1-metadata` were absent. None of `aurora-stub`, `upgrade-aura` or `upgrade-stub` was on the checked system PATH. No channel was selected.
 
 The saved kernel matched the running kernel before and after the check. The next entry was empty, SELinux was Enforcing and zero units failed. No reboot, package installation, firmware or boot-file change occurred.
+
+## 15 December 2026, 09:00 AEDT
+
+Read-only checks of the saved 27.2 installation found kernel `7.3.0-488bd03352d9-49145209430.1-aurora-edge`, Stage 1 `1.0.0b20-179-gb8c198bd` and Stage 2 `dev-0b0660152462`. The retained Stage 1 log reported in-place staging. The firmware block began 4,751,360 bytes after the staging address. The Stage 2 payload end was 11,508 bytes below that boundary and the reported heap matched the high-water mark. The retained Stage 2 log contained no explicit runtime range.
+
+SecureBoot was 0, SetupMode was 1, module signature enforcement was N, lockdown was none and kexec_load_disabled was 0. Linux exposed 28 IOMMU groups. The count alone cannot establish DMA isolation. The TPM guest property, /dev/tpm0 and binary event log were absent. No quote or verifier verdict was available.
+
+The first check used grubby and did not resolve the running kernel as the default. At 09:01 AEDT, resolving saved_entry in the custom GRUB menu confirmed that it selects the running kernel. No trial was active, next_entry was empty, SELinux was Enforcing and zero units failed. Both reads left the boot state unchanged.

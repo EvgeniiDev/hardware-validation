@@ -58,12 +58,12 @@ features:
   boot-attestation:
     aura: dev-0b0660152462
     by: RyanTheTide
-    date: '2026-12-14'
+    date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 488bd03352d9
-    note: 27.2 saved boot. Stage 1 digest matches m1n1/boot.bin. No TPM or event log
-      for a remote quote. Channel file and metadata keys absent.
+    note: 27.2 saved custom GRUB entry verified. Secure Boot off, no TPM or measured
+      boot log. No quote available.
     state: broken
   cam-privacy-led:
     by: RyanTheTide
