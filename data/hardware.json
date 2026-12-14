@@ -2763,7 +2763,7 @@
    "chip_name": "M5 Max",
    "gpu_gen": "G17C",
    "validation": {
-    "working": 0,
+    "working": 1,
     "applicable": 78,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714c.md"
    }

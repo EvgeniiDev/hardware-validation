@@ -10542,11 +10542,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-aurora-comparison.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-aurora-comparison.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-1927-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-1927-bd1b8d6a.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays 3b7c4d81836c and 92830932f301 on Apple M4 Pro (G16S B1) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
+     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M4 Pro (G16S B1) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -15671,14 +15671,24 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 0,
+    "working": 1,
     "partial": 0,
     "broken": 0,
-    "untested": 78,
+    "untested": 77,
     "na": 0,
     "applicable": 78
    },
-   "features": {}
+   "features": {
+    "sdcard": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714c.md#sdcard",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/2291#issuecomment-7693509695",
+     "url": "https://github.com/aurora-silicon/linux/pull/2291#issuecomment-7693509695",
+     "kernel": "9f83eaf8b1d7",
+     "note": "linux#2291 head 4d1c2d37 on main dfbb925c (not in main yet). GL9755 17a0:9755 bound to sdhci-pci, SDHC insert after boot, 16 MiB read OK, no DART faults. Card was read-only: writes and card-across-suspend untested."
+    }
+   }
   },
   "j716s": {
    "name": "MacBook Pro 16\" M5 Pro",
