@@ -63,5 +63,5 @@
 
 ## Not working / partial
 
-- ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 trial passed with Linux #6127 GPU module and Mesa #2662. All three RT features, mesh 2/2, 74863 CTS cases with zero failures or recoveries, RT scene matched 2304 CPU samples. Saved EDGE 735485e6 with e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
+- ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 guarded trial, Linux #6127 GPU + Mesa #2662. All three RT features and mesh/task. Original suite 74863 cases, 0 Fail. Revised GPU module passed 44022/44022 targeted cases and RT scene. Zero recoveries. Saved EDGE 735485e6 with e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
 
