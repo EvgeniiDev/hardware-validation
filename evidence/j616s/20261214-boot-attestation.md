@@ -82,3 +82,18 @@ The saved kernel still matched the default, next entry was empty, SELinux was En
 On the saved 27.2 installation, [aurora-platform 1f8deff999cb](https://github.com/aurora-silicon/aurora-platform/commit/1f8deff999cbac59755052e0103f502a25b4b190) signed and verified two compressed UKIs in a private temporary root. Each was 57,329,160 bytes. Selection, update, rollback, refusal to remove the last image and restoration of the placeholder loader passed. Scratch was removed. The saved kernel matched, next entry was empty, SELinux was Enforcing and zero units failed. No real EFI partition or boot policy changes. No TPM or event log was present.
 
 A separate x86-64 Linux guest tested synthetic files at the sampled sizes on FAT32 with 4,096-byte clusters. At peak allocation, direct activation left 116,248,576 bytes free and an update left 59,965,440 bytes free. A one-cluster-short write kept the current loader and saved copy. Stopping the guest immediately after the copy returned left a dirty volume. A read-only remount confirmed the replacement and saved copy by SHA-256. This simulation cannot establish physical power-loss recovery or remote attestation.
+
+## Stage 1 measurement and channel check
+
+At 19:29:03 AEDT on the saved 27.2 boot, Stage 1 reported a single next-stage SHA-256 in the Linux device tree. It matched `m1n1/boot-ctxr.bin` on the mounted EFI partition named by this boot. A read-only check compared the SHA-256 of each available candidate with the recorded digest.
+
+| EFI path | Bytes | SHA-256 | Matches |
+|---|---:|---|---|
+| `m1n1/boot-ctxr.bin` | 5,002,050 | `6549c1222c26d1ca97acd85ba742e9bcc2079ac12c37b4eb0ca07e8dcd9255bd` | yes |
+| `m1n1/boot.bin` | 13,054,693 | `3fe0228934c0c7896aa87d0e14dc3744db5be1a0eb6deed5f9cb2f84c1aa1486` | no |
+
+This is a local consistency check. Linux cannot authenticate the reporting loader from these bytes. Secure Boot was off, Setup Mode was on and the TPM guest property, TPM device and firmware event log were absent. There was no remote verdict.
+
+The channel file at `/etc/aurora/channel` and all four Stage 1 metadata public key files under `/usr/share/aurora-stub/keys/stage1-metadata` were absent. None of `aurora-stub`, `upgrade-aura` or `upgrade-stub` was on the checked system PATH. No channel was selected.
+
+The saved kernel matched the running kernel before and after the check. The next entry was empty, SELinux was Enforcing and zero units failed. No reboot, package installation, firmware or boot-file change occurred.

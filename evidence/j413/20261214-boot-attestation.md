@@ -96,3 +96,17 @@ The installed Zstandard archive expanded to 195,306,496 bytes. Recompressing the
 A separate FAT32 guest simulated these sizes. At peak allocation, replacing the prior Zstandard-initramfs UKI left 73,895,936 bytes and updating between the new versions left 85,204,992 bytes. A one-cluster-short update preserved the loader and its saved copy. The cleanly unmounted volume passed fsck.fat -n. Both operations fall below the 100 MB lab reserve. No physical boot with this archive or package upgrade was tested.
 
 The installed ESP, initramfs and boot policy were unchanged. The saved kernel matched, next entry was empty, SELinux was Enforcing and zero units failed. No TPM or firmware event log was present for attestation.
+
+## Stage 1 measurement and channel check
+
+At 19:29:05 AEDT on the saved 27.2 boot, Stage 1 reported a single next-stage SHA-256 in the Linux device tree. It matched `m1n1/boot.bin` on the mounted EFI partition named by this boot. A read-only check compared the SHA-256 of each available candidate with the recorded digest.
+
+| EFI path | Bytes | SHA-256 | Matches |
+|---|---:|---|---|
+| `m1n1/boot.bin` | 14,684,185 | `e81d661e20bb8dc2cd7fdd5a47d75f9b70e046773244c7f1f0193afc9d0036e5` | yes |
+
+This is a local consistency check. Linux cannot authenticate the reporting loader from these bytes. Secure Boot was off, Setup Mode was on and the TPM guest property, TPM device and firmware event log were absent. There was no remote verdict.
+
+The channel file at `/etc/aurora/channel` and all four Stage 1 metadata public key files under `/usr/share/aurora-stub/keys/stage1-metadata` were absent. None of `aurora-stub`, `upgrade-aura` or `upgrade-stub` was on the checked system PATH. No channel was selected.
+
+The saved kernel matched the running kernel before and after the check. The next entry was empty, SELinux was Enforcing and zero units failed. No reboot, package installation, firmware or boot-file change occurred.

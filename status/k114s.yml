@@ -70,8 +70,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 735485e60c8c
-    note: 27.2 saved boot lacks a TPM and log. Read-only refresh confirms no installed
-      EFI stub or UKI signing tools at the checked paths.
+    note: 27.2 saved boot. Stage 1 digest matches m1n1/boot-ctxr.bin and m1n1/boot.bin.
+      No TPM or event log for a remote quote. Channel file and metadata keys absent.
     state: broken
   boot-kbd-internal:
     aura: dev-048369eb64c8

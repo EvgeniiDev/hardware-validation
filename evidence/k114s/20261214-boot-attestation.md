@@ -50,3 +50,20 @@ On the saved 27.2 boot the named EFI partition had 175,411,200 bytes available, 
 Read-only metadata check only. The systemd ARM64 EFI stub was still absent at the standard path. The privileged command path still lacked ukify, sbsign, sbverify and aurora-secboot. No signing, compression, installation or trial was attempted.
 
 The installed ESP, initramfs and boot policy were unchanged. The saved kernel matched, next entry was empty, SELinux was Enforcing and zero units failed. No TPM or firmware event log was present for attestation.
+
+## Stage 1 measurement and channel check
+
+At 19:29:06 AEDT on the saved 27.2 boot, Stage 1 reported a single next-stage SHA-256 in the Linux device tree. It matched `m1n1/boot-ctxr.bin` and `m1n1/boot.bin` on the mounted EFI partition named by this boot. A read-only check compared the SHA-256 of each available candidate with the recorded digest.
+
+| EFI path | Bytes | SHA-256 | Matches |
+|---|---:|---|---|
+| `m1n1/boot-ctxr.bin` | 4,852,656 | `7abed0c55cb42bc459487d353a0787d56ac686dfd20122db42e19abf4c7fda49` | yes |
+| `m1n1/boot.bin` | 4,852,656 | `7abed0c55cb42bc459487d353a0787d56ac686dfd20122db42e19abf4c7fda49` | yes |
+
+The matching files contain identical bytes. The digest cannot identify which path was loaded.
+
+This is a local consistency check. Linux cannot authenticate the reporting loader from these bytes. Secure Boot was off, Setup Mode was on and the TPM guest property, TPM device and firmware event log were absent. There was no remote verdict.
+
+The channel file at `/etc/aurora/channel` and all four Stage 1 metadata public key files under `/usr/share/aurora-stub/keys/stage1-metadata` were absent. None of `aurora-stub`, `upgrade-aura` or `upgrade-stub` was on the checked system PATH. No channel was selected.
+
+The saved kernel matched the running kernel before and after the check. The next entry was empty, SELinux was Enforcing and zero units failed. No reboot, package installation, firmware or boot-file change occurred.
