@@ -108,11 +108,10 @@ features:
     kernel: 7.3.0-j274-sleep+
     note: 'Apple M1 (G13G B1, /dev/dri/renderD128): EGL 1.5 / OpenGL ES 3.2 Mesa 26.3.0~devel
       FBO shader render verified exact pixels (bg=00 00 ff ff, fg=00 ff 00 ff) and
-      Vulkan 1.4.363 vkCmdFillBuffer 64x 0xcafebabe PASS.
-      Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9 on 7.3.0-j274-sleep+:
-      the 4x MSAA two-tile split direct-resolve probe passed 7/7. All 2,048 pixels
-      matched in each case, including the diagonal edge against the unsplit resolve.
-      https://github.com/aurora-silicon/mesa/pull/2362'
+      Vulkan 1.4.363 vkCmdFillBuffer 64x 0xcafebabe PASS. Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9
+      on 7.3.0-j274-sleep+: the 4x MSAA two-tile split direct-resolve probe passed
+      7/7. All 2,048 pixels matched in each case, including the diagonal edge against
+      the unsplit resolve. https://github.com/aurora-silicon/mesa/pull/2362'
     state: working
   hdmi-out:
     aura: 1.0.0b20
@@ -216,13 +215,12 @@ features:
       B, raw YUV PSNR Y=52.05 / U=49.34 / V=49.48 dB).'
     state: working
   wifi:
-    aura: 1.0.0b20
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261210-wifi-bluetooth.log
-    kernel: 5e681293b7fb
-    note: 'brcmfmac (01:00.0, BCM4378/3, fw 18.20.383.15.7.8.150 FWID 01-b37727a5,
-      TxCap + platform calibration blobs loaded, wld0): active scan discovered 20
-      BSSes (9 on 2.4 GHz, 11 on 5 GHz) with 0 driver errors; AP association not exercised
-      on Ethernet-connected host.'
-    state: partial
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261214-wifi-assoc.md
+    kernel: 7.3.0-10-aurora
+    note: 'Stub 27.2: brcmfmac (BCM4378/3, fw 18.20.511.0.7.8.207 FWID 01-2606388a,
+      TxCap + cal blobs, regulatory.db-upstream) associated wld0 to WPA2 AP via NetworkManager,
+      obtained IPv4/IPv6 leases, and passed 5/5 gateway pings (0% loss, avg 8.65 ms).'
+    state: working

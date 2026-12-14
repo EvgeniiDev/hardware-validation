@@ -226,15 +226,15 @@ features:
     note: Internal microphone works on -56.
     state: working
   notch:
-    aura: 1.0.0b18-100-g99488019
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave3-rows.log
-    kernel: e89765077333
-    note: 'apple,notch-height=0x40 (64 px), asahi,show-notch=0: apple-dcp detects
-      64 px notch (hidden) and drives eDP-1 at 2560x1600@60; shown-notch mode not
-      exercised.'
-    state: partial
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-notch-shown.md
+    kernel: 7.3.0-10-aurora
+    note: 'Stub 27.2: apple-dcp detects 64 px notch in both hidden (2560x1600@60,
+      evidence/j813/20261209-board-rows.log) and shown mode (Detected display with
+      notch of 64 pixel (shown) on stock 7.3.0-10-aurora default boot).'
+    state: working
   nvme:
     aura: 1.0.0b18-100-g99488019
     by: sithglan
