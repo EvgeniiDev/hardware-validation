@@ -12,3 +12,9 @@ The temporary test builds used the fwupd and Settings patches in [fedora-aurora 
 The boot record reported Permissive policy, Stage 2 unsigned and chain verification off. The Stage 1 digest alone cannot verify its signature. Kernel lockdown was off. The root mount had no direct LUKS mapping. The IOMMU plugin saw active devices. These observations describe the running system and the loader's advisory record.
 
 Both tests restored the previous service state and removed the temporary binaries. Both machines had boot_success=1, an empty next entry, zero failed units and zero recent SELinux denials. The row remains partial until installed packages reproduce these results. It measures reporting only. The separate secure-boot row is unchanged.
+
+## Repeat with updated patches
+
+On the same saved boots, both Macs displayed the revised checks from [Fedora 6eb441c](https://github.com/aurora-silicon/fedora-aurora/commit/6eb441cc8f1d2735c81533c528d2bd5d0c4e9715). Each returned 18 distinct IDs. J616s produced 19 entries because two MTD devices returned the same missing-data result. Settings now collapses matching entries while preserving distinct results. Neither Mac had a failed unit, kernel error or SELinux denial during the checks. The service state and saved boot were restored, with no next entry.
+
+Separate GTK fixture tests covered empty chassis information, duplicate checks and the order of D-Bus replies. A swap fixture confirmed that an unencrypted partition remains visible when another swap device has unknown backing. The physical Macs used zram only.
