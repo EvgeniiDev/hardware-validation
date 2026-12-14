@@ -364,11 +364,11 @@ features:
     state: working
   nvram:
     aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-oneshot-735485e6.md
     kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: spi0.0 MTD nvram partition
-      (0x700000-0x800000, /dev/mtd/by-name/nvram) exposed.'
+    note: 27.2 stub. One-time Macintosh HD selection reached the macOS desktop with
+      Aurora retained as default at readback. Guest later crashed. Linux return unverified.
     state: working
   perf-pmu:
     aura: dev-048369eb64c8
