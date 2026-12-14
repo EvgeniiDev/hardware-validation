@@ -1002,6 +1002,10 @@
    "name": "Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused)"
   },
   {
+   "id": "boot-attestation",
+   "name": "Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote)"
+  },
+  {
    "id": "smc",
    "name": "SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake"
   },
@@ -2022,6 +2026,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -2061,10 +2066,10 @@
    "counts": {
     "working": 46,
     "partial": 1,
-    "broken": 1,
+    "broken": 2,
     "untested": 9,
     "na": 6,
-    "applicable": 57
+    "applicable": 58
    },
    "features": {
     "boot": {
@@ -2316,6 +2321,17 @@
      "kernel": "f5f6446c",
      "aura": "698ae1db",
      "note": "Enforce chain proven (audit Stage 1 + enforcing Stage 2 trial + owner keys) on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open."
+    },
+    "boot-attestation": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "488bd03352d9",
+     "aura": "dev-0b0660152462",
+     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
     },
     "smc": {
      "state": "working",
@@ -2681,6 +2697,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "usb-pd",
@@ -2717,9 +2734,9 @@
     "working": 30,
     "partial": 5,
     "broken": 0,
-    "untested": 17,
+    "untested": 18,
     "na": 0,
-    "applicable": 52
+    "applicable": 53
    },
    "features": {
     "boot": {
@@ -3101,6 +3118,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "usb-pd",
@@ -3137,9 +3155,9 @@
     "working": 1,
     "partial": 0,
     "broken": 0,
-    "untested": 52,
+    "untested": 53,
     "na": 0,
-    "applicable": 53
+    "applicable": 54
    },
    "features": {
     "deep-sleep": {
@@ -3188,6 +3206,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -3228,9 +3247,9 @@
     "working": 2,
     "partial": 3,
     "broken": 0,
-    "untested": 58,
+    "untested": 59,
     "na": 0,
-    "applicable": 63
+    "applicable": 64
    },
    "features": {
     "ext-display": {
@@ -3319,6 +3338,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -3359,9 +3379,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 63,
+    "untested": 64,
     "na": 0,
-    "applicable": 63
+    "applicable": 64
    },
    "features": {}
   },
@@ -3399,6 +3419,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -3439,9 +3460,9 @@
     "working": 43,
     "partial": 6,
     "broken": 2,
-    "untested": 11,
+    "untested": 12,
     "na": 1,
-    "applicable": 62
+    "applicable": 63
    },
    "features": {
     "boot": {
@@ -4007,6 +4028,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -4042,9 +4064,9 @@
     "working": 21,
     "partial": 3,
     "broken": 0,
-    "untested": 22,
+    "untested": 23,
     "na": 0,
-    "applicable": 46
+    "applicable": 47
    },
    "features": {
     "boot": {
@@ -4312,6 +4334,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -4349,9 +4372,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 49,
+    "untested": 50,
     "na": 0,
-    "applicable": 49
+    "applicable": 50
    },
    "features": {}
   },
@@ -4378,6 +4401,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -4415,9 +4439,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 49,
+    "untested": 50,
     "na": 0,
-    "applicable": 49
+    "applicable": 50
    },
    "features": {}
   },
@@ -4446,6 +4470,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -4481,9 +4506,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 49,
+    "untested": 50,
     "na": 0,
-    "applicable": 49
+    "applicable": 50
    },
    "features": {}
   },
@@ -4512,6 +4537,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -4547,9 +4573,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 49,
+    "untested": 50,
     "na": 0,
-    "applicable": 49
+    "applicable": 50
    },
    "features": {}
   },
@@ -4582,6 +4608,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -4620,9 +4647,9 @@
     "working": 46,
     "partial": 6,
     "broken": 0,
-    "untested": 4,
+    "untested": 5,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {
     "boot": {
@@ -4845,6 +4872,16 @@
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
      "note": "Read-only check on 735485e60c8c: SecureBoot disabled (Setup Mode), lockdown [none], SELinux Enforcing; prior enforce-chain proof in aura#710; enforcing Stage 1 enrolment and release keys still open."
+    },
+    "boot-attestation": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "The saved EDGE sweep recorded UEFI Secure Boot off and no lockdown. No current saved-boot quote tested. The Dec 7 TPM guest trial used a separate one-shot image."
     },
     "smc": {
      "state": "working",
@@ -5187,6 +5224,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -5222,10 +5260,10 @@
    "counts": {
     "working": 42,
     "partial": 1,
-    "broken": 1,
+    "broken": 2,
     "untested": 3,
     "na": 2,
-    "applicable": 47
+    "applicable": 48
    },
    "features": {
     "boot": {
@@ -5401,6 +5439,17 @@
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
      "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8: 5 DT boot-security measurements, dev Stage 1/2, policy=off, uefi-secure-boot=off, SELinux Enforcing. Enforcing Stage 1 enrolment, release keys, installer option and read-only root still open (preserves 2026-12-07 enforcing Stage 2 trial)."
+    },
+    "boot-attestation": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
     },
     "smc": {
      "state": "working",
@@ -5744,6 +5793,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -5782,9 +5832,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 56,
+    "untested": 57,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {}
   },
@@ -5817,6 +5867,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "usb-pd",
@@ -5854,9 +5905,9 @@
     "working": 0,
     "partial": 1,
     "broken": 0,
-    "untested": 54,
+    "untested": 55,
     "na": 0,
-    "applicable": 55
+    "applicable": 56
    },
    "features": {
     "touchid-internal": {
@@ -5906,6 +5957,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -5946,9 +5998,9 @@
     "working": 2,
     "partial": 0,
     "broken": 0,
-    "untested": 63,
+    "untested": 64,
     "na": 0,
-    "applicable": 65
+    "applicable": 66
    },
    "features": {
     "stub-272": {
@@ -6009,6 +6061,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -6049,9 +6102,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 65,
+    "untested": 66,
     "na": 0,
-    "applicable": 65
+    "applicable": 66
    },
    "features": {}
   },
@@ -6091,6 +6144,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -6131,9 +6185,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 65,
+    "untested": 66,
     "na": 0,
-    "applicable": 65
+    "applicable": 66
    },
    "features": {}
   },
@@ -6173,6 +6227,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -6213,9 +6268,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 65,
+    "untested": 66,
     "na": 0,
-    "applicable": 65
+    "applicable": 66
    },
    "features": {}
   },
@@ -6244,6 +6299,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -6280,9 +6336,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 50,
+    "untested": 51,
     "na": 0,
-    "applicable": 50
+    "applicable": 51
    },
    "features": {}
   },
@@ -6311,6 +6367,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -6348,9 +6405,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51
+    "applicable": 52
    },
    "features": {}
   },
@@ -6379,6 +6436,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -6416,9 +6474,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51
+    "applicable": 52
    },
    "features": {}
   },
@@ -6447,6 +6505,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -6485,9 +6544,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 52,
+    "untested": 53,
     "na": 0,
-    "applicable": 52
+    "applicable": 53
    },
    "features": {}
   },
@@ -6522,6 +6581,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -6561,9 +6621,9 @@
     "working": 38,
     "partial": 9,
     "broken": 0,
-    "untested": 12,
+    "untested": 13,
     "na": 0,
-    "applicable": 59
+    "applicable": 60
    },
    "features": {
     "boot": {
@@ -7068,6 +7128,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -7106,10 +7167,10 @@
    "counts": {
     "working": 52,
     "partial": 5,
-    "broken": 0,
+    "broken": 1,
     "untested": 2,
     "na": 0,
-    "applicable": 59
+    "applicable": 60
    },
    "features": {
     "boot": {
@@ -7354,6 +7415,17 @@
      "kernel": "f5f6446c",
      "aura": "698ae1db",
      "note": "Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open."
+    },
+    "boot-attestation": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
     },
     "smc": {
      "state": "working",
@@ -7734,6 +7806,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -7775,9 +7848,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 66,
+    "untested": 67,
     "na": 0,
-    "applicable": 66
+    "applicable": 67
    },
    "features": {}
   },
@@ -7809,6 +7882,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -7846,9 +7920,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 54,
+    "untested": 55,
     "na": 0,
-    "applicable": 54
+    "applicable": 55
    },
    "features": {}
   },
@@ -7880,6 +7954,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -7917,9 +7992,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 54,
+    "untested": 55,
     "na": 0,
-    "applicable": 54
+    "applicable": 55
    },
    "features": {}
   },
@@ -7960,6 +8035,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -8001,9 +8077,9 @@
     "working": 19,
     "partial": 21,
     "broken": 2,
-    "untested": 25,
+    "untested": 26,
     "na": 0,
-    "applicable": 67
+    "applicable": 68
    },
    "features": {
     "boot": {
@@ -8467,6 +8543,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -8508,9 +8585,9 @@
     "working": 51,
     "partial": 8,
     "broken": 0,
-    "untested": 8,
+    "untested": 9,
     "na": 0,
-    "applicable": 67
+    "applicable": 68
    },
    "features": {
     "boot": {
@@ -9137,6 +9214,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -9178,9 +9256,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 67,
+    "untested": 68,
     "na": 0,
-    "applicable": 67
+    "applicable": 68
    },
    "features": {}
   },
@@ -9221,6 +9299,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -9262,9 +9341,9 @@
     "working": 31,
     "partial": 10,
     "broken": 14,
-    "untested": 12,
+    "untested": 13,
     "na": 0,
-    "applicable": 67
+    "applicable": 68
    },
    "features": {
     "boot": {
@@ -9876,6 +9955,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -9917,9 +9997,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 67,
+    "untested": 68,
     "na": 0,
-    "applicable": 67
+    "applicable": 68
    },
    "features": {}
   },
@@ -9960,6 +10040,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -10001,9 +10082,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 67,
+    "untested": 68,
     "na": 0,
-    "applicable": 67
+    "applicable": 68
    },
    "features": {}
   },
@@ -10033,6 +10114,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -10072,9 +10154,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 54,
+    "untested": 55,
     "na": 0,
-    "applicable": 54
+    "applicable": 55
    },
    "features": {}
   },
@@ -10116,6 +10198,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -10158,10 +10241,10 @@
    "counts": {
     "working": 63,
     "partial": 4,
-    "broken": 1,
+    "broken": 2,
     "untested": 2,
     "na": 0,
-    "applicable": 70
+    "applicable": 71
    },
    "features": {
     "boot": {
@@ -10305,12 +10388,12 @@
     "gpu-rt-mesh": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#gpu-rt-mesh",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-rt-2662.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-rt-2662.md",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb + Borealis (Vulkan 1.4.363): advertises VK_EXT_mesh_shader, VK_KHR_acceleration_structure, VK_KHR_ray_query, VK_KHR_ray_tracing_pipeline."
+     "note": "27.2 M4 Pro. Saved EDGE with Mesa #2662 overlay 42992ee0b7b2 passed 176/176 RT and mesh cases and the CPU scene check. Frame matched Neo. No GPU recoveries. Prior default results linked in receipt."
     },
     "speakers": {
      "state": "working",
@@ -10479,6 +10562,17 @@
      "kernel": "f5f6446c0265",
      "aura": "698ae1db",
      "note": "Enforce chain proven on T6040 (Stage 1 b20 audit-off + enforcing Stage 2 trial 698ae1db + owner TEST keys) on saved EDGE: SecureBoot=1, u-boot+stage2 enforce, lockdown integrity; unsigned/tampered module, both kexec syscalls, lockdown lift, /dev/mem refused; only the owner-signed cmdline addon applied. Unsigned/stranger/tampered UKI and tampered Stage 2 fell back alone (~53 s vs 32 s); re-signed control booted. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open (platform#57)."
+    },
+    "boot-attestation": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
     },
     "smc": {
      "state": "working",
@@ -10890,6 +10984,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -10929,10 +11024,10 @@
    "counts": {
     "working": 50,
     "partial": 7,
-    "broken": 0,
+    "broken": 1,
     "untested": 4,
     "na": 0,
-    "applicable": 61
+    "applicable": 62
    },
    "features": {
     "boot": {
@@ -11190,6 +11285,17 @@
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
      "note": "Promoted EDGE 735485e60c8c: 5 measurements advisory mode, dev Stage 1 b8c198bd, UEFI Secure Boot off, SELinux Enforcing; enforcing Stage 1 enrolment and release keys remain open."
+    },
+    "boot-attestation": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
     },
     "smc": {
      "state": "working",
@@ -11567,6 +11673,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -11609,9 +11716,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 69,
+    "untested": 70,
     "na": 0,
-    "applicable": 69
+    "applicable": 70
    },
    "features": {}
   },
@@ -11647,6 +11754,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -11687,9 +11795,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 61,
+    "untested": 62,
     "na": 0,
-    "applicable": 61
+    "applicable": 62
    },
    "features": {}
   },
@@ -11719,6 +11827,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -11756,9 +11865,9 @@
     "working": 40,
     "partial": 3,
     "broken": 0,
-    "untested": 8,
+    "untested": 9,
     "na": 1,
-    "applicable": 51
+    "applicable": 52
    },
    "features": {
     "boot": {
@@ -12229,6 +12338,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -12267,9 +12377,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 56,
+    "untested": 57,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {}
   },
@@ -12302,6 +12412,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -12340,9 +12451,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 56,
+    "untested": 57,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {}
   },
@@ -12384,6 +12495,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -12427,9 +12539,9 @@
     "working": 0,
     "partial": 0,
     "broken": 1,
-    "untested": 69,
+    "untested": 70,
     "na": 0,
-    "applicable": 70
+    "applicable": 71
    },
    "features": {
     "gpu": {
@@ -12473,6 +12585,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -12511,9 +12624,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 53,
+    "untested": 54,
     "na": 0,
-    "applicable": 53
+    "applicable": 54
    },
    "features": {}
   },
@@ -12555,6 +12668,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -12598,9 +12712,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 70,
+    "untested": 71,
     "na": 0,
-    "applicable": 70
+    "applicable": 71
    },
    "features": {}
   },
@@ -12642,6 +12756,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -12685,9 +12800,9 @@
     "working": 40,
     "partial": 2,
     "broken": 0,
-    "untested": 28,
+    "untested": 29,
     "na": 0,
-    "applicable": 70
+    "applicable": 71
    },
    "features": {
     "boot": {
@@ -13134,6 +13249,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -13174,9 +13290,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 55,
+    "untested": 56,
     "na": 0,
-    "applicable": 55
+    "applicable": 56
    },
    "features": {}
   },
@@ -13221,6 +13337,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -13265,10 +13382,10 @@
    "counts": {
     "working": 62,
     "partial": 7,
-    "broken": 3,
+    "broken": 4,
     "untested": 3,
     "na": 0,
-    "applicable": 75
+    "applicable": 76
    },
    "features": {
     "boot": {
@@ -13618,6 +13735,17 @@
      "kernel": "f5f6446c",
      "aura": "1.0.0b19",
      "note": "Default install: UEFI Secure Boot disabled (setup mode), lockdown none, kexec allowed, module sig not enforced. Enforce chain (aura#710, merged 12-07) not yet trialled on T6050; routed to SECBOOT-SHIP."
+    },
+    "boot-attestation": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
     },
     "smc": {
      "state": "working",
@@ -14051,6 +14179,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -14092,9 +14221,9 @@
     "working": 32,
     "partial": 7,
     "broken": 0,
-    "untested": 26,
+    "untested": 27,
     "na": 0,
-    "applicable": 65
+    "applicable": 66
    },
    "features": {
     "boot": {
@@ -14512,6 +14641,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -14553,9 +14683,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 65,
+    "untested": 66,
     "na": 0,
-    "applicable": 65
+    "applicable": 66
    },
    "features": {}
   },
@@ -14598,6 +14728,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -14641,9 +14772,9 @@
     "working": 29,
     "partial": 15,
     "broken": 2,
-    "untested": 25,
+    "untested": 26,
     "na": 0,
-    "applicable": 71
+    "applicable": 72
    },
    "features": {
     "boot": {
@@ -15156,6 +15287,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -15200,9 +15332,9 @@
     "working": 1,
     "partial": 0,
     "broken": 0,
-    "untested": 73,
+    "untested": 74,
     "na": 0,
-    "applicable": 74
+    "applicable": 75
    },
    "features": {
     "stub-272": {
@@ -15256,6 +15388,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -15300,9 +15433,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 74,
+    "untested": 75,
     "na": 0,
-    "applicable": 74
+    "applicable": 75
    },
    "features": {}
   },
@@ -15347,6 +15480,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -15391,9 +15525,9 @@
     "working": 0,
     "partial": 1,
     "broken": 0,
-    "untested": 73,
+    "untested": 74,
     "na": 0,
-    "applicable": 74
+    "applicable": 75
    },
    "features": {
     "wifi": {
@@ -15449,6 +15583,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -15493,9 +15628,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 74,
+    "untested": 75,
     "na": 0,
-    "applicable": 74
+    "applicable": 75
    },
    "features": {}
   },
@@ -15528,6 +15663,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -15567,9 +15703,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 57,
+    "untested": 58,
     "na": 0,
-    "applicable": 57
+    "applicable": 58
    },
    "features": {}
   },
@@ -15602,6 +15738,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -15643,9 +15780,9 @@
     "working": 33,
     "partial": 0,
     "broken": 0,
-    "untested": 26,
+    "untested": 27,
     "na": 0,
-    "applicable": 59
+    "applicable": 60
    },
    "features": {
     "boot": {
@@ -16008,6 +16145,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -16049,9 +16187,9 @@
     "working": 32,
     "partial": 6,
     "broken": 0,
-    "untested": 21,
+    "untested": 22,
     "na": 0,
-    "applicable": 59
+    "applicable": 60
    },
    "features": {
     "boot": {
@@ -16475,6 +16613,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -16520,9 +16659,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 75,
+    "untested": 76,
     "na": 0,
-    "applicable": 75
+    "applicable": 76
    },
    "features": {}
   },
@@ -16567,6 +16706,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -16612,9 +16752,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 75,
+    "untested": 76,
     "na": 0,
-    "applicable": 75
+    "applicable": 76
    },
    "features": {}
   },
@@ -16659,6 +16799,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -16704,9 +16845,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 75,
+    "untested": 76,
     "na": 0,
-    "applicable": 75
+    "applicable": 76
    },
    "features": {}
   },
@@ -16751,6 +16892,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "magsafe",
@@ -16794,9 +16936,9 @@
     "working": 1,
     "partial": 3,
     "broken": 0,
-    "untested": 69,
+    "untested": 70,
     "na": 0,
-    "applicable": 73
+    "applicable": 74
    },
    "features": {
     "input": {
@@ -16869,6 +17011,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -16907,9 +17050,9 @@
     "working": 31,
     "partial": 6,
     "broken": 0,
-    "untested": 19,
+    "untested": 20,
     "na": 0,
-    "applicable": 56
+    "applicable": 57
    },
    "features": {
     "boot": {
@@ -17310,6 +17453,7 @@
     "touchid-external",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "usb-pd",
     "power-profiles",
@@ -17349,9 +17493,9 @@
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 60,
+    "untested": 61,
     "na": 0,
-    "applicable": 60
+    "applicable": 61
    },
    "features": {}
   },
@@ -17384,6 +17528,7 @@
     "touchid-lid-disable",
     "sep",
     "secure-boot",
+    "boot-attestation",
     "smc",
     "battery",
     "usb-pd",
@@ -17417,10 +17562,10 @@
    "counts": {
     "working": 50,
     "partial": 1,
-    "broken": 0,
+    "broken": 1,
     "untested": 1,
     "na": 0,
-    "applicable": 52
+    "applicable": 53
    },
    "features": {
     "boot": {
@@ -17503,7 +17648,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-rt-5996.md",
      "kernel": "699f7a28af6ef68ba31a00916a52b7617860d8f7",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 guarded trial, Linux #6127 GPU + Mesa #2662. All three RT features and mesh/task. Original suite 74863 cases, 0 Fail. Revised GPU module passed 44022/44022 targeted cases and RT scene. Zero recoveries. Saved EDGE 735485e6 with e186063e44 still lacks RT."
+     "note": "27.2 trial, Linux #6127 GPU + Mesa #2662 at 42992ee0b7b2. RT, mesh and task enabled. 44560/44560 targeted cases, CPU scene check, zero recoveries. Original full run 74863 cases with 0 Fail. Saved EDGE 735485e6 + e186063e44 still lacks RT."
     },
     "speakers": {
      "state": "working",
@@ -17650,6 +17795,17 @@
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
      "note": "27.2 full enforcing chain proven on saved EDGE 735485e60c8c via guarded aura-try (Aura 048369eb SECBOOT=enforce secure + owner keys + signed UKI + vendorfw digest): SecureBoot=1, lockdown=integrity, 30/30 DMA IOMMU, signed addon applied, unsigned/stranger addons excluded, 7/7 runtime refusals (unsigned/tampered module, kexec_file_load/kexec_load, lockdown lift, /dev/mem, kexec re-enable) PASS. All 4 negative trials (unsigned/stranger/tampered UKI, tampered Stage 2 payload) refused and self-reverted in 50-52 s; re-signed tampered DTB control booted cleanly. Restored saved default verified."
+    },
+    "boot-attestation": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot-attestation",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged."
     },
     "smc": {
      "state": "working",

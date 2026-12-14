@@ -29,6 +29,7 @@
 | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md) |
 | Secure Enclave: mailbox, secure storage, TRNG | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md) |
 | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-272-secure-boot-enforce.md) |
+| Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote) | [❌](https://github.com/aurora-silicon/aurora-platform/issues/57) |
 | SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md) |
 | SMC battery + charging (incl. charge limit) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md) |
 | USB-C power delivery: charge from any USB-C port, fast charge, power to devices | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md) |
@@ -59,9 +60,10 @@
 | Geekbench 6 CPU (single / multi) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
 
-50 of 52 applicable cells working (0 not applicable).
+50 of 53 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
-- ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 guarded trial, Linux #6127 GPU + Mesa #2662. All three RT features and mesh/task. Original suite 74863 cases, 0 Fail. Revised GPU module passed 44022/44022 targeted cases and RT scene. Zero recoveries. Saved EDGE 735485e6 with e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
+- ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 trial, Linux #6127 GPU + Mesa #2662 at 42992ee0b7b2. RT, mesh and task enabled. 44560/44560 targeted cases, CPU scene check, zero recoveries. Original full run 74863 cases with 0 Fail. Saved EDGE 735485e6 + e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
+- ❌ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Saved Linux boot has no monitor TPM, /dev/tpm0 or firmware event log. No quote possible. Separate secure-boot trials are unchanged. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 
