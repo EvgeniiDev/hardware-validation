@@ -13983,13 +13983,13 @@
     "device-security": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#device-security",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-device-security.md",
      "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/724",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-device-security.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Fedora 44 ARM64 PR 802 RPM binaries ran temporarily on the saved boot. All 19 checks visible under Xvfb, no overall rating. Signed feed deployment and installed test pending."
+     "note": "Stub 27.2. Fedora 44 PR 805 at b8e9a66229ed, temporary ARM64 RPM payloads. Settings displayed 19 checks without a rating. Signed delivery and installed test pending."
     },
     "boot-attestation": {
      "state": "broken",
