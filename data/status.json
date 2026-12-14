@@ -5430,11 +5430,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#gpu",
      "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-alarm-700-6e2ec3f5.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-alarm-700-6e2ec3f5.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-icd-discovery-bd1b8d6a.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-icd-discovery-bd1b8d6a.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved EDGE 27.2. ALARM 700 native package overlays verified 4096 GL pixels and 65536 Vulkan bytes. Linked Mesa 1927 pair matched all 624 short CTS outcomes."
+     "note": "Saved EDGE 27.2. Hosted Mesa 1927 pair discovered both GLVND and Vulkan under /usr in a clean namespace. Both readbacks correct. Previous ALARM 700 and 624-case comparison linked."
     },
     "speakers": {
      "state": "working",
@@ -11225,7 +11225,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-refresh.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c, OS and system firmware 27.2, Stage 1 b8c198bd, Stage 2 dev-048369eb64c8, boot_success=1, no trial. Separate Linux TSS previews for 26.6.2 and 27.2, no migration yet. https://github.com/aurora-silicon/hardware-validation/blob/16cc3ad8b41b803f25e5c31296a12f064277e70f/evidence/j713/20261214-stub-upgrade-preflight.md"
+     "note": "Promoted EDGE 735485e60c8c, OS and system firmware 27.2, Stage 1 b8c198bd, Stage 2 dev-048369eb64c8, boot_success=1, no trial.  Full-size 26.6.2 TSS preview passed. No migration yet. https://github.com/aurora-silicon/hardware-validation/blob/caaae6f8db426f6fb1fe0e9e96f04c399c165b5d/evidence/j713/20261214-stub-upgrade-preflight.md"
     },
     "display": {
      "state": "working",
