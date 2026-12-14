@@ -1,0 +1,111 @@
+EDGE cut c12150554-2a26332f on j473 (trial boot, PROMOTE=0): PASS (not promoted: PROMOTE=0) glmark2 ->
+kernel 7.3.0-2a26332f75b4-49337344392.1-aurora-edge linux 2a26332f75b4cbea53255e4fb852742fe3d7018a CI run 49337344392
+aura release-49221262964-main-8785b07e (dev-8785b07e4bf4)
+mesa 1f64fff6dd06 (Vulkan overlay)
+uboot 5c0d5fe1
+NOTE: Limited fleet canary passed and restored (PROMOTE=0; wired Ethernet Mac mini, Wi-Fi n/a). Separate M2 (G14) qualification by MAC-J473 reproduced compute.heavy --depths 4 timeline timeout 3/3 on 2a26332f vs 3/3 pass on saved 735485e6 (culprit linux#6154 a47e04e7); 2a26332f promotion is HELD pending surgical fix.
+uname: kernel=7.3.0-2a26332f75b4-49337344392.1-aurora-edge
+--- trial-info (pre-sleep) ---
+FEAT boot_id=de01325a-2fa4-460b-a72a-3d1252628308
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=26.3.0-46.fc45.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.HDMI-A-1=connected/enabled/1920x1080
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=2/2
+FEAT backlight=
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Ryan's Magic Keyboard";
+FEAT input_trackpad="Apple Inc. Magic Trackpad";
+FEAT libinput_internal=Apple Inc. Magic Trackpad;Apple SMC power/lid events;
+FEAT wifi_state=disconnected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=n/a
+FEAT bt=3
+FEAT typec_ports=2
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=3
+FEAT tb_domains=2
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M2 (G14G B0)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=9
+FEAT sound_cards=3
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=8
+FEAT cpus_online=0-7
+FEAT kerr_count=2
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-post-info (post-wake) ---
+FEAT boot_id=de01325a-2fa4-460b-a72a-3d1252628308
+FEAT aurora,os-fw-version=27.2
+FEAT aurora,system-fw-version=27.2
+FEAT stage2=dev-8785b07e4bf4
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=26.3.0-46.fc45.aurora
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.HDMI-A-1=connected/enabled/1920x1080
+FEAT connectors_connected=1
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=2/2
+FEAT backlight=
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Ryan's Magic Keyboard";
+FEAT input_trackpad=none
+FEAT libinput_internal=Apple SMC power/lid events;
+FEAT wifi_state=disconnected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=n/a
+FEAT bt=2
+FEAT typec_ports=2
+FEAT typec_partners=1
+FEAT usb_hosts=2
+FEAT usb_devices_nonroot=3
+FEAT tb_domains=2
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M2 (G14G B0)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=9
+FEAT sound_cards=3
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=7
+FEAT cpus_online=0-7
+FEAT kerr_count=3
+FEAT oops=0
+FEAT dart_faults=0
+--- trial-gpu (pre-sleep) ---
+GPU-SMOKE PASS vkcube 300 frames rc=0 gpu=Apple M2 (G14G B0)
+GPU-SMOKE PASS vkcube 300 frames rc=0 gpu=Apple M2 (G14G B0)
+GPU-SMOKE PASS vkcube 300 frames rc=0 gpu=Apple M2 (G14G B0)
+--- trial-post-gpu (post-wake) ---
+boot_id=de01325a-2fa4-460b-a72a-3d1252628308
+GPU-SMOKE PASS vkcube 300 frames rc=0 gpu=Apple M2 (G14G B0)
+--- trial-sleep ---
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS
