@@ -26,7 +26,7 @@ No `VK_ERROR_DEVICE_LOST` or device-loss line in any output.
 | render.mdi, depth 4 (us/submit) | 1069.52 | 843.88 |
 | render.tiler (Mtris/s, higher is better) | 3.18 | 29.94 |
 
-The J274 numbers are context only: different SoC (M1 vs M2), timestamps off vs on, and a different source. The tiler gap needs the matched Arm B before anyone reads it as a driver property.
+The J274 numbers are context only: different SoC (M1 vs M2), timestamps off vs on, and a different source. The J413 tiler figure is the 45 s stress total (143.47 Mtris / 45 s, the same as J316s Arm A at 143.66), so it is not on the same scale as the J274 value. Compare it only against Arm B from this kit.
 
 - **Notes:**
   - The suite's GLES step failed to load `libEGL.so` because the loader links are in `glcts/lib`. The supplement reran the same pbuffer command with that directory on `LD_LIBRARY_PATH` (script `supp-gles.sh` `7b1ce29f`). The first supplement attempt failed closed before running anything because suite cleanup had removed the Mesa tar, so both inputs were re-uploaded and hash-checked.
