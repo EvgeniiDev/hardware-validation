@@ -1,0 +1,10 @@
+# Status for j614c. Edit with tools/hv set; history: git log -p status/j614c.yml
+features:
+  boot:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: default command line and the kernel's own DTBs; 26.6.2 stub
+    state: working
