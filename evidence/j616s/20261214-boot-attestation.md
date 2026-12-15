@@ -200,3 +200,7 @@ Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both
 ### Release manifest retest with Platform 37e0b92b on 15 December
 
 [Distributions 1a9c590e](https://github.com/aurora-silicon/aurora-distributions/commit/1a9c590e22f3a21c178437f194739b35d3efc6cb) with [Platform 37e0b92b](https://github.com/aurora-silicon/aurora-platform/commit/37e0b92b7b7bcefb9dbe71dfe53d1673b090f99a) and OpenSSL CLI 4.0.4 accepted all four signed channel fixtures. Both signatures per channel round-tripped through the ASIG codec with 128 and 7,261 bytes used in separate 8,192-byte frames. All 48 mismatches were refused, including old, missing and padded lengths. Fixture SHA-256 `ffe7e0bc87967e1699d029351e13cd2f32609a48f0d86008a8a316ed840bad69`. Saved EDGE `07adaadd88ab`, Aura `dev-8785b07e4bf4`, boot ID and default remained unchanged. Unprivileged userspace only. No TPM or firmware event log on this boot.
+
+### DMA audit on 15 December
+
+Saved 07adaadd88ab and Aura dev-8785b07e4bf4 reported 12 DMA, 20 DMA-FQ and 0 identity groups. At c4a1f8b4 the default policy returned FAIL (23) and the stricter policy returned FAIL (23). [Fleet observations and limits](../fleet/20261215-boot-attestation-dma.md). P3 remains unverified.

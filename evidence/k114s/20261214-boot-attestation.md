@@ -161,3 +161,7 @@ Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both
 ### Release manifest retest with Platform 550c58c1 on 15 December
 
 [Distributions 1a9c590e](https://github.com/aurora-silicon/aurora-distributions/commit/1a9c590e22f3a21c178437f194739b35d3efc6cb) with [Platform 550c58c1](https://github.com/aurora-silicon/aurora-platform/commit/550c58c17a69e5354649b75b9dfed40a98e4f543) and Python cryptography 50.0.0 accepted all four signed channel fixtures. Both signatures per channel round-tripped through the ASIG codec with 128 and 7,261 bytes used in separate 8,192-byte frames. All 48 mismatches were refused, including old, missing and padded lengths. Fixture SHA-256 `af09c03b23391edef4367000c595f7b7ae0c25fc94543904a3fac2516e06d897`. Saved EDGE `07adaadd88ab`, Aura `dev-8785b07e4bf4`, boot ID and default remained unchanged. Unprivileged userspace only. No TPM or firmware event log on this boot.
+
+### DMA audit on 15 December
+
+No completed DMA audit. The boot changed during the first collection window. Further collection is on hold pending kernel validation. [Fleet observations and limits](../fleet/20261215-boot-attestation-dma.md). P3 remains unverified.
