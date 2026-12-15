@@ -485,12 +485,13 @@ features:
   prores:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-prores (/dev/video10,
-      /dev/video11) FFmpeg prores_v4l2m2m (nv16 720p p2) HW encode (2034004 B) and
-      HW decode PASS (rc=0).'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: Saved Linux on 27.2. Hardware encoder to hardware decoder, 28/28 ordered
+      1080p frames. Four 422 profiles, HQ with P216 input, 4444 and 4444 XQ color
+      without alpha. PSNR-Y 32.72–60.09 dB vs source and 63.26–63.28 dB vs FFmpeg
+      on the same packets.
     state: working
   reboot:
     aura: 048369eb64c8
