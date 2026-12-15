@@ -75,6 +75,12 @@ features:
     note: Vulkan 1.4 and OpenGL 4.6; Geekbench Vulkan 261101 on -61; Mario Kart World
       in Lichii at 50-60 FPS
     state: working
+  gpu-rt-mesh:
+    by: joske
+    date: '2026-12-15'
+    evidence: VK_KHR_ray_query, ray_tracing_pipeline, acceleration_structure and VK_EXT_mesh_shader
+      exposed; not exercised
+    state: untested
   hdcp:
     by: joske
     date: '2026-12-15'
