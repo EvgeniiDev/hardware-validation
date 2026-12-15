@@ -1,0 +1,42 @@
+# J873g (Mac mini M6, T8152) release validation log — 2026-12-15
+# Hostname, username, MAC/BT addresses, SSIDs, IPs, and UUIDs redacted.
+# Boot chain: aura 1.0.0b21 Stage 1/2 (Debian testing, 27.2 stub, mBoot-20457.41.3)
+# Kernel: stable candidate 9259190d828f8f123868fff6f5842888ac0b2f99 (cloud-build 49633906522, 7.3.0+)
+# DTB: matching 9259190d ./apple/t8152-j873g.dtb booted via guarded one-shot aura-try (armed -> spent)
+
+=== boot ===
+Kernel: 7.3.0+ (9259190d828f8f123868fff6f5842888ac0b2f99, cloud-build 49633906522)
+0 failed systemd units; taint 4 (S:out-of-spec SMP); 0 kernel oops/BUG/panic/WARNING traces.
+
+=== reserved_regions ===
+10x read pass across all 20 /sys/kernel/iommu_groups/*/reserved_regions entries: PASS (0 errors).
+
+=== hardware inventory (aurora-diag status) ===
+ANE: WORKS (5/5 bound: ane_t6021, apple-dart)
+AVE: WORKS (2/2 bound: apple-ave, apple-dart)
+AVD: WORKS (2/2 bound: apple-dart, avd)
+SEP: WORKS (3/3 bound: apple-dart, apple-mailbox, apple_sep)
+AOP: WORKS (2/2 bound: apple_aop, snd_soc_t8152_aop_audio)
+PMP: WORKS (7/7 bound: apple-pmp-report, apple-pmp-report-entry, apple_pmp)
+DCP: WORKS (2/2 bound: apple-dcp; external card0-DP-1 2560x1440@59.95 Hz active)
+GPU: WORKS (aurora-g18, /dev/dri/renderD128, Borealis VK 1.4.363, GL 4.6 / GLES 3.2 native)
+SMC: WORKS (11/11 bound: 36 power rails, PSTR median 4.55 W, 157 temp channels 26.2-50.5 C, Fan 1000 rpm)
+MTP: WORKS (1/1 bound: apple-dockchannel-uart)
+SIO: WORKS (2/2 bound: apple-dart, apple-sio)
+ANS: WORKS (nvme-apple)
+JPEG: WORKS (3/3 bound: apple-dart, apple-jpeg)
+ProRes: WORKS (1/1 bound: apple-prores)
+Scaler: WORKS (2/2 bound: apple-dart, apple-scaler)
+Radio: wlp1s0f0 (apple_centauri) linked, hci0 (btcentauri) powered, end0 10GbE UP
+Audio: AppleJ873, HDMI, USBC; speakerguardd-v2 active (graph=pass), headphone jack present
+
+=== video & gpu ===
+video.v4l2: decoder=/dev/video16, encoder=/dev/video13
+video.decode: H.264, H.265, VP9, AV1 all PASS (5 frames to fakesink, 0 errors)
+video.encode: h264_v4l2m2m, hevc_v4l2m2m both PASS (5 frames to null, 0 errors)
+gpu.smoke: gles-compute PASS, 0 new GPU/DART errors
+
+=== s2idle ===
+mem_sleep: [s2idle] (intended shipping mode on T8152)
+rtcwake -d /dev/rtc0 -m freeze -s 8: PASS (suspend_stats/success 0 -> 1, fail 0, 0 new dmesg err+).
+Post-s2idle gles-compute PASS (0 new errors).

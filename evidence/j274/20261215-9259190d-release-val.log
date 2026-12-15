@@ -1,0 +1,48 @@
+# J274 (Mac mini M1, T8103) release validation log — 2026-12-15
+# Hostname, username, MAC/BT addresses, SSIDs, IPs, and UUIDs redacted.
+# Boot chain: aura 1.0.0b20 Stage 1/2 (Debian testing)
+# Kernels:
+#   - stock 7.3.0-10-aurora (tb-p2p 512 MiB bulk throughput)
+#   - stable candidate 9259190d828f8f123868fff6f5842888ac0b2f99 (cloud-build 49633906522, 7.3.0+)
+
+=== boot ===
+Kernel: 7.3.0+ (9259190d828f8f123868fff6f5842888ac0b2f99, cloud-build 49633906522)
+One-shot grub-reboot trial, saved default kept on stock 7.3.0-10-aurora.
+0 failed systemd units; taint 4 (S:out-of-spec SMP); 0 kernel oops/BUG/panic/WARNING traces.
+
+=== reserved_regions ===
+10x read pass across all 22 /sys/kernel/iommu_groups/*/reserved_regions entries: PASS (0 errors).
+
+=== tb-p2p ===
+Link: thunderbolt0 (thunderbolt_net, USB4/TB gen1 20 Gb/s link to J813)
+Stock 7.3.0-10-aurora:
+  ICMP ping: 5/5 received, 0% loss, min RTT 0.222 ms
+  TCP bulk transfer (512 MiB): 12.51 Gbps, 0 errors
+Stable candidate 9259190d (after 3x deep sleep on both J274 and J813):
+  thunderbolt0 UP, LOWER_UP
+  ICMP ping: 3/3 received, 0% loss, rtt min/avg/max = 0.230/0.349/0.522 ms
+
+=== s2idle ===
+rtcwake -d /dev/rtc1 -m freeze -s 8: PASS (suspend_stats/success 0 -> 1, fail 0, 0 new dmesg err+).
+PM: resume devices took 0.104 seconds.
+
+=== deep-sleep ===
+mem_sleep: s2idle [deep]
+3 consecutive cycles via rtcwake -d /dev/rtc1 -m mem -s 8: PASS (suspend_stats/success 1 -> 4, fail 0).
+  apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 0 -> 1 (resume 0.634 s)
+  apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 1 -> 2 (resume 0.633 s)
+  apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 2 -> 3 (resume 0.624 s)
+Post-3x-deep checks:
+  end0 UP, wld0 UP, hci0 UP RUNNING (0 HCI errors), thunderbolt0 UP (0.230 ms ping)
+  aurora-diag gate gpu-scale: gles-compute PASS, 0 new GPU/DART errors
+
+=== reboot ===
+Clean systemctl reboot transitions verified: stock 7.3.0-10-aurora -> 9259190d -> stock 7.3.0-10-aurora.
+
+=== sep & scaler & gpu & radio ===
+aurora-diag check --verbose: 94 pass, 8 warn, 0 fail (headless, no monitor attached).
+sep@242400000 bound to apple_sep; scaler@263000000 bound to apple-scaler.
+aurora-diag suite (#70-#74):
+  [gpu] PASS (6/6): aurora (/dev/dri/renderD128), 6 OPPs (396-1278 MHz), Borealis VK 1.4.363, GL 4.6 / GLES 3.2 native, gles-compute smoke PASS, 0 new dmesg errors.
+  [radio] PASS (3/3): 2 rfkill unblocked, wld0 linked (brcmfmac), hci0 bound (hci_bcm4377) and powered.
+  [display] PASS (2/2, 3 skip headless): 2 DCP devices bound (apple-dcp, fw 27.2.0).

@@ -1,0 +1,48 @@
+# J813 (MacBook Air 13-inch M5, T8142) release validation log — 2026-12-15
+# Hostname, username, MAC/BT addresses, SSIDs, IPs, and UUIDs redacted.
+# Boot chain: aura 1.0.0b20 Stage 1/2 (Debian testing, 27.2 stub)
+# Kernels:
+#   - stock 7.3.0-10-aurora (tb-p2p 512 MiB bulk throughput)
+#   - stable candidate 9259190d828f8f123868fff6f5842888ac0b2f99 (cloud-build 49633906522, 7.3.0+)
+
+=== boot ===
+Kernel: 7.3.0+ (9259190d828f8f123868fff6f5842888ac0b2f99, cloud-build 49633906522)
+One-shot grub-reboot trial, saved default kept on stock 7.3.0-10-aurora.
+0 failed systemd units; taint 4 (S:out-of-spec SMP); 0 kernel oops/BUG/panic/WARNING traces.
+
+=== reserved_regions ===
+10x read pass across all 30 /sys/kernel/iommu_groups/*/reserved_regions entries: PASS (0 errors).
+
+=== tb-p2p ===
+Link: thunderbolt0 (thunderbolt_net, USB4/TB gen1 20 Gb/s link to J274)
+Stock 7.3.0-10-aurora:
+  ICMP ping: 5/5 received, 0% loss, min RTT 0.222 ms
+  TCP bulk transfer (512 MiB): 12.51 Gbps, 0 errors
+Stable candidate 9259190d (after 3x deep sleep on both J813 and J274):
+  thunderbolt0 UP, LOWER_UP
+  ICMP ping: 3/3 received, 0% loss, rtt min/avg/max = 0.230/0.349/0.522 ms
+
+=== s2idle & deep-sleep ===
+mem_sleep: s2idle [deep]
+s2idle via rtcwake -d /dev/rtc0 -m freeze -s 8: PASS (suspend_stats/success 0 -> 1, fail 0).
+3 consecutive deep sleep cycles via rtcwake -d /dev/rtc0 -m mem -s 8: PASS (suspend_stats/success 1 -> 4, fail 0, 0 new dmesg err+).
+  apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 0 -> 1 (suspend 0.252 s)
+  apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 1 -> 2 (suspend 0.249 s)
+  apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 2 -> 3 (suspend 0.250 s)
+Post-3x-deep checks:
+  wlp1s0f0 UP, hci0 UP RUNNING (0 HCI errors), thunderbolt0 UP (0.230 ms ping)
+  aurora-diag gate gpu-scale: gles-compute PASS (engine_delta=36.8 ms), 0 new GPU/DART errors
+
+=== reboot ===
+Clean systemctl reboot transitions verified: stock 7.3.0-10-aurora -> 9259190d -> stock 7.3.0-10-aurora.
+
+=== aurora-diag gate shipping & dj-check & suites (#70-#74) ===
+aurora-diag gate shipping: 31 pass, 0 warn, 1 skip (vainfo not installed), 0 fail (11.59 s)
+  display: card1-eDP-1 2560x1664@60.0 Hz active (dcp bind 0.70 s), backlight 140/500
+  mtp: keyboard + trackpad event endpoints present
+  gpu: aurora, 12 OPPs (338-1578 MHz), gles-compute PASS, pstate 0->12, engine_delta 36.4 ms, 0 errors
+  video: H.264/H.265/VP9/AV1 decode + H.264/HEVC M2M encode all PASS, 0 errors
+  power: PSTR median 4.62 W (min 4.59, max 9.50, n=10); 66 thermal channels (22.5-29.4 C)
+  radio: wlp1s0f0 (apple_centauri) linked, hci0 (btcentauri) powered
+aurora-diag dj-check --no-listen: RESULT: PASS
+aurora-diag suite (#70-#74): display PASS, gpu PASS, audio PASS (read-only), radio PASS (3/3), 0 fails.
