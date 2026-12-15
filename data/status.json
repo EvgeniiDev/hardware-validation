@@ -5667,12 +5667,12 @@
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#deep-sleep",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261216-43398ada-deep-entry-hang.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261216-43398ada-deep-entry-hang.md",
      "kernel": "7.3.0+ (07adaadd88ab saved)",
      "aura": "dev-8785b07e4bf4",
-     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
+     "note": "saved 07adaadd deep re-verified 12-16 02:29; candidate 43398ada (main 3700f076 + #6313) hangs on deep entry 2/2, held (linux#6455)"
     },
     "reboot": {
      "state": "working",
