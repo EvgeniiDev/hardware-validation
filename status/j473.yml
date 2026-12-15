@@ -58,7 +58,7 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: Platform 8775d0d6 passed eight synthetic tests. Distributions 780c5e57 with
+    note: Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with
       Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or
       firmware log. Hardware admission remains closed.
     state: broken
