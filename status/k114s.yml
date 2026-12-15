@@ -208,12 +208,12 @@ features:
       displays connected. Logged-in desktop and HDMI switching remain unverified.
     state: working
   egpu:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/9ad1b72b8a53c7b0d42739bea1f2f0b265c1f73b/evidence/k114s/20261215-egpu-arc-a380.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/c513cddcdbeb5077438ad8e4004fa2371a1edd1a/evidence/k114s/20261215-egpu-arc-a380.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
       TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether
       reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and
@@ -233,7 +233,10 @@ features:
       cube moved only with noccs. Iris glmark2 stalled in BCS0, followed by DART faults
       and a wedge on 90964ad3. Normal attached reboot to 3715bb48 verified. On 1cedba46
       the diagnostic Xe module failed GuC authentication before SLPC (-71). Clean
-      unload and attached return to 5a3d8129.
+      unload and attached return to 5a3d8129. On 07adaadd, ab7d02f4 with a GuC readback
+      diagnostic bound once. 381760 bytes matched. HDMI 1080p60 enabled. ANV copy
+      and compute each passed 10/10. HuC N/A. Attached reboot to 98eaf03a passed.
+      Stock still declines 56a5. Desktop and removal remain open.
     state: partial
   ext-display:
     aura: 1.0.0b19
