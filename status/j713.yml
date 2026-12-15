@@ -68,7 +68,7 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 735485e60c8c
-    note: 5943 installed modules matched. Isolated UKI update and rollback passed.
+    note: 5943 modules matched. Isolated UKI rollback and console unit tests passed.
       Enforcement off. No TPM, log or remote verdict.
     state: broken
   boot-kbd-internal:
