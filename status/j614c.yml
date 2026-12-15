@@ -66,6 +66,15 @@ features:
     date: '2026-12-15'
     evidence: three USB-C displays at once work; four not tried
     state: untested
+  gpu:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: Vulkan 1.4 and OpenGL 4.6; Geekbench Vulkan 261101 on -61; Mario Kart World
+      in Lichii at 50-60 FPS
+    state: working
   hdcp:
     by: joske
     date: '2026-12-15'
