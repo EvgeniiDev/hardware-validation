@@ -2400,7 +2400,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "488bd03352d9",
      "aura": "dev-0b0660152462",
-     "note": "Nine isolated UKI signature checks passed. No TPM device or event log on saved Linux. No remote verdict."
+     "note": "5945 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -4988,7 +4988,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Nine isolated UKI signature checks passed. No TPM device or event log on saved Linux. No remote verdict."
+     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -5569,7 +5569,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Nine isolated UKI signature checks passed. No TPM device or event log on saved Linux. No remote verdict."
+     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -7588,7 +7588,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Nine isolated UKI signature checks passed. No TPM device or event log on saved Linux. No remote verdict."
+     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -10776,7 +10776,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Nine isolated UKI signature checks passed. No TPM device or event log on saved Linux. No remote verdict."
+     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -11521,7 +11521,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Nine isolated UKI signature checks passed. No TPM device or event log on saved Linux. No remote verdict."
+     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -14306,7 +14306,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Nine isolated UKI checks passed using temporary Fedora 44 tools. Installed tools, TPM and firmware event log absent. No remote verdict."
+     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -18451,7 +18451,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Nine isolated UKI signature checks passed. No TPM device or event log on saved Linux. No remote verdict."
+     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
     },
     "smc": {
      "state": "working",
