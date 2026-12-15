@@ -35,6 +35,10 @@ Geekbench 6.7.3 (Linux AArch64 preview) on MagSafe power:
 - GPU Vulkan: 261101. [Result](https://browser.geekbench.com/v6/compute/7017195)
 - GPU OpenCL (rusticl): 83995. [Result](https://browser.geekbench.com/v6/compute/7017196)
 
+## CPU identification
+
+CPU-X 5.4.1 (`cpu-x --dump`) names the board (`J614c`), the firmware (aura `1.0.0b20-179-gb8c198bd`, U-Boot `2026.07-gc34d0d8c0a92`), the CPU vendor (Apple, implementer `0x61`, part `0x59`) and 16 threads. On arm64 it leaves the caches and the core count per cluster empty and shows one CPU type. `lscpu` fills them in: Apple M4 Max, 16 CPUs online in one socket, 4 E cores at 1020–2592 MHz and 12 P cores at 1260–4512 MHz, 36 MiB of L2 in 3 instances. The cpufreq policies are `policy0` (CPUs 0 and 5–9), `policy1` (CPUs 1–4) and `policy10` (CPUs 10–15), all on schedutil. A busy loop pinned to each CPU in turn brought every P core to 4512 MHz and every E core to 2592 MHz.
+
 ## CPU performance counters
 
 With `perf_event_open` from user space, a loop of 1.2 × 10⁹ instructions counted between 1,200,000,131 and 1,200,000,527 user-space instructions on a P core of each P cluster (CPU 0 and CPU 10) and on an E core (CPU 1). On the E core, cycles divided by wall time came to 2.56 GHz against its 2.59 GHz maximum.
