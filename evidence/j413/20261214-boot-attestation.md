@@ -156,3 +156,13 @@ To reproduce the inventory, hash each path relative to the running kernel's modu
 UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 11 DMA, 12 DMA-FQ and 1 identity. These counts cannot establish monitor isolation. No TPM device or firmware event log was available for a quote.
 
 The inventory was read-only. The running kernel matched the saved selection before and after, the next entry was empty, SELinux was Enforcing and no units failed. No module was loaded for this check. No boot, signing policy or remote verdict changed.
+
+## Combined UKI staging and rollback on 15 December 2026
+
+At 17:27–17:28 AEDT the J413 ran the saved Fedora installation on firmware 27.2, kernel `7.3.0-735485e60c8c-49092825627.1-aurora-edge` and Aura `dev-048369eb64c8`. The boot had no trial marker, TPM device or binary firmware event log. Lockdown was none, module signature enforcement was off and `kexec_load_disabled` was 0. No quote could be obtained.
+
+For the signing test, integrate [the verifier](https://github.com/aurora-silicon/aurora-platform/pull/72) at cc8ca0a89411, [UKI staging](https://github.com/aurora-silicon/aurora-platform/pull/73) at 4d7812a5e2f9 and [root storage](https://github.com/aurora-silicon/aurora-platform/pull/74) at 1f8deff999cb with platform main a2b5ff5339a3. Both integration orders produced the same tool. SHA-256 of the tested `aurora-secboot` was `d55cfffafc871a44cee8537f0fcae06dd0fa2cd99a77408cf56d2c5a61a5ee7c`.
+
+Using a private tmpfs root, a placeholder loader, a test command line and a disposable certificate, build and verify a UKI from the installed kernel and initramfs with `UKI_STORE=root`. The 124,033,032-byte signed image contained byte-identical kernel and initramfs sections and the four requested command-line settings for module enforcement, kexec disablement, lockdown and translated DMA. Enabling in the temporary root selected the signed loader. Adding a second test version of the same inputs replaced it. Removing that version restored the verified fallback. Removing the last verified version was refused. Disabling restored the placeholder.
+
+The boot ID and SHA-256 of the installed kernel, initramfs, saved Stage 2 and EFI loader matched before and after. Temporary files were removed. The default still matched the running kernel, next_entry was empty, SELinux was Enforcing and no units failed. No real EFI files were written or reboot attempted. This proves native signing and isolated file handling only. Physical enforcement and remote verdicts remain untested for these inputs.
