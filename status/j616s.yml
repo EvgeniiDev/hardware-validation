@@ -75,8 +75,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: Eight joint verifier tests passed with synthetic evidence. Four signed channel
-      controls and 24 refusals. Saved boot still lacks TPM and firmware measurements.
+    note: Platform 8775d0d6 passed eight native synthetic verifier tests. No saved
+      TPM or firmware log. Hardware admission remains closed.
     state: broken
   boot-kbd-internal:
     aura: 1.0.0b20
