@@ -468,13 +468,14 @@ features:
       scoped faults.
     state: working
   video-enc:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 AVE H.264 and HEVC outputs each decoded to 4 and 30 complete frames.
-      MCTF completed three 30-frame runs.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log
+    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
+    note: Saved Linux on 27.2. AVE H.264 and HEVC each decoded back to 4/4 1080p frames
+      at 32.74 and 34.93 dB PSNR-Y. MCTF improved luma from 25.50 to 30.71 dB after
+      warmup with a byte-identical repeat.
     state: working
   wake-on-lan:
     aura: dev-048369eb64c8
