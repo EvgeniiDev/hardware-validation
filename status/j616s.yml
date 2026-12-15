@@ -433,12 +433,13 @@ features:
     state: working
   scaler:
     aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-scaler 521000000.scaler
-      1080p->720p NV12 50.83 dB PSNR-Y vs Lanczos; AL8V DMA-BUF around MCTF 90/90
-      frames, 0 faults.'
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: Saved Linux on 27.2. Four 1080p to 720p NV12 frames at 50.83 dB Y vs Lanczos.
+      NV12 to BA24 at 35.53/42.04/37.36 dB B/G/R vs FFmpeg BT.709 limited. AL8V to
+      MCTF and back passed 90/90 frames.
     state: working
   sdcard:
     aura: dev-048369eb64c8
