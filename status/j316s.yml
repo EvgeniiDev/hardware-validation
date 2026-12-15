@@ -186,12 +186,15 @@ features:
     state: untested
   gpu:
     aura: dev-0b0660152462
-    by: RyanTheTide
-    date: '2026-12-14'
+    date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-1927-bd1b8d6a.md
+    issue: https://github.com/aurora-silicon/linux/issues/6167
     kernel: 488bd03352d9604fe7fc4d70fd19891f556ecb0a
-    note: The saved kernel lost the GPU before testing. After recovery both Mesa revisions
-      matched 624 cases and both readbacks. The earlier device loss remains unresolved.
+    note: 'The saved kernel lost the GPU before testing. After recovery both Mesa
+      revisions matched 624 cases and both readbacks. The earlier device loss remains
+      unresolved on saved 488bd033. Separate hosted 07adaadd88ab (2a26332f+#6253)
+      Stage 2 trial passed 16/16 gpubench-vk (installed + 1f64fff6 overlay, 0 GPU
+      faults): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-cand-07adaadd-hosted-s3.md'
     state: partial
   hdcp:
     aura: dev-b93a92cf49ae
