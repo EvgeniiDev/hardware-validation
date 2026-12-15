@@ -12,6 +12,7 @@ Date: 2026-12-16 (AEDT). Board: j473. Firmware 27.2. Stage 2: aura dev-8785b07e4
 | 3700f0768836 (main alone, without #6313; same config) | saved DTB | 1 x 60 s, journal flushed, netconsole + pm_debug_messages + pm_print_times | HANG: same; netconsole's last line is `Freezing remaining freezable tasks completed` |
 | 3700f0768836 | saved DTB | 1 x 60 s, netconsole; before the sleep: Ethernet wake off (`wol d`, tg3 and its root port `power/wakeup` disabled) AND the ASMedia xHCI (USB-A and front USB-C) unbound, both read back | no completed sleep: netconsole again stops at `Freezing remaining freezable tasks completed`; next boot's journal starts ~74 s after the sleep write |
 | 3700f0768836 | saved DTB | 1 x 60 s, netconsole; Ethernet and xHCI at defaults, the USB4 controller driver (`thunderbolt-apple-acio` on the CIO carrying the peer) unbound before the sleep and read back | no completed sleep: netconsole stops right after the freezer and the console switch; next boot's journal starts ~74 s after the sleep write |
+| 1cc5e411b65a (3700f076 + a debug-only commit giving each sleep stage a distinct watchdog timeout: 150/110/97/43 s) | saved DTB | 1 x 60 s, no netconsole, default log level, nothing unbound | no completed sleep: sleep written 19:34:59.7 UTC, next kernel boot stamped 19:36:13.8 UTC (74 s), same as before |
 
 The reset comes ~73 s after the write to `/sys/power/state` with both a 15 s and a 60 s RTC alarm. So the kernel stops while entering deep sleep, not on resume. Even with `journalctl --flush` and `sync` right before the sleep, the trial boot's journal never shows `PM: suspend entry (deep)`. pstore is empty.
 
@@ -29,7 +30,11 @@ The fourth run removed both desktop-only devices before the sleep: the tg3 Ether
 
 Both hanging minis have a live USB4 host-to-host peer on a Thunderbolt port. On J473 that peer is a J616s used as the lab tether. The passing laptops have none. The peer link drops ~25-40 ms after `PM: suspend entry (deep)` on both the failing main kernel and the passing saved kernel. So the drop happens in both cases; what follows it may not. A fifth run unbound the USB4 controller driver from the CIO that carries the peer, with everything else at defaults. The sleep still did not complete, so removing the peer did not restore it either. Stop point and restart source remain unconfirmed.
 
-In every failing run the netconsole tail shows the display controller (DCP) driving the HDMI output through a full modeset during the console switch, right before the stop. On the minis the main DCP is the HDMI (external-role) one; on laptops it drives the internal panel. The current lead is the DCP suspend path for an external-role DCP. A kernel with 8128028a reverted (`drm/apple: dcp: unwind PMP, backlight, and external_suspended on suspend errors`) is being built for the next run.
+The netconsole runs also showed the display controller (DCP) doing an HDMI modeset during the suspend console switch. The passing saved kernel shows no console takeover at deep entry, and the netconsole runs raised the console log level, which makes fbcon take over. That modeset is most likely a side effect of the instrumentation, not part of the failure.
+
+## Stage probe
+
+A debug-only build of 3700f076 gave each Apple sleep stage its own watchdog timeout (150 s at `.begin`, 110 s at `.prepare`, 97 s at the commit, 43 s on resume). Run at the default log level with no instrumentation, it reset at the same 74 s after the sleep write as every earlier run. None of the stage timeouts matches that; the everyday 60 s hardware watchdog plus ~14 s of firmware boot does. The everyday watchdog uses the same timer that `.begin` reprograms, so the stop most likely comes before the platform `.begin` writes its timeout. Next: the same kernel with `pm_async=0`, then a bisect.
 
 ## Method
 
@@ -43,6 +48,6 @@ In every failing run the netconsole tail shows the display controller (DCP) driv
 
 - The `deep-sleep` cell stays working for the saved default 07adaadd (re-verified 2026-12-16 02:29).
 - The main candidate stays held until J473 deep sleep passes on it.
-- Next: main 3700f076 with 8128028a reverted, then a bisect if that does not settle it. Tracked in linux#6455.
+- Next: main 3700f076 with `pm_async=0`, then a bisect. Tracked in linux#6455.
 
-Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422` and `j473-m3700c-12160512` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
+Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512` and `j473-wdst-12160626` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
