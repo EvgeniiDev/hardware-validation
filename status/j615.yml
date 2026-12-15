@@ -27,20 +27,20 @@ features:
     state: working
   bench-cpu:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 7.3.0+ (07adaadd88ab)
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
     note: 'Geekbench 6.7.1 Preview CPU PASS on promoted 07adaadd88ab (AC 100%, Enforcing,
       0 oops): https://browser.geekbench.com/v6/cpu/19600695'
     state: working
   bench-gpu:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 7.3.0+ (07adaadd88ab)
-    note: 'Geekbench 6.7.1 Preview GPU Vulkan compute PASS on promoted 07adaadd88ab
-      (Apple M3 G15G C0, mesa-aurora 26.3.0-46): https://browser.geekbench.com/v6/compute/7017247
-      (Rusticl OpenCL LLVM compile err rc=255)'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: 'Geekbench 6.7.1 Preview GPU Vulkan + OpenCL (Rusticl) PASS on promoted
+      07adaadd88ab (Apple M3 G15G C0, mesa-aurora 26.3.0-46): Vulkan https://browser.geekbench.com/v6/compute/7017247
+      , OpenCL https://browser.geekbench.com/v6/compute/7017357'
     state: working
   bluetooth:
     aura: dev-8785b07e4bf4
@@ -95,12 +95,12 @@ features:
     state: working
   camera:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
     kernel: 07adaadd88ab
     note: '27.2 3-resume camera gate PASS on promoted 07adaadd88ab (s2idle->s2idle->deep:
-      20/20 + 20/20 + 20/20 real frames via apple-isp /dev/video0, camera_gate.py
-      EXIT 0, 0 ENODEV, Enforcing, 0 failed)'
+      20/20 + 20/20 + 20/20 real frames, suspend_stats 0->3 fail=0, 0 ENODEV/errors,
+      camera_gate.py EXIT 0)'
     state: working
   capture-privacy-overlay:
     aura: dev-b93a92cf49ae
@@ -356,11 +356,11 @@ features:
     state: working
   reboot:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
     kernel: 07adaadd88ab
-    note: Clean reboot to promoted 07adaadd88ab + dev-8785b07e4bf4 (boot_id=d26f43eb,
-      boot_success=1, next_entry empty, Enforcing, 0 failed)
+    note: Clean saved-default boot verified on promoted 07adaadd88ab + dev-8785b07e4bf4
+      (boot_success=1, next_entry empty, Enforcing, 0 failed)
     state: working
   s2idle:
     aura: dev-8785b07e4bf4
