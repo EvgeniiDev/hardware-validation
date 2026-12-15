@@ -40,6 +40,14 @@ features:
     by: joske
     date: '2026-12-15'
     state: untested
+  cam-privacy-led:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: green LED lights with the camera
+    state: working
   camera:
     aura: 1.0.0b20.r20261213
     by: joske
