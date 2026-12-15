@@ -16719,7 +16719,7 @@
      "issue": "https://github.com/aurora-silicon/linux/issues/6443",
      "url": "https://github.com/aurora-silicon/linux/pull/2283#issuecomment-7738492644",
      "kernel": "cea2310813786d",
-     "note": "linux#2283 head cea23108 (not in main yet), Aura Stage 2 1.0.0b20-gfaaeed17. One monitor via USB-C hub (DP Alt Mode): left rear DP-5 PHY0, left front DP-2 PHY1, right DP-1 PHY2, all 2560x1440@60 on hotplug; HDMI-A-1 2560x1440@60 picture. Gap: hub attached to the right port at boot is not detected (#6443). No USB4 tunnel or multi-display test."
+     "note": "linux#2283 MERGED into main (927cf089238e); row at head cea23108, Aura Stage 2 1.0.0b20-gfaaeed17. One monitor via USB-C hub (DP Alt Mode): left rear DP-5 PHY0, left front DP-2 PHY1, right DP-1 PHY2, all 2560x1440@60 on hotplug; HDMI-A-1 2560x1440@60. Gap: hub attached to the right port at boot not detected (#6443). No USB4 tunnel or multi-display test."
     },
     "sdcard": {
      "state": "working",
