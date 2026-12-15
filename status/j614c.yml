@@ -36,6 +36,10 @@ features:
     kernel: acc5677327eb
     note: reboot and power off in daily use
     state: working
+  secure-boot:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   sep:
     aura: 1.0.0b20.r20261213
     by: joske
