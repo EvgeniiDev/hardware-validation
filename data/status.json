@@ -13308,14 +13308,638 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 0,
-    "partial": 0,
+    "working": 48,
+    "partial": 3,
     "broken": 0,
-    "untested": 74,
+    "untested": 23,
     "na": 0,
     "applicable": 74
    },
-   "features": {}
+   "features": {
+    "boot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#boot",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "default command line and the kernel's own DTBs; 26.6.2 stub"
+    },
+    "stub-272": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#stub-272",
+     "date": "2026-12-15",
+     "note": "on the 26.6.2 stub (system firmware 27.2)"
+    },
+    "display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#display",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "internal panel with brightness control"
+    },
+    "refresh": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#refresh",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/linux/issues/4173#issuecomment-7703470435",
+     "url": "https://github.com/aurora-silicon/linux/issues/4173#issuecomment-7703470435",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "60 and 120 Hz"
+    },
+    "vrr": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#vrr",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "VRR on the internal panel in daily use"
+    },
+    "hdr": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#hdr",
+     "date": "2026-12-15",
+     "note": "bt2100 set and PQ reaches the compositor (EDR headroom 16 logged), but no visible or measurable HDR boost at backlight 38/600; see the evidence file's Displays section"
+    },
+    "notch": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#notch",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "desktop kept below the notch"
+    },
+    "ext-display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#ext-display",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/linux/issues/4173#issuecomment-7703470435",
+     "url": "https://github.com/aurora-silicon/linux/issues/4173#issuecomment-7703470435",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "three USB-C displays plus the internal panel, 60 Hz and VRR, 100-225 % scale"
+    },
+    "ext-display-max": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#ext-display-max",
+     "date": "2026-12-15",
+     "note": "three USB-C displays at once work; four not tried"
+    },
+    "hdmi-out": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#hdmi-out",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "HDMI port drives an external display"
+    },
+    "hdmi-hfr": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#hdmi-hfr",
+     "date": "2026-12-15"
+    },
+    "display-audio": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#display-audio",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "audio over HDMI, rechecked 2026-12-15"
+    },
+    "hdcp": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#hdcp",
+     "date": "2026-12-15"
+    },
+    "gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#gpu",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "Vulkan 1.4 and OpenGL 4.6; Geekbench Vulkan 261101 on -61; Mario Kart World in Lichii at 50-60 FPS"
+    },
+    "gpu-rt-mesh": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#gpu-rt-mesh",
+     "date": "2026-12-15",
+     "note": "VK_KHR_ray_query, ray_tracing_pipeline, acceleration_structure and VK_EXT_mesh_shader exposed; not exercised"
+    },
+    "speakers": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#speakers",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/speakerguardd/issues/193#issuecomment-7695633030",
+     "url": "https://github.com/aurora-silicon/speakerguardd/issues/193#issuecomment-7695633030",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "speakerguardd-v2 1.0.0alpha.2-27; self-check passed"
+    },
+    "headphones": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#headphones",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "switches output to the jack (confirmed by the tester)"
+    },
+    "headphones-hiz": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#headphones-hiz",
+     "date": "2026-12-15"
+    },
+    "mics": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#mics",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "since the first boot; speakerguardd-v2 self-check verified 3 microphones"
+    },
+    "mic-lid-disconnect": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#mic-lid-disconnect",
+     "date": "2026-12-15"
+    },
+    "camera": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#camera",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "30 of 30 1080p frames; picture checked by the tester on -61"
+    },
+    "capture-privacy-overlay": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#capture-privacy-overlay",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "GNOME shows the indicator as soon as the camera opens"
+    },
+    "center-stage": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#center-stage",
+     "date": "2026-12-15"
+    },
+    "wifi": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#wifi",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "5 GHz; back 7.5 s after a deep sleep"
+    },
+    "wifi-6ghz": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#wifi-6ghz",
+     "date": "2026-12-15",
+     "note": "network has no 6 GHz band"
+    },
+    "bluetooth": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#bluetooth",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "Bluetooth game controllers"
+    },
+    "input": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#input",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "keyboard, trackpad, Force Touch (confirmed by the tester)"
+    },
+    "touchid-internal": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#touchid-internal",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "GDM, lock screen and sudo"
+    },
+    "touchid-external": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#touchid-external",
+     "date": "2026-12-15"
+    },
+    "touchid-lid-disable": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#touchid-lid-disable",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "lid closed with two external displays: no fingerprint prompt; lid open: prompt"
+    },
+    "sep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#sep",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "SEP attached, keystore open, keybag present; Touch ID used daily"
+    },
+    "secure-boot": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#secure-boot",
+     "date": "2026-12-15"
+    },
+    "device-security": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#device-security",
+     "date": "2026-12-15"
+    },
+    "boot-attestation": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#boot-attestation",
+     "date": "2026-12-15"
+    },
+    "smc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#smc",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "57 temperature channels, two fans (spin up under load), AC adapter, lid"
+    },
+    "battery": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#battery",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "charge limit 80 % set and read back; charging on MagSafe and USB-C"
+    },
+    "magsafe": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#magsafe",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "MagSafe charging"
+    },
+    "usb-pd": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#usb-pd",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb-c-power",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb-c-power",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "PD sink on all three USB-C ports (20 W charger), 60 W from a dock with DP alt mode, powers USB devices; the 96 W+ fast-charge contract not tested"
+    },
+    "power-profiles": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#power-profiles",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/1796",
+     "url": "https://github.com/aurora-silicon/linux/pull/1796",
+     "note": "Low Power mode with the 2616 MHz P ceiling measured on battery"
+    },
+    "cpufreq": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#cpufreq",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "P 1260-4512 MHz, E 1020-2592 MHz, schedutil"
+    },
+    "cpuidle": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#cpuidle",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "0 W measurable drain in deep sleep; residency not measured"
+    },
+    "perf-pmu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#perf-pmu",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#cpu-performance-counters",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#cpu-performance-counters",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "exact instruction counts and plausible cycles on P and E cores"
+    },
+    "sme": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#sme",
+     "date": "2026-12-15",
+     "note": "the kernel hides SME (ID_AA64SMFR0_EL1 forced to 0)"
+    },
+    "s2idle": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#s2idle",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/1689",
+     "url": "https://github.com/aurora-silicon/linux/pull/1689",
+     "note": "s2idle and wake by magic packet"
+    },
+    "deep-sleep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#deep-sleep",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "lid sleep and wake; 0 % per hour over 10 minutes and overnight; 15 cycles in linux#5013"
+    },
+    "reboot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#reboot",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "reboot and power off in daily use"
+    },
+    "nvram": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#nvram",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "asahi-nvram works"
+    },
+    "nvme": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#nvme",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#nvme",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#nvme",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "6.2/7.3 GB/s read/write, TRIM via btrfs discard=async, clean controller reset after deep sleep"
+    },
+    "ane": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#ane",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#neural-engine",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#neural-engine",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "vane-compiled relu, mobilenet-v3 and resnet-18 bit-exact against vane's simulator"
+    },
+    "video": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#video",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "H.264, HEVC Main and VP9 bit-exact via VA-API; HEVC Main 10 hwdownload to P010 fails after 2 frames"
+    },
+    "av1": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#av1",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "AV1 8-bit and 10-bit bit-exact via VA-API"
+    },
+    "video-enc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#video-enc",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#mctf",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#mctf",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "H.264 46 dB and HEVC 43 dB (V4L2 and VA-API); MCTF 27.6 -> 29.8 dB, deterministic, needs linux#6416"
+    },
+    "jpeg": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#jpeg",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "encode (v4l2jpegenc) and decode (v4l2jpegdec, 40.3 dB)"
+    },
+    "prores": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#prores",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "encode 67.3 dB from NV16; decode equal to the software decoder (50.566 vs 50.565 dB)"
+    },
+    "scaler": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#scaler",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "v4l2convert 1080p to 720p and 540p"
+    },
+    "usb": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#usb",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "USB 3 at 10 Gb/s works and survives deep sleep; USB4/Thunderbolt not tested"
+    },
+    "tb-p2p": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#tb-p2p",
+     "date": "2026-12-15",
+     "note": "no Thunderbolt device"
+    },
+    "usb4-pcie": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#usb4-pcie",
+     "date": "2026-12-15",
+     "note": "no Thunderbolt device"
+    },
+    "egpu": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#egpu",
+     "date": "2026-12-15",
+     "note": "no Thunderbolt device"
+    },
+    "tb-display-tunnel": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#tb-display-tunnel",
+     "date": "2026-12-15",
+     "note": "no Thunderbolt dock or device"
+    },
+    "tb5": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#tb5",
+     "date": "2026-12-15",
+     "note": "no Thunderbolt device"
+    },
+    "hdmi-cec": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#hdmi-cec",
+     "date": "2026-12-15"
+    },
+    "sdcard": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#sdcard",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213"
+    },
+    "wake-on-lan": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#wake-on-lan",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/1689",
+     "url": "https://github.com/aurora-silicon/linux/pull/1689",
+     "note": "magic packet over Wi-Fi wakes the Mac from s2idle"
+    },
+    "sensors-aop": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#sensors-aop",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report",
+     "kernel": "1d14c97beaaf",
+     "aura": "1.0.0b20.r20261213",
+     "note": "ambient light, lid angle, accelerometer and gyroscope"
+    },
+    "kbd-backlight": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#kbd-backlight",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213"
+    },
+    "cam-privacy-led": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#cam-privacy-led",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "green LED lights with the camera"
+    },
+    "crypto-aes": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#crypto-aes",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#aes-engine",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#aes-engine",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "cbc/ctr/ecb-aes-apple-sio registered and passed the kernel self-tests; no own data check (AF_ALG skcipher binds return ENOENT)"
+    },
+    "cpu-info": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#cpu-info",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#cpu-identification",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#cpu-identification",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "CPU-X 5.4.1 dump plus lscpu: 16 CPUs online (4 E, 12 P in 2 clusters); every P core reached 4512 MHz and every E core 2592 MHz under a pinned busy loop"
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#bench-cpu",
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19600525",
+     "url": "https://browser.geekbench.com/v6/cpu/19600525",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "SC 3685 / MC 24077, Geekbench 6.7.3 Linux AArch64 preview, on MagSafe"
+    },
+    "bench-gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#bench-gpu",
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/compute/7017195",
+     "url": "https://browser.geekbench.com/v6/compute/7017195",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "Vulkan 261101; OpenCL (rusticl) 83995 https://browser.geekbench.com/v6/compute/7017196"
+    },
+    "boot-kbd-internal": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#boot-kbd-internal",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use",
+     "kernel": "acc5677327eb",
+     "aura": "1.0.0b20.r20261213",
+     "note": "Enter on the internal keyboard in Limine (U-Boot and GRUB not checked separately)"
+    },
+    "boot-kbd-usb": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j614c.md#boot-kbd-usb",
+     "date": "2026-12-15"
+    }
+   }
   },
   "j616c": {
    "name": "MacBook Pro 16\" M4 Max",
