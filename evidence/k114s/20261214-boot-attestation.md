@@ -165,3 +165,9 @@ Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both
 ### DMA audit on 15 December
 
 No completed DMA audit. The boot changed during the first collection window. Further collection is on hold pending kernel validation. [Fleet observations and limits](../fleet/20261215-boot-attestation-dma.md). P3 remains unverified.
+
+### Device challenge checks at 1e0fa35e
+
+15 December at 23:52 AEDT. [Platform 1e0fa35e](https://github.com/aurora-silicon/aurora-platform/commit/1e0fa35e36477138e6c1ce22864459d09ff573ae) passed 14 of 14 synthetic tests in 3.539 seconds using temporary OpenSSL 3.5.9 in RAM. The loopback verifier matched the proposed v1 challenge vector. It refused signed responses using a plain nonce, an unrelated quote key or a twice-hashed PCR composite. A malformed submission spent its challenge. These are synthetic evidence checks using the Stage 1 verifier at 37e0b92b. The service refused hardware admission even when both components verified. All tests ran unprivileged in RAM.
+
+Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both sides for boot ID, kernel SHA-256, empty next entry, successful boot, SELinux enforcing and zero failed units. Neither the TPM device nor the firmware event log was present. No hardware quote or boot trial. Private test receipt SHA-256 `6dd89dd42b2ae92e1c3a65449315806f6e5926b27560f3d6e41a75d94e91a2ba`.

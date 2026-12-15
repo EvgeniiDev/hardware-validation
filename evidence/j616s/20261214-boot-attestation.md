@@ -204,3 +204,9 @@ Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both
 ### DMA audit on 15 December
 
 Saved 07adaadd88ab and Aura dev-8785b07e4bf4 reported 12 DMA, 20 DMA-FQ and 0 identity groups. At c4a1f8b4 the default policy returned FAIL (23) and the stricter policy returned FAIL (23). [Fleet observations and limits](../fleet/20261215-boot-attestation-dma.md). P3 remains unverified.
+
+### Device challenge checks at 1e0fa35e
+
+15 December at 23:51 AEDT. [Platform 1e0fa35e](https://github.com/aurora-silicon/aurora-platform/commit/1e0fa35e36477138e6c1ce22864459d09ff573ae) passed 14 of 14 synthetic tests in 3.763 seconds using system OpenSSL 4.0.4. The loopback verifier matched the proposed v1 challenge vector. It refused signed responses using a plain nonce, an unrelated quote key or a twice-hashed PCR composite. A malformed submission spent its challenge. These are synthetic evidence checks using the Stage 1 verifier at 37e0b92b. The service refused hardware admission even when both components verified. All tests ran unprivileged in RAM.
+
+Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both sides for boot ID, kernel SHA-256, empty next entry, successful boot, SELinux enforcing and zero failed units. Neither the TPM device nor the firmware event log was present. No hardware quote or boot trial. Private test receipt SHA-256 `f4e5afefc9dd1ff7fe171496005fc60eebfc5a67790962f24a09336a2a042795`.
