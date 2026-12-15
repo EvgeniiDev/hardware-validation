@@ -4741,9 +4741,9 @@
    ],
    "counts": {
     "working": 46,
-    "partial": 7,
+    "partial": 8,
     "broken": 1,
-    "untested": 6,
+    "untested": 5,
     "na": 0,
     "applicable": 60
    },
@@ -5305,6 +5305,17 @@
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
      "note": "Stub 27.2. Geekbench 6.7.1 on AC (75->76%), signed Fedora 45 Mesa 26.3.0-46 (git-e186063e44), Apple M2 (G14G B0): Borealis Vulkan PASS and Rusticl OpenCL PASS (0 GPU faults). OpenCL receipt https://browser.geekbench.com/v6/compute/7014925; summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md"
+    },
+    "boot-kbd-internal": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#boot-kbd-internal",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "issue": "https://github.com/aurora-silicon/u-boot/pull/105",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "27.2 stub. U-Boot #105 Stage 2 one-shot confirmed mtpkbd ready, Linux adopted 4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification."
     }
    }
   },
@@ -5369,9 +5380,9 @@
    ],
    "counts": {
     "working": 42,
-    "partial": 2,
+    "partial": 3,
     "broken": 2,
-    "untested": 4,
+    "untested": 3,
     "na": 2,
     "applicable": 50
    },
@@ -5882,6 +5893,17 @@
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
      "note": "Stub 27.2, promoted EDGE 735485e60c8c, Mesa 26.3.0-46 (git-e186063e44), Apple M2 (G14G B0). Borealis Vulkan 8/8 workloads and Rusticl OpenCL 8/8 workloads (https://browser.geekbench.com/v6/compute/7014915) PASS."
+    },
+    "boot-kbd-usb": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#boot-kbd-usb",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/u-boot/pull/118#issuecomment-7726971232",
+     "issue": "https://github.com/aurora-silicon/u-boot/pull/118",
+     "url": "https://github.com/aurora-silicon/u-boot/pull/118#issuecomment-7726971232",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "27.2 stub. U-Boot #118 (d572fe557663) Stage 2 one-shot passed with USB hubs and Bluetooth intact and restored cleanly (prior J473 trial verified bootstage usb_start before efi_install_fdt). Physical direct and docked wired USB arrow keys in GRUB still pending hands-on verification."
     }
    }
   },
@@ -7319,9 +7341,9 @@
    ],
    "counts": {
     "working": 52,
-    "partial": 6,
+    "partial": 7,
     "broken": 1,
-    "untested": 4,
+    "untested": 3,
     "na": 0,
     "applicable": 63
    },
@@ -7390,13 +7412,13 @@
     "hdcp": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#hdcp",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-hdcp-735485e6.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4990",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log",
-     "kernel": "84734bd09c79",
-     "aura": "dev-13ecd872706b",
-     "note": "Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitter ch7, eps 0x27/0x2b started, Content Protection property exposed (Undesired/type0) on DP-1..2; no HDCP 2.2 sink attached in lab [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 923daa93ee74 found both properties on 2/2 external connectors at rest. No authentication requested."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-hdcp-735485e6.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 31ac00000.dcp SEP ch 7 DP ep 0x27 / HDCP ep 0x2b started, Content Protection + HDCP Content Type exposed on DP-1..2 (disconnected; no HDCP 2.2 sink attached)."
     },
     "gpu": {
      "state": "working",
@@ -7589,7 +7611,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
+     "note": "5943 installed modules matched. Isolated UKI update and rollback passed. Enforcement off. No TPM, log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -7931,6 +7953,17 @@
      "kernel": "669c36d9743b",
      "aura": "dev-12e72d8212bb",
      "note": "Vulkan + OpenCL scores. OpenCL (rusticl, mesa-aurora-libOpenCL 26.3.0-39 from the default Fedora 45 GNOME image root, no added packages) 8/8 https://browser.geekbench.com/v6/compute/7009471 with clinfo Apple M3 (G15G C0) and two exact OpenCL kernels; Vulkan 8/8 https://browser.geekbench.com/v6/compute/7008672. Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log"
+    },
+    "boot-kbd-internal": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-kbd-internal",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "issue": "https://github.com/aurora-silicon/u-boot/pull/105",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "27.2 stub. U-Boot #105 and M5/0x14 (c63243bc2b8b) Stage 2 one-shots confirmed mtpkbd ready, Linux adopted 4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification."
     }
    }
   },
@@ -11241,9 +11274,9 @@
    ],
    "counts": {
     "working": 50,
-    "partial": 8,
+    "partial": 9,
     "broken": 1,
-    "untested": 6,
+    "untested": 5,
     "na": 0,
     "applicable": 65
    },
@@ -11858,6 +11891,17 @@
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
      "note": "Promoted EDGE 735485e60c8c + signed mesa-aurora 26.3.0-46 (git-e186063e44): Geekbench 6.7.1 Vulkan (Borealis) https://browser.geekbench.com/v6/compute/7014903 and OpenCL (rusticl) https://browser.geekbench.com/v6/compute/7014907 both rc=0 on AC, 0 GPU faults."
+    },
+    "boot-kbd-internal": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot-kbd-internal",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "issue": "https://github.com/aurora-silicon/u-boot/pull/105",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "27.2 stub. U-Boot #105 (86f81f143560) and M5/0x14 (c63243bc2b8b) Stage 2 one-shots confirmed mtpkbd ready, DART retained T8132 MTP bypass, Linux adopted 3 retained buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification."
     }
    }
   },
