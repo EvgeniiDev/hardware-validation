@@ -211,3 +211,11 @@ At 21:15 AEDT the saved J615 Linux boot ran the unprivileged [Platform integrati
 The loopback verifier checked the same fresh challenge on both proofs and compared the measured first event with the authenticated installation digest. Even with both components verified it returned HTTP 400 and REJECT because control of the quote key by the authenticated boot remains unproven. The suite also checked a stale response, duplicate submission, different device, expiry, trust pins, missing signatures and changes to Stage 1, Stage 2, U-Boot, UKI, command line and module inventory.
 
 The running and saved kernel were both 735485e60c8c with Aura dev-048369eb64c8. Boot ID and kernel digest were unchanged, the next entry was empty, SELinux was enforcing and there were zero failed units. The Mac still had no TPM or firmware event log. No hardware attestation decision was made. Local receipt SHA-256 was `9257e378c7b7f46a10d5678a620dd8fc6fdcb05aa03602e3d351bacdedc0e4ae`.
+
+### Hybrid Stage 1 release metadata on 15 December
+
+On saved EDGE `735485e60c8c` with Aura `dev-048369eb64c8`, the unprivileged [release consumer](https://github.com/aurora-silicon/aurora-distributions/blob/780c5e57fc312652f8c02db78df2ebb05306be0f/scripts/stage1_hybrid.py) used [Platform](https://github.com/aurora-silicon/aurora-platform/blob/3d207ce2a614e3bddd08ccd951dfb8851d78f0b9/attestation/sep_stage1/manifest.py) with OpenSSL CLI 4.0.4. Only a public fixture and verification code ran on this Mac. The host generated disposable keys and a synthetic archive.
+
+Stable, beta, nightly and edge each accepted the matching Mach-O digest and two valid signatures. Each refused a changed digest, a different channel, either missing signature and either invalid signature. Total 4 approvals and 24 refusals. Public fixture SHA-256 `6981f1804f198609bb85e8a50bbb0dac229c2ca9029daeffe39b7e4ee3fe56da`.
+
+The kernel digest, boot ID and saved default were unchanged, with SELinux enforcing, no next entry and zero failed units. No reboot or enrollment. The saved boot exposed neither a TPM device nor a firmware log. This result covers userspace manifest verification only.

@@ -158,3 +158,11 @@ The verifier ran on the Mac with kernel `07adaadd88ab` and Aura `dev-8785b07e4bf
 | Changed signed reference | 8 of 8 refused |
 
 The Mac ran the appraisal. It supplied no fresh quote. Both the TPM device and firmware measurement log were absent on the saved boot. The running and saved kernels matched before and after, with the same boot ID, empty next entry, SELinux enforcing, boot success recorded and zero failed units.
+
+### Hybrid Stage 1 release metadata on 15 December
+
+On saved EDGE `07adaadd88ab` with Aura `dev-8785b07e4bf4`, the unprivileged [release consumer](https://github.com/aurora-silicon/aurora-distributions/blob/780c5e57fc312652f8c02db78df2ebb05306be0f/scripts/stage1_hybrid.py) used [Platform](https://github.com/aurora-silicon/aurora-platform/blob/3d207ce2a614e3bddd08ccd951dfb8851d78f0b9/attestation/sep_stage1/manifest.py) with Python cryptography 50.0.0. Only a public fixture and verification code ran on this Mac. The host generated disposable keys and a synthetic archive.
+
+Stable, beta, nightly and edge each accepted the matching Mach-O digest and two valid signatures. Each refused a changed digest, a different channel, either missing signature and either invalid signature. Total 4 approvals and 24 refusals. Public fixture SHA-256 `b50e8b76591a9d2b85829a78d8c325fdbd1483f7805a5ccaebecd7e624d9c4fd`.
+
+The kernel digest, boot ID and saved default were unchanged, with SELinux enforcing, no next entry and zero failed units. No reboot or enrollment. The saved boot exposed neither a TPM device nor a firmware log. This result covers userspace manifest verification only.

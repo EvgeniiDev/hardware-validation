@@ -70,8 +70,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: 5946 installed modules matched hosted 07adaadd and verified with its embedded
-      certificate. Enforcement off. No TPM, log or remote verdict.
+    note: Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls
+      and refused 24 changes. Saved boot still lacks TPM and firmware measurements.
     state: broken
   cam-privacy-led:
     aura: dev-b8c198bdd3c1

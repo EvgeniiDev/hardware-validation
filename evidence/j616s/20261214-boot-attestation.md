@@ -146,3 +146,11 @@ The hosted archive supplied the matching System.map and Image. Read the single D
 UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 12 DMA, 20 DMA-FQ and 0 identity. No TPM device or firmware event log was available for a quote.
 
 The boot stayed unchanged with the default selected, next entry empty, no trial marker, SELinux Enforcing and zero failed units. This read-only check did not install, load or boot anything. Physical remote verdicts remain unrun.
+
+### Hybrid Stage 1 release metadata on 15 December
+
+On saved EDGE `07adaadd88ab` with Aura `dev-8785b07e4bf4`, the unprivileged [release consumer](https://github.com/aurora-silicon/aurora-distributions/blob/780c5e57fc312652f8c02db78df2ebb05306be0f/scripts/stage1_hybrid.py) used [Platform](https://github.com/aurora-silicon/aurora-platform/blob/3d207ce2a614e3bddd08ccd951dfb8851d78f0b9/attestation/sep_stage1/manifest.py) with OpenSSL CLI 4.0.4. Only a public fixture and verification code ran on this Mac. The host generated disposable keys and a synthetic archive.
+
+Stable, beta, nightly and edge each accepted the matching Mach-O digest and two valid signatures. Each refused a changed digest, a different channel, either missing signature and either invalid signature. Total 4 approvals and 24 refusals. Public fixture SHA-256 `52ae9ed9630ba51343273415a7f2e5a7e50f7f843370b25fca46449e61c0af3a`.
+
+The kernel digest, boot ID and saved default were unchanged, with SELinux enforcing, no next entry and zero failed units. No reboot or enrollment. The saved boot exposed neither a TPM device nor a firmware log. This result covers userspace manifest verification only.

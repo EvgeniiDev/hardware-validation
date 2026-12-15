@@ -165,3 +165,11 @@ The boot stayed unchanged with the default selected, next entry empty, no trial 
 ### 15 December, 20:12 AEDT · Saved EDGE recheck
 
 The running kernel and saved entry both reported `7.3.0+`. The saved kernel matched the promoted 07adaadd image by SHA-256 (`8797f741980601da87e34906928d8f6816f9b9b08d17d0440057944b9ecdfd37`). Aura reported `dev-8785b07e4bf4`. The SEP key information request returned interface 4 and a 2,048-byte handle limit. Both `/dev/tpm0` and `/sys/kernel/security/tpm0/binary_bios_measurements` were absent. No key was created and no physical quote was available. The next boot entry was empty, SELinux was enforcing and there were zero failed units.
+
+### Hybrid Stage 1 release metadata on 15 December
+
+On saved EDGE `07adaadd88ab` with Aura `dev-8785b07e4bf4`, the unprivileged [release consumer](https://github.com/aurora-silicon/aurora-distributions/blob/780c5e57fc312652f8c02db78df2ebb05306be0f/scripts/stage1_hybrid.py) used [Platform](https://github.com/aurora-silicon/aurora-platform/blob/3d207ce2a614e3bddd08ccd951dfb8851d78f0b9/attestation/sep_stage1/manifest.py) with Python cryptography 50.0.0. Only a public fixture and verification code ran on this Mac. The host generated disposable keys and a synthetic archive.
+
+Stable, beta, nightly and edge each accepted the matching Mach-O digest and two valid signatures. Each refused a changed digest, a different channel, either missing signature and either invalid signature. Total 4 approvals and 24 refusals. Public fixture SHA-256 `d159c27a98d5ea765ea636a6c67a246f68b2987fae11b9b454d241f8f5be2dc1`.
+
+The kernel digest, boot ID and saved default were unchanged, with SELinux enforcing, no next entry and zero failed units. No reboot or enrollment. The saved boot exposed neither a TPM device nor a firmware log. This result covers userspace manifest verification only.
