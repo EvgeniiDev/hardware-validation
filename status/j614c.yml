@@ -362,6 +362,11 @@ features:
     date: '2026-12-15'
     evidence: no Thunderbolt dock or device
     state: untested
+  tb-p2p:
+    by: joske
+    date: '2026-12-15'
+    evidence: no Thunderbolt device
+    state: untested
   touchid-external:
     by: joske
     date: '2026-12-15'
