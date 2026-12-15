@@ -311,6 +311,15 @@ features:
     kernel: acc5677327eb
     note: GDM, lock screen and sudo
     state: working
+  touchid-lid-disable:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: 'lid closed with two external displays: no fingerprint prompt; lid open:
+      prompt'
+    state: working
   vrr:
     aura: 1.0.0b20.r20261213
     by: joske
