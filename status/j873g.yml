@@ -245,15 +245,18 @@ features:
       0 pcon/ADT errors) at boot and after s2idle resume.
     state: working
   jpeg:
-    aura: 1.0.0b19-g4d795572
+    aura: 1.0.0b21-g8785b07e
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log
-    kernel: 024e3c75e959
-    note: Both T8152 engines (3a5000000/3a5060000.jpeg, HWREV 0x120008) encode 1920x1080
-      NV12 -> 42373 B baseline JPEG (54.21 dB Y-PSNR vs source); encode queues only,
-      no hardware JPEG decode.
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/6258
+    kernel: 870eba5abecd
+    note: Both T8152 apple-jpeg engines (3a5000000/3a5060000.jpeg, HWREV 0x120008)
+      encode and decode cleanly (16/16 decode matrix bit-identical across both engines,
+      Y/U/V max_diff <= 1, PSNR 65.36-68.59 dB, 4:2:0/4:2:2/4:4:4/greyscale +
+      cross-format + odd sizes up to 4K; GStreamer v4l2jpegenc -> v4l2jpegdec
+      30-frame 1080p NV12 round-trip and 6-frame dynamic resolution change PASS;
+      all 3 negative controls cleanly rejected with 0 DART faults).
+    state: working
   mte:
     aura: 1.0.0b19-g4d795572
     by: sithglan
