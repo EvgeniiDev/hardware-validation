@@ -12153,10 +12153,10 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 40,
+    "working": 41,
     "partial": 3,
     "broken": 0,
-    "untested": 11,
+    "untested": 10,
     "na": 1,
     "applicable": 54
    },
@@ -12190,6 +12190,15 @@
      "kernel": "6bd9159642f6",
      "aura": "1.0.0b19",
      "note": "DP-3 Samsung Odyssey G81SF 3840x2160 connected/enabled across 3x deep-sleep and s2idle"
+    },
+    "hdmi-out": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md#hdmi-out",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/linux/discussions/130#discussioncomment-20425314",
+     "url": "https://github.com/aurora-silicon/linux/discussions/130#discussioncomment-20425314",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "Aurora Installer 0.2.0-alpha.1, Fedora Remix (KDE/Wayland), stub 27.2 (asahi,os-fw-version 27.2); direct HDMI, 1920x1080@165; kernel 7.3.0-58.fc45.aurora.aarch64"
     },
     "display-audio": {
      "state": "working",
