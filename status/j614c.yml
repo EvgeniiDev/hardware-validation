@@ -370,6 +370,14 @@ features:
     by: joske
     date: '2026-12-15'
     state: untested
+  sensors-aop:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: ambient light, lid angle, accelerometer and gyroscope
+    state: working
   sep:
     aura: 1.0.0b20.r20261213
     by: joske
