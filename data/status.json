@@ -11003,21 +11003,22 @@
     "prores": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#prores",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/fedora-aurora/pull/742#issuecomment-7656387134",
-     "url": "https://github.com/aurora-silicon/fedora-aurora/pull/742#issuecomment-7656387134",
-     "kernel": "7.3.0-876e1144deec-48614616166.1-aurora-edge",
-     "note": "fedora-aurora#742 (e2e1473f6cc3) F45 v4l2proresdec A/B on apple-prores: 8/8 routes (96/96 frames) PASS — ap4h 8-bit/16-bit & ap4x 16-bit alpha -> A444_10LE/A444_16LE pixel-exact, decodebin/decodebin3 autoplug, P416_LE/P216_LE/Y444_10LE, dmesg delta 0."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved Linux on 27.2. Hardware encoder to hardware decoder, 28/28 ordered 1080p frames. Four 422 profiles, HQ with P216 input, 4444 and 4444 XQ color without alpha. PSNR-Y 32.72–60.09 dB vs source and 63.26–63.28 dB vs FFmpeg on the same packets."
     },
     "scaler": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#scaler",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-scaler 521000000.scaler 1080p->720p NV12 50.83 dB PSNR-Y vs Lanczos; AL8V DMA-BUF around MCTF 90/90 frames, 0 faults."
+     "note": "Saved Linux on 27.2. Four 1080p to 720p NV12 frames at 50.83 dB Y vs Lanczos. NV12 to BA24 at 35.53/42.04/37.36 dB B/G/R vs FFmpeg BT.709 limited. AL8V to MCTF and back passed 90/90 frames."
     },
     "usb": {
      "state": "working",
@@ -14514,63 +14515,63 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#video",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: avd (/dev/video18) v4l2slh264dec and v4l2slh265dec HW decode PASS (rc=0, 0 errors)."
+     "note": "Saved Linux on 27.2. AVD matched FFmpeg on 2,407/2,407 visible frames across 19 clips. H.264 660, HEVC 680 including HDR10 and 8K, VP9 480 and AV1 587. No scoped faults."
     },
     "av1": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#av1",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: avd (/dev/video18) v4l2slav1dec HW decode PASS (rc=0, 0 errors)."
+     "note": "Saved Linux on 27.2. AVD matched FFmpeg on all 587 frames in nine AV1 clips including both 8K Main 10 inputs at 3/3 and 4/4."
     },
     "video-enc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#video-enc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-ave (/dev/video14, /dev/video15) v4l2h264enc (206145 B) and v4l2h265enc (207017 B) 15-frame 640x360 HW encode PASS, FFmpeg decode verified."
+     "note": "Saved Linux on 27.2. AVE H.264 and HEVC each decoded back to 4/4 1080p frames at 32.74 and 34.93 dB PSNR-Y. MCTF improved luma from 25.50 to 30.71 dB after warmup with a byte-identical repeat."
     },
     "jpeg": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#jpeg",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4463",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (27.2 stub): apple-jpeg (/dev/video12, /dev/video13) v4l2jpegenc 16/16 720p NV12 frames encoded (56136 B sample, rc=0); hardware decode tracked in linux#4463."
+     "note": "Saved Linux on 27.2. Both encoders (video12 and video13) passed 16/16 1080p NV12 and NV16 frames, 8/8 identical pairs, 36.82–37.53 dB Y via libjpeg-turbo. This kernel lacks decode. Linux #6225 passed a separate module test on both engines. Retest after the fix reaches the default."
     },
     "prores": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#prores",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-prores (/dev/video10, /dev/video11) FFmpeg prores_v4l2m2m (nv16 720p p2) HW encode (2034004 B) and HW decode PASS (rc=0)."
+     "note": "Saved Linux on 27.2. Hardware encoder to hardware decoder, 28/28 ordered 1080p frames. Four 422 profiles, HQ with P216 input, 4444 and 4444 XQ color without alpha. PSNR-Y 32.72–60.09 dB vs source and 63.26–63.28 dB vs FFmpeg on the same packets."
     },
     "scaler": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#scaler",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log",
+     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-scaler (/dev/video16, /dev/video17) v4l2convert 15-frame 720p->360p NV12 HW scale PASS (rc=0)."
+     "note": "Saved Linux on 27.2. Both MSR24 engines produced identical results. Each scaled four 1080p frames to 720p at 38.37 dB Y vs Lanczos, converted NV12 to AR24 at 35.62/44.05/37.47 dB B/G/R vs BT.709 and passed 90/90 frames through MCTF."
     },
     "usb": {
      "state": "working",
@@ -18641,62 +18642,62 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#video",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 AVD matched all 60 reference frames for each of H.264, HEVC, VP9 and AV1 at 640×360."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved Linux on 27.2. AVD matched FFmpeg on 2,407/2,407 visible frames across 19 clips. H.264 660, HEVC 680 including HDR10 and 8K, VP9 480 and AV1 587. No scoped faults."
     },
     "av1": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#av1",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 Hardware AV1 decode matched the I420 reference byte for byte on all 60 synthetic frames."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved Linux on 27.2. AVD matched FFmpeg on all 587 frames in nine AV1 clips including both 8K Main 10 inputs at 3/3 and 4/4."
     },
     "video-enc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#video-enc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 AVE H.264 and HEVC outputs each decoded to 4 and 30 complete frames. MCTF completed three 30-frame runs."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved Linux on 27.2. AVE H.264 and HEVC each decoded back to 4/4 1080p frames at 32.74 and 34.93 dB PSNR-Y. MCTF improved luma from 25.50 to 30.71 dB after warmup with a byte-identical repeat."
     },
     "jpeg": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#jpeg",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 Both engines returned the same encoded and decoded sequences on 15 frames. Maximum difference from software decode was one sample unit."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved Linux on 27.2. Bound video12/15 and video17/18 encoder/decoder pairs completed 16/16 encodes and 16/16 decodes at 1080p in NV12 and NV16. Matching pairs, encode PSNR-Y 36.82–37.53 dB and decode maximum error 1 vs libjpeg-turbo."
     },
     "prores": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#prores",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 Single 640×360 decode and encode passed. HQ profile 3 produced four ordered 1920×1088 frames with 79.93 dB average PSNR."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved Linux on 27.2. Hardware encoder to hardware decoder, 28/28 ordered 1080p frames. Four 422 profiles, HQ with P216 input, 4444 and 4444 XQ color without alpha. PSNR-Y 32.72–60.09 dB vs source and 63.26–63.28 dB vs FFmpeg on the same packets."
     },
     "scaler": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#scaler",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 NV12 scaling returned 30/30 frames in order. Y/U/V PSNR against FFmpeg bilinear scaling was 41.84/32.59/31.10 dB."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved Linux on 27.2. Four 1080p to 720p NV12 frames at 50.83 dB Y vs Lanczos. NV12 to BA24 at 35.53/42.04/37.36 dB B/G/R vs FFmpeg BT.709 limited. AL8V to MCTF and back passed 90/90 frames."
     },
     "usb": {
      "state": "working",
