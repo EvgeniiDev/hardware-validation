@@ -32,3 +32,10 @@
 Lab traces: `traces/boot/20261215-j615-promote-07adaadd-sweep/sweep.log`.
 
 17. **`mics`:** `pw-record --format=s16 --channels=1 --rate=48000 --target=sgv2.mic.j615` PASS (`93,174` frames, `48 kHz` mono, `rms=-5.4 dBFS`, `peak=1.0000`, `boot_id=d6fcc55d`, `Enforcing`, `0` failed, `0` oops, zero speaker playback).
+
+## Media Codec Re-Verification Supplement (`boot_id=d26f43eb`, zero reboot)
+
+18. **`video` & `av1`:** **19/19 AVD clips (`2,407/2,407` frames) bit-exact MD5 match** vs FFmpeg software reference (`v4l2slav1dec`, `v4l2slh264dec`, `v4l2slh265dec`, `v4l2slvp9dec` — AV1 8/10-bit 1080p/tiles/4K/8K, H.264 1080p/4K, HEVC 8/10-bit 1080p/4K HDR10/8K, VP9 P0/P2/4K), `0` faults.
+19. **`jpeg`:** Dual `apple-jpeg` engines (`299000000.jpeg` `video10`/`video11` + `299008000.jpeg` `video12`/`video13`) 4x 1080p NV12 & NV16 HW encode + decode PASS — bit-identical SHA-256 across both engines (`a4686de3`, `4ad53da9`, `5c5e8111`, `6d83992f` NV12; `0fc330b2`, `49c72a11`, `330b95d9`, `9efa5d40` NV16).
+20. **`video-enc`:** `apple-ave` V4L2 H.264 (`DONE h264-ave`) + H.265 (`DONE h265-ave`) + MCTF (`video16` + `video19` 30f default `62.2 fps`, repeat `61.1 fps` bit-identical SHA-256 `560b4fb8ffaf893d`, L31 `66.6 fps`, `0` blank outputs).
+21. **`scaler`:** `apple-scaler` (`31d000000.scaler` `/dev/video19`, `DONE video19-scale`) PASS.
