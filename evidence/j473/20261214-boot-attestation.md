@@ -146,3 +146,15 @@ Tested [Aura #863](https://github.com/aurora-silicon/aura/pull/863) at ae2192f78
 | f6d46b6c | dev-048369eb64c8 | Plain reboot, no marker, identical saved image b3ab5cec7eed and default entry |
 
 The kernel, initramfs and command line digests matched before, during and after. All three checks found SELinux enforcing, no failed units and no next entry. Only the one-shot packed boot and return passed. No resident TPM device or measured boot log appeared. The attestation row remains broken. No signed release or remote verdict was tested.
+
+### 15 December · Native verifier replay on saved EDGE
+
+The verifier ran on the Mac with kernel  and Aura . It consumed archived software TPM signatures and synthetic measurements in memory. Each reference used a test-only signing key, with the public key and manifest digests pinned separately from the loopback HTTP feed. The server stopped after the run. The release signing key was ephemeral.
+
+| Input | Result |
+|---|---|
+| Matched release and measurements | 8 of 8 accepted |
+| Changed Stage 1, Stage 2, U-Boot, kernel, command line or module inventory | 8 of 8 refused for each change, 48 total |
+| Changed signed reference | 8 of 8 refused |
+
+The Mac ran the appraisal. It supplied no fresh quote. Both the TPM device and firmware measurement log were absent on the saved boot. The running and saved kernels matched before and after, with the same boot ID, empty next entry, SELinux enforcing, boot success recorded and zero failed units.
