@@ -11521,7 +11521,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
+     "note": "5943 installed modules matched. Isolated UKI update and rollback passed. Enforcement off. No TPM, log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -17670,8 +17670,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 35,
-    "partial": 4,
+    "working": 38,
+    "partial": 1,
     "broken": 0,
     "untested": 20,
     "na": 0,
@@ -17719,14 +17719,14 @@
      "note": "HDMI output connected at 1920x1200 (card0-DP-1, link rate 0x1e, 4 lanes, 0 pcon/ADT errors) at boot and after s2idle resume."
     },
     "display-audio": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#display-audio",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/linux/pull/5385",
-     "url": "https://github.com/aurora-silicon/linux/pull/5385",
-     "kernel": "b9363b501fd3",
-     "aura": "1.0.0b19-g4d795572",
-     "note": "External DCP connector-type merged in linux#5385: ALSA exposes Apple HDMI (card 1) and Apple USB-C DisplayPort (card 2) playback PCM devices cleanly; audible sink playback not separately verified."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "kernel": "599ff4008dd2",
+     "aura": "1.0.0b21-g8785b07e",
+     "note": "Apple HDMI (card 8) and Apple USB-C DisplayPort (card 9) bound; HDMI/DP Jack=on, ELD populated (EIZO EV2780, LPCM 2ch), PipeWire HDMI1 sink exposed, and 48 kHz S16_LE stereo silent playback rc=0 pre- and post-deep-sleep with 0 DCP audio errors."
     },
     "hdcp": {
      "state": "working",
@@ -17898,24 +17898,24 @@
      "note": "Default-enabled T8152 S2R (linux#6255 + linux#6281, Stage 2 Aura with aura#752): default mem_sleep is s2idle [deep] with no kernel cmdline opt-in. 3/3 consecutive default-cmdline rtcwake cycles (resumes 0 -> 3, suspend_stats fail=0) plus 21/21 cycles across #6255 restore 10GbE end0 (10000Mbps), M6 Vulkan (G18G B1) warm restart, iBoot DCP + HDMI, audio, USB, and NVMe with zero warnings/Oops; pci@0,0 N1 has a known intermittent detect miss on repeated cycles."
     },
     "reboot": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#reboot",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave6-reboot.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave6-reboot.log",
-     "kernel": "d4d3283ec719",
-     "aura": "dev-8a881300c775",
-     "note": "Clean warm reboots verified across EDGE cut d4d3283ec719 and stock kernel; /dev/watchdog0 (Apple SoC Watchdog, 30s timeout, KEEPALIVEPING=1) bound. Power-off and watchdog reset not separately exercised."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "kernel": "599ff4008dd2",
+     "aura": "1.0.0b21-g8785b07e",
+     "note": "Clean warm reboots verified across trial and saved boots; /dev/watchdog0 (Apple SoC Watchdog) ioctls (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic close) and live 5 s hardware expiry self-reset verified cleanly back to saved kernel. Power-off not exercised remotely."
     },
     "nvram": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#nvram",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log",
-     "kernel": "63108936100b",
-     "aura": "1.0.0b19-g4d795572",
-     "note": "SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence not exercised."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "kernel": "599ff4008dd2",
+     "aura": "1.0.0b21-g8785b07e",
+     "note": "aurora-nvram on /dev/mtd/by-name/nvram (/dev/mtd3): 32 vars read; wrote system:aurora-hv-test, confirmed persistence across reboot into 599ff4008dd2, deleted and verified VariableNotFound with all 32 original vars intact."
     },
     "nvme": {
      "state": "working",
@@ -18006,10 +18006,12 @@
     "hdmi-cec": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#hdmi-cec",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log",
-     "note": "T8152 iBoot dcpav-cec-interface-ep (linux#5336, 78bbe7994e1e) registers /dev/cec0 on 32ae00000.display with Open + GetEdidAttrs passing; attached base-EDID sink behind PS190 has no CEC PA (0xffff), so live bus TX/RX is untested."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md",
+     "kernel": "599ff4008dd2",
+     "aura": "1.0.0b21-g8785b07e",
+     "note": "T8152 iBoot dcpav-cec-interface-ep registers /dev/cec0 on 32ae00000.display and reads phys_addr 1.0.0.0 via GetEdidAttrs; LA polling fails (tx_status=0x00a0) on attached desktop monitor without a live CEC responder, so live bus TX/RX still needs a CEC-capable TV/AVR sink."
     },
     "ethernet": {
      "state": "working",
