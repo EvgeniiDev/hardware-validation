@@ -425,6 +425,15 @@ features:
     date: '2026-12-15'
     evidence: no Thunderbolt device
     state: untested
+  video:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: H.264, HEVC Main and VP9 bit-exact via VA-API; HEVC Main 10 hwdownload to
+      P010 fails after 2 frames
+    state: working
   vrr:
     aura: 1.0.0b20.r20261213
     by: joske
