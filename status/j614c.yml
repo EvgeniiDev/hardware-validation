@@ -24,6 +24,15 @@ features:
     by: joske
     date: '2026-12-15'
     state: untested
+  cpu-info:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: 16 cores in 3 clusters online at their max clocks (P 4512 MHz, E 2592 MHz);
+      CPU-X not run
+    state: working
   cpufreq:
     aura: 1.0.0b20.r20261213
     by: joske
