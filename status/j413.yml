@@ -47,11 +47,11 @@ features:
   bluetooth:
     aura: dev-8785b07e4bf4
     by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Powered, 32 devices in 6 s scan, 0 HCI errors; 31 devices after 3 committed
-      deep sleeps (saved 07adaadd).
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-bt-6388-d90cb868-deep-row.md
+    kernel: d90cb8683a3f
+    note: 'main d90cb868 #6388 row: 10x BT off/deep/on + open-during-suspend (overlap
+      confirmed), 12/12 deep, 1 FLR per wake, 0 hung'
     state: working
   boot:
     aura: dev-8785b07e4bf4
