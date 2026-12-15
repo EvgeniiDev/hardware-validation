@@ -161,6 +161,10 @@ features:
     by: joske
     date: '2026-12-15'
     state: untested
+  mic-lid-disconnect:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   mics:
     aura: 1.0.0b20.r20261213
     by: joske
