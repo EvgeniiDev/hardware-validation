@@ -419,7 +419,7 @@ features:
   speakers:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
     kernel: 07adaadd88ab
     note: 'Silent SGv2 verification PASS on promoted 07adaadd88ab (speakerguardd-v2
       0.75 supervising, pipewire 1.6.11 aurora5, j615 wiring a46e56034fa096f0, 12
