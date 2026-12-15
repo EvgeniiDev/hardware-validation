@@ -2400,7 +2400,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "5946 installed modules matched hosted 07adaadd and verified with its embedded certificate. Enforcement off. No TPM, log or remote verdict."
+     "note": "Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
@@ -4988,7 +4988,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "5946 installed modules matched hosted 07adaadd and verified with its embedded certificate. Enforcement off. No TPM, log or remote verdict."
+     "note": "Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
@@ -5581,7 +5581,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Native verifier replay passed 8 signed lab profiles and refused 48 changes. Saved boot has no TPM or firmware log. No physical attestation verdict."
+     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
@@ -7612,7 +7612,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Saved EDGE lacks a hardware TPM and event log. Native verifier accepted 8 fresh software TPM controls and refused 48 changes and 56 repeats."
+     "note": "Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
@@ -10807,7 +10807,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "5946 installed modules matched hosted 07adaadd and verified with its embedded certificate. Enforcement off. No TPM, log or remote verdict."
+     "note": "Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
@@ -11555,7 +11555,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved EDGE recheck. SEP key interface v4 available. No TPM or firmware measurement log for a fresh quote. Earlier 5946 module matches did not establish enforcement."
+     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
@@ -14348,9 +14348,9 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
@@ -18497,7 +18497,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "5946 installed modules matched hosted 07adaadd and verified with its embedded certificate. Enforcement off. No TPM, log or remote verdict."
+     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
     },
     "smc": {
      "state": "working",
