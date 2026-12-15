@@ -175,3 +175,14 @@ The verifier ran on the Mac with kernel `735485e60c8c` and Aura `dev-048369eb64c
 | Changed signed reference | 8 of 8 refused |
 
 The Mac ran the appraisal. It supplied no fresh quote. Both the TPM device and firmware measurement log were absent on the saved boot. The running and saved kernels matched before and after, with the same boot ID, empty next entry, SELinux enforcing, boot success recorded and zero failed units.
+
+### Fresh verifier challenges on 15 December
+
+The unprivileged verifier on the saved Mac issued 56 distinct challenges. A separate isolated software TPM signed the responses with eight disposable lab keys, one per synthetic test profile. The previously signed test references and their independent pins stayed fixed.
+
+| First submission | Decisions | Identical second submissions refused |
+|---|---:|---:|
+| Approved profile | 8 accepted | 8 |
+| Change Stage 1, Stage 2, U-Boot, kernel, command line or module inventory individually | 48 refused | 48 |
+
+A separate transcript check verified all 56 signatures and nonce bindings, reconstructed the measurement decisions and checked the recorded response codes. Local JSONL SHA-256 is . The running and saved kernel matched before and after, boot ID unchanged, SELinux enforcing, no pending entry or failed units. No physical boot was measured by these tests. The Mac still had no TPM device or firmware event log.
