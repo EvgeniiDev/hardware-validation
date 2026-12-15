@@ -157,6 +157,10 @@ features:
     kernel: 1d14c97beaaf
     note: switches output to the jack (confirmed by the tester)
     state: working
+  headphones-hiz:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   notch:
     aura: 1.0.0b20.r20261213
     by: joske
