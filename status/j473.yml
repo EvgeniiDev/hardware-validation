@@ -177,10 +177,8 @@ features:
     date: '2026-12-05'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log
     kernel: 1675a62307d2
-    note: 'Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors
-      disconnected. A second active display is required for the two-sink row. 12-15
-      BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473
-      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    note: Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors
+      disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
     aura: dev-8785b07e4bf4
@@ -232,8 +230,7 @@ features:
     note: 'CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77,
       in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization
-      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473
-      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+      12-15 BOARD-SYNC: needs a high-impedance headphone on the jack (hands, MORNING.md).'
     state: untested
   input:
     by: RyanTheTide
@@ -394,9 +391,7 @@ features:
     kernel: 1675a62307d2
     note: 'No TB/USB4 display path attached: 12-15 sweep on saved 07adaadd shows only
       the J616s XDomain peer on USB4 and the Acer on native HDMI. Needs a TB dock
-      with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md). 12-15
-      BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473
-      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+      with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md).'
     state: untested
   tb-p2p:
     aura: dev-048369eb64c8
@@ -424,9 +419,7 @@ features:
       identifies (-110); with UserspaceHID=false (hidp) the M2 enclave identifies
       the keyboard (paired=false, pairing held). Still broken on desktop Macs: no
       built-in sensor => /dev/sep-bio not published, fprintd gate fails; pairing needs
-      per-Mac apple/stac-host-chain.der. Reported on #5198/#5204. 12-15 BOARD-SYNC:
-      Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row
-      is with MAC-J473.'
+      per-Mac apple/stac-host-chain.der. Reported on #5198/#5204.'
     state: broken
   usb:
     aura: dev-8785b07e4bf4

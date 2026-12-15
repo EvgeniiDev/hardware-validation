@@ -246,8 +246,7 @@ features:
     note: 'CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77,
       in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization
-      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413
-      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
+      12-15 BOARD-SYNC: needs a high-impedance headphone on the jack (hands, MORNING.md).'
     state: untested
   input:
     aura: dev-8785b07e4bf4
