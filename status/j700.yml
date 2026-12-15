@@ -1,13 +1,14 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
   ane:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Add and ReLU matched 166400 values exactly. MobileNet matched the CPU
-      top choice in 16/16 cases with median host latency 1043.6 us.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4: /dev/accel/accel0;
+      H17 ANE add workload 200/200 executes PASS (firmware mean 94.1 us, ioctl mean
+      102.7 us).'
     state: working
   av1:
     aura: dev-8785b07e4bf4
@@ -19,13 +20,13 @@ features:
       including both 8K Main 10 inputs at 3/3 and 4/4.
     state: working
   battery:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Full on AC. End threshold 95% gave 90% start. Both thresholds restored
-      to 100% under automatic charge control.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: macsmc-battery 100% Full (4.395 V), charge_control_end_threshold
+      round-trip 100->80->100.'
     state: working
   bench-cpu:
     aura: dev-048369eb64c8
@@ -46,14 +47,13 @@ features:
       and OpenCL https://browser.geekbench.com/v6/compute/7014895
     state: working
   bluetooth:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 radio fw 25G83. Five seconds of discovery found 22 addresses. The controller
-      stayed powered and returned to idle with no HCI errors. No pairing or audio
-      test.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab (radio fw 25G83): powered, 4 s passive scan
+      reported 24 device lines, 0 HCI errors.'
     state: working
   boot:
     aura: dev-8785b07e4bf4
@@ -116,40 +116,39 @@ features:
       a separate test.
     state: working
   cpu-info:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 A18 Pro T8140 with all six CPUs online. CPUs 0 and 5 report a 4044
-      MHz maximum. CPUs 1–4 report 2424 MHz.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: 6 CPUs (Apple A18 Pro T8140 @ 4.0 GHz), lscpu
+      + cpufreq verified.'
     state: working
   cpufreq:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Pinned load reached each policy maximum in 58 to 60 of 60 samples per
-      CPU. Each policy returned to minimum frequency.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: apple-cpufreq schedutil policy0 744-4044 MHz,
+      policy1 816-2424 MHz.'
     state: working
   cpuidle:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 apple_idle state 1 usage and residency advanced on all six CPUs over
-      1453 s. Both states were labelled WFI.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: cpuidle state0/state1 WFI active (40,116+ entries).'
     state: working
   crypto-aes:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Apple SIO AES kernel self-tests passed for CTR, CBC and ECB. No throughput
-      measurement.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: apple-sio + aes-ce selftests passed; AF_ALG
+      xts(aes) and cbc(aes) round-trip PASS.'
     state: working
   deep-sleep:
     aura: dev-048369eb64c8
@@ -229,13 +228,13 @@ features:
       heard (Ryan), clean route-back to sgv2.voicing.j700 on unplug, 0 kernel errors.
     state: working
   input:
-    aura: dev-b8c198bdd3c1
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 saved boot. Typing, deletion, click, drag, two-finger scrolling and
-      brightness keys passed. Pressure-sensitive clicking was not tested.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: Apple MTP keyboard, Apple MTP multi-touch,
+      and Apple SMC power/lid events registered.'
     state: working
   jpeg:
     aura: dev-8785b07e4bf4
@@ -268,51 +267,49 @@ features:
       activity returned to idle after individual and combined capture.
     state: working
   nfc:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Stockholm NCI 1.0 enumerated with zero RF interfaces and parked off.
-      Enumeration only.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: apple-stockholm 3-09 NCI 1.0 controller (mfr
+      0x04, fw 41010160, parked off).'
     state: working
   nvme:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Direct reads of 64 MiB at 1356.88 and 1337.44 MiB/s. Separate synced
-      files survived both sleep modes with identical SHA-256 readbacks. Flush and
-      discard counters advanced.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: 64 MiB O_DIRECT write 3.5 GB/s, read 1.7 GB/s,
+      SHA-256 MATCH.'
     state: working
   nvram:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 aurora-nvram 0.2.5-aurora.1 completed /dev/mtd3 write, readback and
-      delete round-trip on system:aurora-hv-test and confirmed VariableNotFound after
-      delete. Startup-disk switching untested.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: aurora-nvram 61 vars, write/readback/delete
+      round-trip PASS.'
     state: working
   perf-pmu:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 All six CPUs counted nonzero hardware cycles and instructions on separate
-      pinned hash runs.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: perf stat counted 10.58M cycles and 52.92M
+      instructions (7.57 ms).'
     state: working
   power-profiles:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Balanced, power saver and performance selected and verified. Policy
-      0 limits were 4044, 3144 and 4044 MHz. Restored balanced.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab + aurora-power-budget 0.1.13-12: tuned-ppd balanced->power-saver->balanced
+      drives platform-profile-0 balanced->low-power->balanced.'
     state: working
   prores:
     aura: dev-8785b07e4bf4
@@ -369,42 +366,46 @@ features:
       cleanly. Restored saved default verified.'
     state: working
   sensors-aop:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 aop-sensors-als (iio_aop_als) returned 0 lux in 8/8 dark readings post-s2idle/deep
-      and nonzero readings when panel lit (1.576299 and 0.588798 lux). Daylight shade
-      and auto-brightness queued.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: iio:device0 (aop-sensors-als) bound and readable
+      under night cover; live light-step response previously verified on 453da1d9.'
     state: working
   sep:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 SEP ready after 1455 ms with 12 endpoints and the key store open. The
-      selected hardware RNG was apple-sep.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: aurora-sep status ALL PASS (T8140/J700 warm,
+      variant5, 12/12 endpoints, keystore open, keybag present, xart enabled, os-uuid-pin
+      present, hwrng live 32 B + /dev/hwrng 64 B).'
     state: working
   smc:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Read 84/92 SMC temperature channels and a battery temperature of 25.5
-      C in both snapshots. Separate PMP reads were intermittent.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: macsmc_hwmon (92 temp channels), macsmc_battery,
+      macsmc_ac, and apple_pmp (6 temps) healthy.'
     state: working
   sme:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 SME and SME2 on all six CPUs. Each verified 64-byte vectors, 17 tiles,
-      4352 FMOPA values and 1088 bytes of ZT0.
-    state: working
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    issue: https://github.com/aurora-silicon/linux/issues/5960
+    kernel: 07adaadd88ab
+    note: 'Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf,
+      arm64.nosme stopgap for SME-without-SVE userspace SIGILL; tracked in linux#5960):
+      SYS_ID_AA64SMFR0_EL1 forced to 0, no sme in /proc/cpuinfo, sme_default_vector_length
+      absent, prctl(PR_SME_GET_VL)=-1/EINVAL. Hardware SME/SME2 previously verified
+      on 735485e6 (opt-in via id_aa64pfr1.sme=2).'
+    state: partial
   speakers:
     aura: dev-048369eb64c8
     by: RyanTheTide
@@ -416,12 +417,13 @@ features:
       No sound played. Prior login check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log
     state: working
   stub-272:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: The saved boot reported OS and system firmware 27.2. Both DCPs booted.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: OS/sys FW 27.2, Stage 1 1.0.0b20-179-gb8c198bd,
+      Stage 2 dev-8785b07e4bf4.'
     state: working
   touchid-external:
     by: RyanTheTide
@@ -430,16 +432,14 @@ features:
       ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-touchid.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: '27.2 saved boot 6ead6ef5 (post deep sleep): SEP ready 1456 ms (12 endpoints),
-      apple-mesa spi1.0 IRQ 177, sbio restored 3 enrolled identities (unlock preflight
-      passed, lockout clear, waits for first password since boot), fprintd active
-      with Device/0 and 3 enrolled prints. Retains 2026-12-13 hands-on finger match
-      evidence/j700/20261213-edge-453da1d9-input-lid.md; live finger repeat queued.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: aurora-sep status touchid ready / sensor online,
+      fprintd-list Device/0 3 enrolled fingers, apple-mesa spi1.0 IRQ 177, admits
+      unlock match true, lockout clear.'
     state: working
   touchid-lid-disable:
     aura: dev-b8c198bdd3c1
@@ -451,25 +451,22 @@ features:
       in all 17 closed samples and one in all 219 open samples, including both reopenings.
     state: working
   usb:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 10 Gbps USB 3.x hub + Samsung PSSD T7, 5 Gbps Plugable UD-ULTC4K dock
-      (Ethernet + audio), and 480 Mbps USB 2.0 hub + Titan Security Key v2 enumerated;
-      dock unplug and MSI hub hot-plug/unplug clean with 0 over-current or sleep USB
-      errors.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: USB 2.0/3.0 root hubs and VIA Labs 2109:2122
+      hub enumerated cleanly.'
     state: working
   usb-pd:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: '27.2 Both Type-C ports active: port0 sink/host PD with DP Alt Mode and
-      AC online 135/135 GPU-load samples (1.29-4.23 W, 100% Full); port1 active partner
-      before tether cabling. Cross-port charger swap queued.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: tps6598x-source-psy-1-0a and 1-0c online [PD],
+      macsmc-ac online=1.'
     state: working
   video:
     aura: dev-8785b07e4bf4
@@ -503,11 +500,12 @@ features:
     state: working
   wifi:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md
+    by: RyanTheTide
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md
     kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994
-      + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)'
+    note: 'Promoted EDGE 07adaadd88ab (radio fw 25G83): neo-wifi0 5785 MHz -62 dBm
+      216 MBit/s VHT-MCS 5 40 MHz, 4/4 ping 1.172 ms avg, 0% loss.'
     state: working
   wifi-6ghz:
     aura: dev-b8c198bdd3c1

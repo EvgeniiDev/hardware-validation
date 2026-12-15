@@ -374,15 +374,15 @@ features:
   jpeg:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log
-    issue: https://github.com/aurora-silicon/linux/issues/4463
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 'Saved Linux on 27.2. Both encoders (video12 and video13) passed 16/16 1080p
-      NV12 and NV16 frames, 8/8 identical pairs, 36.82–37.53 dB Y via libjpeg-turbo.
-      This kernel lacks decode. Linux #6225 passed a separate module test on both
-      engines. Retest after the fix reaches the default.'
-    state: partial
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/linux/pull/6225#issuecomment-7713944021
+    kernel: 79bf2c2b6f62cf317c962be17a547ced564f2b85
+    note: 'Hardware JPEG encode and decode both working on main (linux#6225 merged
+      79bf2c2b6f62, closing linux#4463; verified at exact head f139374b6be6 on K114s
+      across both 2281000000.jpeg and 2281060000.jpeg engines: 4:2:0/4:2:2/4:4:4/greyscale,
+      640x480..3840x2160 + non-MCU 642x478 max diff <=1, 1080p encode->decode round-trip,
+      0 faults; pending next EDGE cut above 07adaadd).'
+    state: working
   kbd-backlight:
     aura: dev-048369eb64c8
     by: RyanTheTide
