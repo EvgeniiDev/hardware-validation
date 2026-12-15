@@ -1,10 +1,10 @@
 # Bootloader keyboard Stage 2 hardware rows (15 December 2026)
 
-Guarded `aura-try` (`armed` -> `spent`) Stage 2 one-shot boot rows and verified byte-identical saved restorations across M1 Pro, M2 mini, M3 Air, M4 Air, and M4 Pro. Zero Stage 1 or LocalPolicy changes were made.
+Guarded `aura-try` (`armed` -> `spent`) Stage 2 one-shot boot rows and verified byte-identical saved restorations across M1 Pro, M2 mini, M3 Air, M4 Air, M4 Pro, and M5 Pro. Zero Stage 1 or LocalPolicy changes were made.
 
 All rows below verify U-Boot driver readiness (`bootstage`), Stage 2 -> Linux handoff (`apple-dart` bypass retention, `rtkit-helper` session adoption, `dockchannel-hid` / USB enumeration), SELinux `Enforcing`, zero failed units, and byte-identical saved ESP restoration. **Physical arrow-key presses in U-Boot, GRUB, and Limine remain untested in these headless rows** and are tracked separately for a hands-on visit; existing failures on J616s ([u-boot#104](https://github.com/aurora-silicon/u-boot/issues/104)) and K114s ([u-boot#100](https://github.com/aurora-silicon/u-boot/issues/100)) remain preserved.
 
-## Internal MTP keyboard — `u-boot#105` (`86f81f143560`) and M5/0x14 follow-up (`c63243bc2b8b`)
+## Internal MTP keyboard — `u-boot#105` (`86f81f143560`) and `u-boot#119` (`8d8c9c3e7367`, paired with `linux#6407` `77dd3b449dab`)
 
 | Board | Series / SoC | U-Boot build | Trial boot ID | U-Boot `bootstage` | Linux handoff | Saved ESP hash unchanged & restore boot ID |
 |---|---|---|---|---|---|---|
@@ -12,8 +12,10 @@ All rows below verify U-Boot driver readiness (`bootstage`), Stage 2 -> Linux ha
 | J615 | M3 Air (`t8122`) | M5/0x14 (`2026.07-gc63243bc2b8b`) | `efeb9964` | `2: mtpkbd ready` | `rtkit-helper 2fa400000.mtp` adopted 4 buffers; `dockchannel-hid` stm/keyboard/actuator/multi-touch ready | `stage2.bin` `797b80b62505...`, restored `0ca7599a` (`2026.07-g5c0d5fe1a222`) |
 | J713 | M4 Air (`t8132`) | M5/0x14 (`2026.07-gc63243bc2b8b`) | `5faaa40b` | `2: mtpkbd ready` | `apple-dart 394800000.iommu` retained T8132 MTP bypass; `rtkit-helper` adopted 3 buffers; `dockchannel-hid` keyboard/stm ready | `stage2.bin` `504183f4f7a2...`, restored `4c26cd4a` (`2026.07-g5c0d5fe1a222`) |
 | J616s | M4 Pro (`t6040`) | M5/0x14 (`2026.07-gc63243bc2b8b`) | `757a6b41` | `2: mtpkbd ready` | `apple-dart 514800000.iommu` retained MTP bypass; `rtkit-helper` adopted 3 buffers; `dockchannel-hid` keyboard/stm/actuator/tp-accel/mtp/multi-touch ready | `boot-ctxr.bin` `6549c1222c26...`, restored `4a444232` (`2026.07-g5c0d5fe1a222`) |
+| J616s | M4 Pro (`t6040`) | `u-boot#119` (`2026.07-g8d8c9c3e7367`) | `93916498` | `2: mtpkbd ready` | Stayed in DART v2.2 bypass (zero `mtp-dart-pt@*`); `apple-dart 514800000.iommu` retained MTP bypass; `rtkit-helper` adopted 3 buffers; all HID interfaces ready; 0 DART faults | `boot-ctxr.bin` `a8729cf9c99b...`, restored `5ec3623d` (`2026.07-g5c0d5fe1a222`) |
+| K114s | M5 Pro (`t6050`) | `u-boot#119` (`2026.07-g8d8c9c3e7367`) + `linux#6407` (`77dd3b449dab`) | `293b1efa` | `2: mtpkbd ready` | 4-level DART2 fallback (`3` `no-map` `mtp-dart-pt@*` + `3` `no-map` `mtp-rtkit@*` w/ `iommu-addresses`); Linux `apple-dart 294800000.iommu` retained live translated tables into `IOMMU_DOMAIN_DMA`; `rtkit-helper` adopted 3 buffers; `dockchannel-hid` keyboard/stm/actuator/multi-touch/Force Click/haptics/kiwi ready; **0 DART faults, 0 MTP crashes** | `boot-ctxr.bin` & `boot.bin` `78f374d3eff9...`, restored `48202afd` (`2026.07-g5c0d5fe1a222`, saved `7.3.0+`) |
 
-Receipt on PR: https://github.com/aurora-silicon/u-boot/pull/105#issuecomment-7726077304 (combining with prior exact-head J413/J615/J713 rows in [20261215-mtp-keyboard-handoff.md](20261215-mtp-keyboard-handoff.md)). All four trials ran on saved Linux `7.3.0-735485e60c8c-49092825627.1-aurora-edge` with the 27.2 stub and Aura `dev-048369eb64c8`.
+Receipts on PRs: https://github.com/aurora-silicon/u-boot/pull/105#issuecomment-7726077304, https://github.com/aurora-silicon/u-boot/pull/119, and https://github.com/aurora-silicon/linux/pull/6407 (combining with prior exact-head J413/J615/J713 rows in [20261215-mtp-keyboard-handoff.md](20261215-mtp-keyboard-handoff.md)). Board matrix rows for `j616s` (`u-boot#104`) and `k114s` (`u-boot#100`) remain `broken` on `main` until the PRs land and physical GRUB/Limine arrow-key presses are verified on hardware.
 
 ## Desktop USB preboot — `u-boot#118` (`d572fe557663`)
 
