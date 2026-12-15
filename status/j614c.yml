@@ -56,6 +56,10 @@ features:
     kernel: acc5677327eb
     note: GNOME shows the indicator as soon as the camera opens
     state: working
+  center-stage:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   cpu-info:
     aura: 1.0.0b20.r20261213
     by: joske
