@@ -557,12 +557,15 @@ features:
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
-    date: '2026-12-07'
+    date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-tb-display-tunnel-summary.txt
     kernel: 89ec99a0
     note: 'DCP output through the dock''s TB DP tunnel (dpin0) on main 89ec99a0 +
       linux#3265 (merged 12-04): 11/11 DPMS-off reboots lit, no-hands replug back
-      in ~9.4 s, clean boot (0 WARN/BUG). Monitor audio level not shown.'
+      in ~9.4 s, clean boot (0 WARN/BUG). Monitor audio level not shown. 12-15 BOARD-SYNC:
+      no TB dock or TB display on any port (sweep on the current saved default shows
+      only the built-in root routers and an XDomain Mac peer); re-row on the current
+      default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).'
     state: working
   tb-p2p:
     aura: dev-8785b07e4bf4

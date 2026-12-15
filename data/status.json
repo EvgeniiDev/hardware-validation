@@ -5208,11 +5208,11 @@
     "tb-display-tunnel": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#tb-display-tunnel",
-     "date": "2026-12-07",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261202-tb-display-tunnel-summary.txt",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261202-tb-display-tunnel-summary.txt",
      "kernel": "fleet94",
-     "note": "DCP output through the EG02 TB DP tunnel: MSI 2560x1440@280 DSC, EDID/HDR/VRR with linux#3897, 5/5 tunnel replug with #3893 (both merged 12-02, in EDGE). Stock fleet94 lit but 0 B EDID. Re-row on EDGE f5f6446c owed."
+     "note": "DCP output through the EG02 TB DP tunnel: MSI 2560x1440@280 DSC, EDID/HDR/VRR with linux#3897, 5/5 tunnel replug with #3893 (both merged 12-02, in EDGE). Stock fleet94 lit but 0 B EDID. Re-row on EDGE f5f6446c owed. 12-15 BOARD-SYNC: no TB dock or TB display on any port (sweep on the current saved default shows only the built-in root routers and an XDomain Mac peer); re-row on the current default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md)."
     },
     "wake-on-lan": {
      "state": "working",
@@ -5796,12 +5796,12 @@
     "tb-display-tunnel": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#tb-display-tunnel",
-     "date": "2026-12-05",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log",
      "kernel": "1675a62307d2",
      "aura": "1.0.0b19",
-     "note": "no TB/USB4 display path attached: the only USB4 peer is the J616s (XDomain); the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)"
+     "note": "No TB/USB4 display path attached: 12-15 sweep on saved 07adaadd shows only the J616s XDomain peer on USB4 and the Acer on native HDMI. Needs a TB dock with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md)."
     },
     "usb-a": {
      "state": "working",
@@ -7340,9 +7340,9 @@
    ],
    "counts": {
     "working": 52,
-    "partial": 7,
+    "partial": 6,
     "broken": 1,
-    "untested": 3,
+    "untested": 4,
     "na": 0,
     "applicable": 63
    },
@@ -7853,15 +7853,12 @@
      "note": "EG02 with GTX 1080 over USB4 40 Gb/s. Linux c95c5914f207 plus #4291 at 26a7c5f5b3f0, stub 27.2. 605 s of Vulkan compute and Zink GL passed, 10/10 fresh Vulkan clients and matching VRAM SHA-256, zero faults. Sensorless fallback engaged at 32 s."
     },
     "tb-display-tunnel": {
-     "state": "partial",
+     "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#tb-display-tunnel",
-     "date": "2026-12-06",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4319-exact-head-rows.log",
-     "issue": "https://github.com/aurora-silicon/linux/pull/4319",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4319-exact-head-rows.log",
-     "kernel": "4a7f43f2c807",
-     "aura": "1.0.0b19",
-     "note": "linux#4319 MERGED (aaeac09c8927); J615 exact-head row PASS (EG02 TB5 dock DP passthrough -> MSI 2560x1440@280+vrr, DP audio -48.7 dBFS). Current promoted default f5f6446c predates the merge; re-verify on the next promoted default with the TB5 dock re-attached (dock is unplugged since 12-05 ~19:50)"
+     "note": "linux#4319 merged (aaeac09c8927) and is in the saved default 735485e60c8c; the 12-05 exact-head row passed (EG02 TB5 dock DP passthrough -> MSI 2560x1440@280 + VRR, DP audio -48.7 dBFS, evidence link). Was partial only because the old default predated the merge. 12-15 BOARD-SYNC: no TB dock or TB display on any port (sweep on the current saved default shows only the built-in root routers and an XDomain link to the M1 Pro); re-row on the current default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md)."
     },
     "wake-on-lan": {
      "state": "working",
@@ -11063,11 +11060,11 @@
     "tb-display-tunnel": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#tb-display-tunnel",
-     "date": "2026-12-07",
+     "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-tb-display-tunnel-summary.txt",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261204-tb-display-tunnel-summary.txt",
      "kernel": "89ec99a0",
-     "note": "DCP output through the dock's TB DP tunnel (dpin0) on main 89ec99a0 + linux#3265 (merged 12-04): 11/11 DPMS-off reboots lit, no-hands replug back in ~9.4 s, clean boot (0 WARN/BUG). Monitor audio level not shown."
+     "note": "DCP output through the dock's TB DP tunnel (dpin0) on main 89ec99a0 + linux#3265 (merged 12-04): 11/11 DPMS-off reboots lit, no-hands replug back in ~9.4 s, clean boot (0 WARN/BUG). Monitor audio level not shown. 12-15 BOARD-SYNC: no TB dock or TB display on any port (sweep on the current saved default shows only the built-in root routers and an XDomain Mac peer); re-row on the current default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md)."
     },
     "tb5": {
      "state": "partial",

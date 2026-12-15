@@ -363,11 +363,12 @@ features:
   tb-display-tunnel:
     aura: 1.0.0b19
     by: RyanTheTide
-    date: '2026-12-05'
+    date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log
     kernel: 1675a62307d2
-    note: 'no TB/USB4 display path attached: the only USB4 peer is the J616s (XDomain);
-      the Acer is on HDMI. Needs a TB dock with DP out or a TB monitor (hands)'
+    note: 'No TB/USB4 display path attached: 12-15 sweep on saved 07adaadd shows only
+      the J616s XDomain peer on USB4 and the Acer on native HDMI. Needs a TB dock
+      with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md).'
     state: untested
   tb-p2p:
     aura: dev-048369eb64c8

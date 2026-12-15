@@ -447,12 +447,15 @@ features:
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
-    date: '2026-12-07'
+    date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261202-tb-display-tunnel-summary.txt
     kernel: fleet94
     note: 'DCP output through the EG02 TB DP tunnel: MSI 2560x1440@280 DSC, EDID/HDR/VRR
       with linux#3897, 5/5 tunnel replug with #3893 (both merged 12-02, in EDGE).
-      Stock fleet94 lit but 0 B EDID. Re-row on EDGE f5f6446c owed.'
+      Stock fleet94 lit but 0 B EDID. Re-row on EDGE f5f6446c owed. 12-15 BOARD-SYNC:
+      no TB dock or TB display on any port (sweep on the current saved default shows
+      only the built-in root routers and an XDomain Mac peer); re-row on the current
+      default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).'
     state: working
   touchid-internal:
     aura: dev-048369eb64c8
