@@ -12,11 +12,11 @@ features:
   av1:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: avd (/dev/video18) v4l2slav1dec
-      HW decode PASS (rc=0, 0 errors).'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: Saved Linux on 27.2. AVD matched FFmpeg on all 587 frames in nine AV1 clips
+      including both 8K Main 10 inputs at 3/3 and 4/4.
     state: working
   battery:
     aura: dev-048369eb64c8
