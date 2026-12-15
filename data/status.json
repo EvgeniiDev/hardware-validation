@@ -4751,12 +4751,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#boot",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted saved default EDGE 7.3.0-735485e60c8c + Aura dev-048369eb64c8, default cmdline (arm64.nosme absent), saved_entry match, next_entry empty, SELinux Enforcing, 0 failed units, 0 oops, rpm -V 0 diffs."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7 + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "stub-272": {
      "state": "working",
@@ -4771,12 +4771,12 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#display",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "eDP-1 connected/enabled, dpms=On, 2560x1664@60.000, backlight active (0..10000), 0 DCP errors, 0 BAD warnings."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7 + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "notch": {
      "state": "working",
@@ -4824,12 +4824,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#gpu",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-mesa-1927-bd1b8d6a.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-mesa-1927-bd1b8d6a.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M2 (G14G B0) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0. Separate 2026-12-15 EDGE 240a807d (7.3.0-64.fc45.aurora.aarch64) Stage 2 trial (52e824e6) was interrupted by an unexpected reset after installed vulkaninfo (pmu panic counter 1 on saved fallback 4f7784cb; mechanism/cause unconfirmed, no GPU results collected; see evidence/j413/20261215-edge-240a807d-s1r2-interrupted.md)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7 + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "speakers": {
      "state": "working",
@@ -4899,12 +4899,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#wifi",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "wld0 connected (5745 MHz, -48 dBm), 3/3 gateway pings 0% loss (1.981/4.591/5.920 ms), survives s2idle, 3x deep sleep, and WoWLAN hot resume."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7 + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "bluetooth": {
      "state": "working",
@@ -4987,9 +4987,9 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched the signed build. Isolated UKI signing and rollback passed. Enforcement off. No TPM, firmware log or remote verdict."
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "5946 installed modules matched hosted 07adaadd and verified with its embedded certificate. Enforcement off. No TPM, log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -5074,12 +5074,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#s2idle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "PMU RTC (rtc1) freeze 10 s PASS (wall 11 s, suspend_stats success 0->1, fail 0->0)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7 + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "deep-sleep": {
      "state": "working",
@@ -5248,13 +5248,13 @@
     "cam-privacy-led": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#cam-privacy-led",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-camled-5295-07adaadd.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4111",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "On 735485e60c8c, apple,camera-indicator is absent in ISP DT (deferred by #5159 pending linux#5295); software indicator plane-2 inactive while panel awake; physical LED not yet witnessed (Macs covered)."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-camled-5295-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted EDGE 07adaadd88ab (boot d95d7714, fw 27.2, merged #5295): isp@22a000000 wires apple,camera-indicator + apple,camera-privacy-led + dcp surface 3; capture_privacy strict/auto + video0/capture_privacy_indicator=kernel; auto 45/45 frames (30.04 fps, uncovered=0); camera=on opt-in lights green dot (1444,25 14x14) before capture and clears on stop (uncovered=0, lowering back refused -EPERM); physical green LED still awaits eyes-on."
     },
     "crypto-aes": {
      "state": "working",
@@ -14553,12 +14553,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#egpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/ba123ee540e2a883d51cccbef6fb4c972e9d492d/evidence/k114s/20261215-egpu-arc-a380.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/9ad1b72b8a53c7b0d42739bea1f2f0b265c1f73b/evidence/k114s/20261215-egpu-arc-a380.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/5793",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/ba123ee540e2a883d51cccbef6fb4c972e9d492d/evidence/k114s/20261215-egpu-arc-a380.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/9ad1b72b8a53c7b0d42739bea1f2f0b265c1f73b/evidence/k114s/20261215-egpu-arc-a380.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX 3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195 frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty EDID, fallback modes. No Open removal or suspend test. Attached reboot with stock Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161 for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit PCIe DART timeouts immediately after Nouveau probe failure, then refused deep sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed to resume. Arc A380 (stub 27.2, EG02 right) stock Xe declines 56a5. Two safety backports recovered failed probe. SLPC length fix bound with 256 MiB BAR. Direct cube moved only with noccs. Iris glmark2 stalled in BCS0, followed by DART faults and a wedge on 90964ad3. Normal attached reboot to 3715bb48 verified."
+     "note": "Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and 10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak of 80 C. Fan control, power and sustained clock limits remain tracked in linux#4494. https://github.com/aurora-silicon/linux/pull/5618#issuecomment-7643094876 RTX 3050 (stub 27.2, right TB5, EG02, one-shot) NVIDIA open 580.196.07 with MSI and 101a changes passed NVML after ten minutes idle, Vulkan compute, CUDA 195/195 frames, HDMI vkcube, vkmark FIFO 60 and patched glmark2 1346 (subsets). Empty EDID, fallback modes. No Open removal or suspend test. Attached reboot with stock Nouveau GSP 570.144 reached GA107 then failed probe -110. See linux#6161 for related work. Later GA107 attached boots on efe3783c and 735485e6 both hit PCIe DART timeouts immediately after Nouveau probe failure, then refused deep sleep. On efe3783c the integrated GPU rendered after s2idle but the DART failed to resume. Arc A380 (stub 27.2, EG02 right) stock Xe declines 56a5. Two safety backports recovered failed probe. SLPC length fix bound with 256 MiB BAR. Direct cube moved only with noccs. Iris glmark2 stalled in BCS0, followed by DART faults and a wedge on 90964ad3. Normal attached reboot to 3715bb48 verified. On 1cedba46 the diagnostic Xe module failed GuC authentication before SLPC (-71). Clean unload and attached return to 5a3d8129."
     },
     "tb-display-tunnel": {
      "state": "partial",
