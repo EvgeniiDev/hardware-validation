@@ -9520,9 +9520,9 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 31,
-    "partial": 10,
-    "broken": 14,
+    "working": 32,
+    "partial": 12,
+    "broken": 11,
     "untested": 16,
     "na": 0,
     "applicable": 71
@@ -9620,15 +9620,15 @@
      "note": "27.2 stub: all four apple,t6031-dcpext nodes are status=disabled on main (b3954aa35); no HDMI connector exposed"
     },
     "display-audio": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#display-audio",
-     "date": "2026-12-04",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4021",
-     "url": "https://github.com/aurora-silicon/linux/issues/4021",
-     "kernel": "eda745a42a74",
-     "aura": "70d844e3",
-     "note": "27.2 stub: no dcpext/dpaudio nodes enabled on main (b3954aa35); aplay -l exposes only internal AppleJ516"
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: dcpext0 (306c00000.dcp) and dpaudio1 (dcp-dp-audio, SIO 0x66) enabled and bound on main, exposing ALSA card 8 (Apple USB-C DisplayPort); external sink playback not exercised remotely"
     },
     "gpu": {
      "state": "broken",
@@ -9655,13 +9655,13 @@
     "speakers": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#speakers",
-     "date": "2026-12-03",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4021",
-     "url": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948",
-     "kernel": "cff875630c61",
-     "aura": "1.0.0b19-15-g8e806074",
-     "note": "27.2 stub: macaudio (AppleJ516)+cs42l84+Speaker Sense bound; aurora-speaker-upgrade keeps kernel floor (AID29 unqualified); silent check only, no audible playback run"
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: speakerguardd-v2.service active and supervising locally after AID29 aurora-speaker-upgrade voicing/silent checks (0 amp faults); upstream AID29 gate.json acoustic ladder qualification pending"
     },
     "headphones": {
      "state": "partial",
@@ -9850,15 +9850,15 @@
      "note": "27.2 stub (PR #4159): PMU chapel RTC wakealarm IRQ 2 + 2/2 unattended rtcwake -m freeze -s 15 (17 s, success=2 fail=0); eDP-1/backlight/NVMe/TB/Wi-Fi/BT/USB-C hub restored cleanly, 0 faults"
     },
     "deep-sleep": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#deep-sleep",
-     "date": "2026-12-03",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332",
-     "issue": "https://github.com/aurora-silicon/linux/issues/4021",
-     "url": "https://github.com/aurora-silicon/linux/issues/4021",
-     "kernel": "d0a919f1f087",
-     "aura": "70d844e3",
-     "note": "27.2 stub: aura publishes aurora,s2r-mailbox, but apple,t6031-sleep (dual-bank Max PMGR, 3 CPU clusters, 8 AMCCs/32 DCSs) requires a T6031 macOS HV sleep trace for unobservable commit/retention/MCC/APCIE/wake sequences"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
+     "issue": "https://github.com/aurora-silicon/linux/pull/5574",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: T6031 S2R merged on main (#6131, mem_sleep=s2idle [deep], apple,sleep-tested; verified 3/3 deep cycles with #5574 SEP); pure main awaits T6031 SEP (#5574) as apple_sep currently stays disabled"
     },
     "reboot": {
      "state": "working",
@@ -9892,15 +9892,14 @@
      "note": "27.2 stub: nvme-apple 34dcc0000.nvme (RTKit v12, APPLE SSD AP2048Z): 4.5 GB/s direct read, fstrim 448.2 GiB rc=0, clean across s2idle cycles (#4159)"
     },
     "ane": {
-     "state": "broken",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#ane",
-     "date": "2026-12-04",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7420153929",
-     "issue": "https://github.com/aurora-silicon/linux/issues/4330",
-     "url": "https://github.com/aurora-silicon/linux/issues/4330",
-     "kernel": "93596d5574dd",
-     "aura": "70d844e3",
-     "note": "27.2 stub: #4022 added disabled apple,t6031-ane DT node + clean driver refusal on main; no /dev/accel* yet (#4330)"
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: /dev/accel/accel0 bound to ane_t6021 (H15 ABI 3, DRM 3.4.0, #4361/#5729); parks runtime_status=suspended pre- and post-s2idle with 0 DART faults (3,000 FP16/Chain16 compute jobs verified in #5729)"
     },
     "video": {
      "state": "working",
@@ -9925,13 +9924,13 @@
     "video-enc": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#video-enc",
-     "date": "2026-12-03",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4089",
      "url": "https://github.com/aurora-silicon/linux/issues/4089",
-     "kernel": "eda745a42a74",
-     "aura": "70d844e3",
-     "note": "27.2 stub: video-encoder@285100000 and @3c5100000 are status=disabled in t6031-peripherals.dtsi and apple-ave lacks apple,t6031-ave match; no encoder device"
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: dual AVE0/AVE1 (285100000/3c5100000.video-encoder, /dev/video15-/dev/video16) enabled, bound to apple-ave, and park suspended on main, but remain probe-only (-EOPNOTSUPP) awaiting T6031 firmware qualification (#5531/#4089)"
     },
     "jpeg": {
      "state": "working",
@@ -9946,13 +9945,13 @@
     "prores": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#prores",
-     "date": "2026-12-03",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4093",
      "url": "https://github.com/aurora-silicon/linux/issues/4093",
-     "kernel": "eda745a42a74",
-     "aura": "70d844e3",
-     "note": "27.2 stub: video-codec@2c5000000 and @287000000 (apple,t6031-prores) present in DT, but apple-prores lacks T6031 match; both unbound (#4093)"
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: apple-prores matches both 2c5000000 and 287000000 video-codec nodes on main, but cleanly skips bring-up until T6031 init rows (prores-t6031*-init.bin or built-in rows) land (#4093)"
     },
     "scaler": {
      "state": "working",
@@ -9977,13 +9976,13 @@
     "usb4-pcie": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#usb4-pcie",
-     "date": "2026-12-04",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4021",
      "url": "https://github.com/aurora-silicon/linux/issues/4021",
-     "kernel": "eda745a42a74",
-     "aura": "70d844e3",
-     "note": "27.2 stub: USB4/TB4 host router up (20 Gb/s link), but t6031 DT on main (b3954aa35) has only pciec0-2_dart/piodma and no apple,*-pciec PCIe tunnel controller nodes"
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: t6031-usb4.dtsi carries pciec0-2 tunnel nodes on main, but thunderbolt-apple-acio fails probe on 701ac0000/b01ac0000/f01ac0000.cio with -EINVAL (Missing MxWrap cpu region)"
     },
     "hdmi-cec": {
      "state": "broken",
@@ -10039,13 +10038,13 @@
     "cam-privacy-led": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md#cam-privacy-led",
-     "date": "2026-12-03",
-     "evidence": "https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406",
+     "date": "2026-12-14",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4111",
      "url": "https://github.com/aurora-silicon/linux/issues/4111",
-     "kernel": "eda745a42a74",
-     "aura": "70d844e3",
-     "note": "27.2 stub: no camera privacy indicator LED device in /sys/class/leds/ or DT (#4111)"
+     "kernel": "d7cf5f55396c",
+     "aura": "1.0.0b20",
+     "note": "27.2 stub: capture_privacy mode 1 (strict) and DT apple,camera-privacy-led/apple,camera-indicator are present on main, but capture_privacy_indicator stayed none during live 20-frame /dev/video0 stream; needs T6031 DCP indicator surface wiring (#4111)"
     },
     "crypto-aes": {
      "state": "working",

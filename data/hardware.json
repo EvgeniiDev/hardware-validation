@@ -1656,7 +1656,7 @@
    "chip_name": "M3 Max (16-core CPU)",
    "gpu_gen": "G15C",
    "validation": {
-    "working": 31,
+    "working": 32,
     "applicable": 71,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516c.md"
    }

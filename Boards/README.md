@@ -37,7 +37,7 @@ Every Mac model (J/K code), its chip and GPU, and how far its validation is. Gen
 | [`j514s`](j514s.md) | MacBook Pro 14" M3 Pro | [M3 Pro](../Chips.md#m3-pro) | [G15S](../GPUs.md#g15s) AGX3B, 14/18 cores | 14.2" 3024x1964 120 Hz | [19/71 working](../Series/M3.md) |
 | [`j516s`](j516s.md) | MacBook Pro 16" M3 Pro | [M3 Pro](../Chips.md#m3-pro) | [G15S](../GPUs.md#g15s) AGX3B, 14/18 cores | 16.2" 3456x2234 120 Hz | [51/71 working](../Series/M3.md) |
 | [`j514c`](j514c.md) | MacBook Pro 14" M3 Max (16-core) | [M3 Max (16-core CPU)](../Chips.md#m3-max-16-core-cpu) | [G15C](../GPUs.md#g15c) AGX3B, 40 cores | 14.2" 3024x1964 120 Hz | [0/71 working](../Series/M3.md) |
-| [`j516c`](j516c.md) | MacBook Pro 16" M3 Max (16-core) | [M3 Max (16-core CPU)](../Chips.md#m3-max-16-core-cpu) | [G15C](../GPUs.md#g15c) AGX3B, 40 cores | 16.2" 3456x2234 120 Hz | [31/71 working](../Series/M3.md) |
+| [`j516c`](j516c.md) | MacBook Pro 16" M3 Max (16-core) | [M3 Max (16-core CPU)](../Chips.md#m3-max-16-core-cpu) | [G15C](../GPUs.md#g15c) AGX3B, 40 cores | 16.2" 3456x2234 120 Hz | [32/71 working](../Series/M3.md) |
 | [`j514m`](j514m.md) | MacBook Pro 14" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 14.2" 3024x1964 120 Hz | [0/71 working](../Series/M3.md) |
 | [`j516m`](j516m.md) | MacBook Pro 16" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 16.2" 3456x2234 120 Hz | [0/71 working](../Series/M3.md) |
 | [`j575d`](j575d.md) | Mac Studio M3 Ultra | [M3 Ultra](../Chips.md#m3-ultra) |  |  | [0/57 working](../Series/M3.md) |
