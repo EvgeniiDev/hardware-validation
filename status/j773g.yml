@@ -385,6 +385,17 @@ features:
       lit. Row kernel 7.3.0-j773g-as2 = main 7a5c46f5 + #3273 head 168263e9 + PRs
       then in review, firmware 27.2. Deep sleep with the dock lit: see deep-sleep.'
     state: working
+  tb-p2p:
+    aura: 1.0.0b13-g5dcf62d0
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261215-main-7f78bd20-tb-p2p.log
+    kernel: 7f78bd209432
+    note: 'unmodified linux@main 7f78bd209432 (27.2 stub): thunderbolt_net thunderbolt0
+      UP,LOWER_UP over 20 Gb/s (10.0 Gb/s x2) USB4/TB peer link to J516s; 10/10 ICMP
+      ping 0.234 ms avg (0% loss) and 1 GiB TCP bulk transfer 741.5 MB/s (5.93 Gb/s)
+      with 0 RX/TX errors or drops'
+    state: working
   usb:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr

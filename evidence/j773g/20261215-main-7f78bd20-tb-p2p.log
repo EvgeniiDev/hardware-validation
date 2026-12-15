@@ -1,0 +1,40 @@
+# J773g (Mac mini M4, T8132) — Thunderbolt / USB4 peer-to-peer networking (thunderbolt-net)
+# Date: 2026-12-15
+# Kernel: unmodified linux@main 7f78bd209432909c80d05f68bd13897d460deda6 (7.3.0-j773g-main+)
+# Aura Stage 1: 1.0.0b13-g5dcf62d0, 27.2 stub (mBoot-20457.41.3)
+# Peer: J516s (MacBook Pro M3 Pro, USB-C Left Back <-> J773g Rear Left USB4/TB port)
+
+$ uname -a
+Linux alarm 7.3.0-j773g-main+ #33 SMP PREEMPT_DYNAMIC Tue Dec 15 13:55:51 EST 2026 aarch64 GNU/Linux
+
+$ cat /sys/bus/thunderbolt/devices/1-1/{vendor_name,device_name,rx_speed,rx_lanes,tx_speed,tx_lanes}
+1-1: vendor=Linux dev=alarm rx=10.0 Gb/sx2 tx=10.0 Gb/sx2 (20 Gb/s bidirectional USB4/TB)
+
+$ dmesg | grep -E "thunderbolt 1-1|409ac0000.*hopid"
+thunderbolt 1-1: new host found, vendor=0x1d6b device=0x4
+thunderbolt 1-1: Linux alarm
+thunderbolt-apple-acio 409ac0000.cio: RTKit: syslog message: ration_space_null.c:140: RX path: null port=0, queue=1, target port=1, hopid=1
+thunderbolt-apple-acio 409ac0000.cio: RTKit: syslog message: iguration_space_tx.c:57: TX path: src port=1, null port=0, hopid=8
+
+$ ip -s link show thunderbolt0 (before)
+4: thunderbolt0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 02:5d:24:e5:c9:3e brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+          2622      27      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+          1082      16      0       0       0       0
+
+$ ping -c 10 -i 0.1 -I thunderbolt0 10.66.0.1
+10 packets transmitted, 10 received, 0% packet loss, time 935ms
+rtt min/avg/max/mdev = 0.157/0.234/0.300/0.043 ms
+
+$ python3 1 GiB TCP bulk TX -> 10.66.0.1:5201 (J516s thunderbolt0)
+TB_P2P_TCP_TX bytes=1074272776 elapsed=1.4488s MB_s=741.5 Gbps=5.93
+
+$ ip -s link show thunderbolt0 (after)
+4: thunderbolt0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 02:5d:24:e5:c9:3e brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast
+       1023744   15482      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+    1076188702   16782      0       0       0       0
