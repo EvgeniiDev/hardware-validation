@@ -57,11 +57,12 @@ features:
       discovery returned 24 entries with 0 HCI errors.'
     state: working
   boot:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
+      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
     state: working
   boot-attestation:
     aura: dev-048369eb64c8
@@ -182,14 +183,12 @@ features:
       test pending.
     state: partial
   display:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: card1-eDP-1 connected/enabled
-      (26 modes incl. 3024x1986 and 5040x3312, vrr_capable=1), card1-DP-2 connected/enabled
-      (34 modes up to 1920x1080), 0 pageflip failures.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
+      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -250,12 +249,12 @@ features:
       all CRTCs active, DPMS on, saved default.'
     state: working
   gpu:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2722#issuecomment-7715388874
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: '2026-12-15 Borealis G17S B1 (AGX3C) 1685/1685 CTS PASS on mesa#2722 a403ba96f2b1,
-      #2724 504b29823f9c (DMESG_NEW=0)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
+      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
@@ -760,11 +759,12 @@ features:
       cmds'
     state: partial
   wifi:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
+      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
