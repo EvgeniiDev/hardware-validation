@@ -225,13 +225,14 @@ features:
       brightness keys passed. Pressure-sensitive clicking was not tested.
     state: working
   jpeg:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Both engines returned the same encoded and decoded sequences on 15
-      frames. Maximum difference from software decode was one sample unit.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log
+    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
+    note: Saved Linux on 27.2. Bound video12/15 and video17/18 encoder/decoder pairs
+      completed 16/16 encodes and 16/16 decodes at 1080p in NV12 and NV16. Matching
+      pairs, encode PSNR-Y 36.82–37.53 dB and decode maximum error 1 vs libjpeg-turbo.
     state: working
   mic-lid-disconnect:
     aura: dev-b8c198bdd3c1
