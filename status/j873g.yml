@@ -68,14 +68,19 @@ features:
       passed live on J873g.
     state: working
   deep-sleep:
-    aura: 1.0.0b19-g4d795572
+    aura: 1.0.0b21-g8785b07e
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5218
-    kernel: cf557eddae46
-    note: Opt-in T8152 S2R foundation merged in linux#5218; not yet default-enabled
-      across all drivers.
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/6281
+    kernel: 599ff4008dd2
+    note: 'Default-enabled T8152 S2R (linux#6255 + linux#6281, Stage 2 Aura with
+      aura#752): default mem_sleep is s2idle [deep] with no kernel cmdline
+      opt-in. 3/3 consecutive default-cmdline rtcwake cycles (resumes 0 -> 3,
+      suspend_stats fail=0) plus 21/21 cycles across #6255 restore 10GbE end0
+      (10000Mbps), M6 Vulkan (G18G B1) warm restart, iBoot DCP + HDMI, audio,
+      USB, and NVMe with zero warnings/Oops; pci@0,0 N1 has a known intermittent
+      detect miss on repeated cycles.'
+    state: working
   display-audio:
     aura: 1.0.0b19-g4d795572
     by: sithglan
