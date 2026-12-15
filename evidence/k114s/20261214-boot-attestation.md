@@ -95,3 +95,19 @@ The test built a UKI with the running kernel, installed initramfs and a syntheti
 | aurora | refused | verified | refused |
 
 Publisher mode refused verification with an empty trust directory. It also refused activation and preserved the temporary loader. The test root and temporary tools were removed. The saved kernel and Aura version above were unchanged, next_entry was empty, SELinux was Enforcing and zero units failed. No reboot or policy change occurred. The TPM and firmware event log remained absent, so there was no remote verdict.
+
+## Installed module signatures on 15 December 2026
+
+At 13:11:32 AEDT the saved boot ran `7.3.0-735485e60c8c-49092825627.1-aurora-edge` with Aura `dev-048369eb64c8`. All 5,943 module files matched the EDGE archive by relative path and SHA-256, including the appended signatures. No missing, extra or changed module files were observed. The build host verified each detached CMS signature using only the corresponding build certificate. That certificate comes from the same build. Its publisher still needs independent authentication.
+
+| SHA-256 input | Digest |
+|---|---|
+| Compressed modules archive | `4225a81383230064847eecc5f95f4afc75fb91fc0ba79947f1db62a6b0e02895` |
+| Build certificate in DER | `ad5dc077d8ba4dec1e580e21b40ad4a4d458303ea4abcf076237aadcebf361e5` |
+| Installed inventory | `c45f1c4ad5c1e96efc4488284a18a6d0bb0d13345de6f9d208d482a04af24a45` |
+
+To reproduce the inventory, hash each path relative to the running kernel's module directory and each complete file with SHA-256. Sort by path digest, concatenate each binary path digest followed by its binary file digest, then hash the result with SHA-256.
+
+UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 22 DMA, 21 DMA-FQ and 0 identity. These counts cannot establish monitor isolation. No TPM device or firmware event log was available for a quote.
+
+The inventory was read-only. The running kernel matched the saved selection before and after, the next entry was empty, SELinux was Enforcing and no units failed. No module was loaded for this check. No boot, signing policy or remote verdict changed.
