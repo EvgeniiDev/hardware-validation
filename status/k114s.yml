@@ -523,11 +523,13 @@ features:
   scaler:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-scaler (/dev/video16,
-      /dev/video17) v4l2convert 15-frame 720p->360p NV12 HW scale PASS (rc=0).'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: Saved Linux on 27.2. Both MSR24 engines produced identical results. Each
+      scaled four 1080p frames to 720p at 38.37 dB Y vs Lanczos, converted NV12 to
+      AR24 at 35.62/44.05/37.47 dB B/G/R vs BT.709 and passed 90/90 frames through
+      MCTF.
     state: working
   sdcard:
     aura: dev-048369eb64c8
