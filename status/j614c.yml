@@ -244,6 +244,14 @@ features:
     kernel: 1d14c97beaaf
     note: keyboard, trackpad, Force Touch (confirmed by the tester)
     state: working
+  jpeg:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: encode (v4l2jpegenc) and decode (v4l2jpegdec, 40.3 dB)
+    state: working
   kbd-backlight:
     aura: 1.0.0b20.r20261213
     by: joske
