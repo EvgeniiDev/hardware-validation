@@ -2400,7 +2400,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
+     "note": "Platform 8775d0d6 passed eight native synthetic verifier tests. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -4988,7 +4988,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
+     "note": "Platform 8775d0d6 passed eight native synthetic verifier tests. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -5581,7 +5581,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
+     "note": "Platform 8775d0d6 passed eight native synthetic verifier tests. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -10807,7 +10807,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
+     "note": "Platform 8775d0d6 passed eight native synthetic verifier tests. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -11555,7 +11555,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
+     "note": "Platform 8775d0d6 passed eight native synthetic verifier tests. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -14350,7 +14350,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
+     "note": "Platform 8775d0d6 passed eight native synthetic verifier tests. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -18497,7 +18497,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls and refused 24 changes. Saved boot still lacks TPM and firmware measurements."
+     "note": "Platform 8775d0d6 passed eight native synthetic verifier tests. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
