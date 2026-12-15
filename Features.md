@@ -52,7 +52,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | <a id="cpufreq"></a>CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 4/11 | 2/12 | 4/12 | 6/12 | 5/14 | 1/3 | 1/1 |  |
 | <a id="cpuidle"></a>CPU idle states (deep idle, residency) | `cpuidle` | 4/11 | 2/12 | 5/12 | 5/12 | 4/14 | 1/3 | 1/1 |  |
 | <a id="perf-pmu"></a>CPU performance counters (perf on every core type) | `perf-pmu` | 4/11 | 2/12 | 4/12 | 6/12 | 5/14 | 1/3 | 1/1 |  |
-| <a id="sme"></a>Arm SME matrix unit (M4 / A18 Pro and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `sme` |  |  |  | 2/12 | 3/14 | 1/3 | 1/1 |  |
+| <a id="sme"></a>Arm SME matrix unit (M4 / A18 Pro and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `sme` |  |  |  | 2/12 | 3/14 | 1/3 | 0/1 |  |
 | <a id="mte"></a>Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) (only k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `mte` |  |  |  |  | 2/14 | 1/3 |  |  |
 | <a id="s2idle"></a>Sleep (s2idle) + wake | `s2idle` | 4/11 | 3/12 | 5/12 | 5/12 | 4/14 | 1/3 | 1/1 |  |
 | <a id="deep-sleep"></a>Deep sleep (SoC off) + wake | `deep-sleep` | 3/11 | 2/12 | 3/12 | 4/12 | 1/14 | 1/3 | 1/1 |  |
@@ -63,7 +63,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | <a id="video"></a>Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | `video` | 4/11 | 2/12 | 4/12 | 6/12 | 5/14 | 1/3 | 1/1 |  |
 | <a id="av1"></a>AV1 hardware decode (M3 / A18 Pro and later) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `av1` |  |  | 4/12 | 6/12 | 5/14 | 1/3 | 1/1 |  |
 | <a id="video-enc"></a>Video encode (AVE: H.264/HEVC) + MCTF pre-filter | `video-enc` | 3/11 | 2/12 | 3/12 | 5/12 | 5/14 | 1/3 | 1/1 |  |
-| <a id="jpeg"></a>JPEG encode + decode (hardware) | `jpeg` | 3/11 | 2/12 | 4/12 | 5/12 | 2/14 | 1/3 | 1/1 |  |
+| <a id="jpeg"></a>JPEG encode + decode (hardware) | `jpeg` | 3/11 | 2/12 | 4/12 | 5/12 | 3/14 | 1/3 | 1/1 |  |
 | <a id="prores"></a>ProRes encode + decode (hardware) (only j316s, j314s, j314c, j316c, j375c, j375d, j413, j473, j415, j493, j414s, j414c, j416s, j416c, j474s, j475c, j475d, j180d, j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `prores` | 2/6 | 2/12 | 3/12 | 5/12 | 4/14 | 1/3 | 1/1 |  |
 | <a id="scaler"></a>Hardware scaler / colour converter (M2M) | `scaler` | 3/11 | 2/12 | 4/12 | 6/12 | 5/14 | 1/3 | 1/1 |  |
 | <a id="usb"></a>USB-C data, USB4/Thunderbolt | `usb` | 3/11 | 2/12 | 3/12 | 4/12 | 4/14 | 1/3 | 1/1 |  |
