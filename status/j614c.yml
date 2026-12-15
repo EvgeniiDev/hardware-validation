@@ -319,6 +319,15 @@ features:
     evidence: https://github.com/aurora-silicon/linux/pull/1796
     kernel: Low Power mode with the 2616 MHz P ceiling measured on battery
     state: working
+  prores:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: encode 67.3 dB from NV16; decode equal to the software decoder (50.566 vs
+      50.565 dB)
+    state: working
   reboot:
     aura: 1.0.0b20.r20261213
     by: joske
