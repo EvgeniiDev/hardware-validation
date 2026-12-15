@@ -149,6 +149,14 @@ features:
       no visible or measurable HDR boost at backlight 38/600; see the evidence file's
       Displays section
     state: untested
+  headphones:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: switches output to the jack (confirmed by the tester)
+    state: working
   notch:
     aura: 1.0.0b20.r20261213
     by: joske
