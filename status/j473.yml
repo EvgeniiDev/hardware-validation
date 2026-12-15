@@ -39,14 +39,12 @@ features:
       powered across 2x deep sleep
     state: working
   boot:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: Saved promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 (Stage 1 1.0.0b20-179-gb8c198bd),
-      default cmdline, boot_success=1, next_entry empty, SELinux Enforcing, 0 failed
-      units, 0 oops
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6
+      + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
     aura: dev-048369eb64c8
@@ -177,14 +175,12 @@ features:
       disconnected. A second active display is required for the two-sink row.
     state: untested
   gpu:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-icd-discovery-bd1b8d6a.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: Saved EDGE 27.2. Hosted Mesa 1927 pair discovered both GLVND and Vulkan
-      under /usr in a clean namespace. Both readbacks correct. Previous ALARM 700
-      and 624-case comparison linked.
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6
+      + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   hdcp:
     aura: dev-b8c198bdd3c1
@@ -313,13 +309,12 @@ features:
       Enforcing, 0 failed units, 0 oops
     state: working
   s2idle:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: rtcwake -d rtc1 -m freeze -s 10 PASS (11 s, suspend_stats/success 0->1,
-      fail=0, 0 errors)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6
+      + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   scaler:
     aura: dev-048369eb64c8
