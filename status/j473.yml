@@ -58,6 +58,18 @@ features:
     note: 5943 installed modules matched the signed build. Enforcement off. No TPM
       device, firmware log or remote verdict.
     state: broken
+  boot-kbd-usb:
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/u-boot/pull/118#issuecomment-7726971232
+    issue: https://github.com/aurora-silicon/u-boot/pull/118
+    kernel: 735485e60c8c
+    note: '27.2 stub. U-Boot #118 (d572fe557663) Stage 2 one-shot passed with USB
+      hubs and Bluetooth intact and restored cleanly (prior J473 trial verified bootstage
+      usb_start before efi_install_fdt). Physical direct and docked wired USB arrow
+      keys in GRUB still pending hands-on verification.'
+    state: partial
   cpu-info:
     aura: dev-048369eb64c8
     by: RyanTheTide

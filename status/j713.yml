@@ -71,6 +71,18 @@ features:
     note: 5943 installed modules matched. Isolated UKI update and rollback passed.
       Enforcement off. No TPM, log or remote verdict.
     state: broken
+  boot-kbd-internal:
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md
+    issue: https://github.com/aurora-silicon/u-boot/pull/105
+    kernel: 735485e60c8c
+    note: '27.2 stub. U-Boot #105 (86f81f143560) and M5/0x14 (c63243bc2b8b) Stage
+      2 one-shots confirmed mtpkbd ready, DART retained T8132 MTP bypass, Linux adopted
+      3 retained buffers and restored cleanly. Physical arrow keys in GRUB still pending
+      hands-on verification.'
+    state: partial
   cam-privacy-led:
     by: RyanTheTide
     date: '2026-12-10'
