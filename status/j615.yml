@@ -56,15 +56,12 @@ features:
       (Enforcing, 0 failed)
     state: working
   boot:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
+    aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'Saved default 735485e60c8c (promoted 12-13; the 12-15 07adaadd promotion
-      failed preflight, so J615 stays on it): boots its default cmdline to the desktop,
-      SELinux Enforcing, 0 failed units, 0 oops (12-14 30/30 sweep); clean reboot
-      back to it in 35 s. 12-14 488bd033 one-shot also passed.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
+      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
     aura: dev-048369eb64c8
@@ -167,12 +164,12 @@ features:
       install test pending.'
     state: partial
   display:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
+      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -211,14 +208,12 @@ features:
       open.'
     state: partial
   gpu:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-1927-bd1b8d6a.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
-      Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M3 (G15G C0) matched
-      both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
+      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
@@ -375,14 +370,12 @@ features:
       (Enforcing, 0 failed)
     state: working
   s2idle:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
+    aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: '735485e60c8c (the saved default) guarded one-shot: PMU RTC s2idle back
-      in 21 s, 1 success / 0 fail, DCP 2/2 and Wi-Fi gateway ok after the wake; deep
-      sleep 3/3 on the saved default in the 12-14 sweep.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
+      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -546,14 +539,12 @@ features:
       (Enforcing, 0 failed)
     state: working
   wifi:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
+    aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
-    kernel: 735485e60c8c
-    note: '735485e60c8c (the saved default): Wi-Fi gateway reachable before and after
-      s2idle (guarded one-shot); 2/2 WoWLAN magic-packet wakes from deep on the saved
-      default (12-14 sweep).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
+      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
