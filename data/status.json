@@ -11170,22 +11170,22 @@
     "bench-cpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#bench-cpu",
-     "date": "2026-12-08",
-     "evidence": "https://browser.geekbench.com/v6/cpu/19569389",
-     "url": "https://browser.geekbench.com/v6/cpu/19569389",
-     "kernel": "f5f6446c0265",
-     "aura": "1.0.0b19",
-     "note": "Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (99%, idle, default cmdline); sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log"
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19600184",
+     "url": "https://browser.geekbench.com/v6/cpu/19600184",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab (27.2, aura dev-8785b07e4bf4): Geekbench 6.7.1 Linux AArch64 CPU rc=0 on AC (100%), default cmdline, profile performance as found. Run log in https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md"
     },
     "bench-gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#bench-gpu",
-     "date": "2026-12-08",
-     "evidence": "https://browser.geekbench.com/v6/compute/7008675",
-     "url": "https://browser.geekbench.com/v6/compute/7008675",
-     "kernel": "f5f6446c0265",
-     "aura": "1.0.0b19",
-     "note": "Geekbench 6.7.1 Vulkan (Borealis Mesa d1c183b2c3) https://browser.geekbench.com/v6/compute/7008675 and OpenCL (rusticl) https://browser.geekbench.com/v6/compute/7008680 both rc 0 on AC; sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log"
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/compute/7017090",
+     "url": "https://browser.geekbench.com/v6/compute/7017090",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: Geekbench 6.7.1 Vulkan compute rc=0 on Apple M4 Pro (G16S B1), installed Mesa 26.3.0-45 Borealis, 0 GPU faults. OpenCL not re-run on 07adaadd (Mac taken by GX-ROWS for a one-shot); last OpenCL pass 12-08 https://browser.geekbench.com/v6/compute/7008680 with mesa-aurora-libOpenCL, which is still installed (26.3.0-45)."
     },
     "boot-kbd-internal": {
      "state": "broken",

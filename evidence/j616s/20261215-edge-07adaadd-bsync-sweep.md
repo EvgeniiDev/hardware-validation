@@ -740,3 +740,8 @@ after=1797327380.695231702
 Dec 15 20:35:34.099325 [host] kernel: PM: suspend entry (s2idle)
 Dec 15 20:36:20.708543 [host] kernel: PM: suspend exit
 ```
+
+## Geekbench 6.7.1 (20:38-20:43, same boot 87e64ab5, AC 100%, user session)
+
+- CPU: https://browser.geekbench.com/v6/cpu/19600184 (rc=0)
+- Vulkan compute, Apple M4 Pro (G16S B1), Mesa 26.3.0-45 Borealis: https://browser.geekbench.com/v6/compute/7017090 (rc=0), 0 GPU fault lines in dmesg
