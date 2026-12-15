@@ -168,7 +168,7 @@ features:
   egpu:
     by: joske
     date: '2026-12-15'
-    evidence: no Thunderbolt device
+    note: no Thunderbolt device
     state: untested
   ext-display:
     aura: 1.0.0b20.r20261213
@@ -181,7 +181,7 @@ features:
   ext-display-max:
     by: joske
     date: '2026-12-15'
-    evidence: three USB-C displays at once work; four not tried
+    note: three USB-C displays at once work; four not tried
     state: untested
   gpu:
     aura: 1.0.0b20.r20261213
@@ -195,7 +195,7 @@ features:
   gpu-rt-mesh:
     by: joske
     date: '2026-12-15'
-    evidence: VK_KHR_ray_query, ray_tracing_pipeline, acceleration_structure and VK_EXT_mesh_shader
+    note: VK_KHR_ray_query, ray_tracing_pipeline, acceleration_structure and VK_EXT_mesh_shader
       exposed; not exercised
     state: untested
   hdcp:
@@ -221,8 +221,8 @@ features:
   hdr:
     by: joske
     date: '2026-12-15'
-    evidence: bt2100 set and PQ reaches the compositor (EDR headroom 16 logged), but
-      no visible or measurable HDR boost at backlight 38/600; see the evidence file's
+    note: bt2100 set and PQ reaches the compositor (EDR headroom 16 logged), but no
+      visible or measurable HDR boost at backlight 38/600; see the evidence file's
       Displays section
     state: untested
   headphones:
@@ -314,11 +314,10 @@ features:
     note: exact instruction counts and plausible cycles on P and E cores
     state: working
   power-profiles:
-    aura: 1.0.0b20.r20261213
     by: joske
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/linux/pull/1796
-    kernel: Low Power mode with the 2616 MHz P ceiling measured on battery
+    note: Low Power mode with the 2616 MHz P ceiling measured on battery
     state: working
   prores:
     aura: 1.0.0b20.r20261213
@@ -346,11 +345,10 @@ features:
     note: 60 and 120 Hz
     state: working
   s2idle:
-    aura: 1.0.0b20.r20261213
     by: joske
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/linux/pull/1689
-    kernel: s2idle and wake by magic packet
+    note: s2idle and wake by magic packet
     state: working
   scaler:
     aura: 1.0.0b20.r20261213
@@ -398,7 +396,7 @@ features:
   sme:
     by: joske
     date: '2026-12-15'
-    evidence: the kernel hides SME (ID_AA64SMFR0_EL1 forced to 0)
+    note: the kernel hides SME (ID_AA64SMFR0_EL1 forced to 0)
     state: untested
   speakers:
     aura: 1.0.0b20.r20261213
@@ -411,22 +409,22 @@ features:
   stub-272:
     by: joske
     date: '2026-12-15'
-    evidence: on the 26.6.2 stub (system firmware 27.2)
+    note: on the 26.6.2 stub (system firmware 27.2)
     state: untested
   tb-display-tunnel:
     by: joske
     date: '2026-12-15'
-    evidence: no Thunderbolt dock or device
+    note: no Thunderbolt dock or device
     state: untested
   tb-p2p:
     by: joske
     date: '2026-12-15'
-    evidence: no Thunderbolt device
+    note: no Thunderbolt device
     state: untested
   tb5:
     by: joske
     date: '2026-12-15'
-    evidence: no Thunderbolt device
+    note: no Thunderbolt device
     state: untested
   touchid-external:
     by: joske
@@ -469,7 +467,7 @@ features:
   usb4-pcie:
     by: joske
     date: '2026-12-15'
-    evidence: no Thunderbolt device
+    note: no Thunderbolt device
     state: untested
   video:
     aura: 1.0.0b20.r20261213
@@ -498,11 +496,10 @@ features:
     note: VRR on the internal panel in daily use
     state: working
   wake-on-lan:
-    aura: 1.0.0b20.r20261213
     by: joske
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/linux/pull/1689
-    kernel: magic packet over Wi-Fi wakes the Mac from s2idle
+    note: magic packet over Wi-Fi wakes the Mac from s2idle
     state: working
   wifi:
     aura: 1.0.0b20.r20261213
@@ -515,5 +512,5 @@ features:
   wifi-6ghz:
     by: joske
     date: '2026-12-15'
-    evidence: network has no 6 GHz band
+    note: network has no 6 GHz band
     state: untested
