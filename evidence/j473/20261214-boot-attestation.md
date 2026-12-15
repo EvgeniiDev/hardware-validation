@@ -149,7 +149,7 @@ The kernel, initramfs and command line digests matched before, during and after.
 
 ### 15 December · Native verifier replay on saved EDGE
 
-The verifier ran on the Mac with kernel  and Aura . It consumed archived software TPM signatures and synthetic measurements in memory. Each reference used a test-only signing key, with the public key and manifest digests pinned separately from the loopback HTTP feed. The server stopped after the run. The release signing key was ephemeral.
+The verifier ran on the Mac with kernel `07adaadd88ab` and Aura `dev-8785b07e4bf4`. It consumed archived software TPM signatures and synthetic measurements in memory. Each reference used a test-only signing key, with the public key and manifest digests pinned separately from the loopback HTTP feed. The server stopped after the run. The release signing key was ephemeral.
 
 | Input | Result |
 |---|---|
