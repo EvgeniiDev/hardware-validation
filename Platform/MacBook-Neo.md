@@ -68,5 +68,5 @@
 ## Not working / partial
 
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 trial passed 44,560/44,560 RT and mesh cases and the CPU scene check with zero GPU recoveries. Linux baae10a0b4a1 and Mesa 08c5d093d630 merged the tested changes. Saved EDGE 735485e6 with Mesa e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
-- ❌ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. (https://github.com/aurora-silicon/aurora-platform/issues/57)
+- ❌ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 
