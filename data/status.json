@@ -5580,7 +5580,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
+     "note": "5943 installed modules matched. Packed ae2192f7 Stage 2 boot and restore passed. Enforcement off. No TPM, event log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -10475,12 +10475,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-arch-kde-first-boot.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-arch-kde-first-boot.md",
-     "kernel": "84734bd09c79",
-     "aura": "1.0.0b20",
-     "note": "Alpha 28 encrypted Arch KDE 47968682548 reached desktop. Stub 26.6.2, system firmware 27.2, both stages b20, zero failed units. Limine keyboard tracked separately."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
     },
     "stub-272": {
      "state": "working",
@@ -10495,12 +10495,12 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#display",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: eDP-1 (3456x2234@120) and HDMI-A-1 (S90F 4K120) connected/enabled, vrr_capable=1, hdr_meta=True, 0 DCP errors."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
     },
     "refresh": {
      "state": "working",
@@ -10603,12 +10603,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#gpu",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-1927-bd1b8d6a.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-1927-bd1b8d6a.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 saved EDGE. Installed graphics results retained in the linked report. Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M4 Pro (G16S B1) matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -10699,12 +10699,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#wifi",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
-     "kernel": "488bd03352d9",
-     "aura": "dev-0b0660152462",
-     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -10903,12 +10903,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#s2idle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md",
-     "kernel": "488bd03352d9",
-     "aura": "dev-0b0660152462",
-     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
     },
     "deep-sleep": {
      "state": "working",
