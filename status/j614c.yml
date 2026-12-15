@@ -8,6 +8,10 @@ features:
     kernel: acc5677327eb
     note: default command line and the kernel's own DTBs; 26.6.2 stub
     state: working
+  boot-attestation:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   boot-kbd-internal:
     aura: 1.0.0b20.r20261213
     by: joske
