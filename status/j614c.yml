@@ -176,6 +176,11 @@ features:
     kernel: 1d14c97beaaf
     note: SEP attached, keystore open, keybag present; Touch ID used daily
     state: working
+  sme:
+    by: joske
+    date: '2026-12-15'
+    evidence: the kernel hides SME (ID_AA64SMFR0_EL1 forced to 0)
+    state: untested
   stub-272:
     by: joske
     date: '2026-12-15'
