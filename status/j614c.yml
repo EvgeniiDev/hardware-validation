@@ -312,6 +312,13 @@ features:
     evidence: https://github.com/aurora-silicon/linux/pull/1689
     kernel: s2idle and wake by magic packet
     state: working
+  sdcard:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    state: working
   secure-boot:
     by: joske
     date: '2026-12-15'
