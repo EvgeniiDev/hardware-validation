@@ -68,7 +68,7 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device
+    note: Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device
       challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures
       and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
       Hardware admission remains closed.
