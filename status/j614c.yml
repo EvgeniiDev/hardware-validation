@@ -142,6 +142,11 @@ features:
     date: '2026-12-15'
     evidence: on the 26.6.2 stub (system firmware 27.2)
     state: untested
+  tb-display-tunnel:
+    by: joske
+    date: '2026-12-15'
+    evidence: no Thunderbolt dock or device
+    state: untested
   vrr:
     aura: 1.0.0b20.r20261213
     by: joske
