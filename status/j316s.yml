@@ -60,8 +60,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: Hybrid release metadata via OpenSSL CLI 4.0.4 passed 4 controls and refused
-      24 changes. Saved boot still lacks TPM and firmware measurements.
+    note: Eight joint verifier tests passed with synthetic evidence. Four signed channel
+      controls and 24 refusals. Saved boot still lacks TPM and firmware measurements.
     state: broken
   cam-privacy-led:
     by: RyanTheTide
