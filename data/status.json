@@ -7611,7 +7611,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched. Isolated UKI update and rollback passed. Enforcement off. No TPM, log or remote verdict."
+     "note": "5943 modules matched. Isolated UKI rollback and console unit tests passed. Enforcement off. No TPM, log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -11554,7 +11554,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched. Isolated UKI update and rollback passed. Enforcement off. No TPM, log or remote verdict."
+     "note": "5943 modules matched. Isolated UKI rollback and console unit tests passed. Enforcement off. No TPM, log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -18264,11 +18264,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/u-boot/pull/116#issuecomment-7710930722",
-     "url": "https://github.com/aurora-silicon/u-boot/pull/116#issuecomment-7710930722",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "aura": "dev-048369eb64c8",
-     "note": "J700 T8140: u-boot#116 970ff2f2dc2b Stage 2 aura-try PASS (46/46 feats, glmark2 3/3, kerr=0, 0 oops/DART, byte-identical restore 278026f9)"
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994 + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)"
     },
     "stub-272": {
      "state": "working",
@@ -18283,12 +18283,12 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#display",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 Internal CRTC 47 active. A framebuffer was present in 95/95 samples with 75 changes. Fixed levels 24, 38, 34 and 38 read back. Automatic brightness restored. Supplemental linux#6121 (0739ec41a73b) panel_geometry + v2 macro calibration (k=10 45-deg tick, 34/34/0/0, 0 inset) + BLUE2 visual PASS (17:50, 15,684 rendered px, unbroken top edge, square bottom corners, circular R=34 top curves hugging edge): evidence/j700/20261214-panel-geometry-6121-blue2.md. Supplemental linux#6141 (818206a56f79) panel_geometry safe_area_top_insets 34 34 + safe_area_top_left 34 0 2340 34 + corner_exponent 2000 PASS (evidence/fleet/20261214-panel-geometry-6141-safe-area.md)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994 + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)"
     },
     "ext-display": {
      "state": "working",
@@ -18325,11 +18325,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "aura": "dev-048369eb64c8",
-     "note": "2026-12-15 Borealis G17P B1 1685/1685 CTS + 319/320 unit PASS on mesa#2768 c691971e37bd, #2722 a403ba96f2b1, #2724 504b29823f9c, #2753 09e9b471d363 (DMESG_NEW=0)"
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994 + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)"
     },
     "gpu-rt-mesh": {
      "state": "partial",
@@ -18405,12 +18405,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#wifi",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 radio fw 25G83. On 5745 MHz both standalone checks after an initial miss got 4/4 replies. First reply after s2idle took 6.589 s with one miss. Deep sleep took 201 ms with none."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994 + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -18495,9 +18495,9 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "5943 installed modules matched the signed build. Enforcement off. No TPM device, firmware log or remote verdict."
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "5946 installed modules matched hosted 07adaadd and verified with its embedded certificate. Enforcement off. No TPM, log or remote verdict."
     },
     "smc": {
      "state": "working",
@@ -18582,12 +18582,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#s2idle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 Timed freeze returned after 16 s. Success 1 to 2, failures zero. NVMe data matched. Wi-Fi reconnected and answered after 6.589 s."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994 + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)"
     },
     "deep-sleep": {
      "state": "working",
