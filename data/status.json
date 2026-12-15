@@ -2721,22 +2721,22 @@
     "bench-cpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#bench-cpu",
-     "date": "2026-12-08",
-     "evidence": "https://browser.geekbench.com/v6/cpu/19569395",
-     "url": "https://browser.geekbench.com/v6/cpu/19569395",
-     "kernel": "f5f6446c0265",
-     "aura": "1.0.0b19",
-     "note": "Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, idle, default cmdline); sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-hw-validate-night.log"
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19599477",
+     "url": "https://browser.geekbench.com/v6/cpu/19599477",
+     "kernel": "7.3.0-488bd03352d9-49145209430.1-aurora-edge",
+     "aura": "dev-0b0660152462",
+     "note": "Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, default cmdline, boot 8ecb54b8, 0 failed units); summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-bench-272.md"
     },
     "bench-gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#bench-gpu",
-     "date": "2026-12-12",
-     "evidence": "https://browser.geekbench.com/v6/compute/7013326",
-     "url": "https://browser.geekbench.com/v6/compute/7013326",
-     "kernel": "8b06c2bae9f9",
-     "aura": "dev-b93a92cf49ae",
-     "note": "Stub 13.5. Geekbench 6.7.1 on AC, stock Fedora 45 Mesa 26.3.0-45 (07d1abe6e6), Apple M1 Pro. Vulkan 58,687 and Rusticl OpenCL 18,481, 8/8 workloads on each. Same Mac Metal 70,738 https://browser.geekbench.com/v6/compute/6987922. OpenCL receipt https://browser.geekbench.com/v6/compute/7013328"
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/compute/7016816",
+     "url": "https://browser.geekbench.com/v6/compute/7016816",
+     "kernel": "7.3.0-488bd03352d9-49145209430.1-aurora-edge",
+     "aura": "dev-0b0660152462",
+     "note": "Stub 27.2. Geekbench 6.7.1 on AC, stock Fedora 45 mesa-aurora 26.3.0-46 (git-e186063e44), Apple M1 Pro (G13S C0, 16 CU, 1296 MHz). Borealis Vulkan 8/8 PASS (7016816) and Rusticl OpenCL 8/8 PASS https://browser.geekbench.com/v6/compute/7016818 (0 GPU errors); summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-bench-272.md"
     }
    }
   },
