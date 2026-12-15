@@ -291,17 +291,17 @@ features:
       in receipt.'
     state: working
   hdcp:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    aura: dev-8785b07e4bf4
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261216-hdcp-07adaadd.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: all 4 external DCPs (2b2e/392e/302e/306e)
-      bind SEP ch 7/9/11/13 and start DP ep 0x29 + HDCP eps 0x2d/0x2b; 392e00000.dcp
-      instantiates HDCP1/HDCP2 controllers on DP-2; SEP hdcp ready; DRM Content Protection=Undesired
-      and HDCP Content Type=Type 0 on HDMI-A-1 and DP-1..12 (active auth tracked in
-      linux#4990).'
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y
+      + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, all 4 external DCPs (2b2e/392e/302e/306e)
+      bind SEP ch 7/9/11/13 and expose Content Protection + HDCP Content Type on all
+      13 external connectors (HDMI-A-1 + DP-1..12; disconnected, no HDCP 2.2 sink
+      cabled; linux#6346 merged e84f62867110 fixes 306e00000.dcp 0x2b-vs-0x2d in next
+      EDGE).'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19

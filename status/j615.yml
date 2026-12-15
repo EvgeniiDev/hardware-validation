@@ -222,15 +222,15 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   hdcp:
-    aura: dev-048369eb64c8
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-hdcp-735485e6.md
+    aura: dev-8785b07e4bf4
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-hdcp-07adaadd.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y
       + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 31ac00000.dcp SEP ch 7
       DP ep 0x27 / HDCP ep 0x2b started, Content Protection + HDCP Content Type exposed
-      on DP-1..2 (disconnected; no HDCP 2.2 sink attached).'
+      on DP-1..2 (disconnected; no HDCP 2.2 sink cabled).'
     state: partial
   headphones:
     aura: 1.0.0b20-179-gb8c198bd / dev-048369eb64c8
