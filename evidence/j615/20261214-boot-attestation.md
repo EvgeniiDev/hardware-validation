@@ -163,3 +163,15 @@ The named ESP had 260,366,336 bytes free with a 4,096-byte allocation unit. Two 
 At 18:41 AEDT the saved Fedora boot ran the [console tests at 2d47e6c2](https://github.com/aurora-silicon/aura/blob/2d47e6c2dd037d1f95024f7ae44d27fdf2fe4b26/tests/test_pack_logs.py) for [Aura 862](https://github.com/aurora-silicon/aura/pull/862) in a temporary memory filesystem. J615 compiled and ran all four tests on the Mac. All cases passed, including a 12-argument format, empty format and invalid ID.
 
 This was a userspace test. The packed image was never booted. The temporary directory was removed. The saved default matched before and after, the next entry was empty, SELinux was Enforcing and there were zero failed units. Both checks found no TPM device and no measured boot log. No quote or remote verdict was obtained.
+
+### 15 December · Native verifier replay on saved EDGE
+
+The verifier ran on the Mac with kernel  and Aura . It consumed archived software TPM signatures and synthetic measurements in memory. Each reference used a test-only signing key, with the public key and manifest digests pinned separately from the loopback HTTP feed. The server stopped after the run. The release signing key was ephemeral.
+
+| Input | Result |
+|---|---|
+| Matched release and measurements | 8 of 8 accepted |
+| Changed Stage 1, Stage 2, U-Boot, kernel, command line or module inventory | 8 of 8 refused for each change, 48 total |
+| Changed signed reference | 8 of 8 refused |
+
+The Mac ran the appraisal. It supplied no fresh quote. Both the TPM device and firmware measurement log were absent on the saved boot. The running and saved kernels matched before and after, with the same boot ID, empty next entry, SELinux enforcing, boot success recorded and zero failed units.
