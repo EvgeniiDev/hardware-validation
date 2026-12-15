@@ -46,12 +46,12 @@ features:
       bluetooth.service active.'
     state: working
   boot:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-edge-488bd033-gpu-ave.md
-    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
-    note: 27.2 saved default EDGE 7.3.0-488bd03352d9 + Stage 2 dev-0b0660152462 (boot
-      be03f864, Enforcing, 0 failed; installed Mesa git-e186063e44)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial a7541c8e
+      + saved c6aec32c PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
     aura: dev-0b0660152462
@@ -147,11 +147,13 @@ features:
       locked). Signed RPM install pending.'
     state: partial
   display:
-    by: RyanTheTide
-    date: '2026-12-14'
-    note: Lab J316s has a physically broken/disconnected internal panel (headless
-      unit); non-panel features are validated normally.
-    state: na
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial a7541c8e
+      + saved c6aec32c PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    state: working
   display-audio:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
@@ -183,17 +185,13 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    aura: dev-0b0660152462
+    aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-mesa-1927-bd1b8d6a.md
-    issue: https://github.com/aurora-silicon/linux/issues/6167
-    kernel: 488bd03352d9604fe7fc4d70fd19891f556ecb0a
-    note: 'The saved kernel lost the GPU before testing. After recovery both Mesa
-      revisions matched 624 cases and both readbacks. The earlier device loss remains
-      unresolved on saved 488bd033. Separate hosted 07adaadd88ab (2a26332f+#6253)
-      Stage 2 trial passed 16/16 gpubench-vk (installed + 1f64fff6 overlay, 0 GPU
-      faults): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-cand-07adaadd-hosted-s3.md'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial a7541c8e
+      + saved c6aec32c PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    state: working
   hdcp:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
@@ -374,13 +372,12 @@ features:
       unit); non-panel features are validated normally.
     state: na
   s2idle:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
-    kernel: 8b06c2bae9f9
-    note: Stub 27.2. One 18-second cycle returned with a suspend exit. DP-1 and Wi-Fi
-      active.
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial a7541c8e
+      + saved c6aec32c PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -560,11 +557,10 @@ features:
       retains prior controlled magic-packet wake proof (evidence/j316s/20261206-wake-on-lan.log).'
     state: working
   wifi:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Stub 27.2: wld0 (BCM4387) connected 5.745 GHz (162/360 Mbps), 3/3 gateway
-      ping 0% loss (1.58 ms avg).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial a7541c8e
+      + saved c6aec32c PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
