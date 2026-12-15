@@ -1,0 +1,34 @@
+# J615 (MacBook Air 15" M3, T8122) — Promoted `07adaadd88ab` Zero-Reboot Re-Verification Sweep
+
+- **Date:** 2026-12-15 (AEDT)
+- **Host:** `j615` (`apple,j615`, `apple,t8122`, `G15G C0`, fw `27.2` stub)
+- **Kernel:** `7.3.0+` (`07adaadd88ab`, `#1 SMP PREEMPT_DYNAMIC Tue, 15 Dec 2026 10:03:53 +1100`, promoted saved default, unmodified default cmdline)
+- **Aura:** Stage 1 `1.0.0b20-179-gb8c198bd`, Stage 2 `dev-8785b07e4bf4` (`sha256: 35147ed8e0be8355...`)
+- **Boot ID:** `520357e1-aebd-4978-8b43-a4d76b76ca0f`
+- **Health:** SELinux `Enforcing`, `systemctl --failed` = `0`, `0` kernel oops/BUGs, `boot_success=1`, `next_entry` empty, `/boot` `493M` free (`46%`), `/boot/efi` `249M` free (`51%`), AC online `100%` (`13.109 V`).
+- **Notes:** Zero-reboot silent sweep (zero built-in speaker playback, zero Stage 2/ESP writes, default cmdline, no package or module changes).
+
+## Verified Cells (28/28 PASS)
+
+1. **`stub-272`:** `os-fw-version=27.2`, `system-fw-version=27.2`, Stage 1 `1.0.0b20-179-gb8c198bd`, Stage 2 `dev-8785b07e4bf4`.
+2. **`display` & `notch`:** `eDP-1` connected (`2880x1864`, `4800x3108`), DT `apple,notch-height=64px` (`0x40`), `chosen/asahi,show-notch` present, `apple-dcp` detected 64px notch (shown), `0` DCP errors.
+3. **`gpu-rt-mesh`:** Borealis (`Mesa 26.3.0-devel git-e186063e44`, Vulkan `1.4.363`, `Apple M3 (G15G C0)`) exposes `VK_EXT_mesh_shader`, `VK_KHR_acceleration_structure`, `VK_KHR_cooperative_matrix`, `VK_KHR_ray_query`, `VK_KHR_ray_tracing_pipeline`.
+4. **`camera`:** `/dev/video0` (`apple-isp`, FaceTime HD Camera) `1920x1080` NV12 10-frame V4L2 capture PASS (discarded locally), `CAM_KERR=0`.
+5. **`input`:** `Apple MTP keyboard`, `Apple MTP multi-touch`, `Apple MTP multi-touch Force Click`, `hid-apple-mtp-haptic` bound (`0019:05AC:0358.0004`).
+6. **`touchid-internal` & `sep`:** `/dev/sep-{bio,bio-rearm,key,pnon}` live; `fprintd` enumerates `/net/reactivated/Fprint/Device/0` with 2 enrolled fingers.
+7. **`touchid-lid-disable` & `mic-lid-disconnect`:** Emulated `SW_LID` under `systemd-inhibit`: `fprintd` hides `Device/0` (`ao 0`) on close and restores `Device/1` (`ao 1`) on open; PipeWire `1.6.11` + `speakerguardd-v2` (active, `0` trips) switches default source `sgv2.mic.j615 -> sgv2.voicing.j615.monitor -> sgv2.mic.j615`.
+8. **`smc`, `battery`, `magsafe`, `usb-pd`, `usb`:** `macsmc_hwmon`, `macsmc_soc_die`, `macsmc_battery` (`Full 100% 13.109 V`), `macsmc_ac` (`online=1`), `apple_pmp`, `tps6598x` USB-PD contracts active on `port0 (1-0c)` `[source]`, `port1 (1-0a)` `[source]`, `port2 (1-08)` MagSafe `[sink]`.
+9. **`power-profiles`, `cpufreq`, `cpuidle`, `cpu-info`, `perf-pmu`:** `apple-cpufreq` (`4056 MHz` max), `apple_idle` (`2` states), `lscpu` `8` CPUs (`Apple M3 T8122 CPU @ 4.0GHz`); `powerprofilesctl` switches `power-saver` (`2172 MHz`) <-> `balanced` (`4056 MHz`) and restores `balanced`; `apple_t8122_pmu` live `perf_event_open` counters PASS (`cycles=77109716`, `instructions=289562456`).
+10. **`nvram`:** `21` EFI variables live under `/sys/firmware/efi/efivars`, NVRAM writable.
+11. **`nvme`:** 16 MiB `O_DIRECT` SHA-256 bit-exact (`12960e3a810269a5`, `629.3 MiB/s` write, `1320.3 MiB/s` read); `btrfs device stats /` `0` errors pre- and post-deep sleep.
+12. **`ane`:** `/dev/accel/accel0`, `[drm] Initialized ane 3.4.0 for 310000000.ane on minor 0`.
+13. **`crypto-aes`:** `apple-sio` `ctr`/`cbc`/`ecb` selftest=passed; 2 MiB dm-crypt CTR (`9a090bdae855f880`) and CBC (`abb878fe997c271b`) bit-exact vs `aes-ce`; 8-thread 400-op stress `0` mismatches (`38,016` HW reqs / `19,464,192 B`).
+14. **`nfc`, `sensors-aop`, `kbd-backlight`:** `apple-stockholm` `4-09` bound; all 6 `aop-sensors-*` IIO devices (`als`, `als-temp`, `devmotion6`, `las`, `accel`, `gyro`) present; `/sys/class/leds/kbd_backlight` (`0/255`).
+15. **`prores`:** `prores_v4l2m2m` HQ 720p30 NV16 HW encode + `ffmpeg` / `gst v4l2proresdec` HW decode PASS (`6641201 B`, `enc_rc=0`, `ff_dec_rc=0`, `gst_v4l2proresdec_rc=0`).
+16. **`s2idle`, `deep-sleep`, `bluetooth`, `wake-on-lan`:**
+    - `s2idle` (`freeze 8s` on `rtc1`): suspend/resume clean, SSH back in `12 s`.
+    - `deep-sleep` (`rtc-control` + 2 WoWLAN magic-packet cycles): committed deep sleep (`boot object resumes 1->2->3`, 6 coprocessors stopped, `NUB.SPMI0.SW3` on RTC control, `SMC.OutboxNotEmpty` + `MBSW wifibt` on WoWLAN magic-packet wake, `brcmfmac` firmware kept hot resume, SSH back `14–16 s`); `hci_bcm4377` hardware reset recovery + BD_ADDR restore PASS on every wake.
+
+Lab traces: `traces/boot/20261215-j615-promote-07adaadd-sweep/sweep.log`.
+
+17. **`mics`:** `pw-record --format=s16 --channels=1 --rate=48000 --target=sgv2.mic.j615` PASS (`93,174` frames, `48 kHz` mono, `rms=-5.4 dBFS`, `peak=1.0000`, `boot_id=d6fcc55d`, `Enforcing`, `0` failed, `0` oops, zero speaker playback).

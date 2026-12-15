@@ -1,12 +1,12 @@
 # Status for j615. Edit with tools/hv set; history: git log -p status/j615.yml
 features:
   ane:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   av1:
     aura: dev-048369eb64c8
@@ -17,12 +17,12 @@ features:
       (Enforcing, 0 failed)
     state: working
   battery:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -48,12 +48,12 @@ features:
       12-15 BOARD-SYNC: Re-run GB6 Vulkan + OpenCL on 735485e6 when J615 is free (hands-free).'
     state: working
   bluetooth:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   boot:
     aura: dev-8785b07e4bf4
@@ -98,12 +98,12 @@ features:
       the green LED / notch U).'
     state: working
   camera:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   capture-privacy-overlay:
     aura: dev-b93a92cf49ae
@@ -114,44 +114,44 @@ features:
       shown fullscreen).'
     state: working
   cpu-info:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   cpufreq:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   cpuidle:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   crypto-aes:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   deep-sleep:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   device-security:
     aura: dev-048369eb64c8
@@ -167,10 +167,10 @@ features:
   display:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
     kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
-      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -217,13 +217,12 @@ features:
       + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   gpu-rt-mesh:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-mesa-2662-rt.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: '27.2, saved EDGE with Mesa #2662 overlay. Mesh 2/2, ray query 6/6, callable
-      shader 12/12, RT scene matched 2304 CPU samples and the J700 frame. No GPU recoveries.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   hdcp:
     aura: dev-048369eb64c8
@@ -254,12 +253,12 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   jpeg:
     aura: dev-048369eb64c8
@@ -270,97 +269,92 @@ features:
       1080p NV12+NV16 bit-identical Y-PSNR 37.28 dB'
     state: working
   kbd-backlight:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   magsafe:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   mic-lid-disconnect:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-supp.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e6: uinput SW_LID switches default source sgv2.mic.j615
-      -> sgv2.voicing.j615.monitor -> sgv2.mic.j615'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   mics:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-supp.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e6: pw-record s16 48kHz mono from sgv2.mic.j615 (94208
-      frames, rms=-51.9 dBFS, peak=0.0089, silent)'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   nfc:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   notch:
-    aura: dev-048369eb64c8
-    by: PRIVACY-V2
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261214-fractional-scaling-privacy-matrix.md
-    kernel: 735485e60c8c
-    note: 'EDGE 735485e60c8c + gnome-shell aurora13 + aurora-gnome-topbar 44-72: 100/125/150/175/200%
-      fractional & DCP-scaled sweep PASS (hardware-detiled EGL scanout PNGs: 0 lit
-      px inside physical notch [1286..1594], symmetric 17.0-18.0 log px date/time
-      gaps, invariant cutout_geometry, state=1.0, err=''''). Supplemental linux#6141
-      (818206a56f79) panel_geometry safe_area_top_insets 34 34 + top_left/top_right
-      bands + corner_exponent 2000 PASS (evidence/fleet/20261214-panel-geometry-6141-safe-area.md).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   nvme:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   nvram:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   perf-pmu:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-supp.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e6: apple_t8122_pmu live perf_event_open cycles=67505337
-      instructions=286515524'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   power-profiles:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   prores:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-supp.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e6: prores_v4l2m2m HQ 720p30 NV16 encode (6641201 B)
-      + ffmpeg & gst v4l2proresdec HW decode PASS'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   reboot:
     aura: dev-048369eb64c8
@@ -373,10 +367,10 @@ features:
   s2idle:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
     kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
-      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -400,28 +394,28 @@ features:
       12-15 BOARD-SYNC: Enforcing chain re-row is SECBOOT-SHIP work (aurora-platform#57).'
     state: partial
   sensors-aop:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   sep:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   smc:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   speakers:
     by: RyanTheTide
@@ -436,12 +430,12 @@ features:
       audible re-row is daytime only (night rules).'
     state: working
   stub-272:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   tb-display-tunnel:
     by: RyanTheTide
@@ -472,36 +466,36 @@ features:
       + aurora-silicon/linux#6038)'
     state: untested
   touchid-internal:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   touchid-lid-disable:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   usb:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-supp.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e6: xhci-hcd 480M+10000M active, port0 (1-0c) & port2
-      (1-0a) [source] sink, port1 (1-08) [sink] (host+device peer verified on 923daa93)'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   usb-pd:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -532,12 +526,12 @@ features:
       MCTF 30f bit-identical repeat 66 fps'
     state: working
   wake-on-lan:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 silent re-verify PASS
-      (Enforcing, 0 failed)
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
+      sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   wifi:
     aura: dev-8785b07e4bf4
