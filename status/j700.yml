@@ -75,6 +75,17 @@ features:
       and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
       Hardware admission remains closed.
     state: broken
+  boot-kbd-internal:
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md
+    issue: https://github.com/aurora-silicon/u-boot/pull/119
+    kernel: 07adaadd88ab
+    note: 'Exact-head u-boot#119 8607a47c4384 Stage 2 trial 4cc5ca4f reached bootstage
+      2: mtpkbd ready in DART v2.3 bypass, Linux rtkit-helper adopted session & dockchannel-hid
+      keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check
+      still pending.'
+    state: partial
   cam-privacy-led:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
