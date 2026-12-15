@@ -372,6 +372,11 @@ features:
     date: '2026-12-15'
     evidence: no Thunderbolt device
     state: untested
+  tb5:
+    by: joske
+    date: '2026-12-15'
+    evidence: no Thunderbolt device
+    state: untested
   touchid-external:
     by: joske
     date: '2026-12-15'
