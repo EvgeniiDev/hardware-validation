@@ -401,6 +401,11 @@ features:
     date: '2026-12-15'
     evidence: charging from each USB-C port not tested yet
     state: untested
+  usb4-pcie:
+    by: joske
+    date: '2026-12-15'
+    evidence: no Thunderbolt device
+    state: untested
   vrr:
     aura: 1.0.0b20.r20261213
     by: joske
