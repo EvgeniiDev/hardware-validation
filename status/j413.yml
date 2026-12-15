@@ -67,15 +67,17 @@ features:
       rollback passed. Enforcement off. No TPM, firmware log or remote verdict.
     state: broken
   cam-privacy-led:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-camled-5295-07adaadd.md
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: 735485e60c8c
-    note: 'On 735485e60c8c, apple,camera-indicator is absent in ISP DT (deferred by
-      #5159 pending linux#5295); software indicator plane-2 inactive while panel awake;
-      physical LED not yet witnessed (Macs covered).'
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab (boot d95d7714, fw 27.2, merged #5295): isp@22a000000
+      wires apple,camera-indicator + apple,camera-privacy-led + dcp surface 3; capture_privacy
+      strict/auto + video0/capture_privacy_indicator=kernel; auto 45/45 frames (30.04
+      fps, uncovered=0); camera=on opt-in lights green dot (1444,25 14x14) before
+      capture and clears on stop (uncovered=0, lowering back refused -EPERM); physical
+      green LED still awaits eyes-on.'
     state: partial
   camera:
     aura: dev-048369eb64c8
