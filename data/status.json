@@ -7351,12 +7351,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
-     "kernel": "488bd03352d9",
-     "aura": "dev-0b0660152462",
-     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "Saved default 735485e60c8c (promoted 12-13; the 12-15 07adaadd promotion failed preflight, so J615 stays on it): boots its default cmdline to the desktop, SELinux Enforcing, 0 failed units, 0 oops (12-14 30/30 sweep); clean reboot back to it in 35 s. 12-14 488bd033 one-shot also passed."
     },
     "stub-272": {
      "state": "working",
@@ -7396,7 +7396,7 @@
      "issue": "https://github.com/aurora-silicon/linux/issues/4301",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-ext-display-hotplug.log",
      "kernel": "7.3.0-aurora-edge",
-     "note": "USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a monitor attached"
+     "note": "USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a monitor attached 12-15 BOARD-SYNC: Needs a USB-C DP monitor attached (hands); linux#4301 open."
     },
     "display-audio": {
      "state": "partial",
@@ -7407,7 +7407,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/0cfbee0875e9d4af13aa0b381b846cbd2feee55a/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport",
      "kernel": "923daa93ee74",
      "aura": "dev-b93a92cf49ae",
-     "note": "27.2. Card 8 PCM 0 has the expected DCP and SIO drivers on TX 0x66. With no monitor, its 128-byte ELD read all zero and PipeWire exposed the device with no output sink. EG02 previously passed stereo. Direct USB-C and Plugable DP playback on this saved kernel still need a monitor."
+     "note": "27.2. Card 8 PCM 0 has the expected DCP and SIO drivers on TX 0x66. With no monitor, its 128-byte ELD read all zero and PipeWire exposed the device with no output sink. EG02 previously passed stereo. Direct USB-C and Plugable DP playback on this saved kernel still need a monitor. 12-15 BOARD-SYNC: Needs a DP/HDMI monitor with speakers on a USB-C port (hands); linux#4301 open."
     },
     "hdcp": {
      "state": "partial",
@@ -7447,7 +7447,7 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-speakers-login-screen.log",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-speakers-login-screen.log",
      "kernel": "5ad369613e0a",
-     "note": "Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720) + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover PASS (sgv2.voicing.j615 40 % at greeter, links=1 carrier=1, 0 trips, 0 AVC). Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log"
+     "note": "Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720) + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover PASS (sgv2.voicing.j615 40 % at greeter, links=1 carrier=1, 0 trips, 0 AVC). Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log 12-15 BOARD-SYNC: Silent SGv2 check passes on 735485e6 (speakerguardd-v2 active); audible re-row is daytime only (night rules)."
     },
     "headphones": {
      "state": "working",
@@ -7502,17 +7502,18 @@
      "evidence": "https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7668890653",
      "url": "https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7668890653",
      "kernel": "71f306d9082cddc4227a07e1adb0bc0e6ee3273c",
-     "aura": "dev-b93a92cf49ae"
+     "aura": "dev-b93a92cf49ae",
+     "note": "12-15 BOARD-SYNC: Owner visual check needed on the current default (overlay shown fullscreen)."
     },
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#wifi",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
-     "kernel": "488bd03352d9",
-     "aura": "dev-0b0660152462",
-     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "735485e60c8c (the saved default): Wi-Fi gateway reachable before and after s2idle (guarded one-shot); 2/2 WoWLAN magic-packet wakes from deep on the saved default (12-14 sweep)."
     },
     "wifi-6ghz": {
      "state": "working",
@@ -7522,7 +7523,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/41a374c1bac4012a3cbfb65c590e36eedbc2ae44/evidence/j615/20261207-wifi-6ghz.log",
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19",
-     "note": "Joins the 5975 MHz WPA3-SAE fixture (HE-MCS 6 NSS 2, DHCP, 20/20 ping); 2/4 attempts joined (first: ASSOC-REJECT 16; second: not found right after an AP restart)"
+     "note": "Joins the 5975 MHz WPA3-SAE fixture (HE-MCS 6 NSS 2, DHCP, 20/20 ping); 2/4 attempts joined (first: ASSOC-REJECT 16; second: not found right after an AP restart) 12-15 BOARD-SYNC: Needs a transient join of the 5975 MHz WPA3-SAE fixture on 735485e6 (drops the Wi-Fi ssh link: run detached with a rejoin, or on a wired/USB4 path)."
     },
     "bluetooth": {
      "state": "working",
@@ -7589,7 +7590,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-secure-boot-enforce.log",
      "kernel": "f5f6446c",
      "aura": "698ae1db",
-     "note": "Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open."
+     "note": "Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open. 12-15 BOARD-SYNC: Enforcing chain re-row is SECBOOT-SHIP work (aurora-platform#57)."
     },
     "device-security": {
      "state": "partial",
@@ -7696,12 +7697,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#s2idle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md",
-     "kernel": "488bd03352d9",
-     "aura": "dev-0b0660152462",
-     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-048369eb64c8",
+     "note": "735485e60c8c (the saved default) guarded one-shot: PMU RTC s2idle back in 21 s, 1 success / 0 fail, DCP 2/2 and Wi-Fi gateway ok after the wake; deep sleep 3/3 on the saved default in the 12-14 sweep."
     },
     "deep-sleep": {
      "state": "working",
@@ -7841,7 +7842,7 @@
      "url": "https://github.com/aurora-silicon/linux/pull/4291#issuecomment-7431472556",
      "kernel": "c95c5914f207",
      "aura": "1.0.0b19",
-     "note": "TB5 eGPU dock + GTX 1080 over USB4 2x20G: nouveau probes cleanly with 0 faults (main includes #3519+#4015); 10-min sustained Zink/NVK graphics + Vulkan compute soak PASS with #4291 (1746.6 MHz @ 1050 mV burst -> 1594.7 MHz @ 950 mV sustained, peak 66 C, 0 faults, clean unbind rollback); stub 27.2"
+     "note": "TB5 eGPU dock + GTX 1080 over USB4 2x20G: nouveau probes cleanly with 0 faults (main includes #3519+#4015); 10-min sustained Zink/NVK graphics + Vulkan compute soak PASS with #4291 (1746.6 MHz @ 1050 mV burst -> 1594.7 MHz @ 950 mV sustained, peak 66 C, 0 faults, clean unbind rollback); stub 27.2 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md)."
     },
     "egpu": {
      "state": "working",
@@ -7851,7 +7852,7 @@
      "url": "https://github.com/aurora-silicon/linux/pull/4291#issuecomment-7431472556",
      "kernel": "26a7c5f5b3f0",
      "aura": "1.0.0b19",
-     "note": "EG02 with GTX 1080 over USB4 40 Gb/s. Linux c95c5914f207 plus #4291 at 26a7c5f5b3f0, stub 27.2. 605 s of Vulkan compute and Zink GL passed, 10/10 fresh Vulkan clients and matching VRAM SHA-256, zero faults. Sensorless fallback engaged at 32 s."
+     "note": "EG02 with GTX 1080 over USB4 40 Gb/s. Linux c95c5914f207 plus #4291 at 26a7c5f5b3f0, stub 27.2. 605 s of Vulkan compute and Zink GL passed, 10/10 fresh Vulkan clients and matching VRAM SHA-256, zero faults. Sensorless fallback engaged at 32 s. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock + GTX 1080 re-attached (hands, MORNING.md)."
     },
     "tb-display-tunnel": {
      "state": "untested",
@@ -7899,7 +7900,7 @@
      "url": "https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7501500402",
      "kernel": "4be7398fc7bf",
      "aura": "dev-13ecd872706b",
-     "note": "Owner visual PASS on the 15-inch M3 Air notch U on native eDP, with the #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998"
+     "note": "Owner visual PASS on the 15-inch M3 Air notch U on native eDP, with the #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998 12-15 BOARD-SYNC: Owner visual check needed on the current default (eyes on the green LED / notch U)."
     },
     "crypto-aes": {
      "state": "working",
@@ -7939,7 +7940,7 @@
      "url": "https://browser.geekbench.com/v6/cpu/19569385",
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19",
-     "note": "Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, idle, default cmdline); sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log"
+     "note": "Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, idle, default cmdline); sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log 12-15 BOARD-SYNC: Re-run GB6 CPU on 735485e6 when J615 is free (hands-free, ~5 min)."
     },
     "bench-gpu": {
      "state": "working",
@@ -7949,7 +7950,7 @@
      "url": "https://browser.geekbench.com/v6/compute/7009471",
      "kernel": "669c36d9743b",
      "aura": "dev-12e72d8212bb",
-     "note": "Vulkan + OpenCL scores. OpenCL (rusticl, mesa-aurora-libOpenCL 26.3.0-39 from the default Fedora 45 GNOME image root, no added packages) 8/8 https://browser.geekbench.com/v6/compute/7009471 with clinfo Apple M3 (G15G C0) and two exact OpenCL kernels; Vulkan 8/8 https://browser.geekbench.com/v6/compute/7008672. Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log"
+     "note": "Vulkan + OpenCL scores. OpenCL (rusticl, mesa-aurora-libOpenCL 26.3.0-39 from the default Fedora 45 GNOME image root, no added packages) 8/8 https://browser.geekbench.com/v6/compute/7009471 with clinfo Apple M3 (G15G C0) and two exact OpenCL kernels; Vulkan 8/8 https://browser.geekbench.com/v6/compute/7008672. Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log 12-15 BOARD-SYNC: Re-run GB6 Vulkan + OpenCL on 735485e6 when J615 is free (hands-free)."
     },
     "boot-kbd-internal": {
      "state": "partial",
@@ -10528,7 +10529,7 @@
      "url": "https://github.com/aurora-silicon/linux/pull/5922#issuecomment-7657313838",
      "kernel": "69f14f253b2b",
      "aura": "dev-b93a92cf49ae",
-     "note": "Merged linux#5922 (69f14f253b2b): fw 27.2 internal XDR eDP-1 preserves full 8.04x EDR headroom (bl=138/600: srgb 255=23.51 lux/2.81W, pq 800=135.91 lux/20.10W, pq 1000=189.04 lux/26.21W) across DPMS off/on and 120/60/120 Hz modesets (direct s2idle follow-up tracked on #5890)."
+     "note": "Merged linux#5922 (69f14f253b2b): fw 27.2 internal XDR eDP-1 preserves full 8.04x EDR headroom (bl=138/600: srgb 255=23.51 lux/2.81W, pq 800=135.91 lux/20.10W, pq 1000=189.04 lux/26.21W) across DPMS off/on and 120/60/120 Hz modesets (direct s2idle follow-up tracked on #5890). 12-15 BOARD-SYNC: Needs a GNOME HDR on/off EDR readback row on the internal XDR panel (hands-free, desktop session); not run tonight."
     },
     "notch": {
      "state": "working",
@@ -10538,7 +10539,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-desktop-notch-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar 44-72: Ryan physical photo PASS (14:13) on 2.0x desktop Activities overview with date/time split cleanly around the 74 px notch (cutout_geometry 3456 2234 1544 0 368 63 0 20 74, state=1.0, err='', rpm -V clean)."
+     "note": "EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar 44-72: Ryan physical photo PASS (14:13) on 2.0x desktop Activities overview with date/time split cleanly around the 74 px notch (cutout_geometry 3456 2234 1544 0 368 63 0 20 74, state=1.0, err='', rpm -V clean). 12-15 BOARD-SYNC: Kernel side re-checked on 07adaadd (DCP: notch of 74 pixel shown; chosen show-notch present); photo check is hands."
     },
     "ext-display": {
      "state": "working",
@@ -10548,13 +10549,13 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-272-default-876e1144.log",
      "kernel": "7.3.0-876e1144deec-48614616166.1-aurora-edge",
      "aura": "dev-9616d5cd02a5",
-     "note": "MSI MPG 325CQRXF USB-C DP 2560x1440@280 VRR on the 27.2 default, back after s2idle and deep."
+     "note": "MSI MPG 325CQRXF USB-C DP 2560x1440@280 VRR on the 27.2 default, back after s2idle and deep. 12-15 BOARD-SYNC: No external display attached on 07adaadd; needs the MSI on USB-C (hands)."
     },
     "ext-display-max": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#ext-display-max",
      "date": "2026-12-05",
-     "note": "needs hands: Apple's maximum number of external monitors attached at once"
+     "note": "needs hands: Apple's maximum number of external monitors attached at once 12-15 BOARD-SYNC: Needs as many external monitors as Apple allows (hands)."
     },
     "hdmi-out": {
      "state": "working",
@@ -10565,7 +10566,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/d65ea473f28dfb6dd763d5a1ae98330879c73180/evidence/j616s/20261212-linux5753-hdmi.md",
      "kernel": "98411ff3b2ed",
      "aura": "dev-b93a92cf49ae",
-     "note": "27.2, F45 Mutter 51.1-31. S90F link Good before first modeset, at 4K120 and 4K144 with 10-bit PQ and VRR and after 4K120 HDR wake. KMS and controller checks on this head. Game Bar and border checks used 3d1b89eef820. No cable replug."
+     "note": "27.2, F45 Mutter 51.1-31. S90F link Good before first modeset, at 4K120 and 4K144 with 10-bit PQ and VRR and after 4K120 HDR wake. KMS and controller checks on this head. Game Bar and border checks used 3d1b89eef820. No cable replug. 12-15 BOARD-SYNC: Needs the S90F on HDMI (hands)."
     },
     "hdmi-hfr": {
      "state": "working",
@@ -10576,7 +10577,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/6e8786bd2e928cd3bbc21c98f02a570f7de1b642/evidence/j616s/20261212-s90f-hdmi-edge.md",
      "kernel": "3d1b89eef820",
      "aura": "dev-b93a92cf49ae",
-     "note": "27.2, F45 Mutter 51.1-31. S90F Game Bar confirmed 4K120 and 4K144 HDR + VRR. Motion near 50 Hz, no blanking or extra mode sets in four fullscreen runs. Link-status remained Bad. 8K60 and 4K240 unmeasured."
+     "note": "27.2, F45 Mutter 51.1-31. S90F Game Bar confirmed 4K120 and 4K144 HDR + VRR. Motion near 50 Hz, no blanking or extra mode sets in four fullscreen runs. Link-status remained Bad. 8K60 and 4K240 unmeasured. 12-15 BOARD-SYNC: Needs the S90F on HDMI (hands)."
     },
     "display-audio": {
      "state": "working",
@@ -10586,7 +10587,7 @@
      "url": "https://github.com/aurora-silicon/linux/pull/5986#issuecomment-7664848065",
      "kernel": "2a73305a955d",
      "aura": "dev-b93a92cf49ae",
-     "note": "27.2. S90F HDMI passed 4 display power cycles and 620 s of stereo digital silence on 2a73305a955d, 14,533 cycles without errors. Prior logged-in GNOME selection and 618 s each on S90F HDMI (876e1144deec) and MSI DP (3ab95c81a636). This trial preserved the default because history was ambiguous. Saved kernel restored."
+     "note": "27.2. S90F HDMI passed 4 display power cycles and 620 s of stereo digital silence on 2a73305a955d, 14,533 cycles without errors. Prior logged-in GNOME selection and 618 s each on S90F HDMI (876e1144deec) and MSI DP (3ab95c81a636). This trial preserved the default because history was ambiguous. Saved kernel restored. 12-15 BOARD-SYNC: No external display attached on 07adaadd (all DP/HDMI disconnected); needs the S90F/MSI (hands)."
     },
     "hdcp": {
      "state": "working",
@@ -10626,7 +10627,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-speakers-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): speakerguardd-v2 0.75 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5; SGv2-guarded playback via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR)."
+     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): speakerguardd-v2 0.75 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5; SGv2-guarded playback via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR). 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 active, sgv2.voicing.j616 sink present; audible re-row is daytime only (night rules)."
     },
     "headphones": {
      "state": "working",
@@ -10636,7 +10637,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-headphones-h3-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): 3.5 mm jack plug/unplug detected (AppleJack Headphone Jack + Headset Mic Jack off->on->off, CS42L84 Jack Impedance 0->63->0 ohm), PipeWire auto-switched sgv2.voicing.j616 <-> alsa_output.platform-sound-jack.HiFi__Headphones__sink, stereo L/R/both tone heard cleanly on headphones (Ryan), 0 errors."
+     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): 3.5 mm jack plug/unplug detected (AppleJack Headphone Jack + Headset Mic Jack off->on->off, CS42L84 Jack Impedance 0->63->0 ohm), PipeWire auto-switched sgv2.voicing.j616 <-> alsa_output.platform-sound-jack.HiFi__Headphones__sink, stereo L/R/both tone heard cleanly on headphones (Ryan), 0 errors. 12-15 BOARD-SYNC: Needs ears on 07adaadd (daytime, hands)."
     },
     "headphones-hiz": {
      "state": "untested",
@@ -10682,7 +10683,7 @@
      "url": "https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811",
      "kernel": "669c36d9743b",
      "aura": "dev-12e72d8212bb",
-     "note": "Exact Fedora 45 aurora9 at 1760129b6dce passed all eight shown fullscreen capture states at 3456×2234. Verified original RPMs, saved boot and Wayland day mode after restore. Linked receipt also records the separate 6def34fe kernel LP first-read and panel-off proof."
+     "note": "Exact Fedora 45 aurora9 at 1760129b6dce passed all eight shown fullscreen capture states at 3456×2234. Verified original RPMs, saved boot and Wayland day mode after restore. Linked receipt also records the separate 6def34fe kernel LP first-read and panel-off proof. 12-15 BOARD-SYNC: Owner visual check needed on 07adaadd."
     },
     "center-stage": {
      "state": "partial",
@@ -10692,7 +10693,7 @@
      "issue": "https://github.com/aurora-silicon/linux/issues/4398",
      "url": "https://github.com/aurora-silicon/linux/issues/4398#issuecomment-7653096212",
      "kernel": "7.3.0-876e1144deec-48614616166.1-aurora-edge",
-     "note": "Signed aurora-camera-denoise(-framing) 0.1.0-16.fc45 (rpm -V clean) verified on J616s fw 27.2 saved 876e1144: fresh-boot pre-capture publishes camera.framing.supported=true (zoom 1.0-3.0, 11 formats). Partial: Desk View (/dev/video1) still fails OPCODE 0x0a42 (-62) on fw 27.2 and moving-face tracking awaits eyes-on check."
+     "note": "Signed aurora-camera-denoise(-framing) 0.1.0-16.fc45 (rpm -V clean) verified on J616s fw 27.2 saved 876e1144: fresh-boot pre-capture publishes camera.framing.supported=true (zoom 1.0-3.0, 11 formats). Partial: Desk View (/dev/video1) still fails OPCODE 0x0a42 (-62) on fw 27.2 and moving-face tracking awaits eyes-on check. 12-15 BOARD-SYNC: Framing node present on 07adaadd (camera.framing.supported true); linux#4398 still open."
     },
     "wifi": {
      "state": "working",
@@ -10712,7 +10713,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: wld0 Band 4 6 GHz channels (5955/6115/6155 MHz @ 23 dBm) advertised."
+     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: wld0 Band 4 6 GHz channels (5955/6115/6155 MHz @ 23 dBm) advertised. 12-15 BOARD-SYNC: 07adaadd lists 32 enabled 6 GHz channels; the fixture join drops the Wi-Fi ssh link (J616s has no wired path), so it needs a detached join with a rejoin."
     },
     "bluetooth": {
      "state": "working",
@@ -10742,7 +10743,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: fprintd Device/0 active with enrolled right-index-finger on Apple SEP."
+     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: fprintd Device/0 active with enrolled right-index-finger on Apple SEP. 12-15 BOARD-SYNC: fprintd Device/0 present on 07adaadd; a finger verify needs hands."
     },
     "touchid-external": {
      "state": "broken",
@@ -10932,12 +10933,12 @@
     "nvram": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#nvram",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-oneshot-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-oneshot-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. One-time Macintosh HD selection reached the macOS desktop with Aurora retained as default at readback. Guest later crashed. Linux return unverified."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: aurora-nvram reads 47 vars; write/read/delete of system:aurora-hv-test=bsync20261215 -> VariableNotFound after delete PASS. (Earlier 735485e6 row: one-time Macintosh HD boot selection reached macOS and returned.)"
     },
     "nvme": {
      "state": "working",
@@ -10957,7 +10958,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: ane_t6021 H16 27.2 preload accepted, CE state/error 0 0, READY 8042006 0, /dev/accel/accel0 open OK."
+     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: ane_t6021 H16 27.2 preload accepted, CE state/error 0 0, READY 8042006 0, /dev/accel/accel0 open OK. 12-15 BOARD-SYNC: Re-row on 07adaadd needs the H16 ANE kit (the H14 kit used on J413/J473 does not apply); ANE lane."
     },
     "video": {
      "state": "working",
@@ -11046,7 +11047,7 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt",
      "kernel": "844781f1",
-     "note": "PCIe over TB5 (2x40 Gb/s Gen4): EG02 + RX 7900 XTX enumerated and bound on a one-shot of main 844781f1 + #2069/#3512/#2301 (all merged by 12-01); SDMA 48.2/49.6 Gb/s, vkmark 20954, s2idle 3/3. GTX 1080 runs on the same port 12-04 (traces/gpu/20261203-pascal-pm). Re-row on EDGE f5f6446c owed."
+     "note": "PCIe over TB5 (2x40 Gb/s Gen4): EG02 + RX 7900 XTX enumerated and bound on a one-shot of main 844781f1 + #2069/#3512/#2301 (all merged by 12-01); SDMA 48.2/49.6 Gb/s, vkmark 20954, s2idle 3/3. GTX 1080 runs on the same port 12-04 (traces/gpu/20261203-pascal-pm). Re-row on EDGE f5f6446c owed. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md)."
     },
     "egpu": {
      "state": "partial",
@@ -11056,7 +11057,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt",
      "kernel": "tbpcie1",
      "aura": "1.0.0b19",
-     "note": "RX 7900 XTX over TB5 PASS 11-28 on a one-shot kernel; all its PRs merged since (#2069 #3512 #2301); needs a default-kernel re-row"
+     "note": "RX 7900 XTX over TB5 PASS 11-28 on a one-shot kernel; all its PRs merged since (#2069 #3512 #2301); needs a default-kernel re-row 12-15 BOARD-SYNC: Needs the EG02 TB5 dock + GPU re-attached (hands, MORNING.md)."
     },
     "tb-display-tunnel": {
      "state": "working",
@@ -11074,7 +11075,7 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt",
      "kernel": "844781f1",
-     "note": "Intel TBT5 EG02 negotiated USB4 Gen4 80 Gb/s symmetric (1-1 rx=40.0 Gb/s x2, Gen4 training complete); T6040 apple_cio_t6040_hw already enables asymmetric 120/40 Gb/s (unlike T6050 #4479), awaiting physical >45 Gb/s DP-over-TB5 peer test to prove Bandwidth Boost."
+     "note": "Intel TBT5 EG02 negotiated USB4 Gen4 80 Gb/s symmetric (1-1 rx=40.0 Gb/s x2, Gen4 training complete); T6040 apple_cio_t6040_hw already enables asymmetric 120/40 Gb/s (unlike T6050 #4479), awaiting physical >45 Gb/s DP-over-TB5 peer test to prove Bandwidth Boost. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md)."
     },
     "hdmi-cec": {
      "state": "working",
@@ -11084,7 +11085,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-421d31d2-b8c198bd.md",
      "kernel": "421d31d215d7",
      "aura": "dev-b8c198bdd3c1",
-     "note": "Promoted EDGE 421d31d215d7 + Aura b8c198bd: cec-ctl logical address 8 (Playback Device 2), Samsung QA55S90FAW Power Status On."
+     "note": "Promoted EDGE 421d31d215d7 + Aura b8c198bd: cec-ctl logical address 8 (Playback Device 2), Samsung QA55S90FAW Power Status On. 12-15 BOARD-SYNC: /dev/cec0 (apple-dcp) present on 07adaadd; the CEC row needs the S90F on HDMI (hands)."
     },
     "sdcard": {
      "state": "working",
@@ -11135,7 +11136,7 @@
      "url": "https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7501500402",
      "kernel": "4be7398fc7bf",
      "aura": "dev-13ecd872706b",
-     "note": "Owner visual PASS on the 16-inch M4 Pro notch U on native eDP, with the #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499122801"
+     "note": "Owner visual PASS on the 16-inch M4 Pro notch U on native eDP, with the #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499122801 12-15 BOARD-SYNC: Owner visual check needed on 07adaadd."
     },
     "crypto-aes": {
      "state": "working",

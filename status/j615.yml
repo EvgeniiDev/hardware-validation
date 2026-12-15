@@ -30,8 +30,10 @@ features:
     date: '2026-12-08'
     evidence: https://browser.geekbench.com/v6/cpu/19569385
     kernel: f5f6446c0265
-    note: Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, idle, default cmdline);
+    note: 'Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, idle, default cmdline);
       sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
+      12-15 BOARD-SYNC: Re-run GB6 CPU on 735485e6 when J615 is free (hands-free,
+      ~5 min).'
     state: working
   bench-gpu:
     aura: dev-12e72d8212bb
@@ -42,7 +44,8 @@ features:
     note: 'Vulkan + OpenCL scores. OpenCL (rusticl, mesa-aurora-libOpenCL 26.3.0-39
       from the default Fedora 45 GNOME image root, no added packages) 8/8 https://browser.geekbench.com/v6/compute/7009471
       with clinfo Apple M3 (G15G C0) and two exact OpenCL kernels; Vulkan 8/8 https://browser.geekbench.com/v6/compute/7008672.
-      Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log'
+      Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log
+      12-15 BOARD-SYNC: Re-run GB6 Vulkan + OpenCL on 735485e6 when J615 is free (hands-free).'
     state: working
   bluetooth:
     aura: dev-048369eb64c8
@@ -53,11 +56,15 @@ features:
       (Enforcing, 0 failed)
     state: working
   boot:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-735485e6-sweep.md
+    kernel: 735485e60c8c
+    note: 'Saved default 735485e60c8c (promoted 12-13; the 12-15 07adaadd promotion
+      failed preflight, so J615 stays on it): boots its default cmdline to the desktop,
+      SELinux Enforcing, 0 failed units, 0 oops (12-14 30/30 sweep); clean reboot
+      back to it in 35 s. 12-14 488bd033 one-shot also passed.'
     state: working
   boot-attestation:
     aura: dev-048369eb64c8
@@ -88,7 +95,9 @@ features:
     kernel: 4be7398fc7bf
     note: 'Owner visual PASS on the 15-inch M3 Air notch U on native eDP, with the
       #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical
-      camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998'
+      camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499386998
+      12-15 BOARD-SYNC: Owner visual check needed on the current default (eyes on
+      the green LED / notch U).'
     state: working
   camera:
     aura: dev-048369eb64c8
@@ -103,6 +112,8 @@ features:
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7668890653
     kernel: 71f306d9082cddc4227a07e1adb0bc0e6ee3273c
+    note: '12-15 BOARD-SYNC: Owner visual check needed on the current default (overlay
+      shown fullscreen).'
     state: working
   cpu-info:
     aura: dev-048369eb64c8
@@ -170,10 +181,11 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/0cfbee0875e9d4af13aa0b381b846cbd2feee55a/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport
     issue: https://github.com/aurora-silicon/linux/issues/4301
     kernel: 923daa93ee74
-    note: 27.2. Card 8 PCM 0 has the expected DCP and SIO drivers on TX 0x66. With
+    note: '27.2. Card 8 PCM 0 has the expected DCP and SIO drivers on TX 0x66. With
       no monitor, its 128-byte ELD read all zero and PipeWire exposed the device with
       no output sink. EG02 previously passed stereo. Direct USB-C and Plugable DP
-      playback on this saved kernel still need a monitor.
+      playback on this saved kernel still need a monitor. 12-15 BOARD-SYNC: Needs
+      a DP/HDMI monitor with speakers on a USB-C port (hands); linux#4301 open.'
     state: partial
   egpu:
     aura: 1.0.0b19
@@ -184,7 +196,8 @@ features:
     note: 'EG02 with GTX 1080 over USB4 40 Gb/s. Linux c95c5914f207 plus #4291 at
       26a7c5f5b3f0, stub 27.2. 605 s of Vulkan compute and Zink GL passed, 10/10 fresh
       Vulkan clients and matching VRAM SHA-256, zero faults. Sensorless fallback engaged
-      at 32 s.'
+      at 32 s. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock + GTX 1080 re-attached (hands,
+      MORNING.md).'
     state: working
   ext-display:
     by: RyanTheTide
@@ -194,7 +207,8 @@ features:
     kernel: 7.3.0-aurora-edge
     note: 'USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301).
       12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a monitor
-      attached'
+      attached 12-15 BOARD-SYNC: Needs a USB-C DP monitor attached (hands); linux#4301
+      open.'
     state: partial
   gpu:
     aura: dev-048369eb64c8
@@ -361,11 +375,14 @@ features:
       (Enforcing, 0 failed)
     state: working
   s2idle:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: '735485e60c8c (the saved default) guarded one-shot: PMU RTC s2idle back
+      in 21 s, 1 success / 0 fail, DCP 2/2 and Wi-Fi gateway ok after the wake; deep
+      sleep 3/3 on the saved default in the 12-14 sweep.'
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -385,7 +402,8 @@ features:
     note: 'Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE:
       unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module,
       kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing
-      Stage 1 enrolment, release keys, installer option, read-only root still open.'
+      Stage 1 enrolment, release keys, installer option, read-only root still open.
+      12-15 BOARD-SYNC: Enforcing chain re-row is SECBOOT-SHIP work (aurora-platform#57).'
     state: partial
   sensors-aop:
     aura: dev-048369eb64c8
@@ -419,7 +437,9 @@ features:
     note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
       + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover
       PASS (sgv2.voicing.j615 40 % at greeter, links=1 carrier=1, 0 trips, 0 AVC).
-      Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log'
+      Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log
+      12-15 BOARD-SYNC: Silent SGv2 check passes on 735485e6 (speakerguardd-v2 active);
+      audible re-row is daytime only (night rules).'
     state: working
   stub-272:
     aura: dev-048369eb64c8
@@ -498,7 +518,8 @@ features:
     note: 'TB5 eGPU dock + GTX 1080 over USB4 2x20G: nouveau probes cleanly with 0
       faults (main includes #3519+#4015); 10-min sustained Zink/NVK graphics + Vulkan
       compute soak PASS with #4291 (1746.6 MHz @ 1050 mV burst -> 1594.7 MHz @ 950
-      mV sustained, peak 66 C, 0 faults, clean unbind rollback); stub 27.2'
+      mV sustained, peak 66 C, 0 faults, clean unbind rollback); stub 27.2 12-15 BOARD-SYNC:
+      Needs the EG02 TB5 dock re-attached (hands, MORNING.md).'
     state: working
   video:
     aura: dev-048369eb64c8
@@ -525,11 +546,14 @@ features:
       (Enforcing, 0 failed)
     state: working
   wifi:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: '735485e60c8c (the saved default): Wi-Fi gateway reachable before and after
+      s2idle (guarded one-shot); 2/2 WoWLAN magic-packet wakes from deep on the saved
+      default (12-14 sweep).'
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
@@ -538,5 +562,7 @@ features:
     kernel: f5f6446c0265
     note: 'Joins the 5975 MHz WPA3-SAE fixture (HE-MCS 6 NSS 2, DHCP, 20/20 ping);
       2/4 attempts joined (first: ASSOC-REJECT 16; second: not found right after an
-      AP restart)'
+      AP restart) 12-15 BOARD-SYNC: Needs a transient join of the 5975 MHz WPA3-SAE
+      fixture on 735485e6 (drops the Wi-Fi ssh link: run detached with a rejoin, or
+      on a wired/USB4 path).'
     state: working

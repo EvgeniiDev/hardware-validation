@@ -6,7 +6,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
     kernel: 735485e60c8c
     note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: ane_t6021 H16 27.2 preload
-      accepted, CE state/error 0 0, READY 8042006 0, /dev/accel/accel0 open OK.'
+      accepted, CE state/error 0 0, READY 8042006 0, /dev/accel/accel0 open OK. 12-15
+      BOARD-SYNC: Re-row on 07adaadd needs the H16 ANE kit (the H14 kit used on J413/J473
+      does not apply); ANE lane.'
     state: working
   av1:
     aura: dev-8785b07e4bf4
@@ -94,7 +96,8 @@ features:
     kernel: 4be7398fc7bf
     note: 'Owner visual PASS on the 16-inch M4 Pro notch U on native eDP, with the
       #5088 module 747d027cc592 on the #5014 Image and matched DTB. The technical
-      camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499122801'
+      camera timing is in https://github.com/aurora-silicon/linux/pull/5088#issuecomment-7499122801
+      12-15 BOARD-SYNC: Owner visual check needed on 07adaadd.'
     state: working
   camera:
     aura: dev-8785b07e4bf4
@@ -111,10 +114,11 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
     kernel: 669c36d9743b
-    note: Exact Fedora 45 aurora9 at 1760129b6dce passed all eight shown fullscreen
+    note: 'Exact Fedora 45 aurora9 at 1760129b6dce passed all eight shown fullscreen
       capture states at 3456×2234. Verified original RPMs, saved boot and Wayland
       day mode after restore. Linked receipt also records the separate 6def34fe kernel
-      LP first-read and panel-off proof.
+      LP first-read and panel-off proof. 12-15 BOARD-SYNC: Owner visual check needed
+      on 07adaadd.'
     state: working
   center-stage:
     date: '2026-12-13'
@@ -124,7 +128,9 @@ features:
     note: 'Signed aurora-camera-denoise(-framing) 0.1.0-16.fc45 (rpm -V clean) verified
       on J616s fw 27.2 saved 876e1144: fresh-boot pre-capture publishes camera.framing.supported=true
       (zoom 1.0-3.0, 11 formats). Partial: Desk View (/dev/video1) still fails OPCODE
-      0x0a42 (-62) on fw 27.2 and moving-face tracking awaits eyes-on check.'
+      0x0a42 (-62) on fw 27.2 and moving-face tracking awaits eyes-on check. 12-15
+      BOARD-SYNC: Framing node present on 07adaadd (camera.framing.supported true);
+      linux#4398 still open.'
     state: partial
   cpu-info:
     aura: dev-8785b07e4bf4
@@ -199,11 +205,12 @@ features:
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/linux/pull/5986#issuecomment-7664848065
     kernel: 2a73305a955d
-    note: 27.2. S90F HDMI passed 4 display power cycles and 620 s of stereo digital
+    note: '27.2. S90F HDMI passed 4 display power cycles and 620 s of stereo digital
       silence on 2a73305a955d, 14,533 cycles without errors. Prior logged-in GNOME
       selection and 618 s each on S90F HDMI (876e1144deec) and MSI DP (3ab95c81a636).
       This trial preserved the default because history was ambiguous. Saved kernel
-      restored.
+      restored. 12-15 BOARD-SYNC: No external display attached on 07adaadd (all DP/HDMI
+      disconnected); needs the S90F/MSI (hands).'
     state: working
   egpu:
     aura: 1.0.0b19
@@ -212,7 +219,8 @@ features:
     evidence: evidence/j616s/20261128-egpu-summary.txt
     kernel: tbpcie1
     note: 'RX 7900 XTX over TB5 PASS 11-28 on a one-shot kernel; all its PRs merged
-      since (#2069 #3512 #2301); needs a default-kernel re-row'
+      since (#2069 #3512 #2301); needs a default-kernel re-row 12-15 BOARD-SYNC: Needs
+      the EG02 TB5 dock + GPU re-attached (hands, MORNING.md).'
     state: partial
   ext-display:
     aura: dev-9616d5cd02a5
@@ -220,13 +228,15 @@ features:
     date: '2026-12-11'
     evidence: evidence/j616s/20261211-272-default-876e1144.log
     kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: MSI MPG 325CQRXF USB-C DP 2560x1440@280 VRR on the 27.2 default, back after
-      s2idle and deep.
+    note: 'MSI MPG 325CQRXF USB-C DP 2560x1440@280 VRR on the 27.2 default, back after
+      s2idle and deep. 12-15 BOARD-SYNC: No external display attached on 07adaadd;
+      needs the MSI on USB-C (hands).'
     state: working
   ext-display-max:
     by: RyanTheTide
     date: '2026-12-05'
-    note: 'needs hands: Apple''s maximum number of external monitors attached at once'
+    note: 'needs hands: Apple''s maximum number of external monitors attached at once
+      12-15 BOARD-SYNC: Needs as many external monitors as Apple allows (hands).'
     state: untested
   gpu:
     aura: dev-8785b07e4bf4
@@ -264,7 +274,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-421d31d2-b8c198bd.md
     kernel: 421d31d215d7
     note: 'Promoted EDGE 421d31d215d7 + Aura b8c198bd: cec-ctl logical address 8 (Playback
-      Device 2), Samsung QA55S90FAW Power Status On.'
+      Device 2), Samsung QA55S90FAW Power Status On. 12-15 BOARD-SYNC: /dev/cec0 (apple-dcp)
+      present on 07adaadd; the CEC row needs the S90F on HDMI (hands).'
     state: working
   hdmi-hfr:
     aura: dev-b93a92cf49ae
@@ -273,9 +284,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/6e8786bd2e928cd3bbc21c98f02a570f7de1b642/evidence/j616s/20261212-s90f-hdmi-edge.md
     issue: https://github.com/aurora-silicon/linux/issues/4703
     kernel: 3d1b89eef820
-    note: 27.2, F45 Mutter 51.1-31. S90F Game Bar confirmed 4K120 and 4K144 HDR +
+    note: '27.2, F45 Mutter 51.1-31. S90F Game Bar confirmed 4K120 and 4K144 HDR +
       VRR. Motion near 50 Hz, no blanking or extra mode sets in four fullscreen runs.
-      Link-status remained Bad. 8K60 and 4K240 unmeasured.
+      Link-status remained Bad. 8K60 and 4K240 unmeasured. 12-15 BOARD-SYNC: Needs
+      the S90F on HDMI (hands).'
     state: working
   hdmi-out:
     aura: dev-b93a92cf49ae
@@ -284,10 +296,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/d65ea473f28dfb6dd763d5a1ae98330879c73180/evidence/j616s/20261212-linux5753-hdmi.md
     issue: https://github.com/aurora-silicon/linux/pull/5753
     kernel: 98411ff3b2ed
-    note: 27.2, F45 Mutter 51.1-31. S90F link Good before first modeset, at 4K120
+    note: '27.2, F45 Mutter 51.1-31. S90F link Good before first modeset, at 4K120
       and 4K144 with 10-bit PQ and VRR and after 4K120 HDR wake. KMS and controller
       checks on this head. Game Bar and border checks used 3d1b89eef820. No cable
-      replug.
+      replug. 12-15 BOARD-SYNC: Needs the S90F on HDMI (hands).'
     state: working
   hdr:
     aura: dev-b93a92cf49ae
@@ -297,7 +309,9 @@ features:
     note: 'Merged linux#5922 (69f14f253b2b): fw 27.2 internal XDR eDP-1 preserves
       full 8.04x EDR headroom (bl=138/600: srgb 255=23.51 lux/2.81W, pq 800=135.91
       lux/20.10W, pq 1000=189.04 lux/26.21W) across DPMS off/on and 120/60/120 Hz
-      modesets (direct s2idle follow-up tracked on #5890).'
+      modesets (direct s2idle follow-up tracked on #5890). 12-15 BOARD-SYNC: Needs
+      a GNOME HDR on/off EDR readback row on the internal XDR panel (hands-free, desktop
+      session); not run tonight.'
     state: working
   headphones:
     aura: dev-048369eb64c8
@@ -308,7 +322,8 @@ features:
     note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): 3.5 mm jack plug/unplug
       detected (AppleJack Headphone Jack + Headset Mic Jack off->on->off, CS42L84
       Jack Impedance 0->63->0 ohm), PipeWire auto-switched sgv2.voicing.j616 <-> alsa_output.platform-sound-jack.HiFi__Headphones__sink,
-      stereo L/R/both tone heard cleanly on headphones (Ryan), 0 errors.'
+      stereo L/R/both tone heard cleanly on headphones (Ryan), 0 errors. 12-15 BOARD-SYNC:
+      Needs ears on 07adaadd (daytime, hands).'
     state: working
   headphones-hiz:
     date: '2026-12-08'
@@ -391,7 +406,9 @@ features:
     note: 'EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar
       44-72: Ryan physical photo PASS (14:13) on 2.0x desktop Activities overview
       with date/time split cleanly around the 74 px notch (cutout_geometry 3456 2234
-      1544 0 368 63 0 20 74, state=1.0, err='''', rpm -V clean).'
+      1544 0 368 63 0 20 74, state=1.0, err='''', rpm -V clean). 12-15 BOARD-SYNC:
+      Kernel side re-checked on 07adaadd (DCP: notch of 74 pixel shown; chosen show-notch
+      present); photo check is hands.'
     state: working
   nvme:
     aura: dev-8785b07e4bf4
@@ -403,12 +420,15 @@ features:
       MB/s, cold read 2365 MB/s, sha MATCH; fstrim 23.9 GiB; 0 new nvme errors.'
     state: working
   nvram:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-oneshot-735485e6.md
-    kernel: 735485e60c8c
-    note: 27.2 stub. One-time Macintosh HD selection reached the macOS desktop with
-      Aurora retained as default at readback. Guest later crashed. Linux return unverified.
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
+    kernel: 07adaadd88ab
+    note: 'Saved default 07adaadd88ab: aurora-nvram reads 47 vars; write/read/delete
+      of system:aurora-hv-test=bsync20261215 -> VariableNotFound after delete PASS.
+      (Earlier 735485e6 row: one-time Macintosh HD boot selection reached macOS and
+      returned.)'
     state: working
   perf-pmu:
     aura: dev-8785b07e4bf4
@@ -551,7 +571,9 @@ features:
     note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): speakerguardd-v2
       0.75 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5; SGv2-guarded playback
       via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified
-      via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR).'
+      via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR). 12-15
+      BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 active, sgv2.voicing.j616
+      sink present; audible re-row is daytime only (night rules).'
     state: working
   stub-272:
     aura: dev-8785b07e4bf4
@@ -592,7 +614,8 @@ features:
     note: 'Intel TBT5 EG02 negotiated USB4 Gen4 80 Gb/s symmetric (1-1 rx=40.0 Gb/s
       x2, Gen4 training complete); T6040 apple_cio_t6040_hw already enables asymmetric
       120/40 Gb/s (unlike T6050 #4479), awaiting physical >45 Gb/s DP-over-TB5 peer
-      test to prove Bandwidth Boost.'
+      test to prove Bandwidth Boost. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached
+      (hands, MORNING.md).'
     state: partial
   touchid-external:
     aura: 1.0.0b19
@@ -611,7 +634,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
     kernel: 735485e60c8c
     note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: fprintd Device/0 active with
-      enrolled right-index-finger on Apple SEP.'
+      enrolled right-index-finger on Apple SEP. 12-15 BOARD-SYNC: fprintd Device/0
+      present on 07adaadd; a finger verify needs hands.'
     state: working
   touchid-lid-disable:
     aura: dev-8785b07e4bf4
@@ -648,7 +672,8 @@ features:
     note: 'PCIe over TB5 (2x40 Gb/s Gen4): EG02 + RX 7900 XTX enumerated and bound
       on a one-shot of main 844781f1 + #2069/#3512/#2301 (all merged by 12-01); SDMA
       48.2/49.6 Gb/s, vkmark 20954, s2idle 3/3. GTX 1080 runs on the same port 12-04
-      (traces/gpu/20261203-pascal-pm). Re-row on EDGE f5f6446c owed.'
+      (traces/gpu/20261203-pascal-pm). Re-row on EDGE f5f6446c owed. 12-15 BOARD-SYNC:
+      Needs the EG02 TB5 dock re-attached (hands, MORNING.md).'
     state: working
   video:
     aura: dev-8785b07e4bf4
@@ -704,5 +729,7 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
     kernel: 735485e60c8c
     note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: wld0 Band 4 6 GHz channels
-      (5955/6115/6155 MHz @ 23 dBm) advertised.'
+      (5955/6115/6155 MHz @ 23 dBm) advertised. 12-15 BOARD-SYNC: 07adaadd lists 32
+      enabled 6 GHz channels; the fixture join drops the Wi-Fi ssh link (J616s has
+      no wired path), so it needs a detached join with a rejoin.'
     state: working
