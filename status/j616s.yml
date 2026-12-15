@@ -53,12 +53,13 @@ features:
       yes.'
     state: working
   boot:
-    aura: 1.0.0b20
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-arch-kde-first-boot.md
-    kernel: 84734bd09c79
-    note: Alpha 28 encrypted Arch KDE 47968682548 reached desktop. Stub 26.6.2, system
-      firmware 27.2, both stages b20, zero failed units. Limine keyboard tracked separately.
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4;
+      trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4,
+      s2idle PASS)'
     state: working
   boot-attestation:
     aura: dev-048369eb64c8
@@ -169,12 +170,13 @@ features:
       installed test pending.
     state: partial
   display:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: eDP-1 (3456x2234@120) and HDMI-A-1
-      (S90F 4K120) connected/enabled, vrr_capable=1, hdr_meta=True, 0 DCP errors.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4;
+      trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4,
+      s2idle PASS)'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -211,14 +213,13 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-mesa-1927-bd1b8d6a.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
-      Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M4 Pro (G16S B1)
-      matched both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4;
+      trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4,
+      s2idle PASS)'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
@@ -425,11 +426,13 @@ features:
       4608x2980@120/60/50/48); HDMI-A-1 exposes 65 modes up to 4096x2160@120.'
     state: working
   s2idle:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4;
+      trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4,
+      s2idle PASS)'
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -635,11 +638,13 @@ features:
       WoWLAN enabled (wake up on magic packet).'
     state: working
   wifi:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4;
+      trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4,
+      s2idle PASS)'
     state: working
   wifi-6ghz:
     aura: dev-048369eb64c8
