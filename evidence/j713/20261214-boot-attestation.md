@@ -161,3 +161,7 @@ The hosted archive supplied the matching System.map and Image. Read the single D
 UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 14 DMA, 12 DMA-FQ and 1 identity. No TPM device or firmware event log was available for a quote.
 
 The boot stayed unchanged with the default selected, next entry empty, no trial marker, SELinux Enforcing and zero failed units. This read-only check did not install, load or boot anything. Physical remote verdicts remain unrun.
+
+### 15 December, 20:12 AEDT · Saved EDGE recheck
+
+The running kernel and saved entry both reported `7.3.0+`. The saved kernel matched the promoted 07adaadd image by SHA-256 (`8797f741980601da87e34906928d8f6816f9b9b08d17d0440057944b9ecdfd37`). Aura reported `dev-8785b07e4bf4`. The SEP key information request returned interface 4 and a 2,048-byte handle limit. Both `/dev/tpm0` and `/sys/kernel/security/tpm0/binary_bios_measurements` were absent. No key was created and no physical quote was available. The next boot entry was empty, SELinux was enforcing and there were zero failed units.
