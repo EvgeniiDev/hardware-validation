@@ -376,6 +376,14 @@ features:
     note: 'lid closed with two external displays: no fingerprint prompt; lid open:
       prompt'
     state: working
+  usb:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb
+    kernel: acc5677327eb
+    note: USB 3 at 10 Gb/s works and survives deep sleep; USB4/Thunderbolt not tested
+    state: partial
   usb-pd:
     by: joske
     date: '2026-12-15'
