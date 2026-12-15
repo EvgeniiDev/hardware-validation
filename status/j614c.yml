@@ -66,6 +66,10 @@ features:
     date: '2026-12-15'
     evidence: three USB-C displays at once work; four not tried
     state: untested
+  hdcp:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   hdmi-hfr:
     by: joske
     date: '2026-12-15'
