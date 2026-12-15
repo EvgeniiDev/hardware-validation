@@ -58,8 +58,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: Platform 8775d0d6 passed eight native synthetic verifier tests. No saved
-      TPM or firmware log. Hardware admission remains closed.
+    note: Platform 8775d0d6 passed eight synthetic tests. Distributions 780c5e57 with
+      Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or
+      firmware log. Hardware admission remains closed.
     state: broken
   boot-kbd-usb:
     aura: dev-048369eb64c8

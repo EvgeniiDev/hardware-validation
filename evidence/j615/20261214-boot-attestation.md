@@ -223,3 +223,7 @@ The kernel digest, boot ID and saved default were unchanged, with SELinux enforc
 ### Stage 1 service retest at 8775d0d6
 
 At 21:40 AEDT, [Platform 8775d0d6](https://github.com/aurora-silicon/aurora-platform/commit/8775d0d6b42ff27bfba0e133916d7bcf6b1e8331) with the updated Stage 1 verifier at 3d2887c9 passed the same eight loopback integration tests on the promoted 07adaadd88ab saved Linux boot with dev-8785b07e4bf4 in 2.921 seconds. No skips. The unprivileged test used freshly generated synthetic inputs. Both components verified on the control and hardware admission remained closed. Boot ID, kernel digest, empty next entry, enforcing status and zero failed units were unchanged. The saved boot exposed neither a TPM device nor a firmware measurement log. The Mac supplied no physical quote. Local receipt SHA-256 was `3e9ed8d88d1baa114116c1d34e7e074ac0b46d9d46068569157f4aa777fb78f0`.
+
+### Distribution manifest retest on 15 December
+
+[Distributions 780c5e57](https://github.com/aurora-silicon/aurora-distributions/commit/780c5e57fc312652f8c02db78df2ebb05306be0f) with [Platform 3d2887c9](https://github.com/aurora-silicon/aurora-platform/commit/3d2887c9de28bcc14d23971a70c7aac818b4e0fb) and OpenSSL CLI 4.0.4 accepted all four signed channel fixtures and refused all 24 mismatches. Fixture SHA-256 `b09f06303de48a160f1d79aa5ac777ac23e9ea9bb3756bd63d0a2306dc1e1cff`. Saved EDGE `07adaadd88ab`, Aura `dev-8785b07e4bf4`, boot ID and default remained unchanged. Unprivileged userspace only. No TPM or firmware event log on this boot.
