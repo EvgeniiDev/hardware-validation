@@ -201,6 +201,14 @@ features:
       (boot object resumes 0 -> 1, suspend_stats 1/0), and across 3x DPMS Off->On
       re-auth cycles (Type 0 -> Type 1 -> Type 0); HDCP 1.x cleanly declined, 0 errors'
     state: working
+  hdmi-out:
+    aura: 1.0.0b20-gfaaeed17
+    by: rock3tup
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/discussions/130#discussioncomment-20425314
+    note: Aurora Installer 0.2.0-alpha.1, Fedora Remix (KDE/Wayland), stub 27.2 (asahi,os-fw-version
+      27.2); direct HDMI, 1920x1080@165; kernel 7.3.0-58.fc45.aurora.aarch64
+    state: working
   headphones:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
