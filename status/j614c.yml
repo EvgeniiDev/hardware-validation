@@ -1,5 +1,14 @@
 # Status for j614c. Edit with tools/hv set; history: git log -p status/j614c.yml
 features:
+  ane:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#neural-engine
+    kernel: acc5677327eb
+    note: vane-compiled relu, mobilenet-v3 and resnet-18 bit-exact against vane's
+      simulator
+    state: working
   battery:
     aura: 1.0.0b20.r20261213
     by: joske
