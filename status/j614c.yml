@@ -118,6 +118,15 @@ features:
     note: cbc/ctr/ecb-aes-apple-sio registered and passed the kernel self-tests; no
       own data check (AF_ALG skcipher binds return ENOENT)
     state: partial
+  deep-sleep:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: lid sleep and wake; 0 % per hour over 10 minutes and overnight; 15 cycles
+      in linux#5013
+    state: working
   device-security:
     by: joske
     date: '2026-12-15'
