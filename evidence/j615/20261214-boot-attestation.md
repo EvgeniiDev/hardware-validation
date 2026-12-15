@@ -186,3 +186,20 @@ The unprivileged verifier on the saved Mac issued 56 distinct challenges. A sepa
 | Change Stage 1, Stage 2, U-Boot, kernel, command line or module inventory individually | 48 refused | 48 |
 
 A separate transcript check verified all 56 signatures and nonce bindings, reconstructed the measurement decisions and checked the recorded response codes. Local JSONL SHA-256 is 233513ae51014b2627363b312be02d06f06e9d94417112cd7c5930e985c541a3. The running and saved kernel matched before and after, boot ID unchanged, SELinux enforcing, no pending entry or failed units. No physical boot was measured by these tests. The Mac still had no TPM device or firmware event log.
+
+### Hybrid release verification on 15 December
+
+[Distribution signer and consumer](https://github.com/aurora-silicon/aurora-distributions/commit/5dbd70ace4c2bdbdc017de85fd9adc23fe358f7b) with [Platform manifest verifier](https://github.com/aurora-silicon/aurora-platform/blob/3d207ce2a614e3bddd08ccd951dfb8851d78f0b9/attestation/sep_stage1/manifest.py). The host signed a synthetic archive with disposable Ed25519 and ML-DSA-87 keys. Only the public fixture reached the Mac. On 735485e60c8c with OpenSSL 4.0.4, the unprivileged consumer checked the Recovery boot object against the selected release and channel.
+
+| Channel | Approval | Refusals | JSON bytes |
+|---|---:|---:|---:|
+| Stable | 1 | 4 | 10,305 |
+| Beta | 1 | 4 | 10,299 |
+| Nightly | 1 | 4 | 10,308 |
+| Edge | 1 | 4 | 10,299 |
+
+Each channel refused a changed Mach-O digest, a changed channel and either missing signature. The exact run used public fixture SHA-256 21a18fe276b645b77196661fd0522295a9a332bece661d6c7d1a01e10c92fd00. The JSON is a separate document from any binary loader record.
+
+A separate offline check of the 07adaadd diagnostic receipts matched the host output byte for byte. It verified one virtual UKI boot and 56 archived composite software TPM responses, including 8 approved profiles, 48 rejected changes and 56 recorded duplicate refusals. The archive SHA-256 was baba549d3af2d34423b09c51d93acdc0457347b5efb5034514ee59a0235bb7b1. These receipts are independent of the fresh challenge run above.
+
+Both checks left the saved boot unchanged. No physical TPM, firmware event log, enrollment or boot-time hybrid enforcement was demonstrated.
