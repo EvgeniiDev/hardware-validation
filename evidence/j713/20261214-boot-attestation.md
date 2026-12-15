@@ -130,3 +130,11 @@ To reproduce the inventory, hash each path relative to the running kernel's modu
 UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 14 DMA, 12 DMA-FQ and 1 identity. These counts cannot establish monitor isolation. No TPM device or firmware event log was available for a quote.
 
 The inventory was read-only. The running kernel matched the saved selection before and after, the next entry was empty, SELinux was Enforcing and no units failed. No module was loaded for this check. No boot, signing policy or remote verdict changed.
+
+## Combined UKI staging and rollback on 15 December 2026
+
+At 17:57 AEDT J713 ran the saved Fedora installation on firmware 27.2 with kernel `7.3.0-735485e60c8c-49092825627.1-aurora-edge` and Aura `dev-048369eb64c8`. There was no trial marker, TPM device or firmware event log. Lockdown was none, module enforcement was off and kexec_load_disabled was 0. No physical verifier decision was available.
+
+The [same integrated signer used on J413](../j413/20261214-boot-attestation.md#combined-uki-staging-and-rollback-on-15-december-2026) was tested in an isolated tmpfs root with a disposable certificate, test command line and placeholder EFI loader. The signed UKI measured 128,712,624 bytes. Its kernel and initramfs matched the installed files. Verification and the four command line checks passed. Enabling the temporary root selected the signed loader. An update with the same inputs replaced it. Removing that version restored its verified predecessor. Removal of the last verified version was refused. Disabling restored the placeholder. The source image stayed outside the simulated ESP.
+
+The named ESP had 255,705,088 bytes free with a 4,096-byte allocation unit. Two copies would require 257,425,408 bytes even before directory overhead. The test wrote no real boot files. The boot ID and digests of the installed kernel, initramfs, saved Stage 2 and EFI loader were unchanged. Temporary files were removed. The saved default matched the running kernel, the next entry was empty, SELinux was Enforcing and there were zero failed units. No image was booted during the test.
