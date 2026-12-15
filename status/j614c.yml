@@ -8,6 +8,14 @@ features:
     kernel: acc5677327eb
     note: SC 3685 / MC 24077, Geekbench 6.7.3 Linux AArch64 preview, on MagSafe
     state: working
+  bench-gpu:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://browser.geekbench.com/v6/compute/7017195
+    kernel: acc5677327eb
+    note: Vulkan 261101; OpenCL (rusticl) 83995 https://browser.geekbench.com/v6/compute/7017196
+    state: working
   boot:
     aura: 1.0.0b20.r20261213
     by: joske
