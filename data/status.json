@@ -11285,11 +11285,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/u-boot/pull/116#issuecomment-7710930722",
-     "url": "https://github.com/aurora-silicon/u-boot/pull/116#issuecomment-7710930722",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "aura": "dev-048369eb64c8",
-     "note": "J713 T8132: u-boot#116 970ff2f2dc2b Stage 2 aura-try PASS (46/46 feats, vkcube 3/3, 0 oops/DART, byte-identical restore 504183f4)"
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial d0ece86f + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "stub-272": {
      "state": "working",
@@ -11304,12 +11304,12 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#display",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c: 3/3 DCP bound, eDP-1 2560x1664@60Hz, 3/3 primary planes XR24=yes, DPMS Off->On relight PASS, restored PowerSaveMode=3, 0 faults."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial d0ece86f + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "notch": {
      "state": "working",
@@ -11356,11 +11356,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2768#issuecomment-7715388312",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "aura": "dev-048369eb64c8",
-     "note": "2026-12-15 Borealis G16G B0 1685/1685 CTS PASS on mesa#2768 c691971e37bd, #2722 a403ba96f2b1, #2724 504b29823f9c, #2753 09e9b471d363 (DMESG_NEW=0)"
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial d0ece86f + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -11453,12 +11453,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#wifi",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-c12141127-488bd033.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-c12141127-488bd033.md",
-     "kernel": "488bd03352d9",
-     "aura": "dev-0b0660152462",
-     "note": "EDGE cut c12141127-488bd033 guarded one-shot"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial d0ece86f + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -11649,12 +11649,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#s2idle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-usb-host-device.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-usb-host-device.md",
-     "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c: rtcwake -d rtc1 -m freeze -s 12 PASS (wall=13s, success 1->2, fail 0->0, post-wake USB cdc_ncm 10/10 0% loss, 0 faults)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-promote-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial d0ece86f + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
     },
     "deep-sleep": {
      "state": "working",
