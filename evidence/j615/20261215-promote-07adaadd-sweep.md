@@ -49,8 +49,8 @@ Lab traces: `traces/boot/20261215-j615-promote-07adaadd-sweep/sweep.log`.
 - Zero-reboot run on promoted `07adaadd88ab` (`7.3.0+`, `boot_id=d26f43eb-26b8-4360-a3b0-a225272e49e2`), Stage 2 `dev-8785b07e4bf4`, `mesa-aurora-vulkan-drivers-26.3.0-46.fc45.aurora.aarch64`, AC plugged (`100%`), SELinux `Enforcing`, `0` failed units, `0` oops.
 - **CPU (`bench-cpu`):** `GB6_CPU_RC=0` -> https://browser.geekbench.com/v6/cpu/19600695
 - **GPU Vulkan Compute (`bench-gpu`):** `GB6_VK_RC=0` (`Apple M3 (G15G C0)`, Borealis Vulkan ICD) -> https://browser.geekbench.com/v6/compute/7017247
-- **GPU OpenCL (Rusticl):** `GB6_OCL_RC=255` (`Error executing LLVM compilation action.` on `26.3.0-devel git-e186063e44`); Vulkan compute passed cleanly.
-- Trace: `traces/perf/20261215-j615-07adaadd-geekbench6/gb6.log` (claim URLs stripped).
+- **GPU OpenCL Compute (`bench-gpu`, Rusticl):** `GB6_OCL_RC=0` (`Apple M3 (G15G C0)`, `mesa-aurora-libOpenCL 26.3.0-46`, `26.3.0-devel git-e186063e44`, `RUSTICL_ENABLE=asahi`) -> https://browser.geekbench.com/v6/compute/7017357
+- Traces: `traces/perf/20261215-j615-07adaadd-geekbench6/{gb6.log,gb6-opencl.log}` (claim URLs stripped).
 
 ## 24. 27.2 Stable 3-Resume Camera Gate (`camera`, `reboot`)
 
