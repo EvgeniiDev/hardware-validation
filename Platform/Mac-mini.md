@@ -18,7 +18,7 @@
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | ➖ | ➖ | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass3-sweep.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/mesa/pull/2614#issuecomment-7677544326) |
 | GPU Neural Accelerators (per-core matrix units, compute) | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ |
 | Speakers (speakerguardd v2) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-speakers-mute-fix-375.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-main-53df7981-100pct.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
-| Headphone jack | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-headphones-h3-735485e6.md) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log) | ⬜ | ⬜ | ⬜ |
+| Headphone jack | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-headphones-h3-735485e6.md) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-headphones.md) |
 | High-impedance headphones (auto 1.25 / 3 V RMS output) | ➖ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Wi-Fi | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261214-wifi-assoc.md) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-6ghz.md) | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log) | ⬜ | ⬜ | ⬜ |
@@ -68,7 +68,7 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7014909) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ | [⚠️](https://github.com/aurora-silicon/u-boot/pull/118) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-145 of 381 applicable cells working (3 not applicable).
+146 of 381 applicable cells working (3 not applicable).
 
 ## Not working / partial
 

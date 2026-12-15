@@ -3270,7 +3270,7 @@
    "chip_name": "M6",
    "gpu_gen": "G18G",
    "validation": {
-    "working": 38,
+    "working": 39,
     "applicable": 59,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md"
    }

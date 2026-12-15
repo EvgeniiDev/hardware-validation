@@ -18376,10 +18376,10 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 38,
+    "working": 39,
     "partial": 1,
     "broken": 0,
-    "untested": 20,
+    "untested": 19,
     "na": 0,
     "applicable": 59
    },
@@ -18472,6 +18472,16 @@
      "kernel": "63108936100b",
      "aura": "1.0.0b19-g4d795572",
      "note": "AppleJ873 ALSA card 0 registered and speakerguardd active."
+    },
+    "headphones": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#headphones",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-headphones.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-headphones.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21",
+     "note": "Hands-on 3.5 mm TRRS headset test on CS42L84 rev 36 (AppleJ873 card 0, Sony MDR-EX15AP): Headphone Jack and Headset Mic Jack detect on plug-in with WirePlumber auto-routing to External Headphones and External Microphone; ear-verified stereo L/R playback (440 Hz L / 660 Hz R), live 5 s 48 kHz headset-mic voice loopback (-15.7 dBFS peak, voice heard cleanly in earbuds), and unplug/replug hotplug IRQ + sink re-routing, 0 kernel audio errors."
     },
     "wifi": {
      "state": "working",
