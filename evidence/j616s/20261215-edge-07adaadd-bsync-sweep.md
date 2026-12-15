@@ -690,3 +690,53 @@ CAMERA_SLEEPS=boot,s2idle,s2idle,s2idle,deep
 mem_sleep=s2idle [deep]
 suspend_stats: success=1 fail=0
 ```
+
+## Reboot + eDP refresh/VRR (20:33, same boot 87e64ab5, read-only)
+
+```text
+### reboot (journal, saved 07adaadd boot a76d2fa1 -> next)
+-3 95d9e7e206ac4271a80a289edb76352e Tue 2026-12-15 19:13:35 AEDT Tue 2026-12-15 19:19:41 AEDT
+-2 a76d2fa1faca472cba04320488ebbcdc Tue 2026-12-15 19:20:00 AEDT Tue 2026-12-15 19:51:36 AEDT
+-1 cea03d1b97fb45c68c6302a366bacdc1 Tue 2026-12-15 19:51:57 AEDT Tue 2026-12-15 19:52:19 AEDT
+0 87e64ab5415f439da82702c0353c624e Tue 2026-12-15 19:52:38 AEDT Tue 2026-12-15 20:33:09 AEDT
+2026-12-15T19:20:00+11:00 [host] kernel: Linux version 7.3.0+ (aurora@cloud-build) (clang version 22.1.6 (https://github.co
+2026-12-15T19:51:36+11:00 [host] systemd-shutdown[1]: Using hardware watchdog /dev/watchdog0: 'Apple SoC Watchdog', version 0.
+2026-12-15T19:51:36+11:00 [host] systemd-shutdown[1]: Watchdog running with a hardware timeout of 1min.
+2026-12-15T19:51:36+11:00 [host] systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-15T19:51:36+11:00 [host] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+2026-12-15T19:51:57+11:00 [host] kernel: Linux version 7.3.0-gxb1214bn (aurora@cloud-build) (clang version 22.1.6
+2026-12-15T19:52:19+11:00 [host] systemd-shutdown[1]: Syncing filesystems and block devices.
+2026-12-15T19:52:19+11:00 [host] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+### refresh + vrr (eDP)
+card2-eDP-1 connected modes=2764x1788 3456x2234 3976x2572 4608x2980 
+	50 vrr_capable:
+		value: 1
+--
+	83 vrr_capable:
+		value: 0
+--
+
+2764x1788@120.000 2764x1788@48.000 2764x1788@50.000 2764x1788@60.000 3456x2234@120.000 3456x2234@47.952 3456x2234@48.000 3456x2234@50.000 3456x2234@59.940 3456x2234@60.000 3976x2572@120.000 3976x2572@48.000 3976x2572@50.000 3976x2572@60.000 4608x2980@120.000 4608x2980@48.000 4608x2980@50.000 4608x2980@60.000 ```
+
+## WoWLAN (20:33-20:37): magic packets (UDP:9, x5, broadcast + unicast) from the buildbox on the same /24, rtcwake -d rtc1 -s 90 backstop
+
+Deep (mem): no wake from the packet; the RTC alarm woke it. Filed https://github.com/aurora-silicon/linux/issues/6376
+```text
+before=1797327215.935270734
+0
+rtcwake: wakeup from "mem" using rtc1 at Tue Dec 15 09:35:06 2026
+after=1797327306.630159440
+1
+0
+Dec 15 20:33:35.964958 [host] kernel: PM: suspend entry (deep)
+Dec 15 20:35:06.626158 [host] kernel: ieee80211 phy0: brcmf_cfg80211_suspend: WoWLAN wakes only from suspend-to-idle here, sleeping without it
+buildbox: packets sent 10 s after the Mac stopped answering; ping back 85.3 s after the first packet (RTC backstop)
+```
+s2idle (freeze): woke 0.45 s after the first magic packet (send epoch ...380.245, freeze exit ...380.695), 44 s before the RTC alarm. The Wi-Fi firmware kept answering ping during s2idle.
+```text
+before=1797327334.066800957
+rtcwake: wakeup from "freeze" using rtc1 at Tue Dec 15 09:37:05 2026
+after=1797327380.695231702
+Dec 15 20:35:34.099325 [host] kernel: PM: suspend entry (s2idle)
+Dec 15 20:36:20.708543 [host] kernel: PM: suspend exit
+```

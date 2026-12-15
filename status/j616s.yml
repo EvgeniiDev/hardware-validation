@@ -438,20 +438,24 @@ features:
       PSNR 64.02 dB vs FFmpeg.'
     state: working
   reboot:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: clean systemd-shutdown + Apple
-      SoC Watchdog reboot into boot_id c797b4be (Enforcing, 0 failed).'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
+    kernel: 07adaadd88ab
+    note: 'Saved default 07adaadd88ab: journal shows the saved boot a76d2fa1 shut
+      down cleanly at 19:51:36 (systemd-shutdown, Apple SoC Watchdog 1 min armed)
+      and the Mac came back in 21 s (one-shot trial cea03d1b, then saved 87e64ab5
+      at 19:52:38).'
     state: working
   refresh:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: eDP-1 exposes 18 modes (3456x2234@120,
-      4608x2980@120/60/50/48); HDMI-A-1 exposes 65 modes up to 4096x2160@120.'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
+    kernel: 07adaadd88ab
+    note: 'Saved default 07adaadd88ab: eDP-1 modes 2764x1788/3456x2234/3976x2572/4608x2980,
+      each at 120/60/50/48 Hz (+59.94/47.952 at native) in Mutter DisplayConfig.'
     state: working
   s2idle:
     aura: dev-8785b07e4bf4
@@ -662,21 +666,26 @@ features:
       dB) + H.265 (790,457 B, 60f, PSNR 21.77 dB) rc=0.'
     state: working
   vrr:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: eDP-1 and HDMI-A-1 both vrr_capable=1;
-      DCP DynamicSDP allocates SDP_FTR_VRR.'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
+    kernel: 07adaadd88ab
+    note: 'Saved default 07adaadd88ab: eDP connector vrr_capable=1 (modetest); 120
+      Hz down to 48 Hz modes exposed. HDMI VRR not re-run (no external display attached).'
     state: working
   wake-on-lan:
-    aura: dev-048369eb64c8
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: iw phy0 wowlan show confirms
-      WoWLAN enabled (wake up on magic packet).'
-    state: working
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
+    issue: https://github.com/aurora-silicon/linux/issues/6376
+    kernel: 07adaadd88ab
+    note: 'Saved default 07adaadd88ab: WoWLAN magic packet wakes s2idle in 0.45 s
+      (44 s before the 90 s RTC backstop), but not deep sleep, which is the default
+      mem_sleep: brcmfmac logs ''WoWLAN wakes only from suspend-to-idle here'' because
+      the T6041 DT lacks apple,wowl-deep-hot-resume (linux#6376).'
+    state: partial
   wifi:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
