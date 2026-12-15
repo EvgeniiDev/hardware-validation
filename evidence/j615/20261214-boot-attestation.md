@@ -185,4 +185,4 @@ The unprivileged verifier on the saved Mac issued 56 distinct challenges. A sepa
 | Approved profile | 8 accepted | 8 |
 | Change Stage 1, Stage 2, U-Boot, kernel, command line or module inventory individually | 48 refused | 48 |
 
-A separate transcript check verified all 56 signatures and nonce bindings, reconstructed the measurement decisions and checked the recorded response codes. Local JSONL SHA-256 is . The running and saved kernel matched before and after, boot ID unchanged, SELinux enforcing, no pending entry or failed units. No physical boot was measured by these tests. The Mac still had no TPM device or firmware event log.
+A separate transcript check verified all 56 signatures and nonce bindings, reconstructed the measurement decisions and checked the recorded response codes. Local JSONL SHA-256 is 233513ae51014b2627363b312be02d06f06e9d94417112cd7c5930e985c541a3. The running and saved kernel matched before and after, boot ID unchanged, SELinux enforcing, no pending entry or failed units. No physical boot was measured by these tests. The Mac still had no TPM device or firmware event log.
