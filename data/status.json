@@ -2400,7 +2400,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -4988,7 +4988,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -5581,7 +5581,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -7612,7 +7612,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -10807,7 +10807,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -11555,7 +11555,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -14351,7 +14351,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -18498,7 +18498,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform fc901543 passed 11 synthetic tests. Distributions 780c5e57 with Platform 3d2887c9 accepted 4 fixtures and refused 24 changes. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
