@@ -284,3 +284,11 @@ features:
     kernel: acc5677327eb
     note: VRR on the internal panel in daily use
     state: working
+  wifi:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: 5 GHz; back 7.5 s after a deep sleep
+    state: working
