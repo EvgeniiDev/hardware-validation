@@ -417,16 +417,14 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   speakers:
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-speakers-login-screen.log
-    kernel: 5ad369613e0a
-    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
-      + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover
-      PASS (sgv2.voicing.j615 40 % at greeter, links=1 carrier=1, 0 trips, 0 AVC).
-      Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log
-      12-15 BOARD-SYNC: Silent SGv2 check passes on 735485e6 (speakerguardd-v2 active);
-      audible re-row is daytime only (night rules).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: 'Silent SGv2 verification PASS on promoted 07adaadd88ab (speakerguardd-v2
+      0.75 supervising, pipewire 1.6.11 aurora5, j615 wiring a46e56034fa096f0, 12
+      V/I sense switches read back, default sink sgv2.voicing.j615, 0 trips, 0 AVC,
+      survived 3 resumes). Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log'
     state: working
   stub-272:
     aura: dev-8785b07e4bf4

@@ -61,3 +61,11 @@ Lab traces: `traces/boot/20261215-j615-promote-07adaadd-sweep/sweep.log`.
   - `suspend_stats` `success: 0 -> 3, fail: 0`; `camera_gate.py j615` EXIT 0 PASS; `0` ENODEV/errors.
   - Traces: `traces/camera/20261215-j615-camera-3resume-07adaadd/{wake1,wake2,wake3,journal}.log`.
 - `reboot`: clean saved-default boot verified on promoted `07adaadd88ab` + `dev-8785b07e4bf4` (`boot_id=d26f43eb-26b8-4360-a3b0-a225272e49e2`, `boot_success=1`, `next_entry` empty, `Enforcing`, `0` failed units).
+
+## 25. Speakers / SGv2 Protection Supervisor (`speakers`)
+
+- Zero-reboot silent SGv2 verification on promoted `07adaadd88ab` (`7.3.0+`, `boot_id=d26f43eb-26b8-4360-a3b0-a225272e49e2`, Stage 2 `dev-8785b07e4bf4`):
+  - `speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64` (`active (running)`, `Status: "supervising"`), `pipewire-1.6.11-1.fc45.aurora5.aarch64`, `wireplumber-0.5.19-1.fc45.aarch64`.
+  - `self-check: j615 wiring a46e56034fa096f0 (derived), kernel 7.3.0+, params d19a61d28685`; `V/I sense initialized: 12 switches enabled and read back`; `crossover declared to the kernel: true`; `protection ready: every check holds; the protect stage idles until a stream starts`.
+  - Default PipeWire sink `* 50. sgv2.voicing.j615 [Audio/Sink]`; `SGV2_AVC=0`; survived 3 resumes (`s2idle -> s2idle -> deep`) cleanly.
+  - Trace: `traces/boot/20261215-j615-promote-07adaadd-sweep/sgv2-rusticl-diag.log`.
