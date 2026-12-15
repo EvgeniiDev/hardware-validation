@@ -1,0 +1,516 @@
+# Status for j614c. Edit with tools/hv set; history: git log -p status/j614c.yml
+features:
+  ane:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#neural-engine
+    kernel: acc5677327eb
+    note: vane-compiled relu, mobilenet-v3 and resnet-18 bit-exact against vane's
+      simulator
+    state: working
+  av1:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: AV1 8-bit and 10-bit bit-exact via VA-API
+    state: working
+  battery:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: charge limit 80 % set and read back; charging on MagSafe and USB-C
+    state: working
+  bench-cpu:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://browser.geekbench.com/v6/cpu/19600525
+    kernel: acc5677327eb
+    note: SC 3685 / MC 24077, Geekbench 6.7.3 Linux AArch64 preview, on MagSafe
+    state: working
+  bench-gpu:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://browser.geekbench.com/v6/compute/7017195
+    kernel: acc5677327eb
+    note: Vulkan 261101; OpenCL (rusticl) 83995 https://browser.geekbench.com/v6/compute/7017196
+    state: working
+  bluetooth:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: Bluetooth game controllers
+    state: working
+  boot:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: default command line and the kernel's own DTBs; 26.6.2 stub
+    state: working
+  boot-attestation:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  boot-kbd-internal:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: Enter on the internal keyboard in Limine (U-Boot and GRUB not checked separately)
+    state: working
+  boot-kbd-usb:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  cam-privacy-led:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: green LED lights with the camera
+    state: working
+  camera:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: 30 of 30 1080p frames; picture checked by the tester on -61
+    state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: GNOME shows the indicator as soon as the camera opens
+    state: working
+  center-stage:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  cpu-info:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#cpu-identification
+    kernel: acc5677327eb
+    note: 'CPU-X 5.4.1 dump plus lscpu: 16 CPUs online (4 E, 12 P in 2 clusters);
+      every P core reached 4512 MHz and every E core 2592 MHz under a pinned busy
+      loop'
+    state: working
+  cpufreq:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: P 1260-4512 MHz, E 1020-2592 MHz, schedutil
+    state: working
+  cpuidle:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: 0 W measurable drain in deep sleep; residency not measured
+    state: working
+  crypto-aes:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#aes-engine
+    kernel: acc5677327eb
+    note: cbc/ctr/ecb-aes-apple-sio registered and passed the kernel self-tests; no
+      own data check (AF_ALG skcipher binds return ENOENT)
+    state: partial
+  deep-sleep:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: lid sleep and wake; 0 % per hour over 10 minutes and overnight; 15 cycles
+      in linux#5013
+    state: working
+  device-security:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  display:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: internal panel with brightness control
+    state: working
+  display-audio:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: audio over HDMI, rechecked 2026-12-15
+    state: working
+  egpu:
+    by: joske
+    date: '2026-12-15'
+    note: no Thunderbolt device
+    state: untested
+  ext-display:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/issues/4173#issuecomment-7703470435
+    kernel: 1d14c97beaaf
+    note: three USB-C displays plus the internal panel, 60 Hz and VRR, 100-225 % scale
+    state: working
+  ext-display-max:
+    by: joske
+    date: '2026-12-15'
+    note: three USB-C displays at once work; four not tried
+    state: untested
+  gpu:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: Vulkan 1.4 and OpenGL 4.6; Geekbench Vulkan 261101 on -61; Mario Kart World
+      in Lichii at 50-60 FPS
+    state: working
+  gpu-rt-mesh:
+    by: joske
+    date: '2026-12-15'
+    note: VK_KHR_ray_query, ray_tracing_pipeline, acceleration_structure and VK_EXT_mesh_shader
+      exposed; not exercised
+    state: untested
+  hdcp:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  hdmi-cec:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  hdmi-hfr:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  hdmi-out:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: HDMI port drives an external display
+    state: working
+  hdr:
+    by: joske
+    date: '2026-12-15'
+    note: bt2100 set and PQ reaches the compositor (EDR headroom 16 logged), but no
+      visible or measurable HDR boost at backlight 38/600; see the evidence file's
+      Displays section
+    state: untested
+  headphones:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: switches output to the jack (confirmed by the tester)
+    state: working
+  headphones-hiz:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  input:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: keyboard, trackpad, Force Touch (confirmed by the tester)
+    state: working
+  jpeg:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: encode (v4l2jpegenc) and decode (v4l2jpegdec, 40.3 dB)
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    state: working
+  magsafe:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: MagSafe charging
+    state: working
+  mic-lid-disconnect:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  mics:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: since the first boot; speakerguardd-v2 self-check verified 3 microphones
+    state: working
+  notch:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: desktop kept below the notch
+    state: working
+  nvme:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#nvme
+    kernel: acc5677327eb
+    note: 6.2/7.3 GB/s read/write, TRIM via btrfs discard=async, clean controller
+      reset after deep sleep
+    state: working
+  nvram:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: asahi-nvram works
+    state: working
+  perf-pmu:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#cpu-performance-counters
+    kernel: acc5677327eb
+    note: exact instruction counts and plausible cycles on P and E cores
+    state: working
+  power-profiles:
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/1796
+    note: Low Power mode with the 2616 MHz P ceiling measured on battery
+    state: working
+  prores:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: encode 67.3 dB from NV16; decode equal to the software decoder (50.566 vs
+      50.565 dB)
+    state: working
+  reboot:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: reboot and power off in daily use
+    state: working
+  refresh:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/issues/4173#issuecomment-7703470435
+    kernel: 1d14c97beaaf
+    note: 60 and 120 Hz
+    state: working
+  s2idle:
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/1689
+    note: s2idle and wake by magic packet
+    state: working
+  scaler:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: v4l2convert 1080p to 720p and 540p
+    state: working
+  sdcard:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    state: working
+  secure-boot:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  sensors-aop:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: ambient light, lid angle, accelerometer and gyroscope
+    state: working
+  sep:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: SEP attached, keystore open, keybag present; Touch ID used daily
+    state: working
+  smc:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: 57 temperature channels, two fans (spin up under load), AC adapter, lid
+    state: working
+  sme:
+    by: joske
+    date: '2026-12-15'
+    note: the kernel hides SME (ID_AA64SMFR0_EL1 forced to 0)
+    state: untested
+  speakers:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/speakerguardd/issues/193#issuecomment-7695633030
+    kernel: 1d14c97beaaf
+    note: speakerguardd-v2 1.0.0alpha.2-27; self-check passed
+    state: working
+  stub-272:
+    by: joske
+    date: '2026-12-15'
+    note: on the 26.6.2 stub (system firmware 27.2)
+    state: untested
+  tb-display-tunnel:
+    by: joske
+    date: '2026-12-15'
+    note: no Thunderbolt dock or device
+    state: untested
+  tb-p2p:
+    by: joske
+    date: '2026-12-15'
+    note: no Thunderbolt device
+    state: untested
+  tb5:
+    by: joske
+    date: '2026-12-15'
+    note: no Thunderbolt device
+    state: untested
+  touchid-external:
+    by: joske
+    date: '2026-12-15'
+    state: untested
+  touchid-internal:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: GDM, lock screen and sudo
+    state: working
+  touchid-lid-disable:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: 'lid closed with two external displays: no fingerprint prompt; lid open:
+      prompt'
+    state: working
+  usb:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb
+    kernel: acc5677327eb
+    note: USB 3 at 10 Gb/s works and survives deep sleep; USB4/Thunderbolt not tested
+    state: partial
+  usb-pd:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb-c-power
+    kernel: acc5677327eb
+    note: PD sink on all three USB-C ports (20 W charger), 60 W from a dock with DP
+      alt mode, powers USB devices; the 96 W+ fast-charge contract not tested
+    state: partial
+  usb4-pcie:
+    by: joske
+    date: '2026-12-15'
+    note: no Thunderbolt device
+    state: untested
+  video:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#media-engines
+    kernel: acc5677327eb
+    note: H.264, HEVC Main and VP9 bit-exact via VA-API; HEVC Main 10 hwdownload to
+      P010 fails after 2 frames
+    state: working
+  video-enc:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#mctf
+    kernel: acc5677327eb
+    note: H.264 46 dB and HEVC 43 dB (V4L2 and VA-API); MCTF 27.6 -> 29.8 dB, deterministic,
+      needs linux#6416
+    state: working
+  vrr:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: VRR on the internal panel in daily use
+    state: working
+  wake-on-lan:
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/1689
+    note: magic packet over Wi-Fi wakes the Mac from s2idle
+    state: working
+  wifi:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#lab-report
+    kernel: 1d14c97beaaf
+    note: 5 GHz; back 7.5 s after a deep sleep
+    state: working
+  wifi-6ghz:
+    by: joske
+    date: '2026-12-15'
+    note: network has no 6 GHz band
+    state: untested
