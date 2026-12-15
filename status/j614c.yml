@@ -220,6 +220,14 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
     kernel: acc5677327eb
     state: working
+  magsafe:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: MagSafe charging
+    state: working
   mic-lid-disconnect:
     by: joske
     date: '2026-12-15'
