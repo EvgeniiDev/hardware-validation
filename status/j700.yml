@@ -330,13 +330,14 @@ features:
       + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)'
     state: working
   scaler:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 NV12 scaling returned 30/30 frames in order. Y/U/V PSNR against FFmpeg
-      bilinear scaling was 41.84/32.59/31.10 dB.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log
+    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
+    note: Saved Linux on 27.2. Four 1080p to 720p NV12 frames at 50.83 dB Y vs Lanczos.
+      NV12 to BA24 at 35.53/42.04/37.36 dB B/G/R vs FFmpeg BT.709 limited. AL8V to
+      MCTF and back passed 90/90 frames.
     state: working
   secure-boot:
     aura: dev-048369eb64c8
