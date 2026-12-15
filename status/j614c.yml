@@ -292,6 +292,13 @@ features:
     kernel: acc5677327eb
     note: VRR on the internal panel in daily use
     state: working
+  wake-on-lan:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/1689
+    kernel: magic packet over Wi-Fi wakes the Mac from s2idle
+    state: working
   wifi:
     aura: 1.0.0b20.r20261213
     by: joske
