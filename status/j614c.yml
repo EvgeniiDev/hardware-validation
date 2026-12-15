@@ -147,6 +147,11 @@ features:
     kernel: acc5677327eb
     note: audio over HDMI, rechecked 2026-12-15
     state: working
+  egpu:
+    by: joske
+    date: '2026-12-15'
+    evidence: no Thunderbolt device
+    state: untested
   ext-display:
     aura: 1.0.0b20.r20261213
     by: joske
