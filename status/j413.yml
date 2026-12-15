@@ -197,9 +197,13 @@ features:
     date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-mesa-1927-bd1b8d6a.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 saved EDGE. Installed graphics results retained in the linked report.
+    note: '27.2 saved EDGE. Installed graphics results retained in the linked report.
       Native Mesa overlays f2329bb3afb5 and bd1b8d6a2297 on Apple M2 (G14G B0) matched
-      both readbacks and 624 short CTS outcomes using existing DRM 1.0.0.
+      both readbacks and 624 short CTS outcomes using existing DRM 1.0.0. Separate
+      2026-12-15 EDGE 240a807d (7.3.0-64.fc45.aurora.aarch64) Stage 2 trial (52e824e6)
+      was interrupted by an unexpected reset after installed vulkaninfo (pmu panic
+      counter 1 on saved fallback 4f7784cb; mechanism/cause unconfirmed, no GPU
+      results collected; see evidence/j413/20261215-edge-240a807d-s1r2-interrupted.md).'
     state: working
   hdcp:
     aura: dev-048369eb64c8
