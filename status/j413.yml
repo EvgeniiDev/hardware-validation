@@ -221,16 +221,15 @@ features:
       + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   hdcp:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
+    aura: dev-8785b07e4bf4
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-hdcp-07adaadd.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 735485e60c8c
-    note: 'SEP transmitter ch7 endpoints 0x27/0x2b started; DRM Content Protection=0
-      and HDCP Content Type=0 exposed on DP-1 and DP-2 at rest on 735485e60c8c; no
-      HDCP 2.2 sink attached. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open
-      issue above still applies. Hands-free re-row is with MAC-J413.'
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y
+      + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 271c00000.dcp binds SEP
+      ch 7 with DP ep 0x27 and HDCP ep 0x2b started, Content Protection + HDCP Content
+      Type exposed on DP-1..2 (eDP-1 absent; disconnected, no HDCP 2.2 sink cabled).'
     state: partial
   headphones:
     aura: dev-048369eb64c8
