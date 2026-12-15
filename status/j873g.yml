@@ -254,6 +254,19 @@ features:
     note: HDMI output connected at 1920x1200 (card0-DP-1, link rate 0x1e, 4 lanes,
       0 pcon/ADT errors) at boot and after s2idle resume.
     state: working
+  headphones:
+    aura: 1.0.0b21
+    by: sithglan
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-headphones.md
+    kernel: 7.3.0-10-aurora
+    note: 'Hands-on 3.5 mm TRRS headset test on CS42L84 rev 36 (AppleJ873 card 0,
+      Sony MDR-EX15AP): Headphone Jack and Headset Mic Jack detect on plug-in with
+      WirePlumber auto-routing to External Headphones and External Microphone;
+      ear-verified stereo L/R playback (440 Hz L / 660 Hz R), live 5 s 48 kHz
+      headset-mic voice loopback (-15.7 dBFS peak, voice heard cleanly in earbuds),
+      and unplug/replug hotplug IRQ + sink re-routing, 0 kernel audio errors.'
+    state: working
   jpeg:
     aura: 1.0.0b21-g8785b07e
     by: sithglan
