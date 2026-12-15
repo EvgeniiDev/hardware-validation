@@ -730,12 +730,12 @@ features:
   video-enc:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-ave (/dev/video14, /dev/video15)
-      v4l2h264enc (206145 B) and v4l2h265enc (207017 B) 15-frame 640x360 HW encode
-      PASS, FFmpeg decode verified.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/k114s/20261215-media-parity.log
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: Saved Linux on 27.2. AVE H.264 and HEVC each decoded back to 4/4 1080p frames
+      at 32.74 and 34.93 dB PSNR-Y. MCTF improved luma from 25.50 to 30.71 dB after
+      warmup with a byte-identical repeat.
     state: working
   vrr:
     by: MAC-K114S
