@@ -116,15 +116,15 @@ features:
       live, 10-frame discarded stream PASS, 0 faults.'
     state: working
   center-stage:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e60c8c: of_node/apple,center-stage, signed aurora-camera-denoise/framing
-      0.1.0-16 rpm -V clean, PipeWire Camera + Desk View nodes, 10/10 1080p discarded
-      PASS; moving-face eyes row still pending hands.'
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: of_node/apple,center-stage, aurora-camera-denoise/framing
+      0.1.0-16, PipeWire MacBook Air Camera + Desk View Camera nodes, 10/10 1080p
+      discarded PASS; moving-face eyes row still pending hands.'
     state: partial
   cpu-info:
     aura: dev-8785b07e4bf4
@@ -235,26 +235,26 @@ features:
       VK_KHR_ray_query, VK_KHR_ray_tracing_pipeline.'
     state: working
   hdcp:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e60c8c: SEP hdcp + DCP ch7/ch9 DP ep 0x27 / HDCP ep
-      0x2b started, Content Protection + HDCP Content Type on DP-1..4 (disconnected;
-      no HDCP 2.2 sink attached).'
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: SEP hdcp + DCP DP ep 0x27 / HDCP ep 0x2b started,
+      8 Content Protection / HDCP Content Type props on DP-1..4 (disconnected; no
+      HDCP 2.2 sink attached).'
     state: partial
   headphones:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
     issue: https://github.com/aurora-silicon/alsa-ucm-conf-asahi/issues/42
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e60c8c: snd_soc_cs42l84 + card 1 AppleJack + signed
-      alsa-ucm-conf-aurora-10-12 / aurora-audio-4.1-26 rpm -V clean; physical re-plug
-      row still pending hands.'
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: snd_soc_cs42l84 + card 1 AppleJack live, alsa-ucm-conf-aurora-10-12
+      / aurora-audio-4.1-26 clean; awaiting signed F45 Testing publish of merged aurora-audio
+      4.1-29 (#820) and physical re-plug row.'
     state: partial
   headphones-hiz:
     date: '2026-12-08'
@@ -325,21 +325,15 @@ features:
     note: 'Promoted EDGE 07adaadd88ab: apple_stockholm SPMI NFC driver loaded.'
     state: working
   notch:
-    aura: dev-048369eb64c8
-    by: PRIVACY-V2
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261214-fractional-scaling-privacy-matrix.md
-    kernel: 735485e60c8c
-    note: 'EDGE 735485e60c8c + gnome-shell aurora13 + aurora-gnome-topbar 44-72: 100/125/150/175/200%
-      fractional & DCP-scaled sweep PASS (hardware-detiled EGL scanout PNGs: 0 lit
-      px inside physical notch [1125..1435], symmetric 17.0-18.5 log px date/time
-      gaps, invariant cutout_geometry, state=1.0, err=''''). Supplemental linux#6121
-      (0739ec41a73b) panel_geometry + macro calibration + BLUE2 visual PASS overall
-      (16:46, corner_radius 34 34 0 0, 0 inset, 17,106 rendered px; qualified by small
-      dark gap under lower notch edge, width pending 1-px ruler check; no DT change):
-      evidence/j713/20261214-panel-geometry-6121-blue2.md. Supplemental linux#6141
-      (818206a56f79) panel_geometry safe_area_top_insets 34 34 + top_left/top_right
-      bands + corner_exponent 2000 PASS (evidence/fleet/20261214-panel-geometry-6141-safe-area.md).'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab + gnome-shell aurora13 + aurora-gnome-topbar
+      44-72 (#6121 + #6141 live): panel_geometry 2560x1664 corner_radius 34 34 0 0
+      corner_exponent 2000 notch_rows 64 safe_area_top_insets 34 34 cutout 1125 0
+      310 58 0 20 9 9.'
     state: working
   nvme:
     aura: dev-8785b07e4bf4
@@ -414,15 +408,15 @@ features:
       640x360->320x180 NV12 M2M scale PASS, 0 faults.'
     state: working
   secure-boot:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-full.md
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e60c8c: 5 measurements advisory mode, dev Stage 1 b8c198bd,
-      UEFI Secure Boot off, SELinux Enforcing; enforcing Stage 1 enrolment and release
-      keys remain open.'
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: 5 measurements (measurement@0..4) in aurora,boot-security,
+      UEFI Secure Boot off (Setup Mode), SELinux Enforcing; enforcing Stage 1 enrolment
+      and release keys remain open.'
     state: partial
   sensors-aop:
     aura: dev-8785b07e4bf4
@@ -512,16 +506,14 @@ features:
       hides fprintd Device/0 on close (ao 0) and restores Device/1 on open.'
     state: working
   usb:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-usb-host-device.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8: host mode on 40a280000.usb
-      (1-0a) registers 480M/10000M xhci roots, apple,no-data-role-swap returns -EOPNOTSUPP
-      in 0.01-0.02 ms without wedging CMD1, live USB-C peer (J413) passes cdc_ncm
-      10/10 ICMP both directions 0% loss pre- and post-s2idle, cdc_acm (/dev/ttyACM0),
-      usbhid (hidraw4), 0 USB errs; device mode (cdc_ncm 10/10) and 40 Gb/s USB4/TB4
-      PCIe also verified.'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab: dwc3-apple 402280000.usb/40a280000.usb bound,
+      port1/port2 data-role swap returns -EOPNOTSUPP cleanly (0.12 ms) without wedging
+      CMD1; retains full J413 peer host/device cdc_ncm/cdc_acm/usbhid receipt evidence/j713/20261214-edge-735485e6-usb-host-device.md.'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4

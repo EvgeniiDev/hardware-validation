@@ -57,3 +57,16 @@ Date: 2026-12-15 (saved default boot, default cmdline, zero reboots, built-in sp
 - **Post-check:** `DMESG_FAULT_POST=0` (`DELTA=0`), `SELinux=Enforcing`, `FAILED=0`, `NEXT=` empty, `BOOT_SUCCESS=1`.
 
 Lab trace: `traces/ci/20261215-j713-edge-07adaadd-refresh/j713-07adaadd-refresh.log`.
+
+## Supplemental promoted 07adaadd88ab checks (boot `100d5397`, 22:44 AEDT)
+
+- **Notch & panel geometry (`#6121` + `#6141` live on default `07adaadd88ab`):**
+  - `/sys/class/drm/card1-eDP-1/panel_geometry`: `panel_width 2560`, `panel_height 1664`, `corner_radius 34 34 0 0`, `corner_exponent 2000`, `notch_rows 64`, `safe_area 0 64 2560 1600`, `safe_area_top_insets 34 34`, `safe_area_top_left 34 0 1082 64`, `safe_area_top_right 1444 0 1082 64`, `cutout 1125 0 310 58 0 20 9 9`.
+  - `/sys/class/drm/card1-eDP-1/cutout_geometry`: `2560 1664 1125 0 310 58 0 20 64`.
+  - `gnome-shell-51.1-1.fc45.aurora13`, `aurora-gnome-topbar-44-72`.
+- **USB / Type-C:** `dwc3-apple` `402280000.usb` + `40a280000.usb` bound; `port1`/`port2` data-role swap returns `-EOPNOTSUPP` (`Errno 95`) cleanly (`0.12–23.44 ms`) without wedging CMD1.
+- **Center Stage (`partial`, #4398):** `of_node/apple,center-stage` present, `aurora-camera-denoise/framing 0.1.0-16` installed, PipeWire `MacBook Air Camera` + `Desk View Camera` active, 10/10 1080p discarded frames PASS; moving-face eyes row pending hands.
+- **HDCP (`partial`, #4990):** `SEP hdcp` + `apple-dcp` (`286e00000.dcp` / `48ae00000.dcp`) DP ep `0x27` and HDCP ep `0x2b` started, 8 `Content Protection` / `HDCP Content Type` properties exposed across `DP-1..4` (disconnected; no HDCP 2.2 sink attached).
+- **Headphones (`partial`, alsa-ucm-conf-asahi#42):** `snd_soc_cs42l84` loaded, `card 1: AppleJack` live; awaiting signed F45 Testing publish of merged `aurora-audio 4.1-29` (`fedora-aurora#820`) + physical re-plug row.
+- **Secure Boot (`partial`, aurora-platform#57):** 5 boot measurements (`measurement@0..4`) in `/proc/device-tree/chosen/aurora,boot-security`, `SecureBoot disabled` (Setup Mode), `SELinux=Enforcing`.
+- **Geekbench 6.7.1 on promoted `07adaadd88ab` (`boot_id=785796b2`, 0 faults):** CPU `https://browser.geekbench.com/v6/cpu/19600411`, Vulkan (Borealis) `https://browser.geekbench.com/v6/compute/7017158`, OpenCL (rusticl) `https://browser.geekbench.com/v6/compute/7017161`.
