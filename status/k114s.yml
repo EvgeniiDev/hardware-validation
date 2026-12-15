@@ -211,7 +211,7 @@ features:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/c513cddcdbeb5077438ad8e4004fa2371a1edd1a/evidence/k114s/20261215-egpu-arc-a380.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/118bdf5ab9fba5e811433138695d1a5afeb59641/evidence/k114s/20261215-egpu-arc-a380.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
     kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
@@ -236,7 +236,11 @@ features:
       unload and attached return to 5a3d8129. On 07adaadd, ab7d02f4 with a GuC readback
       diagnostic bound once. 381760 bytes matched. HDMI 1080p60 enabled. ANV copy
       and compute each passed 10/10. HuC N/A. Attached reboot to 98eaf03a passed.
-      Stock still declines 56a5. Desktop and removal remain open.
+      Stock still declines 56a5. Desktop and removal remain open. Matched 07adaadd
+      with the three Xe fixes alone bound on 8a9269d6. ANV copy and compute passed
+      10/10 each. Direct vkcube wedged the BCS0 migration queue before a recorded
+      buffer attachment. 57 black HDMI samples. DART invalid reads after reset. Normal
+      attached recovery to f1c35188 passed.
     state: partial
   ext-display:
     aura: 1.0.0b19
