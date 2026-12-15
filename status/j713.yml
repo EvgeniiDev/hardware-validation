@@ -70,9 +70,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: Distributions 1a9c590e with Platform 9faec07b accepted 4 fixtures and refused
-      48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission
-      remains closed.
+    note: Platform 39b94e43 passed 11 synthetic tests. Distributions 1a9c590e with
+      Platform 9faec07b accepted 4 fixtures and refused 48 changes across 8 ASIG records.
+      No saved TPM or firmware log. Hardware admission remains closed.
     state: broken
   boot-kbd-internal:
     aura: dev-048369eb64c8
