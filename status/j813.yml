@@ -250,14 +250,15 @@ features:
       2T discard.'
     state: working
   nvram:
-    aura: 1.0.0b19-g4d795572
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log
-    kernel: e89765077333
-    note: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound;
-      write/persistence not exercised.
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md
+    kernel: 7.3.0-10-aurora
+    note: 'aurora-nvram on /dev/mtd/by-name/nvram (/dev/mtd3): 38 vars read; wrote
+      system:aurora-hv-test, confirmed persistence across reboot, deleted and verified
+      VariableNotFound with all 38 original vars intact.'
+    state: working
   perf-pmu:
     aura: 1.0.0b18-100-g99488019
     by: sithglan
