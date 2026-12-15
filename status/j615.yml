@@ -539,13 +539,11 @@ features:
       + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   wifi-6ghz:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/41a374c1bac4012a3cbfb65c590e36eedbc2ae44/evidence/j615/20261207-wifi-6ghz.log
-    kernel: f5f6446c0265
-    note: 'Joins the 5975 MHz WPA3-SAE fixture (HE-MCS 6 NSS 2, DHCP, 20/20 ping);
-      2/4 attempts joined (first: ASSOC-REJECT 16; second: not found right after an
-      AP restart) 12-15 BOARD-SYNC: Needs a transient join of the 5975 MHz WPA3-SAE
-      fixture on 735485e6 (drops the Wi-Fi ssh link: run detached with a rejoin, or
-      on a wired/USB4 path).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-wifi-6ghz-07adaadd.md
+    kernel: 07adaadd88ab
+    note: Promoted 07adaadd88ab (7.3.0+) + dev-8785b07e4bf4 zero-reboot 5975 MHz WPA3-SAE
+      join PASS (HE-MCS 3 NSS 2, RX 172 Mbps, DHCP, 20/20 ping 0% loss, clean LAN
+      restore, Enforcing, 0 failed)
     state: working
