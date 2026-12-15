@@ -64,14 +64,14 @@ features:
       + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 735485e60c8c
-    note: 5943 installed modules matched the signed build. Enforcement off. No TPM
-      device, firmware log or remote verdict.
+    kernel: 07adaadd88ab
+    note: 5946 installed modules matched hosted 07adaadd and verified with its embedded
+      certificate. Enforcement off. No TPM, log or remote verdict.
     state: broken
   cam-privacy-led:
     aura: dev-b8c198bdd3c1
