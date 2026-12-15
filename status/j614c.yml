@@ -45,6 +45,13 @@ features:
     kernel: acc5677327eb
     note: internal panel with brightness control
     state: working
+  hdr:
+    by: joske
+    date: '2026-12-15'
+    evidence: bt2100 set and PQ reaches the compositor (EDR headroom 16 logged), but
+      no visible or measurable HDR boost at backlight 38/600; see the evidence file's
+      Displays section
+    state: untested
   nvram:
     aura: 1.0.0b20.r20261213
     by: joske
