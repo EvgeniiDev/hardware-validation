@@ -101,6 +101,16 @@ features:
     kernel: e89765077333
     note: ctr/cbc/ecb-aes-apple-sio hardware AES drivers selftest passed in /proc/crypto.
     state: working
+  deep-sleep:
+    aura: 1.0.0b20
+    by: sithglan
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log
+    kernel: 9259190d828f
+    note: 3/3 consecutive rtcwake -d /dev/rtc0 -m mem -s 8 cycles PASS (boot object
+      resumes 0->1->2->3, 0 new dmesg err; wlp1s0f0/hci0/thunderbolt0/GPU all recover)
+      on 9259190d.
+    state: working
   display:
     aura: 1.0.0b18-100-g99488019
     by: sithglan
@@ -284,6 +294,15 @@ features:
       frame; apple-prores-decode (/dev/video14) decodes back to 4177920 B NV16 with
       MSE=0.000.
     state: working
+  reboot:
+    aura: 1.0.0b20
+    by: sithglan
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log
+    kernel: 9259190d828f
+    note: Clean systemctl reboot transitions verified across stock 7.3.0-10-aurora
+      and 9259190d.
+    state: working
   s2idle:
     aura: 1.0.0b19
     by: itspollo
@@ -343,6 +362,15 @@ features:
     evidence: https://github.com/aurora-silicon/aurora-installer/pull/193
     note: Live OS stub and system firmware both 27.2 (26B123). Debian minimal booted
       from internal NVMe with 0 failed units on kernel 7.3.0-1-aurora.
+    state: working
+  tb-p2p:
+    aura: 1.0.0b20
+    by: sithglan
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log
+    kernel: 9259190d828f
+    note: 'thunderbolt0 P2P to J274: 12.51 Gbps 512 MiB TCP + 0.222 ms ping on stock
+      7.3.0-10-aurora; 0.230 ms ping after 3x deep sleep on 9259190d.'
     state: working
   touchid-internal:
     aura: 1.0.0b18-100-g99488019
