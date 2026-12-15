@@ -184,14 +184,15 @@ features:
       flush not tested)'
     state: working
   nvram:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: /dev/mtd1 (nvram, 1 MiB NOR) readable with valid NVV3 header; write and
-      startup-disk switch not exercised
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md
+    kernel: 7.3.0-10-aurora
+    note: 'aurora-nvram on /dev/mtd/by-name/nvram (/dev/mtd3): 45 vars read; wrote
+      system:aurora-hv-test, confirmed persistence across hardware watchdog reset,
+      deleted and verified VariableNotFound with all 45 original vars intact.'
+    state: working
   perf-pmu:
     aura: 1.0.0b20
     by: Yasuno-5555
@@ -212,14 +213,16 @@ features:
       1956 MHz (5.97M iters/s) vs balanced 3204 MHz (8.93M iters/s); restored to balanced'
     state: working
   reboot:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: Clean warm reboot back to stock 7.3.0-7-aurora verified; power-off and watchdog
-      reset not separately exercised
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md
+    kernel: 7.3.0-10-aurora
+    note: 'Clean warm reboots verified; /dev/watchdog0 (Apple SoC Watchdog) ioctls
+      (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic close) and live 5 s hardware
+      expiry self-reset verified cleanly back to saved kernel. Power-off not exercised
+      remotely.'
+    state: working
   s2idle:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
