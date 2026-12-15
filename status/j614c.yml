@@ -20,6 +20,10 @@ features:
     by: joske
     date: '2026-12-15'
     state: untested
+  device-security:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   nvram:
     aura: 1.0.0b20.r20261213
     by: joske
