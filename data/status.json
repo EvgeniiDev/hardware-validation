@@ -2373,13 +2373,13 @@
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#secure-boot",
-     "date": "2026-12-07",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-secure-boot-enforce.log",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-secure-boot-saved.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-secure-boot-enforce.log",
-     "kernel": "f5f6446c",
-     "aura": "698ae1db",
-     "note": "Enforce chain proven (audit Stage 1 + enforcing Stage 2 trial + owner keys) on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-secure-boot-saved.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Earlier owner-key enforcement trial passed. Saved EDGE has both stages off, EFI SecureBoot 0, no lockdown and 3 measurements. Saved U-Boot predates #86. Repeat after loader update."
     },
     "device-security": {
      "state": "partial",
@@ -4760,12 +4760,12 @@
     "stub-272": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#stub-272",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Running OS and system firmware 27.2, Aura Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-048369eb64c8 (boot.bin sha e81d661e20bb8dc2)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: OS/system fw 27.2, Aura Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-8785b07e4bf4."
     },
     "display": {
      "state": "working",
@@ -4858,12 +4858,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#mics",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Silent ambient capture on effect_output.j413-mic: 151,552 samples, RMS -41.5 dBFS, peak -29.3 dBFS (covered room, WAV deleted)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: effect_output.j413-mic ambient capture 149,914 samples at -39.4 dBFS RMS."
     },
     "mic-lid-disconnect": {
      "state": "working",
@@ -4878,12 +4878,12 @@
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#camera",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "/dev/video0 (apple-isp, sensor 0x558, setfile apple/isp_1922_02XX.dat, LSC 15x15): V4L2 60f NV12 (186,624,000 B, rc=0) and GStreamer 20f NV12 (84,787,200 B, rc=0), frames discarded locally, 0 ISP errors."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple-isp /dev/video0 lists 11 NV12 sizes; V4L2 capture rc=0 (93,312,000 B) and GStreamer capture rc=0 (84,787,200 B) from a user session. Image content not judged (dark room)."
     },
     "capture-privacy-overlay": {
      "state": "working",
@@ -4908,23 +4908,23 @@
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#bluetooth",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Powered yes, 35 devices in 6 s scan pre-sleep (0 HCI errors); hci0 firmware reloaded cleanly and found 31 devices in 6 s scan after 3x committed deep sleep."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: hci0 Powered yes, 29 devices seen in an 8 s scan."
     },
     "input": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#input",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
      "issue": "https://github.com/aurora-silicon/hardware-validation/issues/3",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "MTP keyboard, multi-touch, Force Click, and hid-apple-mtp-haptic (0019:05AC:0351.0004) bound on 735485e60c8c; click_strength 0,0 -> 1,1 -> 2,2 -> 0,0 readback PASS; physical presses pending."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: Apple MTP keyboard, multi-touch, Force Click and SMC power/lid inputs bound. Physical key/haptic coverage still open in hardware-validation#3."
     },
     "touchid-internal": {
      "state": "partial",
@@ -4940,33 +4940,33 @@
     "touchid-lid-disable": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#touchid-lid-disable",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Emulated uinput SW_LID (systemd-inhibit): fprintd hides /net/reactivated/Fprint/Device/0 -> [] in 3.0 s on close and restores Device/1 in 3.0 s on open."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: emulated uinput SW_LID close -> fprintd device list [] within 1 s, open -> Device/1 back within 2 s; emulated device destroyed."
     },
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#sep",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple_sep ready in 3123 ms (12 endpoints incl. hdcp), key store open, /dev/sep-{bio,bio-rearm,key,pnon}, apple-sep hwrng 64 B / 256 distinct in 4 KiB, trusted key sealed (226 B)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple_sep bound and back from sleep requests after 6 suspends; hwrng apple-sep 257 distinct byte values in 4 KiB; trusted key sealed (226 B blob) in a session keyring."
     },
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#secure-boot",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Read-only check on 735485e60c8c: SecureBoot disabled (Setup Mode), lockdown [none], SELinux Enforcing; prior enforce-chain proof in aura#710; enforcing Stage 1 enrolment and release keys still open."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab read-only: SecureBoot disabled (Setup Mode), lockdown [none], SELinux Enforcing. Enforcing chain tracked in aurora-platform#57."
     },
     "device-security": {
      "state": "partial",
@@ -4993,22 +4993,22 @@
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#smc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "macsmc_hwmon, macsmc_soc_die, macsmc_battery, macsmc_ac, CS42L84 dcid debugfs active, Apple SoC Watchdog present."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: macsmc_battery, macsmc_ac, macsmc_hwmon rails/currents, SMC lid input, rtc0 macsmc-rtc + rtc1 apple-pmu-rtc (wakealarm)."
     },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#battery",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "macsmc-battery 75%, 96 cycles, 12.365 V; charge_control_end_threshold 100 -> 80 -> 100 write/readback/restore PASS."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: macsmc-battery Full 100%, 97 cycles, 13.119 V; charge_control_end_threshold 100 -> 80 -> 100 write/readback/restore PASS."
     },
     "magsafe": {
      "state": "working",
@@ -5023,52 +5023,52 @@
     "usb-pd": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#usb-pd",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "All 3 tps6598x ports bound (0-003a MagSafe, 0-0038 Left-back active PD partner, 0-003f Left-front); PD sink charging active (AC=1)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: 3 tps6598x ports bound; USB-C Left-back (0-0038) PD sink with partner online, Left-front and 0-003a idle; AC online, battery Full."
     },
     "power-profiles": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#power-profiles",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "aurora-power-budget 0.1.13-12 active: balanced (E 2424 / P 3504 MHz) -> power-saver (low-power, E 2004 / P 1968 MHz) -> performance (2424 / 3504 MHz) -> balanced restored."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab, aurora-power-budget 0.1.13-12: balanced (E 2424 / P 3504 MHz) -> power-saver (low-power, E 2004 / P 1968 MHz, P 1T 4.06 W vs 10.9 W) -> performance -> balanced restored. GPU leg still tracked in linux#4383."
     },
     "cpufreq": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#cpufreq",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "schedutil: E-cluster 1752->2424/2424->1752 MHz, P-cluster 660->3504/3504->660 MHz under pinned 1-core load."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab, schedutil under pinned 1-core load: E 1752->2424->1752 MHz, P 660->3504->660 MHz."
     },
     "cpuidle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#cpuidle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple_idle governor menu: CPU PD entered on all 8 CPUs (85.5-99.8% residency over 3 s)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple_idle/menu, CPU PD entered on all 8 CPUs (96.4-100% residency over the idle window)."
     },
     "perf-pmu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#perf-pmu",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple_blizzard_pmu + apple_avalanche_pmu: pinned 0.5 s load counted cycles/instructions on cpu0 (1.21e9 / 4.10e9) and cpu4 (1.72e9 / 9.94e9)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple_blizzard_pmu + apple_avalanche_pmu count cycles/instructions (cpu0 1.21e9/4.05e9, cpu4 1.65e9/9.56e9)."
     },
     "s2idle": {
      "state": "working",
@@ -5083,42 +5083,42 @@
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#deep-sleep",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "3/3 committed deep sleeps (rtcwake -d rtc1 -m mem -s 12): boot object resumes 0->1->2->3, 6 coprocessors stopped, success 1->2->3->4, fail 0->0, 0 resets, 0 Btrfs errors."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab, this boot: 3 committed deep sleeps (boot object resumes 0->1->2->3) plus 3 s2idle, suspend_stats success=6 fail=0."
     },
     "reboot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#reboot",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Clean reboot of saved 7.3.0-735485e60c8c back to saved 7.3.0-735485e60c8c in 25 s (boot_id changed, systemd-shutdown clean, HAS_NOSME=0, Enforcing, 0 failed, 0 oops, Apple SoC Watchdog present)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: journal shows clean systemd-shutdown of trial boot e6bdddd7 at 17:58:58 and saved boot d95d7714 up at 17:59:10 (12 s); watchdog0 Apple SoC Watchdog present."
     },
     "nvram": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#nvram",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "aurora-nvram read 33 vars; write/read/delete/verify round-trip of system:aurora-hv-test=edge735485e6 -> VariableNotFound PASS."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: aurora-nvram reads 33 vars; write/read/delete of system:aurora-hv-test=bsync20261215 -> VariableNotFound after delete PASS."
     },
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#nvme",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "APPLE SSD AP0256Z: 256 MiB fsync write 1390 MB/s, cold read 1258 MB/s, sha MATCH; fstrim 49.4 GiB; btrfs device stats 0 errors pre/post 3x deep sleep."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: APPLE SSD AP0256Z 256 MiB fsync write 1299 MB/s, cold read 1278 MB/s, sha MATCH; fstrim 48.5 GiB; 0 new nvme errors."
     },
     "ane": {
      "state": "working",
@@ -5133,22 +5133,22 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#video",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "V4L2 AVD H.264 (afe1f8b90959), HEVC (c8edf2aa3279), VP9 (fca3b51896a9) 60/60 frames BIT-EXACT vs reference YUV."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: V4L2 AVD H.264 (afe1f8b90959), HEVC (c8edf2aa3279), VP9 (fca3b51896a9) 60/60 frames BIT-EXACT vs reference YUV, 0 GPU/media faults."
     },
     "video-enc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#video-enc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "AVE V4L2 H.264 encode (669,617 B, 60f, PSNR 21.53 dB) + H.265 encode (790,196 B, 60f, PSNR 21.52 dB)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: AVE V4L2 H.264 (669,617 B, 60f, PSNR 21.53 dB) + H.265 (790,196 B, 60f, PSNR 21.52 dB) rc=0."
     },
     "jpeg": {
      "state": "working",
@@ -5173,12 +5173,12 @@
     "scaler": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#scaler",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "V4L2 apple-scaler 640x360->320x180 60 frames PASS (5,184,000 B, PSNR 35.77 dB)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: V4L2 apple-scaler 640x360->320x180 NV12 60 frames (5,184,000 B as expected), PSNR 35.77 dB vs ffmpeg bilinear."
     },
     "usb": {
      "state": "working",
@@ -5227,22 +5227,22 @@
     "sensors-aop": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#sensors-aop",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "All 6 aop-sensors-* IIO devices live (las, als-temp, als, accel |g|=9.8029 m/s^2, devmotion6, gyro) plus 1 s buffered accel (1224 B) and gyro (1176 B) reads PASS."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: all 6 aop-sensors IIO devices live (accel, als 22.5 lx, gyro, las, devmotion6, als-temp 24.4 C)."
     },
     "kbd-backlight": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#kbd-backlight",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "/sys/class/leds/kbd_backlight max=255 -> set 255 -> restored 0 PASS."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: kbd_backlight max=255, set 255 -> 0, restored 0 PASS."
     },
     "cam-privacy-led": {
      "state": "partial",
@@ -5258,12 +5258,12 @@
     "crypto-aes": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#crypto-aes",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple-sio cbc/ctr/ecb selftest=passed; dm-crypt cbc(aes) and ctr(aes) 128/256-bit 8 MiB BIT-EXACT vs aes-ce, decrypt OK."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple-sio cbc/ctr/ecb selftest=passed; dm-crypt 8 MiB cbc(aes)+ctr(aes) 128/256-bit ciphertext BIT-EXACT vs aes-ce, HW decrypt round-trip OK."
     },
     "nfc": {
      "state": "working",
@@ -5278,12 +5278,12 @@
     "cpu-info": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#cpu-info",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "lscpu 8/8 CPUs online (Blizzard-M2 600-2424 MHz, Avalanche-M2 660-3504 MHz, Apple M2 T8112 CPU @ 3.5GHz)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: lscpu 8/8 online (Blizzard-M2 600-2424 MHz, Avalanche-M2 660-3504 MHz), 2 cpufreq policies."
     },
     "bench-cpu": {
      "state": "working",
@@ -5399,22 +5399,22 @@
     "stub-272": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#stub-272",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "os-fw-version 27.2, system-fw-version 27.2, Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-048369eb64c8"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: OS/system fw 27.2, Aura Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-8785b07e4bf4."
     },
     "ext-display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#ext-display",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Saved promoted EDGE 735485e60c8c default cmdline: native HDMI-A-1 (Acer QG270 S3) connected and enabled at 1920x1080 in GNOME Wayland, both DCPs bound, re-blanked after checks"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: native HDMI-A-1 (Acer QG270 S3) connected and enabled 1920x1080 under an active Wayland session; both USB-C DP connectors disconnected."
     },
     "ext-display-max": {
      "state": "untested",
@@ -5429,12 +5429,12 @@
     "hdmi-out": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#hdmi-out",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Native HDMI-A-1 (Acer QG270 S3) 1920x1080@120 active scanout verified across modeset and 2x deep-sleep resume on promoted EDGE 735485e60c8c"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "display-audio": {
      "state": "working",
@@ -5449,22 +5449,22 @@
     "hdcp": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#hdcp",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261213-hdcp-msi-421d31d2.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261213-hdcp-msi-421d31d2.md",
-     "kernel": "421d31d215d7",
-     "aura": "dev-b8c198bdd3c1",
-     "note": "Promoted EDGE 421d31d215d7 + Aura b8c198bd: CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, 3/3 external connectors expose Content Protection + HDCP Content Type. Active USB-C DP-2 (MSI MPG 325CQRXF HDCP 2.2 sink): type0 Enabled 3.417 s, type1 Enabled 1.159 s, DPMS off/on cycle re-auth 3.362 s, holds Enabled across s2idle on rtc1, post-sleep fresh type0/1 1.109/1.110 s, 0 errors. (Acer QG270 HDMI-A-1 is HDCP 1.x-only and stays Desired/-125 as dcp-hdcp implements HDCP 2.2.)"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: both DCPs bring up HDCP (SEP channels 5/7, DP device endpoint 0x27 + HDCP interface endpoint 0x2b, AppleDCPDPTXHDCP1/2Controller services); apple_sep ready with hdcp endpoint."
     },
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#gpu",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6 + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "speakers": {
      "state": "working",
@@ -5495,12 +5495,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#wifi",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "brcmfmac fw 01-875a2d8a: 2.4/5 GHz scan (8 BSSes), transient 5 GHz WPA2-PSK join (5745 MHz, -54 dBm, 360 Mbps VHT-MCS 9 NSS 2), 5/5 gateway ping 0% loss, clean teardown on promoted EDGE 735485e6"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "wifi-6ghz": {
      "state": "working",
@@ -5515,12 +5515,12 @@
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#bluetooth",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "m2-mm Powered=yes, 18 devices discovered in 6 s scan, 0 HCI errors; remains powered across 2x deep sleep"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "input": {
      "state": "na",
@@ -5542,12 +5542,12 @@
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#sep",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple_sep ready in 3114 ms (12 endpoints incl. hdcp/stac/sbio/xars/sks, key store open); apple-sep hwrng 64 B read (257 distinct in 4 KiB); trusted key seal 226 B blob PASS"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "secure-boot": {
      "state": "partial",
@@ -5585,82 +5585,82 @@
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#smc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "macsmc_hwmon (45 temp channels) + macsmc_soc_die active; fan1_input=1700 RPM; rtc1=apple-pmu-rtc wakealarm=yes; CS42L84 DCID debugfs active"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "usb-pd": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#usb-pd",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "port0 (USB-C Back-left, 0-0038) host/source usb_power_delivery partner=yes; port1 (USB-C Back-right, 0-003f) device/sink"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "power-profiles": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#power-profiles",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "balanced (E 2424 / P 3504 MHz) -> power-saver (E 2004 / P 1968 MHz) -> performance (E 2424 / P 3504 MHz) -> restored balanced"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "cpufreq": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#cpufreq",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple-cpufreq schedutil: E-cluster (cpu0) 600->2424->600 MHz, P-cluster (cpu4) 660->3504->660 MHz under 1-core load"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "cpuidle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#cpuidle",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple_idle governor menu: CPU PD entered on all 8 CPUs (92.5-100.8% residency over 3 s idle)"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "perf-pmu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#perf-pmu",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple_blizzard_pmu (cpu0: 1.21B cycles / 4.10B insns) and apple_avalanche_pmu (cpu4: 1.72B cycles / 9.93B insns) count cleanly"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#s2idle",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6 + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)"
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#deep-sleep",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2, promoted EDGE 735485e60c8c (eGPU detached, HDMI-only): 2/2 committed deep sleeps PASS (rtcwake -d rtc1 -m mem -s 15, boot object resumes 0->1->2, 6 coprocessors stopped, apple_pmp RTKit v12 wakes, 0 IOMMU faults, 0 oops, 0 DCP swap timeouts/retrain-limit hits on HDMI-A-1 1920x1080@120); GPU Vulkan, NVMe O_DIRECT + btrfs, tg3 GbE, BT, audio restored."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "reboot": {
      "state": "working",
@@ -5675,22 +5675,22 @@
     "nvram": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#nvram",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "aurora-nvram reads 36 vars; write/read/delete/verify round-trip of system:aurora-hv-test PASS (0 left)"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#nvme",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "APPLE SSD AP0256Z: 256 MiB fsync write 1299 MB/s, cold read 1281 MB/s, SHA-256 MATCH; fstrim 54.4 GiB; post-deep-sleep 16 MiB O_DIRECT SHA-256 MATCH; btrfs device stats 0/0/0/0/0"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "ane": {
      "state": "working",
@@ -5705,22 +5705,22 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#video",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames BIT-EXACT vs reference YUV, 0 faults"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames BIT-EXACT vs reference YUV, 0 faults."
     },
     "video-enc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#video-enc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "AVE V4L2 H.264 encode 60/60 (PSNR 21.53 dB) + H.265 encode 60/60 (PSNR 21.52 dB), 0 errors"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: AVE V4L2 H.264 (669,617 B, 60f, PSNR 21.53 dB) + H.265 (790,196 B, 60f, PSNR 21.52 dB) rc=0."
     },
     "jpeg": {
      "state": "working",
@@ -5745,22 +5745,22 @@
     "scaler": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#scaler",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "V4L2 apple-scaler 640x360->320x180 60 frames PASS (PSNR 35.77 dB)"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: V4L2 apple-scaler 640x360->320x180 NV12 60 frames (5,184,000 B as expected), PSNR 35.77 dB vs ffmpeg bilinear."
     },
     "usb": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#usb",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "USB2/USB3 hubs, Silicon Motion flash drive, and USB4/TB4 domain0 (0-0/0-1 20.0 Gb/s peer) enumerated"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "07adaadd saved zero-reboot re-verify 2026-12-15"
     },
     "tb-p2p": {
      "state": "working",
@@ -5806,12 +5806,12 @@
     "usb-a": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#usb-a",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "ASMedia ASM2142 USB 3.1 host controller with VIA Labs USB2/USB3 hubs (2109:2817/0817) and Silicon Motion flash drive (090c:1000) enumerated"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: ASMedia ASM2142 USB 3.1 host on PCIe with VIA Labs hubs and Silicon Motion usb-storage at 5000M."
     },
     "hdmi-cec": {
      "state": "na",
@@ -5826,12 +5826,12 @@
     "ethernet": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#ethernet",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "tg3 BCM57762 end0 1000 Mb/s Full duplex, Wake-on: g, 3/3 gateway pings 0.960 ms avg (0% loss); survives 2x deep sleep"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: tg3 BCM57762 end0 up, 1000 Mb/s Full duplex, link detected, Wake-on g (sweep ran over this link)."
     },
     "wake-on-lan": {
      "state": "working",
@@ -5846,32 +5846,32 @@
     "crypto-aes": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#crypto-aes",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple-sio cbc/ctr/ecb selftest=passed; dm-crypt 8 MiB 128/256-bit cbc(aes) and ctr(aes) BIT-EXACT vs aes-ce, decrypt OK"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple-sio cbc/ctr/ecb selftest=passed; dm-crypt 8 MiB cbc(aes)+ctr(aes) 128/256-bit ciphertext BIT-EXACT vs aes-ce, HW decrypt round-trip OK."
     },
     "nfc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#nfc",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "apple-stockholm 3-08 SPMI NCI 1.0 controller (mfr 0x04, fw 880102d2, 5 RF interfaces; parked off; enumeration only)"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple-stockholm 3-08 NCI 1.0 controller (manufacturer 0x04, fw 880102d2, 5 RF interfaces), parked off."
     },
     "cpu-info": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#cpu-info",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "All 8 CPUs (0-7) online: Blizzard-M2 (600-2424 MHz) and Avalanche-M2 (660-3504 MHz, Apple M2 T8112 CPU @ 3.5GHz)"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: lscpu 8/8 online (Blizzard-M2 600-2424 MHz, Avalanche-M2 660-3504 MHz), 2 cpufreq policies."
     },
     "bench-cpu": {
      "state": "working",
@@ -10464,8 +10464,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 63,
-    "partial": 5,
+    "working": 62,
+    "partial": 6,
     "broken": 3,
     "untested": 3,
     "na": 0,
@@ -10485,12 +10485,12 @@
     "stub-272": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#stub-272",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-stub-272-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-stub-272-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura Stage 1 1.0.0b20-179-gb8c198bd / Stage 2 dev-048369eb64c8: 27.2 OS/system fw stub, saved default boot_success=1, next_entry empty, trial_node=none, GPU handoff v2 (16-entry perf maps), 10 PMGR controllers (247 domains), Enforcing, 0 failed, 0 oops."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: OS/system fw 27.2, Aura Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-8785b07e4bf4."
     },
     "display": {
      "state": "working",
@@ -10593,12 +10593,12 @@
     "hdcp": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#hdcp",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, 4/4 external connectors; HDMI-A-1 S90F type0 Enabled 1.460 s, type1 Enabled 0.809 s, s2idle+deep wake clean, post-sleep fresh type0/1 Enabled 4.106/0.809 s, 0 errors."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: both DCPs bring up HDCP (SEP channels 7/9, DP device endpoint 0x29 + HDCP interface endpoint 0x2d); apple_sep ready with hdcp endpoint."
     },
     "gpu": {
      "state": "working",
@@ -10649,32 +10649,32 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#mics",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: speakerguardd-v2 active, processed sgv2.mic.j616 PipeWire source live."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: sgv2.mic.j616 ambient capture 151,552 samples at -49.2 dBFS RMS (user session)."
     },
     "mic-lid-disconnect": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#mic-lid-disconnect",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: emulated SW_LID close tears down sgv2.mic.j616 PipeWire source (1->0) and reopen restores it cleanly (0->1)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab, speakerguardd-v2 0.75: emulated uinput SW_LID close moves the default source off sgv2.mic.j616 within 1 s; open restores sgv2.mic.j616 within 2 s."
     },
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#camera",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-isp /dev/video0 1920x1080 NV12 30 fps 10-frame capture PASS, 0 ISP/kernel errors."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple-isp /dev/video0 NV12 + P010; V4L2 capture rc=0 (93,312,000 B) and GStreamer capture rc=0 (62,208,000 B) from the user session."
     },
     "capture-privacy-overlay": {
      "state": "working",
@@ -10719,22 +10719,22 @@
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#bluetooth",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: hci0 Powered: yes, Pairable: yes."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: hci0 (mbp) Powered yes, 41 devices seen in an 8 s scan."
     },
     "input": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#input",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: Apple MTP keyboard, multi-touch, Force Click, and SMC power/lid events active."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: Apple MTP keyboard, multi-touch, Force Click, SMC power/lid (switch) and both headphone-jack inputs bound."
     },
     "touchid-internal": {
      "state": "working",
@@ -10760,22 +10760,22 @@
     "touchid-lid-disable": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#touchid-lid-disable",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: emulated SW_LID close hides fprintd Device/0 (ao 1->0->1 Device/1, enrolled right-index-finger preserved)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: emulated uinput SW_LID close -> fprintd device list [] within 1 s, open -> Device/1 back within 2 s; emulated device destroyed."
     },
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#sep",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple_sep ready in 3117 ms (12 endpoints incl. sbio/stac/hdcp/hibe, key store open, hwrng 64 B OK)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple_sep ready in 3119 ms (12 endpoints, key store open), sbio/scrd up; hwrng 257 distinct byte values in 4 KiB; trusted key sealed (226 B)."
     },
     "secure-boot": {
      "state": "partial",
@@ -10813,92 +10813,93 @@
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#smc",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc_ac, macsmc_battery, macsmc_hwmon online."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: macsmc_battery, macsmc_ac, macsmc_hwmon, 2 fans reported, SMC lid input, rtc0 macsmc-rtc + rtc1 apple-pmu-rtc (wakealarm)."
     },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#battery",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc-battery 99% (12.831 V)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: macsmc-battery Full 100%, 18 cycles, 13.078 V; charge_control_end_threshold 100 -> 80 -> 100 write/readback/restore PASS."
     },
     "magsafe": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#magsafe",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc-ac online=1."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: macsmc-ac online=1; tps6598x 1-08 (MagSafe, unlabelled connector) PD sink with partner online; battery Full."
     },
     "usb-pd": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#usb-pd",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: 4x tps6598x-source-psy exposed (1-0c online=1)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: 4 tps6598x ports; 1-08 sink and 1-0c (Left Back) PD partners online, 2-0c (Right) PD partner, 1-0a (Left Front) idle."
     },
     "power-profiles": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#power-profiles",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: tuned + tuned-ppd active (aurora-performance / UPower.PowerProfiles=performance)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab, tuned-ppd: balanced (P 1T 4.04 GHz) -> power-saver (powersave/low-power, P capped 2868 MHz, P 1T 9.8 W vs 17.7 W) -> performance (aurora-performance) -> restored performance as found."
     },
     "cpufreq": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#cpufreq",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: E/P clusters scaling (policy0/9 1.26-4.512 GHz, policy1 1.02-2.592 GHz, schedutil)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab, schedutil under pinned 1-core load: policy0 1260->4512, policy1 1788->2592, policy9 2868->4512 MHz, all drop after."
     },
     "cpuidle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#cpuidle",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: state0/state1 WFI active (usage=330/346706)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple_idle/menu, deep WFI state entered on all 14 CPUs (95-100% residency)."
     },
     "perf-pmu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#perf-pmu",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple_t6040_pmu registered in /sys/bus/event_source/devices."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple_t6040_pmu counts cycles/instructions on cpu0/cpu1/cpu9 (2.14e9/13.0e9, 1.30e9/4.98e9, 2.14e9/13.2e9)."
     },
     "sme": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#sme",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: sme/sme2 features active, sme_default_vector_length=64."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "issue": "https://github.com/aurora-silicon/linux/issues/5960",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab hides SME by default: it carries linux#6008 (32e972a891cf, arm64.nosme fallback on Apple SoCs with SME but no SVE, stopgap for prebuilt-userspace SIGILL, #5960). /proc/cpuinfo has no sme flags, sme_default_vector_length absent, SMSTART probe SIGILL; 9 SMFR0 fields forced to 0. 735485e6 boots exposed SME. Opt-in id_aa64pfr1.sme=2 not yet checked (needs a one-shot cmdline boot)."
     },
     "s2idle": {
      "state": "working",
@@ -10943,12 +10944,12 @@
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#nvme",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: 16 MiB O_DIRECT write/read bit-exact SHA-256 match (1578.2 MiB/s write, 2245.9 MiB/s read), 0 errors."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: APPLE SSD AP0512Z 256 MiB fsync write 2319 MB/s, cold read 2365 MB/s, sha MATCH; fstrim 23.9 GiB; 0 new nvme errors."
     },
     "ane": {
      "state": "working",
@@ -10963,32 +10964,32 @@
     "video": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#video",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: AVD matched every FFmpeg frame MD5 across 19/19 clips (2,407/2,407 frames: H.264 660, HEVC 680 incl. 4K HDR10 + 8K 8/10-bit, VP9 480, AV1 587), 0 faults."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: V4L2 AVD H.264/HEVC/VP9 60/60 frames BIT-EXACT vs reference YUV."
     },
     "av1": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#av1",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: AVD AV1 matched FFmpeg bit-for-bit across all 9/9 clips (587 frames), including 4K10 and both 8K Main 10 streams, 0 faults."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: v4l2slav1dec AVD AV1 60/60 frames BIT-EXACT vs reference YUV (d018837932c7)."
     },
     "video-enc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#video-enc",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: AVE H.264 (32.74 dB) and HEVC (34.93 dB) encode 4/4 1080p frames; MCTF denoises 25.50->30.71 dB (deterministic repeat, level 31 74.93 dB), 0 faults."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: AVE V4L2 H.264 (667,339 B, 60f, PSNR 21.53 dB) + H.265 (790,457 B, 60f, PSNR 21.77 dB) rc=0."
     },
     "jpeg": {
      "state": "working",
@@ -11014,21 +11015,21 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#scaler",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "Saved Linux on 27.2. Four 1080p to 720p NV12 frames at 50.83 dB Y vs Lanczos. NV12 to BA24 at 35.53/42.04/37.36 dB B/G/R vs FFmpeg BT.709 limited. AL8V to MCTF and back passed 90/90 frames."
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: V4L2 apple-scaler 640x360->320x180 NV12 60 frames (5,184,000 B as expected), PSNR 35.77 dB vs ffmpeg bilinear."
     },
     "usb": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#usb",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: 4 Type-C ports (port1/port2 partners), USB4 domain0 (0-0/0-1/0-1.0)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: 4 xhci roots (USB2+USB3 x2), 3 USB4 domains, peer 0-1 (J473) at 20 Gb/s x2."
     },
     "tb-p2p": {
      "state": "working",
@@ -11090,12 +11091,12 @@
     "sdcard": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#sdcard",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: GL9755 PCIe SD host bound as mmc0 (ADMA 64-bit)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: Genesys GL9755 SD host on PCIe bound as mmc0."
     },
     "wake-on-lan": {
      "state": "working",
@@ -11110,22 +11111,22 @@
     "sensors-aop": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#sensors-aop",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: all 6 AOP IIO sensors live (als=13.99, las=84, als-temp=28570, devmotion6, accel, gyro)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: all 6 aop-sensors IIO devices live (als, las, als-temp 26.0 C, devmotion6, accel, gyro)."
     },
     "kbd-backlight": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#kbd-backlight",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple::kbd_backlight exposed (0/255)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple::kbd_backlight max=255, set 255 -> 0, restored 0 PASS."
     },
     "cam-privacy-led": {
      "state": "working",
@@ -11140,32 +11141,32 @@
     "crypto-aes": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#crypto-aes",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: ctr/cbc/ecb-aes-apple-sio and rfc4106-gcm/gcm-aes-ce selftest passed."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple-sio cbc/ctr/ecb selftest=passed; dm-crypt 8 MiB cbc(aes)+ctr(aes) 128/256-bit ciphertext BIT-EXACT vs aes-ce, HW decrypt round-trip OK."
     },
     "nfc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#nfc",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: apple-stockholm 7-09 NCI 1.0 (fw 41010160) bound and parked off."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: apple-stockholm 7-09 NCI 1.0 controller (manufacturer 0x04, fw 41010160, 0 RF interfaces as expected on this firmware), parked off."
     },
     "cpu-info": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#cpu-info",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: 14 CPUs, Apple M4 Pro T6040 @ 4.5 GHz."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: 14/14 CPUs online (Apple M4 Pro T6040 @ 4.5 GHz), 3 cpufreq policies (E 1020-2592, P 1260-4512 MHz x2)."
     },
     "bench-cpu": {
      "state": "working",
