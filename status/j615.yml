@@ -454,15 +454,13 @@ features:
       EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).'
     state: untested
   tb-p2p:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-tb-p2p-j615.md
-    kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
-    note: 'Stub 27.2. USB4 direct peer-to-peer to J316s (RyanMBP-Fedora): boltctl
-      domain0 iommu+user, xdomain 0-1 10.0 Gb/s x2 (20000Mb/s Full), IPv4/IPv6 ping
-      5/5 0% loss (0.33-0.46 ms), iperf3 10s 1-stream 17.7/15.9 Gbps & 4-stream 11.6/13.8
-      Gbps, post-replug ping + 13.5 Gbps iperf3, 0 kernel warnings/errors, zero reboots.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 07adaadd88ab
+    note: 'Promoted 07adaadd88ab (7.3.0+, #6133) + dev-8785b07e4bf4 USB4 P2P to promoted
+      J316s: 20000Mb/s Full, IPv4/IPv6 ping 5/5 0% loss, iperf3 10s 17.7/16.3 Gbps
+      (1-stream) & 12.2/13.7 Gbps (4-stream), 0 new errors, zero reboot'
     state: working
   touchid-external:
     date: '2026-12-14'

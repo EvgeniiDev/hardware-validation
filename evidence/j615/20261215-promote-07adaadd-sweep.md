@@ -39,3 +39,7 @@ Lab traces: `traces/boot/20261215-j615-promote-07adaadd-sweep/sweep.log`.
 19. **`jpeg`:** Dual `apple-jpeg` engines (`299000000.jpeg` `video10`/`video11` + `299008000.jpeg` `video12`/`video13`) 4x 1080p NV12 & NV16 HW encode + decode PASS — bit-identical SHA-256 across both engines (`a4686de3`, `4ad53da9`, `5c5e8111`, `6d83992f` NV12; `0fc330b2`, `49c72a11`, `330b95d9`, `9efa5d40` NV16).
 20. **`video-enc`:** `apple-ave` V4L2 H.264 (`DONE h264-ave`) + H.265 (`DONE h265-ave`) + MCTF (`video16` + `video19` 30f default `62.2 fps`, repeat `61.1 fps` bit-identical SHA-256 `560b4fb8ffaf893d`, L31 `66.6 fps`, `0` blank outputs).
 21. **`scaler`:** `apple-scaler` (`31d000000.scaler` `/dev/video19`, `DONE video19-scale`) PASS.
+
+## USB4 Thunderbolt P2P Re-Verification (`boot_id=d26f43eb`, zero reboot)
+
+22. **`tb-p2p`:** Direct USB4 host-to-host networking between promoted `j615` (`07adaadd88ab`, `dev-8785b07e4bf4`) and promoted `j316s` (`07adaadd88ab`, `dev-8785b07e4bf4`, `boot_id=c8d32d4b`): `boltctl domains` `iommu+user`, xdomain `0-1` `10.0 Gb/s x 2` (`thunderbolt0`, `20000Mb/s Full`), IPv4 + IPv6 link-local ping `5/5` `0%` loss both directions (`0.230–0.691 ms`), `iperf3` 10s TCP: `j316s -> j615` **16.3 Gbps** (1-stream) / **13.7 Gbps** (4-stream), `j615 -> j316s` **17.7 Gbps** (1-stream) / **12.2 Gbps** (4-stream), `0` new kernel warnings/errors during test (`traces/usb/20261215-j615-j316s-tb-p2p-07adaadd/tb-p2p.log`).
