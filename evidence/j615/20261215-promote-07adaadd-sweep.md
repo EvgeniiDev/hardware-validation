@@ -51,3 +51,13 @@ Lab traces: `traces/boot/20261215-j615-promote-07adaadd-sweep/sweep.log`.
 - **GPU Vulkan Compute (`bench-gpu`):** `GB6_VK_RC=0` (`Apple M3 (G15G C0)`, Borealis Vulkan ICD) -> https://browser.geekbench.com/v6/compute/7017247
 - **GPU OpenCL (Rusticl):** `GB6_OCL_RC=255` (`Error executing LLVM compilation action.` on `26.3.0-devel git-e186063e44`); Vulkan compute passed cleanly.
 - Trace: `traces/perf/20261215-j615-07adaadd-geekbench6/gb6.log` (claim URLs stripped).
+
+## 24. 27.2 Stable 3-Resume Camera Gate (`camera`, `reboot`)
+
+- Zero-reboot 3-resume camera gate on promoted `07adaadd88ab` (`7.3.0+`, `vmlinuz` SHA-256 `8797f7419806`, `boot_id=d26f43eb-26b8-4360-a3b0-a225272e49e2`, Stage 2 `dev-8785b07e4bf4`, OS/system fw `27.2`, `SELinux=Enforcing`, `failed_units=0`):
+  - `s2idle #1` (`rtcwake -d rtc1 -m freeze -s 10`): `CAMERA-GATE PASS dev=/dev/video0 frames=20`, `v4l2-ctl rc=0`, `boot_grub_flags_panel_unchanged=1`.
+  - `s2idle #2` (`rtcwake -d rtc1 -m freeze -s 10`): `CAMERA-GATE PASS dev=/dev/video0 frames=20`, `v4l2-ctl rc=0`, `boot_grub_flags_panel_unchanged=1`.
+  - `deep #1` (`rtcwake -d rtc1 -m mem -s 15`): `CAMERA-GATE PASS dev=/dev/video0 frames=20`, `v4l2-ctl rc=0`, `boot_grub_flags_panel_unchanged=1`.
+  - `suspend_stats` `success: 0 -> 3, fail: 0`; `camera_gate.py j615` EXIT 0 PASS; `0` ENODEV/errors.
+  - Traces: `traces/camera/20261215-j615-camera-3resume-07adaadd/{wake1,wake2,wake3,journal}.log`.
+- `reboot`: clean saved-default boot verified on promoted `07adaadd88ab` + `dev-8785b07e4bf4` (`boot_id=d26f43eb-26b8-4360-a3b0-a225272e49e2`, `boot_success=1`, `next_entry` empty, `Enforcing`, `0` failed units).
