@@ -219,3 +219,7 @@ On saved EDGE `735485e60c8c` with Aura `dev-048369eb64c8`, the unprivileged [rel
 Stable, beta, nightly and edge each accepted the matching Mach-O digest and two valid signatures. Each refused a changed digest, a different channel, either missing signature and either invalid signature. Total 4 approvals and 24 refusals. Public fixture SHA-256 `6981f1804f198609bb85e8a50bbb0dac229c2ca9029daeffe39b7e4ee3fe56da`.
 
 The kernel digest, boot ID and saved default were unchanged, with SELinux enforcing, no next entry and zero failed units. No reboot or enrollment. The saved boot exposed neither a TPM device nor a firmware log. This result covers userspace manifest verification only.
+
+### Stage 1 service retest at 8775d0d6
+
+At 21:40 AEDT, [Platform 8775d0d6](https://github.com/aurora-silicon/aurora-platform/commit/8775d0d6b42ff27bfba0e133916d7bcf6b1e8331) with the updated Stage 1 verifier at 3d2887c9 passed the same eight loopback integration tests on the promoted 07adaadd88ab saved Linux boot with dev-8785b07e4bf4 in 2.921 seconds. No skips. The unprivileged test used freshly generated synthetic inputs. Both components verified on the control and hardware admission remained closed. Boot ID, kernel digest, empty next entry, enforcing status and zero failed units were unchanged. The saved boot exposed neither a TPM device nor a firmware measurement log. The Mac supplied no physical quote. Local receipt SHA-256 was `3e9ed8d88d1baa114116c1d34e7e074ac0b46d9d46068569157f4aa777fb78f0`.
