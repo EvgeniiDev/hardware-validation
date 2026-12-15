@@ -40,6 +40,14 @@ features:
     by: joske
     date: '2026-12-15'
     state: untested
+  capture-privacy-overlay:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: GNOME shows the indicator as soon as the camera opens
+    state: working
   cpu-info:
     aura: 1.0.0b20.r20261213
     by: joske
