@@ -51,6 +51,10 @@ The SSD advertises discard with 4 KiB granularity, and btrfs runs with `discard=
 
 A Samsung T7 Shield on a USB-C port connected at USB 3.2 Gen 2 (10 Gb/s), mounted, and kept working across the lab run's 10-minute deep sleep. No Thunderbolt or USB4 device was tested.
 
+## USB-C power
+
+With MagSafe unplugged and the battery full, a 20 W USB-C charger went into each USB-C port in turn. On each port (`port1` left back, `port2` right, `port3` left front) the Mac became the sink of a PD contract with a 19.98 W input limit, AC came online, and the battery power dropped from about −5 W to 0 within 2 s while the Mac drew 4–7 W from the charger. A Plugable UD-ULTC4K dock on the left-front port negotiated 60 W and brought up DisplayPort alt mode (two lanes, USB 3 kept) and its USB 3 hubs. The dock took 43 s to be detected, which the tester knows as this dock's own flakiness. As a source, the Mac powered a Samsung T7 Shield (see USB). No 96 W or higher contract was tried, so fast charging is not shown.
+
 ## Media engines
 
 Test clips were made with software encoders from `testsrc2` at 1080p. Hardware decoding went through VA-API with both Mesa's default driver and `v4l2_request`; frames were compared with ffmpeg's software decoder.
@@ -75,4 +79,4 @@ The `apple_aes` driver registers `cbc-aes-apple-sio`, `ctr-aes-apple-sio` and `e
 
 ## Not tested
 
-The 27.2 stub, a USB keyboard in the bootloader, secure boot, device security reporting, boot attestation, an external Touch ID keyboard, HDR, four displays at once, HDMI 2.1 high frame rates, HDCP, HDMI-CEC, Thunderbolt and USB4 devices, high-impedance headphones, the microphone cut-off with the lid closed, Center Stage, the 6 GHz band, charging from each USB-C port, hardware ray tracing and mesh shading (the extensions are exposed), and SME (the kernel hides it).
+The 27.2 stub, a USB keyboard in the bootloader, secure boot, device security reporting, boot attestation, an external Touch ID keyboard, HDR, four displays at once, HDMI 2.1 high frame rates, HDCP, HDMI-CEC, Thunderbolt and USB4 devices, high-impedance headphones, the microphone cut-off with the lid closed, Center Stage, the 6 GHz band, fast charging over USB-C, hardware ray tracing and mesh shading (the extensions are exposed), and SME (the kernel hides it).
