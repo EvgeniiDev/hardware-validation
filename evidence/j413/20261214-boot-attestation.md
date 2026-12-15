@@ -166,3 +166,20 @@ For the signing test, integrate [the verifier](https://github.com/aurora-silicon
 Using a private tmpfs root, a placeholder loader, a test command line and a disposable certificate, build and verify a UKI from the installed kernel and initramfs with `UKI_STORE=root`. The 124,033,032-byte signed image contained byte-identical kernel and initramfs sections and the four requested command-line settings for module enforcement, kexec disablement, lockdown and translated DMA. Enabling in the temporary root selected the signed loader. Adding a second test version of the same inputs replaced it. Removing that version restored the verified fallback. Removing the last verified version was refused. Disabling restored the placeholder.
 
 The boot ID and SHA-256 of the installed kernel, initramfs, saved Stage 2 and EFI loader matched before and after. Temporary files were removed. The default still matched the running kernel, next_entry was empty, SELinux was Enforcing and no units failed. No real EFI files were written or reboot attempted. This proves native signing and isolated file handling only. Physical enforcement and remote verdicts remain untested for these inputs.
+
+## Hosted module signatures on 15 December 2026
+
+At 18:05:57 AEDT J413 ran `7.3.0+` from [07adaadd88ab](https://github.com/aurora-silicon/linux/commit/07adaadd88abfb8a267ce1dbe38487df10395319) with Aura `dev-8785b07e4bf4`. All 5,946 module files matched the [hosted build](https://github.com/aurora-silicon/cloud-build/actions/runs/49415514144) by relative path and complete file hash. The installed kernel matched the decompressed Image before and after the inventory. The release string alone cannot identify this build.
+
+The hosted archive supplied the matching System.map and Image. Read the single DER certificate from the kernel's system_certificate_list using the declared size and verify every detached module signature with OpenSSL CMS using only this signer. The first module failed verification with the previous build certificate and with changed content. This checks consistency within the build. Independent publisher authentication is still required.
+
+| SHA-256 input | Digest |
+|---|---|
+| Decompressed kernel | `8797f741980601da87e34906928d8f6816f9b9b08d17d0440057944b9ecdfd37` |
+| Compressed modules archive | `14b0ae3c9bd009b0aa7c6a09a6a30f947d9e55932dadf8332155658effbbba92` |
+| Embedded public certificate | `c2190a928fe7bf87ed1f6c0cb0bf7d158693a5c1b4b65cbe0a699212855572f3` |
+| Installed inventory using the method above | `04b420eacb9798a7c2510e1a3a9862ad5bebb1f040bd74efae6028313ba3fd9c` |
+
+UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 11 DMA, 12 DMA-FQ and 1 identity. No TPM device or firmware event log was available for a quote.
+
+The boot stayed unchanged with the default selected, next entry empty, no trial marker, SELinux Enforcing and zero failed units. The earlier UKI rollback test applies to the previous kernel. This read-only check did not install, load or boot anything. Physical remote verdicts remain unrun.
