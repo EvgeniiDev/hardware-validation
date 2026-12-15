@@ -228,3 +228,5 @@ Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both
 Saved 07adaadd88ab and dev-8785b07e4bf4 were unchanged. Readback matched on both sides for boot ID, kernel SHA-256, empty next entry, successful boot, SELinux enforcing and zero failed units. Neither the TPM device nor the firmware event log was present. No hardware quote or boot trial. Private test receipt SHA-256 `614399ebe9d4c721f2cc180414c5a73626daa7131ae3ee5f8156c477ae4f8cad`.
 
 [DMA checks on the saved fleet](../fleet/20261216-boot-attestation-dma.md). This Mac failed both policies.
+
+16 December 00:16 AEDT. [Updated SART classification at 44dd5c05](../fleet/20261216-boot-attestation-dma.md#storage-controller-classification-on-j700-and-j713). The default audit passed. The stricter policy still reported a 96 KiB direct region. Saved boot unchanged. Hardware attestation remains broken.

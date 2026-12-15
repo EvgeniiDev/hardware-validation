@@ -28,3 +28,19 @@ Each completed pair used saved 07adaadd88ab and dev-8785b07e4bf4. The boot ID, k
 | J700 | `edf20082fb7b7327a1e27ec58bdf04bf408fa7ce2e1ef97140428c881e7a729d` | `d5e68acb72332093064ab513f5fa8fab27bd36b1728829629d0aafb7fdecd3c5` |
 | J713 | `ee6680a4d5b195b97f7278fd832f4727580528ea93832496a4cb183c5395d618` | `d7c807fff1dba4d8a70f60986e1a1e5191882b8341eed4aa28f81dc7427dfb17` |
 | J316s | `b6bb7de185bc53ee875b7007678fe51f51dab150f8e5498ea999ead94ccaf9ac` | `8bcd66d349eb241f20f2228f799bd9d872ac49b23919aa0762798ab781df340a` |
+
+## Storage controller classification on J700 and J713
+
+At 00:16 AEDT we repeated both checks with [Platform 90 at 44dd5c05](https://github.com/aurora-silicon/aurora-platform/commit/44dd5c056eccaf7bec3c5b5598dd0207ca54889d). The updated auditor recognizes the storage controller's SART supplier under a generic device node name. The saved boot, command line, IOMMU groups, PCIe records and policy inputs matched the earlier runs. Each report lost exactly one missing-supplier finding. No DMA configuration changed.
+
+| Mac | SoC | DMA | DMA-FQ | Identity | MTP + HID | PCIe endpoints | Direct regions / KiB | Default (findings) | No direct (findings) |
+|---|---|---:|---:|---:|---|---|---:|---|---|
+| J700 | T8140 | 30 | 0 | 0 | DMA | 2 DMA | 1 / 96 | PASS (0) | FAIL (1) |
+| J713 | T8132 | 14 | 12 | 1 | identity | 2 DMA | 0 / 0 | FAIL (13) | FAIL (13) |
+
+J700 now passes the default audit. Its single 96 KiB direct region still fails the stricter policy. J713 retains one identity group and 12 groups with deferred invalidation. Neither result establishes P3 isolation or qualifies hardware attestation.
+
+| Mac | Default SHA-256 | No direct regions SHA-256 |
+|---|---|---|
+| J700 | `6f35d4e8bdd04e8881338c1332d0b15d109f593558945941b86b7a09ed46230d` | `d3b51c11f6990fd5a319b26ff971ee4b2d1e60a0b4ec8cd00fe9565d90ad9d51` |
+| J713 | `28beee057dced6b511f7e57245142758055f9300737f852409765f513cd5569a` | `e8d3b5ad96ff48193edd4217de1273eccab54d13700c0332896ca789a28283b8` |
