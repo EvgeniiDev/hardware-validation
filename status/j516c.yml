@@ -1,15 +1,15 @@
 # Status for j516c. Edit with tools/hv set; history: git log -p status/j516c.yml
 features:
   ane:
-    aura: 70d844e3
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7420153929
-    issue: https://github.com/aurora-silicon/linux/issues/4330
-    kernel: 93596d5574dd
-    note: '27.2 stub: #4022 added disabled apple,t6031-ane DT node + clean driver
-      refusal on main; no /dev/accel* yet (#4330)'
-    state: broken
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
+    kernel: d7cf5f55396c
+    note: '27.2 stub: /dev/accel/accel0 bound to ane_t6021 (H15 ABI 3, DRM 3.4.0,
+      #4361/#5729); parks runtime_status=suspended pre- and post-s2idle with 0 DART
+      faults (3,000 FP16/Chain16 compute jobs verified in #5729)'
+    state: working
   av1:
     aura: 70d844e3
     by: acelogic
@@ -68,14 +68,15 @@ features:
       plasmalogin+kwin_wayland up, 0 failed units, 0 oops/DART faults'
     state: working
   cam-privacy-led:
-    aura: 70d844e3
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
     issue: https://github.com/aurora-silicon/linux/issues/4111
-    kernel: eda745a42a74
-    note: '27.2 stub: no camera privacy indicator LED device in /sys/class/leds/ or
-      DT (#4111)'
+    kernel: d7cf5f55396c
+    note: '27.2 stub: capture_privacy mode 1 (strict) and DT apple,camera-privacy-led/apple,camera-indicator
+      are present on main, but capture_privacy_indicator stayed none during live 20-frame
+      /dev/video0 stream; needs T6031 DCP indicator surface wiring (#4111)'
     state: broken
   camera:
     aura: 1.0.0b19-15-g8e806074
@@ -125,16 +126,16 @@ features:
       PASS, 0 errors/faults'
     state: working
   deep-sleep:
-    aura: 70d844e3
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372157332
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: d0a919f1f087
-    note: '27.2 stub: aura publishes aurora,s2r-mailbox, but apple,t6031-sleep (dual-bank
-      Max PMGR, 3 CPU clusters, 8 AMCCs/32 DCSs) requires a T6031 macOS HV sleep trace
-      for unobservable commit/retention/MCC/APCIE/wake sequences'
-    state: broken
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
+    issue: https://github.com/aurora-silicon/linux/pull/5574
+    kernel: d7cf5f55396c
+    note: '27.2 stub: T6031 S2R merged on main (#6131, mem_sleep=s2idle [deep], apple,sleep-tested;
+      verified 3/3 deep cycles with #5574 SEP); pure main awaits T6031 SEP (#5574)
+      as apple_sep currently stays disabled'
+    state: partial
   display:
     aura: 1.0.0b19-15-g8e806074
     by: acelogic
@@ -145,15 +146,16 @@ features:
       140->200->140/500, PMP+AFK clean (#654+#4049)'
     state: working
   display-audio:
-    aura: 70d844e3
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
     issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: eda745a42a74
-    note: '27.2 stub: no dcpext/dpaudio nodes enabled on main (b3954aa35); aplay -l
-      exposes only internal AppleJ516'
-    state: broken
+    kernel: d7cf5f55396c
+    note: '27.2 stub: dcpext0 (306c00000.dcp) and dpaudio1 (dcp-dp-audio, SIO 0x66)
+      enabled and bound on main, exposing ALSA card 8 (Apple USB-C DisplayPort); external
+      sink playback not exercised remotely'
+    state: partial
   ext-display:
     date: '2026-12-04'
     evidence: https://github.com/aurora-silicon/linux/pull/4359
@@ -332,14 +334,15 @@ features:
       MHz)'
     state: working
   prores:
-    aura: 70d844e3
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
     issue: https://github.com/aurora-silicon/linux/issues/4093
-    kernel: eda745a42a74
-    note: '27.2 stub: video-codec@2c5000000 and @287000000 (apple,t6031-prores) present
-      in DT, but apple-prores lacks T6031 match; both unbound (#4093)'
+    kernel: d7cf5f55396c
+    note: '27.2 stub: apple-prores matches both 2c5000000 and 287000000 video-codec
+      nodes on main, but cleanly skips bring-up until T6031 init rows (prores-t6031*-init.bin
+      or built-in rows) land (#4093)'
     state: broken
   reboot:
     aura: 1.0.0b20-gd25b8154
@@ -420,15 +423,15 @@ features:
       button not exercised remotely'
     state: partial
   speakers:
-    aura: 1.0.0b19-15-g8e806074
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7370326948
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
     issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: cff875630c61
-    note: '27.2 stub: macaudio (AppleJ516)+cs42l84+Speaker Sense bound; aurora-speaker-upgrade
-      keeps kernel floor (AID29 unqualified); silent check only, no audible playback
-      run'
+    kernel: d7cf5f55396c
+    note: '27.2 stub: speakerguardd-v2.service active and supervising locally after
+      AID29 aurora-speaker-upgrade voicing/silent checks (0 amp faults); upstream
+      AID29 gate.json acoustic ladder qualification pending'
     state: partial
   stub-272:
     aura: 70d844e3
@@ -470,15 +473,15 @@ features:
       limit); per-port swap/fast-charge ramp not physically tested remotely'
     state: partial
   usb4-pcie:
-    aura: 70d844e3
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-04'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7422126049
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
     issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: eda745a42a74
-    note: '27.2 stub: USB4/TB4 host router up (20 Gb/s link), but t6031 DT on main
-      (b3954aa35) has only pciec0-2_dart/piodma and no apple,*-pciec PCIe tunnel controller
-      nodes'
+    kernel: d7cf5f55396c
+    note: '27.2 stub: t6031-usb4.dtsi carries pciec0-2 tunnel nodes on main, but thunderbolt-apple-acio
+      fails probe on 701ac0000/b01ac0000/f01ac0000.cio with -EINVAL (Missing MxWrap
+      cpu region)'
     state: broken
   video:
     aura: 1.0.0b20-gd25b8154
@@ -492,15 +495,15 @@ features:
       on their own rows'
     state: working
   video-enc:
-    aura: 70d844e3
+    aura: 1.0.0b20
     by: acelogic
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7401764406
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516c/20261215-main-d7cf5f55-refresh.log
     issue: https://github.com/aurora-silicon/linux/issues/4089
-    kernel: eda745a42a74
-    note: '27.2 stub: video-encoder@285100000 and @3c5100000 are status=disabled in
-      t6031-peripherals.dtsi and apple-ave lacks apple,t6031-ave match; no encoder
-      device'
+    kernel: d7cf5f55396c
+    note: '27.2 stub: dual AVE0/AVE1 (285100000/3c5100000.video-encoder, /dev/video15-/dev/video16)
+      enabled, bound to apple-ave, and park suspended on main, but remain probe-only
+      (-EOPNOTSUPP) awaiting T6031 firmware qualification (#5531/#4089)'
     state: broken
   vrr:
     aura: 1.0.0b19-15-g8e806074

@@ -1,0 +1,58 @@
+# J516c (MacBook Pro 16" M3 Max 16-core, T6031) Pure-Main Validation Refresh
+# Date: 2026-12-15 UTC
+# Tester: acelogic
+# Kernel: pure aurora-silicon/linux@main d7cf5f55396c266c3fe16e6adb9ec38a36ac3cf8
+# Firmware: os-fw=27.2, system-fw=27.2, Aura 1.0.0b20
+# Boot: default stock cmdline, own t6031-j516c.dtb, 16/16 CPUs online (0-15)
+
+=== 1. ANE (/dev/accel/accel0) ===
+/dev/accel/accel0 bound to ane_t6021
+DRM_IOCTL_VERSION: 3.4.0
+ane_t6021 3c8000000.ane: [drm] H15 accel node ready (ABI 3, programs switch within one firmware boot)
+ane_t6021 3c8000000.ane: H16 stage 5 program window 10019300000..101192fffff
+ane_t6021 3c8000000.ane: H16 stage program complete; held until reboot
+ane_t6021 3c8000000.ane: H16 ANE: powered down
+ane_t6021 3c8000000.ane: H16 ANE: idle: parked until the next request
+runtime_status pre-s2idle: suspended
+runtime_status post-s2idle: suspended (POST_S2IDLE_ANE_VERSION=3.4.0)
+
+=== 2. DISPLAY AUDIO (dpaudio1 / dcpext0) ===
+dpaudio1 (audio-controller-1) bound to dcp-dp-audio
+dcpext0 (306c00000.dcp) bound to apple-dcp
+aplay -l playback cards:
+  card 1: AppleJ516 [MacBook Pro J516], device 0 (Primary), device 1 (Secondary)
+  card 8: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort
+
+=== 3. DEEP SLEEP (t6031_sleep, #6131 merged) ===
+mem_sleep: s2idle [deep]
+apple-sleep 2a05c4000.sleep-controller: sleep data derived for this SoC, through full sleeps and wakes on this machine (apple,sleep-tested)
+apple-sleep 2a05c4000.sleep-controller: deep sleep is the default: boot object resumes 0
+apple_sep: no platform profile for this SoC; the SEP stays disabled (pending T6031 SEP #5574)
+
+=== 4. VIDEO ENCODE (AVE0 + AVE1, probe-only on main) ===
+285100000.video-encoder (/dev/video15) bound to apple-ave, runtime_status=suspended
+3c5100000.video-encoder (/dev/video16) bound to apple-ave, runtime_status=suspended
+apple-ave 285100000.video-encoder: probe only: firmware TEXT 0x154000 CRC d9f7ebdf, DATA 0x134000 CRC 45c21cc5 needs qualification
+apple-ave 3c5100000.video-encoder: probe only: firmware TEXT 0x154000 CRC d9f7ebdf, DATA 0x134000 CRC df4e57f7 needs qualification
+ffmpeg h264_v4l2m2m: cleanly refused with -EOPNOTSUPP (no qualified command payload on main yet)
+
+=== 5. CAMERA PRIVACY INDICATOR (cam-privacy-led) ===
+capture_privacy: mode 1 (strict), style auto, panel off: revoke, camera: auto
+DT /soc/isp@38c000000: apple,camera-privacy-led=present, apple,camera-indicator=present
+Live V4L2 /dev/video0 1920x1080 NV12 capture: 20/20 frames PASS, runtime_status=suspended after stop
+capture_privacy_indicator sysfs: stayed "none" during and after stream
+
+=== 6. PRORES ===
+apple-prores 2c5000000.video-codec: no apple/prores-t6031-init.bin and no built-in rows, engine not used
+apple-prores 287000000.video-codec: no apple/prores-t6031-standalone-init.bin and no built-in rows, engine not used
+
+=== 7. USB4 PCIE ===
+t6031-usb4.dtsi defines pciec0-2 tunnel nodes on main; thunderbolt-apple-acio fails probe on 701ac0000/b01ac0000/f01ac0000.cio with -EINVAL (Missing MxWrap cpu region)
+
+=== 8. SPEAKERS (SILENT CHECK ONLY) ===
+speakerguardd-v2.service: active (AID29 local unlock via aurora-speaker-upgrade run passed silent/voicing checks; upstream AID29 gate.json ladder pending)
+
+=== 9. S2IDLE SANITY ===
+rtcwake -m freeze -s 8: suspend_stats success=1 fail=0, cpus=0-15
+Post-wake idle park: ane=suspended ave0=suspended ave1=suspended isp=suspended
+DART faults / SErrors: 0
