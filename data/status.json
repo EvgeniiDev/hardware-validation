@@ -2394,13 +2394,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -4993,13 +4993,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -5586,13 +5586,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -7423,13 +7423,13 @@
     "hdcp": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#hdcp",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-hdcp-735485e6.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-hdcp-07adaadd.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4990",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-hdcp-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 31ac00000.dcp SEP ch 7 DP ep 0x27 / HDCP ep 0x2b started, Content Protection + HDCP Content Type exposed on DP-1..2 (disconnected; no HDCP 2.2 sink attached)."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-hdcp-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 31ac00000.dcp SEP ch 7 DP ep 0x27 / HDCP ep 0x2b started, Content Protection + HDCP Content Type exposed on DP-1..2 (disconnected; no HDCP 2.2 sink cabled)."
     },
     "gpu": {
      "state": "working",
@@ -7618,13 +7618,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -10813,13 +10813,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -11561,13 +11561,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. DMA audit 44dd5c05 failed both policies."
     },
     "smc": {
      "state": "working",
@@ -14118,13 +14118,13 @@
     "hdcp": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#hdcp",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261216-hdcp-07adaadd.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4990",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: all 4 external DCPs (2b2e/392e/302e/306e) bind SEP ch 7/9/11/13 and start DP ep 0x29 + HDCP eps 0x2d/0x2b; 392e00000.dcp instantiates HDCP1/HDCP2 controllers on DP-2; SEP hdcp ready; DRM Content Protection=Undesired and HDCP Content Type=Type 0 on HDMI-A-1 and DP-1..12 (active auth tracked in linux#4990)."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261216-hdcp-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, all 4 external DCPs (2b2e/392e/302e/306e) bind SEP ch 7/9/11/13 and expose Content Protection + HDCP Content Type on all 13 external connectors (HDMI-A-1 + DP-1..12; disconnected, no HDCP 2.2 sink cabled; linux#6346 merged e84f62867110 fixes 306e00000.dcp 0x2b-vs-0x2d in next EDGE)."
     },
     "gpu": {
      "state": "working",
@@ -14357,13 +14357,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -18504,13 +18504,13 @@
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot-attestation",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 1e0fa35e passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. DMA audit 44dd5c05 passed default only."
     },
     "smc": {
      "state": "working",
