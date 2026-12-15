@@ -105,9 +105,9 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
     kernel: 669c36d9743b
-    note: Exact Fedora 45 aurora9 at 1760129b6dce passed shown fullscreen at 2560×1664
+    note: 'Exact Fedora 45 aurora9 at 1760129b6dce passed shown fullscreen at 2560×1664
       across all eight camera/HQAI/raw combinations. Original RPMs and saved boot
-      verified after restore.
+      verified after restore. 12-15 BOARD-SYNC: Owner visual check needed on 07adaadd.'
     state: working
   cpu-info:
     aura: dev-8785b07e4bf4
@@ -180,14 +180,17 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log
     issue: https://github.com/aurora-silicon/linux/issues/4621
     kernel: f5f6446c0265
-    note: DP audio reaches the MSI (line-out capture); output named generically, not
-      after the monitor (#4621, all DCP Macs)
+    note: 'DP audio reaches the MSI (line-out capture); output named generically,
+      not after the monitor (#4621, all DCP Macs) 12-15 BOARD-SYNC: No external display
+      on 07adaadd (DP-1/DP-2 disconnected); needs the MSI on USB-C (hands).'
     state: working
   egpu:
     date: '2026-12-06'
     note: 'nouveau #3519 + #4015 merged (in saved f5f6446c); GTX 1080 EG02 worked
       on the J413 on 12-03 with those PRs as a lab kernel (traces/gpu/20261203-gtx1080-nouveau).
-      Needs the EG02 moved from the J616s for a default-kernel row (MORNING batch).'
+      Needs the EG02 moved from the J616s for a default-kernel row (MORNING batch).
+      12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md); 12-15
+      07adaadd sweep shows no TB device.'
     state: untested
   ext-display:
     aura: 1.0.0b19
@@ -198,7 +201,8 @@ features:
     note: 'On the 27.2 stub, the MSI displayed 2560×1440 at 280 Hz with overexposed
       HDR. Linux #4716 merged as 3791f823a0ef. J713 and J616s confirmed corrected
       Type-C HDR. J413 still needs a visual check on the fixed kernel with the external
-      display attached.'
+      display attached. 12-15 BOARD-SYNC: No external display on 07adaadd; needs the
+      MSI on USB-C (hands).'
     state: partial
   gpu:
     aura: dev-8785b07e4bf4
@@ -227,7 +231,8 @@ features:
     kernel: 7.3.0-735485e60c8c-49092825627.1-aurora-edge
     note: 'H3 hands-on PASS on 735485e6 (Ryan heard 3x L 440Hz + 3x R 660Hz on Headphones
       sink 194 at vol 0.60, speakers untouched, clean route-back to sgv2.voicing.j413;
-      note: initial default vol 0.40 was quiet)'
+      note: initial default vol 0.40 was quiet) 12-15 BOARD-SYNC: Needs ears on 07adaadd
+      (daytime, hands).'
     state: working
   headphones-hiz:
     date: '2026-12-08'
@@ -302,8 +307,10 @@ features:
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
     kernel: 07adaadd88ab
-    note: asahi,show-notch present, DT notch height 64 px, eDP-1 2560x1664@60 at 2.0
-      scale, 0 DCP BAD warnings (saved 07adaadd).
+    note: 'asahi,show-notch present, DT notch height 64 px, eDP-1 2560x1664@60 at
+      2.0 scale, 0 DCP BAD warnings (saved 07adaadd). 12-15 BOARD-SYNC: Kernel side
+      re-checked on 07adaadd (chosen show-notch present, DCP notch-height 0x40); photo
+      check is hands.'
     state: working
   nvme:
     aura: dev-8785b07e4bf4
@@ -422,7 +429,9 @@ features:
       after logout; quiet chime heard by the Mac''s own microphones each time after
       a reboot (kernel 876e1144deec, CI build of the same packages), signed packages
       checked silently on 5ad369613e0a; 0 protection trips. Earlier playback row:
-      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log'
+      https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log
+      12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j413
+      sink present; audible re-row is daytime only (night rules).'
     state: working
   stub-272:
     aura: dev-8785b07e4bf4
@@ -452,8 +461,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/3
     kernel: 735485e60c8c
-    note: /dev/sep-bio* present and fprintd enumerates /net/reactivated/Fprint/Device/0
-      on 735485e60c8c; physical finger match pending (hands).
+    note: '/dev/sep-bio* present and fprintd enumerates /net/reactivated/Fprint/Device/0
+      on 735485e60c8c; physical finger match pending (hands). 12-15 BOARD-SYNC: fprintd
+      Device/0 present on 07adaadd; a finger verify needs hands.'
     state: partial
   touchid-lid-disable:
     aura: dev-8785b07e4bf4
@@ -493,7 +503,8 @@ features:
     note: 'PCIe over USB4 (40 Gb/s): EG02 + RX 7900 XTX at 16 GT/s x16 on the saved
       fleet94 default 12-03; amdgpu binds, greeter drives both eGPU outputs, headless
       GL/VK run. Intermittent amdgpu gfx ring -110 at init (GPU side, also on base).
-      Re-row on EDGE f5f6446c owed.'
+      Re-row on EDGE f5f6446c owed. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached
+      (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device.'
     state: working
   video:
     aura: dev-8785b07e4bf4

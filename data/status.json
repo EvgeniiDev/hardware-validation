@@ -4785,7 +4785,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "asahi,show-notch present, DT notch height 64 px, eDP-1 2560x1664@60 at 2.0 scale, 0 DCP BAD warnings (saved 07adaadd)."
+     "note": "asahi,show-notch present, DT notch height 64 px, eDP-1 2560x1664@60 at 2.0 scale, 0 DCP BAD warnings (saved 07adaadd). 12-15 BOARD-SYNC: Kernel side re-checked on 07adaadd (chosen show-notch present, DCP notch-height 0x40); photo check is hands."
     },
     "ext-display": {
      "state": "partial",
@@ -4796,7 +4796,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log",
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19",
-     "note": "On the 27.2 stub, the MSI displayed 2560×1440 at 280 Hz with overexposed HDR. Linux #4716 merged as 3791f823a0ef. J713 and J616s confirmed corrected Type-C HDR. J413 still needs a visual check on the fixed kernel with the external display attached."
+     "note": "On the 27.2 stub, the MSI displayed 2560×1440 at 280 Hz with overexposed HDR. Linux #4716 merged as 3791f823a0ef. J713 and J616s confirmed corrected Type-C HDR. J413 still needs a visual check on the fixed kernel with the external display attached. 12-15 BOARD-SYNC: No external display on 07adaadd; needs the MSI on USB-C (hands)."
     },
     "display-audio": {
      "state": "working",
@@ -4807,7 +4807,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261206-ext-display.log",
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19",
-     "note": "DP audio reaches the MSI (line-out capture); output named generically, not after the monitor (#4621, all DCP Macs)"
+     "note": "DP audio reaches the MSI (line-out capture); output named generically, not after the monitor (#4621, all DCP Macs) 12-15 BOARD-SYNC: No external display on 07adaadd (DP-1/DP-2 disconnected); needs the MSI on USB-C (hands)."
     },
     "hdcp": {
      "state": "partial",
@@ -4837,7 +4837,7 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-speakers-login-screen.log",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-speakers-login-screen.log",
      "kernel": "5ad369613e0a",
-     "note": "Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720, live on Fedora 45 Testing): speakers work at the login screen, after login and after logout; quiet chime heard by the Mac's own microphones each time after a reboot (kernel 876e1144deec, CI build of the same packages), signed packages checked silently on 5ad369613e0a; 0 protection trips. Earlier playback row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log"
+     "note": "Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720, live on Fedora 45 Testing): speakers work at the login screen, after login and after logout; quiet chime heard by the Mac's own microphones each time after a reboot (kernel 876e1144deec, CI build of the same packages), signed packages checked silently on 5ad369613e0a; 0 protection trips. Earlier playback row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j413 sink present; audible re-row is daytime only (night rules)."
     },
     "headphones": {
      "state": "working",
@@ -4847,7 +4847,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-headphones-h3-735485e6.md",
      "kernel": "7.3.0-735485e60c8c-49092825627.1-aurora-edge",
      "aura": "dev-048369eb64c8",
-     "note": "H3 hands-on PASS on 735485e6 (Ryan heard 3x L 440Hz + 3x R 660Hz on Headphones sink 194 at vol 0.60, speakers untouched, clean route-back to sgv2.voicing.j413; note: initial default vol 0.40 was quiet)"
+     "note": "H3 hands-on PASS on 735485e6 (Ryan heard 3x L 440Hz + 3x R 660Hz on Headphones sink 194 at vol 0.60, speakers untouched, clean route-back to sgv2.voicing.j413; note: initial default vol 0.40 was quiet) 12-15 BOARD-SYNC: Needs ears on 07adaadd (daytime, hands)."
     },
     "headphones-hiz": {
      "state": "untested",
@@ -4893,7 +4893,7 @@
      "url": "https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811",
      "kernel": "669c36d9743b",
      "aura": "dev-12e72d8212bb",
-     "note": "Exact Fedora 45 aurora9 at 1760129b6dce passed shown fullscreen at 2560×1664 across all eight camera/HQAI/raw combinations. Original RPMs and saved boot verified after restore."
+     "note": "Exact Fedora 45 aurora9 at 1760129b6dce passed shown fullscreen at 2560×1664 across all eight camera/HQAI/raw combinations. Original RPMs and saved boot verified after restore. 12-15 BOARD-SYNC: Owner visual check needed on 07adaadd."
     },
     "wifi": {
      "state": "working",
@@ -4935,7 +4935,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "/dev/sep-bio* present and fprintd enumerates /net/reactivated/Fprint/Device/0 on 735485e60c8c; physical finger match pending (hands)."
+     "note": "/dev/sep-bio* present and fprintd enumerates /net/reactivated/Fprint/Device/0 on 735485e60c8c; physical finger match pending (hands). 12-15 BOARD-SYNC: fprintd Device/0 present on 07adaadd; a finger verify needs hands."
     },
     "touchid-lid-disable": {
      "state": "working",
@@ -5198,13 +5198,13 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261203-usb4-pcie-summary.txt",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261203-usb4-pcie-summary.txt",
      "kernel": "fleet94",
-     "note": "PCIe over USB4 (40 Gb/s): EG02 + RX 7900 XTX at 16 GT/s x16 on the saved fleet94 default 12-03; amdgpu binds, greeter drives both eGPU outputs, headless GL/VK run. Intermittent amdgpu gfx ring -110 at init (GPU side, also on base). Re-row on EDGE f5f6446c owed."
+     "note": "PCIe over USB4 (40 Gb/s): EG02 + RX 7900 XTX at 16 GT/s x16 on the saved fleet94 default 12-03; amdgpu binds, greeter drives both eGPU outputs, headless GL/VK run. Intermittent amdgpu gfx ring -110 at init (GPU side, also on base). Re-row on EDGE f5f6446c owed. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device."
     },
     "egpu": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#egpu",
      "date": "2026-12-06",
-     "note": "nouveau #3519 + #4015 merged (in saved f5f6446c); GTX 1080 EG02 worked on the J413 on 12-03 with those PRs as a lab kernel (traces/gpu/20261203-gtx1080-nouveau). Needs the EG02 moved from the J616s for a default-kernel row (MORNING batch)."
+     "note": "nouveau #3519 + #4015 merged (in saved f5f6446c); GTX 1080 EG02 worked on the J413 on 12-03 with those PRs as a lab kernel (traces/gpu/20261203-gtx1080-nouveau). Needs the EG02 moved from the J616s for a default-kernel row (MORNING batch). 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device."
     },
     "tb-display-tunnel": {
      "state": "working",
@@ -5445,7 +5445,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Apple HDMI card 8: Jack on, PCM ELD populated (QG270 S3), PipeWire sink QG270 S3, silent 3s /dev/zero pw-play + aplay rc=0, 0 DCP audio errors on promoted EDGE 735485e6"
+     "note": "Apple HDMI card 8: Jack on, PCM ELD populated (QG270 S3), PipeWire sink QG270 S3, silent 3s /dev/zero pw-play + aplay rc=0, 0 DCP audio errors on promoted EDGE 735485e6 12-15 BOARD-SYNC: 07adaadd: Apple HDMI card 8 and the HDMI1 PipeWire sink present (Acer QG270 S3 on HDMI-A-1); ELD + silent-PCM row left to MAC-J473 (hands-free)."
     },
     "hdcp": {
      "state": "working",
@@ -5475,7 +5475,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-speakers-mute-fix-375.log",
      "kernel": "669c36d9743b",
      "aura": "1.0.0b19",
-     "note": "speakerguardd-v2 0.69 protected playback working (12-05 row). Mute fix speakerguardd#375 (merged e86879fb): exact-head package with PipeWire filter-graph soft-mute (fedora-aurora#706) mute/unmute 1.0x of steady (stock 4-45x mute, 4-152x unmute); on a PipeWire without it the head package cuts like stock (15-45x). Ships with the co-pin requiring pipewire-speaker-graph >= 3"
+     "note": "speakerguardd-v2 0.69 protected playback working (12-05 row). Mute fix speakerguardd#375 (merged e86879fb): exact-head package with PipeWire filter-graph soft-mute (fedora-aurora#706) mute/unmute 1.0x of steady (stock 4-45x mute, 4-152x unmute); on a PipeWire without it the head package cuts like stock (15-45x). Ships with the co-pin requiring pipewire-speaker-graph >= 3 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j473 sink present; audible re-row is daytime only (night rules)."
     },
     "headphones": {
      "state": "working",
@@ -5485,7 +5485,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-headphones-h3-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "H3 hands-on PASS on promoted EDGE 735485e6 (Ryan confirmed 3x L then 3x R stereo playback on rear 3.5 mm jack, sink 80; mono bug #4678 resolved; initial 0.00 muted default also verified fixed by ear with asahi-audio#66 coming up unmuted at 0.50)"
+     "note": "H3 hands-on PASS on promoted EDGE 735485e6 (Ryan confirmed 3x L then 3x R stereo playback on rear 3.5 mm jack, sink 80; mono bug #4678 resolved; initial 0.00 muted default also verified fixed by ear with asahi-audio#66 coming up unmuted at 0.50) 12-15 BOARD-SYNC: Needs ears on 07adaadd (daytime, hands)."
     },
     "headphones-hiz": {
      "state": "untested",
@@ -5781,7 +5781,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-usb4-pcie-egpu-ro.log",
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19",
-     "note": "PCIe over USB4 on the saved EDGE default: EG02 (Intel TBT5 router, USB4 20 Gb/s x2 to the M2 port) + GTX 1080 GP104 enumerates at 0001:03:00.0 (2.5 GT/s x4 below the TB bridge), nouveau + snd_hda_intel bind, NVK Vulkan lists the GPU, nouveau drives DP-4 1440p + HDMI-A-2 1080p. Hot-plug, no reboot. Desktop issue on the eGPU = linux#4736 (egpu cell)."
+     "note": "PCIe over USB4 on the saved EDGE default: EG02 (Intel TBT5 router, USB4 20 Gb/s x2 to the M2 port) + GTX 1080 GP104 enumerates at 0001:03:00.0 (2.5 GT/s x4 below the TB bridge), nouveau + snd_hda_intel bind, NVK Vulkan lists the GPU, nouveau drives DP-4 1440p + HDMI-A-2 1080p. Hot-plug, no reboot. Desktop issue on the eGPU = linux#4736 (egpu cell). 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device."
     },
     "egpu": {
      "state": "working",
@@ -5792,7 +5792,7 @@
      "url": "https://github.com/aurora-silicon/fedora-aurora/pull/668#issuecomment-7484618801",
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19",
-     "note": "GTX 1080 nouveau with Apple DRM primary. Settings used NVK and stayed open with the CI Mesa driver. The native HDMI sink was the only display connected. GL and clean teardown were verified in linux#4769."
+     "note": "GTX 1080 nouveau with Apple DRM primary. Settings used NVK and stayed open with the CI Mesa driver. The native HDMI sink was the only display connected. GL and clean teardown were verified in linux#4769. 12-15 BOARD-SYNC: Needs the EG02 TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device."
     },
     "tb-display-tunnel": {
      "state": "untested",

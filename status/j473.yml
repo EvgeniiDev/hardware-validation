@@ -128,7 +128,9 @@ features:
     kernel: 735485e60c8c
     note: 'Apple HDMI card 8: Jack on, PCM ELD populated (QG270 S3), PipeWire sink
       QG270 S3, silent 3s /dev/zero pw-play + aplay rc=0, 0 DCP audio errors on promoted
-      EDGE 735485e6'
+      EDGE 735485e6 12-15 BOARD-SYNC: 07adaadd: Apple HDMI card 8 and the HDMI1 PipeWire
+      sink present (Acer QG270 S3 on HDMI-A-1); ELD + silent-PCM row left to MAC-J473
+      (hands-free).'
     state: working
   egpu:
     aura: 1.0.0b19
@@ -136,9 +138,11 @@ features:
     evidence: https://github.com/aurora-silicon/fedora-aurora/pull/668#issuecomment-7484618801
     issue: https://github.com/aurora-silicon/linux/issues/4736
     kernel: f5f6446c0265
-    note: GTX 1080 nouveau with Apple DRM primary. Settings used NVK and stayed open
+    note: 'GTX 1080 nouveau with Apple DRM primary. Settings used NVK and stayed open
       with the CI Mesa driver. The native HDMI sink was the only display connected.
-      GL and clean teardown were verified in linux#4769.
+      GL and clean teardown were verified in linux#4769. 12-15 BOARD-SYNC: Needs the
+      EG02 TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no
+      TB device.'
     state: working
   ethernet:
     aura: dev-8785b07e4bf4
@@ -211,7 +215,7 @@ features:
     note: 'H3 hands-on PASS on promoted EDGE 735485e6 (Ryan confirmed 3x L then 3x
       R stereo playback on rear 3.5 mm jack, sink 80; mono bug #4678 resolved; initial
       0.00 muted default also verified fixed by ear with asahi-audio#66 coming up
-      unmuted at 0.50)'
+      unmuted at 0.50) 12-15 BOARD-SYNC: Needs ears on 07adaadd (daytime, hands).'
     state: working
   headphones-hiz:
     date: '2026-12-08'
@@ -349,7 +353,9 @@ features:
       speakerguardd#375 (merged e86879fb): exact-head package with PipeWire filter-graph
       soft-mute (fedora-aurora#706) mute/unmute 1.0x of steady (stock 4-45x mute,
       4-152x unmute); on a PipeWire without it the head package cuts like stock (15-45x).
-      Ships with the co-pin requiring pipewire-speaker-graph >= 3'
+      Ships with the co-pin requiring pipewire-speaker-graph >= 3 12-15 BOARD-SYNC:
+      Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j473 sink present;
+      audible re-row is daytime only (night rules).'
     state: working
   stub-272:
     aura: dev-8785b07e4bf4
@@ -431,7 +437,8 @@ features:
       20 Gb/s x2 to the M2 port) + GTX 1080 GP104 enumerates at 0001:03:00.0 (2.5
       GT/s x4 below the TB bridge), nouveau + snd_hda_intel bind, NVK Vulkan lists
       the GPU, nouveau drives DP-4 1440p + HDMI-A-2 1080p. Hot-plug, no reboot. Desktop
-      issue on the eGPU = linux#4736 (egpu cell).'
+      issue on the eGPU = linux#4736 (egpu cell). 12-15 BOARD-SYNC: Needs the EG02
+      TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device.'
     state: working
   video:
     aura: dev-8785b07e4bf4
