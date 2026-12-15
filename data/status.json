@@ -12150,10 +12150,10 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 41,
+    "working": 42,
     "partial": 3,
     "broken": 0,
-    "untested": 10,
+    "untested": 9,
     "na": 1,
     "applicable": 54
    },
@@ -12503,6 +12503,16 @@
      "kernel": "53df79816e91",
      "aura": "1.0.0b19-g06c581d1",
      "note": "linux@main 53df79816e91 (#2683): rear USB-C/USB4 ports (10 Gb/s SS) and front USB-C on-board hub both USB2 (05ac:800b, 480M, USB 2.10) and USB3 Gen2 SuperSpeed Plus (05ac:800c, 10000M, USB 3.20) enumerate cleanly on cold boot and re-enumerate across s2idle and deep sleep (boot object resumes 0 -> 1, 0 failed units)"
+    },
+    "tb-p2p": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md#tb-p2p",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261215-main-7f78bd20-tb-p2p.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261215-main-7f78bd20-tb-p2p.log",
+     "kernel": "7f78bd209432",
+     "aura": "1.0.0b13-g5dcf62d0",
+     "note": "unmodified linux@main 7f78bd209432 (27.2 stub): thunderbolt_net thunderbolt0 UP,LOWER_UP over 20 Gb/s (10.0 Gb/s x2) USB4/TB peer link to J516s; 10/10 ICMP ping 0.234 ms avg (0% loss) and 1 GiB TCP bulk transfer 741.5 MB/s (5.93 Gb/s) with 0 RX/TX errors or drops"
     },
     "usb4-pcie": {
      "state": "working",
