@@ -292,3 +292,8 @@ features:
     kernel: 1d14c97beaaf
     note: 5 GHz; back 7.5 s after a deep sleep
     state: working
+  wifi-6ghz:
+    by: joske
+    date: '2026-12-15'
+    evidence: network has no 6 GHz band
+    state: untested
