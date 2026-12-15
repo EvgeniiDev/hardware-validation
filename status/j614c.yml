@@ -8,3 +8,8 @@ features:
     kernel: acc5677327eb
     note: default command line and the kernel's own DTBs; 26.6.2 stub
     state: working
+  stub-272:
+    by: joske
+    date: '2026-12-15'
+    evidence: on the 26.6.2 stub (system firmware 27.2)
+    state: untested
