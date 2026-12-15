@@ -134,3 +134,15 @@ To reproduce the inventory, hash each path relative to the running kernel's modu
 UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 12 DMA, 13 DMA-FQ and 0 identity. These counts cannot establish monitor isolation. No TPM device or firmware event log was available for a quote.
 
 The inventory was read-only. The running kernel matched the saved selection before and after, the next entry was empty, SELinux was Enforcing and no units failed. No module was loaded for this check. No boot, signing policy or remote verdict changed.
+
+## Packed Stage 2 on 15 December 2026
+
+Tested [Aura #863](https://github.com/aurora-silicon/aura/pull/863) at ae2192f78455d4bb26bde329fb4ea672bb34370a on J473. The release-mode ESP Stage 2 build with PACK_LOGS=1 transformed 3,574 calls. The two 4 KiB fallback stacks end at 0x12d2b0 and 0x12e2b0. Both are divisible by 16. The J473 image SHA-256 was ddd413163b9e2c9fd78dbacdd00e46147020973edfae210dd191940af6b1cf95. Its device tree, U-Boot 5c0d5fe1 and trailer matched the saved image byte for byte.
+
+| Boot | Readback | Outcome |
+| --- | --- | --- |
+| ec62b3d8 | dev-048369eb64c8 | Saved 735485e60c8c, no trial pending |
+| 2c4e81fc | 1.0.0b21-gae2192f7-packed | Trial path and spent marker matched, recovery armed and consumed, eight CPUs online |
+| f6d46b6c | dev-048369eb64c8 | Plain reboot, no marker, identical saved image b3ab5cec7eed and default entry |
+
+The kernel, initramfs and command line digests matched before, during and after. All three checks found SELinux enforcing, no failed units and no next entry. Only the one-shot packed boot and return passed. No resident TPM device or measured boot log appeared. The attestation row remains broken. No signed release or remote verdict was tested.
