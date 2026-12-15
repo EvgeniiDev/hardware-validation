@@ -73,9 +73,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 735485e60c8c
-    note: Native hybrid manifest verification passed 4 controls and refused 16 changes.
-      Fresh software TPM challenges verified. Saved EDGE still lacks a TPM device
-      and firmware log.
+    note: Eight native joint verifier tests passed with synthetic evidence. Four hybrid
+      channels checked. No saved TPM or firmware log. Hardware quote-key binding remains
+      unproven.
     state: broken
   boot-kbd-internal:
     aura: dev-048369eb64c8
