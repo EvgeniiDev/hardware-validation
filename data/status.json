@@ -5134,13 +5134,13 @@
     "ane": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#ane",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-ane-6383-deep-row.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4532",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-ane-6383-deep-row.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "ANE add/mul/relu 50/50 runs 0 ulp early in the boot, but after use + park + deep sleep PS ane_base stays 0x30f and the next request quarantines (-110) until reboot (linux#4532 reopened)."
+     "note": "07adaadd: ANE fails after deep (ane_base power-on, #4532). #6383 one-shot 12-16: 9/9 0-ulp over 4 deep, 0 failures, but fault not provoked (0 slow power-on); no cure claim"
     },
     "video": {
      "state": "working",
