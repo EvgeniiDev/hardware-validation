@@ -26,8 +26,10 @@ features:
     date: '2026-12-14'
     evidence: https://browser.geekbench.com/v6/cpu/19592883
     kernel: 735485e60c8c
-    note: Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (75%, default cmdline,
+    note: 'Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (75%, default cmdline,
       promoted EDGE 735485e60c8c, 0 dmesg errors). Completion receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md
+      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413
+      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
     state: working
   bench-gpu:
     aura: dev-048369eb64c8
@@ -38,7 +40,9 @@ features:
     note: 'Stub 27.2. Geekbench 6.7.1 on AC (75->76%), signed Fedora 45 Mesa 26.3.0-46
       (git-e186063e44), Apple M2 (G14G B0): Borealis Vulkan PASS and Rusticl OpenCL
       PASS (0 GPU faults). OpenCL receipt https://browser.geekbench.com/v6/compute/7014925;
-      summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md'
+      summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md
+      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413
+      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
     state: working
   bluetooth:
     aura: dev-8785b07e4bf4
@@ -76,7 +80,8 @@ features:
     kernel: 735485e60c8c
     note: '27.2 stub. U-Boot #105 Stage 2 one-shot confirmed mtpkbd ready, Linux adopted
       4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still
-      pending hands-on verification.'
+      pending hands-on verification. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet;
+      open issue above still applies. Hands-free re-row is with MAC-J413.'
     state: partial
   cam-privacy-led:
     aura: dev-8785b07e4bf4
@@ -163,7 +168,8 @@ features:
     note: '27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary
       runtime build (/run staging) returned 19 distinct HSI checks including all 6
       Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package
-      install test pending.'
+      install test pending. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue
+      above still applies. Hands-free re-row is with MAC-J413.'
     state: partial
   display:
     aura: dev-8785b07e4bf4
@@ -219,9 +225,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
     kernel: 735485e60c8c
-    note: SEP transmitter ch7 endpoints 0x27/0x2b started; DRM Content Protection=0
+    note: 'SEP transmitter ch7 endpoints 0x27/0x2b started; DRM Content Protection=0
       and HDCP Content Type=0 exposed on DP-1 and DP-2 at rest on 735485e60c8c; no
-      HDCP 2.2 sink attached.
+      HDCP 2.2 sink attached. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open
+      issue above still applies. Hands-free re-row is with MAC-J413.'
     state: partial
   headphones:
     aura: dev-048369eb64c8
@@ -238,7 +245,9 @@ features:
     date: '2026-12-08'
     note: 'CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77,
       in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone
-      (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
+      (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization
+      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413
+      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
     state: untested
   input:
     aura: dev-8785b07e4bf4
@@ -273,7 +282,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
     kernel: 1675a62307d2
     note: 'charging on MagSafe: TPS 0-003a (MagSafe) PD sink online, AC online, battery
-      Full; LED colour not checked'
+      Full; LED colour not checked 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet:
+      hands-free row, handed to MAC-J413 (Mac held for its 07adaadd sweep from 20:26-20:28;
+      kit notes in lanes/MAC-J413.md).'
     state: working
   mic-lid-disconnect:
     aura: dev-8785b07e4bf4
@@ -484,7 +495,9 @@ features:
       gadget (382280000.usb vs J713 host) passed pre/post-s2idle cdc_ncm 10/10 ICMP
       both directions (0% loss, 1.7-3.5 ms), cdc_acm (ttyGS0/ttyACM0), usbhid (hidraw4),
       0 USB errors; host xHCI 480M/10000M root hubs active (complementing 10/10 host
-      cdc_ncm and 40 Gb/s USB4/TB4 PCIe). linux#4416 closed.'
+      cdc_ncm and 40 Gb/s USB4/TB4 PCIe). linux#4416 closed. 12-15 BOARD-SYNC: Not
+      re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413 (Mac held for its
+      07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4

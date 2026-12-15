@@ -4818,7 +4818,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "SEP transmitter ch7 endpoints 0x27/0x2b started; DRM Content Protection=0 and HDCP Content Type=0 exposed on DP-1 and DP-2 at rest on 735485e60c8c; no HDCP 2.2 sink attached."
+     "note": "SEP transmitter ch7 endpoints 0x27/0x2b started; DRM Content Protection=0 and HDCP Content Type=0 exposed on DP-1 and DP-2 at rest on 735485e60c8c; no HDCP 2.2 sink attached. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J413."
     },
     "gpu": {
      "state": "working",
@@ -4853,7 +4853,7 @@
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#headphones-hiz",
      "date": "2026-12-08",
-     "note": "CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77, in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization"
+     "note": "CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77, in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md)."
     },
     "mics": {
      "state": "working",
@@ -4977,7 +4977,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-device-security.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary runtime build (/run staging) returned 19 distinct HSI checks including all 6 Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package install test pending."
+     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary runtime build (/run staging) returned 19 distinct HSI checks including all 6 Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package install test pending. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J413."
     },
     "boot-attestation": {
      "state": "broken",
@@ -5018,7 +5018,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log",
      "kernel": "1675a62307d2",
      "aura": "1.0.0b19",
-     "note": "charging on MagSafe: TPS 0-003a (MagSafe) PD sink online, AC online, battery Full; LED colour not checked"
+     "note": "charging on MagSafe: TPS 0-003a (MagSafe) PD sink online, AC online, battery Full; LED colour not checked 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md)."
     },
     "usb-pd": {
      "state": "working",
@@ -5189,7 +5189,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-usb.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 on 27.2 stub: device-role gadget (382280000.usb vs J713 host) passed pre/post-s2idle cdc_ncm 10/10 ICMP both directions (0% loss, 1.7-3.5 ms), cdc_acm (ttyGS0/ttyACM0), usbhid (hidraw4), 0 USB errors; host xHCI 480M/10000M root hubs active (complementing 10/10 host cdc_ncm and 40 Gb/s USB4/TB4 PCIe). linux#4416 closed."
+     "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 on 27.2 stub: device-role gadget (382280000.usb vs J713 host) passed pre/post-s2idle cdc_ncm 10/10 ICMP both directions (0% loss, 1.7-3.5 ms), cdc_acm (ttyGS0/ttyACM0), usbhid (hidraw4), 0 USB errors; host xHCI 480M/10000M root hubs active (complementing 10/10 host cdc_ncm and 40 Gb/s USB4/TB4 PCIe). linux#4416 closed. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md)."
     },
     "usb4-pcie": {
      "state": "working",
@@ -5294,7 +5294,7 @@
      "url": "https://browser.geekbench.com/v6/cpu/19592883",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (75%, default cmdline, promoted EDGE 735485e60c8c, 0 dmesg errors). Completion receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md"
+     "note": "Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (75%, default cmdline, promoted EDGE 735485e60c8c, 0 dmesg errors). Completion receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md)."
     },
     "bench-gpu": {
      "state": "working",
@@ -5304,7 +5304,7 @@
      "url": "https://browser.geekbench.com/v6/compute/7014920",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2. Geekbench 6.7.1 on AC (75->76%), signed Fedora 45 Mesa 26.3.0-46 (git-e186063e44), Apple M2 (G14G B0): Borealis Vulkan PASS and Rusticl OpenCL PASS (0 GPU faults). OpenCL receipt https://browser.geekbench.com/v6/compute/7014925; summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md"
+     "note": "Stub 27.2. Geekbench 6.7.1 on AC (75->76%), signed Fedora 45 Mesa 26.3.0-46 (git-e186063e44), Apple M2 (G14G B0): Borealis Vulkan PASS and Rusticl OpenCL PASS (0 GPU faults). OpenCL receipt https://browser.geekbench.com/v6/compute/7014925; summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md)."
     },
     "boot-kbd-internal": {
      "state": "partial",
@@ -5315,7 +5315,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. U-Boot #105 Stage 2 one-shot confirmed mtpkbd ready, Linux adopted 4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification."
+     "note": "27.2 stub. U-Boot #105 Stage 2 one-shot confirmed mtpkbd ready, Linux adopted 4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J413."
     }
    }
   },
@@ -5425,7 +5425,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log",
      "kernel": "1675a62307d2",
      "aura": "1.0.0b19",
-     "note": "Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors disconnected. A second active display is required for the two-sink row."
+     "note": "Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors disconnected. A second active display is required for the two-sink row. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "hdmi-out": {
      "state": "working",
@@ -5491,7 +5491,7 @@
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#headphones-hiz",
      "date": "2026-12-08",
-     "note": "CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77, in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization"
+     "note": "CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77, in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "wifi": {
      "state": "working",
@@ -5511,7 +5511,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-6ghz.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "brcmfmac fw 01-875a2d8a stock regdom: 5975 MHz ch5 LPI HE20 WPA3-SAE join (-37 dBm, RX 286.7 / TX 216.6 Mbps HE-MCS 9 NSS 2), 20/20 ping 0% loss (9.25 ms avg), clean teardown on promoted EDGE 735485e6"
+     "note": "brcmfmac fw 01-875a2d8a stock regdom: 5975 MHz ch5 LPI HE20 WPA3-SAE join (-37 dBm, RX 286.7 / TX 216.6 Mbps HE-MCS 9 NSS 2), 20/20 ping 0% loss (9.25 ms avg), clean teardown on promoted EDGE 735485e6 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "bluetooth": {
      "state": "working",
@@ -5538,7 +5538,7 @@
      "url": "https://github.com/aurora-silicon/linux/issues/4426",
      "kernel": "7ac46b3bbfe7",
      "aura": "dev-12e72d8212bb",
-     "note": "linux#5198+#5204 at 7ac46b3b (+CONFIG_HID_APPLE_TA=m, which the PR leaves out of asahi.config) on the J473: hid-apple-ta + apple-sep load; over BT with Fedora's default BlueZ uhid, SET_PROTOCOL fails (-5) and the keyboard never identifies (-110); with UserspaceHID=false (hidp) the M2 enclave identifies the keyboard (paired=false, pairing held). Still broken on desktop Macs: no built-in sensor => /dev/sep-bio not published, fprintd gate fails; pairing needs per-Mac apple/stac-host-chain.der. Reported on #5198/#5204."
+     "note": "linux#5198+#5204 at 7ac46b3b (+CONFIG_HID_APPLE_TA=m, which the PR leaves out of asahi.config) on the J473: hid-apple-ta + apple-sep load; over BT with Fedora's default BlueZ uhid, SET_PROTOCOL fails (-5) and the keyboard never identifies (-110); with UserspaceHID=false (hidp) the M2 enclave identifies the keyboard (paired=false, pairing held). Still broken on desktop Macs: no built-in sensor => /dev/sep-bio not published, fprintd gate fails; pairing needs per-Mac apple/stac-host-chain.der. Reported on #5198/#5204. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J473."
     },
     "sep": {
      "state": "working",
@@ -5559,7 +5559,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8: 5 DT boot-security measurements, dev Stage 1/2, policy=off, uefi-secure-boot=off, SELinux Enforcing. Enforcing Stage 1 enrolment, release keys, installer option and read-only root still open (preserves 2026-12-07 enforcing Stage 2 trial)."
+     "note": "Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8: 5 DT boot-security measurements, dev Stage 1/2, policy=off, uefi-secure-boot=off, SELinux Enforcing. Enforcing Stage 1 enrolment, release keys, installer option and read-only root still open (preserves 2026-12-07 enforcing Stage 2 trial). 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J473."
     },
     "device-security": {
      "state": "partial",
@@ -5570,7 +5570,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-device-security.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #801 6eb441cc temporary runtime build returned 18 distinct HSI checks and rendered live GNOME Settings Device Security page on HDMI-A-1; 0 kernel errors, 0 AVCs, 0 failed units. Installed package test pending."
+     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #801 6eb441cc temporary runtime build returned 18 distinct HSI checks and rendered live GNOME Settings Device Security page on HDMI-A-1; 0 kernel errors, 0 AVCs, 0 failed units. Installed package test pending. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J473."
     },
     "boot-attestation": {
      "state": "broken",
@@ -5671,7 +5671,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Clean reboot back to saved promoted EDGE 735485e60c8c (73ed8d4b->625a1490), SSH back in 40.7 s, natural boot_success=1 at +162.9 s, next_entry empty, SELinux Enforcing, 0 failed units, 0 oops"
+     "note": "Clean reboot back to saved promoted EDGE 735485e60c8c (73ed8d4b->625a1490), SSH back in 40.7 s, natural boot_success=1 at +162.9 s, next_entry empty, SELinux Enforcing, 0 failed units, 0 oops 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "nvram": {
      "state": "working",
@@ -5701,7 +5701,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "H14 ANE (/dev/accel/accel0): add (512/512 p50 105.0 us), mul (477/512 p50 105.0 us), relu (512/512 p50 92.2 us) 50/50 runs max 0 ulp; mobilenet (50176/50176 p50 408.2 us) 16/16 runs max 0 ulp PASS"
+     "note": "H14 ANE (/dev/accel/accel0): add (512/512 p50 105.0 us), mul (477/512 p50 105.0 us), relu (512/512 p50 92.2 us) 50/50 runs max 0 ulp; mobilenet (50176/50176 p50 408.2 us) 16/16 runs max 0 ulp PASS 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "video": {
      "state": "working",
@@ -5731,7 +5731,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "V4L2 apple-jpeg HW encode 640x360 mjpeg rc=0 + apple-jpeg-dec (/dev/video15) HW decode 640x480 NV12 PSNR 27.96 dB"
+     "note": "V4L2 apple-jpeg HW encode 640x360 mjpeg rc=0 + apple-jpeg-dec (/dev/video15) HW decode 640x480 NV12 PSNR 27.96 dB 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "prores": {
      "state": "working",
@@ -5741,7 +5741,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "V4L2 apple-prores-decode (/dev/video12) HW decode PSNR 64.02 dB; HW encode ffmpeg prores_v4l2m2m HQ 1080p (30/30f yuv422p10le, 0 decode errs) + GStreamer v4l2proresenc Proxy 1080p (30/30f yuv422p10le, 0 decode errs)"
+     "note": "V4L2 apple-prores-decode (/dev/video12) HW decode PSNR 64.02 dB; HW encode ffmpeg prores_v4l2m2m HQ 1080p (30/30f yuv422p10le, 0 decode errs) + GStreamer v4l2proresenc Proxy 1080p (30/30f yuv422p10le, 0 decode errs) 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "scaler": {
      "state": "working",
@@ -5771,7 +5771,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2. Direct 40 Gb/s USB4 link to J616s. IPv4 and IPv6 passed 5/5 each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from J616s with retransmissions. J616s logged a GRO warning. After module reload the first ping test failed (0/5). A separate repeat passed 5/5 each way."
+     "note": "Stub 27.2. Direct 40 Gb/s USB4 link to J616s. IPv4 and IPv6 passed 5/5 each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from J616s with retransmissions. J616s logged a GRO warning. After module reload the first ping test failed (0/5). A separate repeat passed 5/5 each way. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "usb4-pcie": {
      "state": "working",
@@ -5802,7 +5802,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261205-board-sync-rows.log",
      "kernel": "1675a62307d2",
      "aura": "1.0.0b19",
-     "note": "No TB/USB4 display path attached: 12-15 sweep on saved 07adaadd shows only the J616s XDomain peer on USB4 and the Acer on native HDMI. Needs a TB dock with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md)."
+     "note": "No TB/USB4 display path attached: 12-15 sweep on saved 07adaadd shows only the J616s XDomain peer on USB4 and the Acer on native HDMI. Needs a TB dock with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md). 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "usb-a": {
      "state": "working",
@@ -5842,7 +5842,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "tg3 end0 Wake-on g + wakeup=enabled; UDP magic packet (ports 9/7) woke s2idle in +4.5 s (total 10.5 s vs 60 s rtc1 fallback), suspend_stats/success 1->2 fail=0, pm_wakeup_irq=136 (PCIe PME)"
+     "note": "tg3 end0 Wake-on g + wakeup=enabled; UDP magic packet (ports 9/7) woke s2idle in +4.5 s (total 10.5 s vs 60 s rtc1 fallback), suspend_stats/success 1->2 fail=0, pm_wakeup_irq=136 (PCIe PME) 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "crypto-aes": {
      "state": "working",
@@ -5882,7 +5882,7 @@
      "url": "https://browser.geekbench.com/v6/cpu/19592891",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Geekbench 6.7.1 Linux/AArch64 CPU 32/32 workloads PASS on promoted EDGE 735485e60c8c (default cmdline); sweep https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md"
+     "note": "Geekbench 6.7.1 Linux/AArch64 CPU 32/32 workloads PASS on promoted EDGE 735485e60c8c (default cmdline); sweep https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "bench-gpu": {
      "state": "working",
@@ -5892,7 +5892,7 @@
      "url": "https://browser.geekbench.com/v6/compute/7014909",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2, promoted EDGE 735485e60c8c, Mesa 26.3.0-46 (git-e186063e44), Apple M2 (G14G B0). Borealis Vulkan 8/8 workloads and Rusticl OpenCL 8/8 workloads (https://browser.geekbench.com/v6/compute/7014915) PASS."
+     "note": "Stub 27.2, promoted EDGE 735485e60c8c, Mesa 26.3.0-46 (git-e186063e44), Apple M2 (G14G B0). Borealis Vulkan 8/8 workloads and Rusticl OpenCL 8/8 workloads (https://browser.geekbench.com/v6/compute/7014915) PASS. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md)."
     },
     "boot-kbd-usb": {
      "state": "partial",
@@ -5903,7 +5903,7 @@
      "url": "https://github.com/aurora-silicon/u-boot/pull/118#issuecomment-7726971232",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. U-Boot #118 (d572fe557663) Stage 2 one-shot passed with USB hubs and Bluetooth intact and restored cleanly (prior J473 trial verified bootstage usb_start before efi_install_fdt). Physical direct and docked wired USB arrow keys in GRUB still pending hands-on verification."
+     "note": "27.2 stub. U-Boot #118 (d572fe557663) Stage 2 one-shot passed with USB hubs and Bluetooth intact and restored cleanly (prior J473 trial verified bootstage usb_start before efi_install_fdt). Physical direct and docked wired USB arrow keys in GRUB still pending hands-on verification. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J473."
     }
    }
   },
