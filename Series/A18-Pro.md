@@ -60,7 +60,7 @@
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-compute.md) |
 | Geekbench 6 CPU (single / multi) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
-| Bootloader keyboard: internal (U-Boot and GRUB) | ⬜ |
+| Bootloader keyboard: internal (U-Boot and GRUB) | [⚠️](https://github.com/aurora-silicon/u-boot/pull/119) |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 
 50 of 56 applicable cells working (0 not applicable).
@@ -68,5 +68,6 @@
 ## Not working / partial
 
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 trial passed 44,560/44,560 RT and mesh cases and the CPU scene check with zero GPU recoveries. Linux baae10a0b4a1 and Mesa 08c5d093d630 merged the tested changes. Saved EDGE 735485e6 with Mesa e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
-- ❌ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. (https://github.com/aurora-silicon/aurora-platform/issues/57)
+- ❌ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. (https://github.com/aurora-silicon/aurora-platform/issues/57)
+- ⚠️ **j700** Bootloader keyboard: internal (U-Boot and GRUB): Exact-head u-boot#119 8607a47c4384 Stage 2 trial 4cc5ca4f reached bootstage 2: mtpkbd ready in DART v2.3 bypass, Linux rtkit-helper adopted session & dockchannel-hid keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check still pending. (https://github.com/aurora-silicon/u-boot/pull/119)
 

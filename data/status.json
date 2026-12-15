@@ -2400,7 +2400,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -4988,7 +4988,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -7613,7 +7613,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -10808,7 +10808,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -11556,7 +11556,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -18255,9 +18255,9 @@
    ],
    "counts": {
     "working": 50,
-    "partial": 1,
+    "partial": 2,
     "broken": 1,
-    "untested": 4,
+    "untested": 3,
     "na": 0,
     "applicable": 56
    },
@@ -18499,7 +18499,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 550c58c1 accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
+     "note": "Platform 3c893d3d passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed."
     },
     "smc": {
      "state": "working",
@@ -18790,6 +18790,17 @@
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
      "note": "27.2 Geekbench 6.7.1 on Apple A18 Pro. Eight workloads each. Vulkan https://browser.geekbench.com/v6/compute/7014889 and OpenCL https://browser.geekbench.com/v6/compute/7014895"
+    },
+    "boot-kbd-internal": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot-kbd-internal",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "issue": "https://github.com/aurora-silicon/u-boot/pull/119",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Exact-head u-boot#119 8607a47c4384 Stage 2 trial 4cc5ca4f reached bootstage 2: mtpkbd ready in DART v2.3 bypass, Linux rtkit-helper adopted session & dockchannel-hid keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check still pending."
     }
    }
   }
