@@ -58,8 +58,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
-    note: Hybrid release metadata via Python cryptography 50.0.0 passed 4 controls
-      and refused 24 changes. Saved boot still lacks TPM and firmware measurements.
+    note: Eight joint verifier tests passed with temporary OpenSSL and synthetic evidence.
+      Four signed channel controls and 24 refusals. Saved boot still lacks TPM and
+      firmware measurements.
     state: broken
   boot-kbd-usb:
     aura: dev-048369eb64c8
