@@ -66,8 +66,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 735485e60c8c
-    note: 5943 installed modules matched the signed build. Enforcement off. No TPM
-      device, firmware log or remote verdict.
+    note: 5943 installed modules matched. Isolated UKI update and rollback passed.
+      Enforcement off. No TPM, log or remote verdict.
     state: broken
   cam-privacy-led:
     aura: dev-13ecd872706b
