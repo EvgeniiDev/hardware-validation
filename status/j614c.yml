@@ -53,6 +53,11 @@ features:
     kernel: 1d14c97beaaf
     note: three USB-C displays plus the internal panel, 60 Hz and VRR, 100-225 % scale
     state: working
+  ext-display-max:
+    by: joske
+    date: '2026-12-15'
+    evidence: three USB-C displays at once work; four not tried
+    state: untested
   hdr:
     by: joske
     date: '2026-12-15'
