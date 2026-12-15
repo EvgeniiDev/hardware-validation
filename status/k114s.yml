@@ -1,4 +1,3 @@
-# Status for k114s. Edit with tools/hv set; history: git log -p status/k114s.yml
 features:
   ane:
     aura: dev-048369eb64c8
@@ -188,7 +187,12 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
     kernel: 07adaadd88ab
     note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
-      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
+      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only) Supplemental
+      linux#6141 + aurora-gnome-topbar 44-76 (f04338eeea6b) bare-metal scanout PASS
+      on saved 07adaadd88ab (boot 44097090, zero reboot): safe_area_top_insets 62
+      62 shifts left/right top-bar pills +62/+62 native px (x_left_min 30->92, right_edge_dist
+      26->88, 0/0 px in R=62 corner boxes, 0 fg px in PROLED pill [1453..1571, 16..80]
+      across split/right/reenabled): evidence/fleet/20261214-topbar-safe-area-insets-6141-44-76.md.'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
