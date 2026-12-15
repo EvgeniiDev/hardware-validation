@@ -70,6 +70,10 @@ features:
     by: joske
     date: '2026-12-15'
     state: untested
+  hdmi-cec:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   hdmi-hfr:
     by: joske
     date: '2026-12-15'
