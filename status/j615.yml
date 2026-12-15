@@ -205,16 +205,15 @@ features:
       shader 12/12, RT scene matched 2304 CPU samples and the J700 frame. No GPU recoveries.'
     state: working
   hdcp:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-hw-validate-r3-84734bd0.log
+    aura: dev-048369eb64c8
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-hdcp-735485e6.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitter ch7, eps
-      0x27/0x2b started, Content Protection property exposed (Undesired/type0) on
-      DP-1..2; no HDCP 2.2 sink attached in lab [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md)
-      on 923daa93ee74 found both properties on 2/2 external connectors at rest. No
-      authentication requested.'
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y
+      + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 31ac00000.dcp SEP ch 7
+      DP ep 0x27 / HDCP ep 0x2b started, Content Protection + HDCP Content Type exposed
+      on DP-1..2 (disconnected; no HDCP 2.2 sink attached).'
     state: partial
   headphones:
     aura: 1.0.0b20-179-gb8c198bd / dev-048369eb64c8
