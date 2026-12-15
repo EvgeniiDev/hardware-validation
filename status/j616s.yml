@@ -400,17 +400,17 @@ features:
       0x04, fw 41010160, 0 RF interfaces as expected on this firmware), parked off.'
     state: working
   notch:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-desktop-notch-735485e6.md
-    kernel: 735485e60c8c
-    note: 'EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar
-      44-72: Ryan physical photo PASS (14:13) on 2.0x desktop Activities overview
-      with date/time split cleanly around the 74 px notch (cutout_geometry 3456 2234
-      1544 0 368 63 0 20 74, state=1.0, err='''', rpm -V clean). 12-15 BOARD-SYNC:
-      Kernel side re-checked on 07adaadd (DCP: notch of 74 pixel shown; chosen show-notch
-      present); photo check is hands.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-panel-geometry-07adaadd.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4, asahi,show-notch=1,
+      Enforcing, 0 failed): live #6121/#6141 panel_geometry PASS (3456x2234 254 ppi,
+      corner_radius 39 39 0 0, corner_exponent 2000, notch_rows 74, safe_area 0 74
+      3456 2160, safe_area_top_insets 39 39, safe_area_top_left 39 0 1495 74, safe_area_top_right
+      1922 0 1495 74, cutout 1544 0 368 63 0 20 10 10; 5/5 built-in panel families
+      verified). Prior 2026-12-14 Ryan physical photo PASS (evidence/j616s/20261214-desktop-notch-735485e6.md)
+      preserved.'
     state: working
   nvme:
     aura: dev-8785b07e4bf4
