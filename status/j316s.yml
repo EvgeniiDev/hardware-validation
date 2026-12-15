@@ -400,16 +400,15 @@ features:
       evidence/j316s/20261207-sdcard.log).'
     state: working
   secure-boot:
-    aura: 698ae1db
-    by: SECBOOT-SHIP
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-secure-boot-enforce.log
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-secure-boot-saved.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: f5f6446c
-    note: 'Enforce chain proven (audit Stage 1 + enforcing Stage 2 trial + owner keys)
-      on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned
-      module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing
-      Stage 1 enrolment, release keys, installer option, read-only root still open.'
+    kernel: 07adaadd88ab
+    note: 'Earlier owner-key enforcement trial passed. Saved EDGE has both stages
+      off, EFI SecureBoot 0, no lockdown and 3 measurements. Saved U-Boot predates
+      #86. Repeat after loader update.'
     state: partial
   sensors-aop:
     aura: dev-b93a92cf49ae
