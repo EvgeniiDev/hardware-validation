@@ -2803,8 +2803,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 33,
-    "partial": 2,
+    "working": 35,
+    "partial": 0,
     "broken": 0,
     "untested": 21,
     "na": 0,
@@ -3020,24 +3020,24 @@
      "note": "rtcwake -d /dev/rtc1 -m mem -s 4 entered deep sleep and woke via NUB.SPMI0Sw3IRQ (apple-sleep: back from sleep, boot object resumes 0 -> 1); Wi-Fi/SSH intact"
     },
     "reboot": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#reboot",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "kernel": "7.3.0-7-aurora",
-     "aura": "1.0.0b19-gb226aae1",
-     "note": "Clean warm reboot back to stock 7.3.0-7-aurora verified; power-off and watchdog reset not separately exercised"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "Clean warm reboots verified; /dev/watchdog0 (Apple SoC Watchdog) ioctls (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic close) and live 5 s hardware expiry self-reset verified cleanly back to saved kernel. Power-off not exercised remotely."
     },
     "nvram": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#nvram",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "kernel": "7.3.0-7-aurora",
-     "aura": "1.0.0b19-gb226aae1",
-     "note": "/dev/mtd1 (nvram, 1 MiB NOR) readable with valid NVV3 header; write and startup-disk switch not exercised"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "aurora-nvram on /dev/mtd/by-name/nvram (/dev/mtd3): 45 vars read; wrote system:aurora-hv-test, confirmed persistence across hardware watchdog reset, deleted and verified VariableNotFound with all 45 original vars intact."
     },
     "nvme": {
      "state": "working",
@@ -4145,8 +4145,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 22,
-    "partial": 2,
+    "working": 23,
+    "partial": 1,
     "broken": 0,
     "untested": 25,
     "na": 0,
@@ -4294,14 +4294,14 @@
      "note": "apple_icestorm_pmu (type=10, cpu0: 14.65M cycles, 28.58M instr) and apple_firestorm_pmu (type=11, cpu4: 4.02M cycles, 28.58M instr) verified via perf_event_open"
     },
     "nvram": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#nvram",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log",
-     "kernel": "7.3.0-j274-sleep+",
-     "aura": "1.0.0b20",
-     "note": "/dev/mtd3 (nvram, 1 MiB NOR) readable with valid NVV3 header; write and startup-disk switch not exercised"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "aurora-nvram on /dev/mtd/by-name/nvram (/dev/mtd3): 38 vars read; wrote system:aurora-hv-test, confirmed persistence across reboot, deleted and verified VariableNotFound with all 38 original vars intact."
     },
     "nvme": {
      "state": "working",
@@ -14835,8 +14835,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 37,
-    "partial": 2,
+    "working": 38,
+    "partial": 1,
     "broken": 0,
     "untested": 30,
     "na": 0,
@@ -15092,14 +15092,14 @@
      "note": "Suspend and resume work cleanly with audio on -56."
     },
     "nvram": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#nvram",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-wave2-rows.log",
-     "kernel": "e89765077333",
-     "aura": "1.0.0b19-g4d795572",
-     "note": "SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem1/spmi_nvmem2 bound; write/persistence not exercised."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "aurora-nvram on /dev/mtd/by-name/nvram (/dev/mtd3): 38 vars read; wrote system:aurora-hv-test, confirmed persistence across reboot, deleted and verified VariableNotFound with all 38 original vars intact."
     },
     "nvme": {
      "state": "working",
