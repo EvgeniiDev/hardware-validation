@@ -458,10 +458,14 @@ features:
     note: USB 3 at 10 Gb/s works and survives deep sleep; USB4/Thunderbolt not tested
     state: partial
   usb-pd:
+    aura: 1.0.0b20.r20261213
     by: joske
     date: '2026-12-15'
-    evidence: charging from each USB-C port not tested yet
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#usb-c-power
+    kernel: acc5677327eb
+    note: PD sink on all three USB-C ports (20 W charger), 60 W from a dock with DP
+      alt mode, powers USB devices; the 96 W+ fast-charge contract not tested
+    state: partial
   usb4-pcie:
     by: joske
     date: '2026-12-15'
