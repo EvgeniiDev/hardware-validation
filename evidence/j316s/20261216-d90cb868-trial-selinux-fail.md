@@ -1,0 +1,17 @@
+# J316s (`m1pro`, M1 Pro `apple,t6000`, Stub `27.2`) — `d90cb8683a3f` Trial Failure Receipt (SELinux Staging Label Bug)
+
+- **Date:** 2026-12-16 (`02:48`–`03:01 AEDT`)
+- **Board:** MacBook Pro 16" M1 Pro (`apple,j316s`, `apple,t6000`, headless, `os_fw=27.2`, `sys_fw=27.2`, Stage 1 `1.0.0b20-179-gb8c198bd`)
+- **Trial Candidate:** hosted `kernel-release` run `49550706188` (`7.3.0-d90cb8683a3f-49550706188.1-aurora-edge`, `source.commit=d90cb8683a3fd180b1f8236f45e1fa53564c668f`, `vmlinuz=42999e9c25c61aa8...`) + composed Stage 2 `4baa5dd35003e234...` (single DTB `t6000-j316s.dtb=7a74343aec2ad8bb...`, Aura/U-Boot/trailer identical to saved `0096324e9263...`)
+- **Result:** **FAILED (no SSH reachability on trial boot; 0 deep-sleep cycles attempted; clean 5-minute deadman auto-recovery to saved `7.3.0+`)**
+- **Board Status:** `deep-sleep` remains ❌ (unchanged).
+
+## Boot Chain & Observations
+1. `33ed15f5-b516-4dba-bb10-55ef6ed27c92` (`02:05:36`–`02:50:58 AEDT`): pre-trial saved `7.3.0+` (`07adaadd88ab`), staged and armed under `GO stage only HD-J316S-0248` and `GO-arm HD-J316S-0250`.
+2. `abee1d47-8e16-440b-a490-848ba0c38112` (`02:51:27`–`02:56:34 AEDT`, 5m07s): trial `7.3.0-d90cb8683a3f-49550706188.1-aurora-edge`. Journal (3,986 lines) confirms clean boot to systemd and `sshd` listening on port 22 with `0` kernel oops, panics, or hangs, and `0` suspend entries. However, `modprobe` and `systemd-modules-load` hit 283 SELinux `Enforcing` AVCs (262 `module_load`, 21 `read`), all against `tcontext=unconfined_u:object_r:var_lib_t:s0` on `/usr/lib/modules/7.3.0-d90cb8683a3f-49550706188.1-aurora-edge/` (`rfkill.ko`, `nf_tables.ko`, `apple-sep.ko`, `apple_soc_edac.ko`, `modules.dep.bin`, `modules.softdep`, `modules.weakdep`, `modules.alias.bin`, `modules.builtin.bin`, `modules.builtin.alias.bin`). Because `rfkill.ko` and wireless dependencies could not load, Wi-Fi never came up. At `t=305.933789 s`, `aurora-fleet-deadman` reached its 5-minute limit and cleanly rebooted back to saved `7.3.0+`.
+3. `af52923b-dd51-4cc2-bf9a-709d84aafd0a` (`02:57:00 AEDT`+): saved `7.3.0+` (`07adaadd88ab`), `SELinux=Enforcing`, `FAILED=0`, `pstore` empty, `boot_success=1`, `next_entry` empty, `/boot/efi/aura-try` = `spent`.
+
+## Root Cause & Remediation
+- **Root cause:** Staging runner (`run-j316s-deep.sh` `f2f7c31d`) extracted `modules-*.tar.zst` under `/var/lib/aurora-test/j316s-deep-trial/` (`var_lib_t`) and `mv`'d the tree into `/usr/lib/modules/<KREL>` without `restorecon -RF`, preserving `var_lib_t`. Not a `d90cb8683a3f` kernel regression.
+- **Cleanup:** Zero-reboot in-place cleanup on `af52923b` (`GO in-place cleanup HD-J316S-0259` → `DONE HD-J316S-release-0300`): `custom.cfg` restored bit-exact to `fb8d8d7874cf41881b2d16efd6c6ac96a89e61149d41b996e0348510667e58f9` (`grub2-script-check` PASS), saved `boot.bin=0096324e9263...` and `vmlinuz-7.3.0+=8797f7419806...` unchanged, `/boot` `352M` free (`368,848,896 B`), `/boot/efi` `236M` free, `aura-try` and all trial paths absent.
+- **Runner fix:** Updated `run-j316s-deep.sh` (`e2aac8f9dfea`) to run `restorecon -RF` after `depmod`/`dracut`, fail closed on any `restorecon -rn -v` drift, verify all 7 module indexes (`matchpathcon -V` + `modules_dep_t`), all `*.ko*` (`modules_object_t`), `/boot` files (`boot_t`), `brcmfmac` resolution, re-verify before arming, preserve passive failure forensics by exact prior boot ID, and clean up in-place with zero extra reboot if saved already returned.
