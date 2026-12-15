@@ -13,6 +13,7 @@ Date: 2026-12-16 (AEDT). Board: j473. Firmware 27.2. Stage 2: aura dev-8785b07e4
 | 3700f0768836 | saved DTB | 1 x 60 s, netconsole; before the sleep: Ethernet wake off (`wol d`, tg3 and its root port `power/wakeup` disabled) AND the ASMedia xHCI (USB-A and front USB-C) unbound, both read back | no completed sleep: netconsole again stops at `Freezing remaining freezable tasks completed`; next boot's journal starts ~74 s after the sleep write |
 | 3700f0768836 | saved DTB | 1 x 60 s, netconsole; Ethernet and xHCI at defaults, the USB4 controller driver (`thunderbolt-apple-acio` on the CIO carrying the peer) unbound before the sleep and read back | no completed sleep: netconsole stops right after the freezer and the console switch; next boot's journal starts ~74 s after the sleep write |
 | 1cc5e411b65a (3700f076 + a debug-only commit giving each sleep stage a distinct watchdog timeout: 150/110/97/43 s) | saved DTB | 1 x 60 s, no netconsole, default log level, nothing unbound | no completed sleep: sleep written 19:34:59.7 UTC, next kernel boot stamped 19:36:13.8 UTC (74 s), same as before |
+| 3700f0768836 | saved DTB | 1 x 60 s, no netconsole, default log level, `pm_async=0` for that boot only (read back) | no completed sleep: sleep written 20:15:32.3 UTC, next kernel boot stamped 20:16:46.8 UTC (74.6 s) |
 
 The reset comes ~73 s after the write to `/sys/power/state` with both a 15 s and a 60 s RTC alarm. So the kernel stops while entering deep sleep, not on resume. Even with `journalctl --flush` and `sync` right before the sleep, the trial boot's journal never shows `PM: suspend entry (deep)`. pstore is empty.
 
@@ -34,7 +35,7 @@ The netconsole runs also showed the display controller (DCP) doing an HDMI modes
 
 ## Stage probe
 
-A debug-only build of 3700f076 gave each Apple sleep stage its own watchdog timeout (150 s at `.begin`, 110 s at `.prepare`, 97 s at the commit, 43 s on resume). Run at the default log level with no instrumentation, it reset at the same 74 s after the sleep write as every earlier run. None of the stage timeouts matches that; the everyday 60 s hardware watchdog plus ~14 s of firmware boot does. The everyday watchdog uses the same timer that `.begin` reprograms, so the stop most likely comes before the platform `.begin` writes its timeout. Next: the same kernel with `pm_async=0`, then a bisect.
+A debug-only build of 3700f076 gave each Apple sleep stage its own watchdog timeout (150 s at `.begin`, 110 s at `.prepare`, 97 s at the commit, 43 s on resume). Run at the default log level with no instrumentation, it reset at the same 74 s after the sleep write as every earlier run. None of the stage timeouts matches that; the everyday 60 s hardware watchdog plus ~14 s of firmware boot does. The everyday watchdog uses the same timer that `.begin` reprograms, so the stop most likely comes before the platform `.begin` writes its timeout. With `pm_async=0` the hang is the same, so the asynchronous suspend changes are not the trigger on J473 either. Next: a bisect of 2a26332f..3700f076 (07adaadd is 2a26332f plus one GPU commit).
 
 ## Method
 
@@ -48,6 +49,6 @@ A debug-only build of 3700f076 gave each Apple sleep stage its own watchdog time
 
 - The `deep-sleep` cell stays working for the saved default 07adaadd (re-verified 2026-12-16 02:29).
 - The main candidate stays held until J473 deep sleep passes on it.
-- Next: main 3700f076 with `pm_async=0`, then a bisect. Tracked in linux#6455.
+- Next: bisect 2a26332f..3700f076. Tracked in linux#6455.
 
-Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512` and `j473-wdst-12160626` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
+Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512`, `j473-wdst-12160626` and `j473-masy-12160706` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
