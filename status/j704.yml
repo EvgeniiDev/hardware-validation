@@ -57,9 +57,8 @@ features:
     date: '2026-12-11'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/full-res-capture.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: apple-isp captures and previews 1280x720 NV12; 1440x1080 and 1920x1080
-      frames also captured (1440 uses a 1472-byte stride; dim room, size/stride
-      check only)
+    note: apple-isp captures and previews 1280x720 NV12; 1440x1080 and 1920x1080 frames
+      also captured (1440 uses a 1472-byte stride; dim room, size/stride check only)
     state: working
   center-stage:
     aura: 1.0.0b19
@@ -114,20 +113,17 @@ features:
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/76d518c/findings/15-ff41-rtc-alarm-wake.md
     issue: https://github.com/aurora-silicon/linux/issues/4531
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: >-
-      On the tested release kernel with a #3791 sleep DTB, apple-sleep probes
-      and offers deep, but MTP crashes at 0.9 s, the login screen has no input,
-      and SMC forces shutdown. The local pin+#3736 build and a DTB variant without
-      apple,sleep-late-notice failed similarly. A newer ff4104ce635 + #3791
-      kernel/DTB, with the merged #4365 PMU RTC nodes added, completed three
-      deep suspend/resume cycles: one manual power-button wake and two
-      rtcwake alarm wakes (8 s and 15 s) that returned in the alarm second
-      with wake source NUB.SPMI0.SW3; the two alarm runs advanced suspend_stats
-      success from 5 to 6 to 7, with fail 0. The starting count includes
-      earlier suspend cycles in the same boot, including early MTP wakes.
-      While the trackpad was in active use an MTP.DOCK.CHANNELS.AP0.IRQ wake
-      could arrive before the alarm. The release DTB has no sleep node, so
-      mem_sleep stays s2idle.
+    note: 'On the tested release kernel with a #3791 sleep DTB, apple-sleep probes
+      and offers deep, but MTP crashes at 0.9 s, the login screen has no input, and
+      SMC forces shutdown. The local pin+#3736 build and a DTB variant without apple,sleep-late-notice
+      failed similarly. A newer ff4104ce635 + #3791 kernel/DTB, with the merged #4365
+      PMU RTC nodes added, completed three deep suspend/resume cycles: one manual
+      power-button wake and two rtcwake alarm wakes (8 s and 15 s) that returned in
+      the alarm second with wake source NUB.SPMI0.SW3; the two alarm runs advanced
+      suspend_stats success from 5 to 6 to 7, with fail 0. The starting count includes
+      earlier suspend cycles in the same boot, including early MTP wakes. While the
+      trackpad was in active use an MTP.DOCK.CHANNELS.AP0.IRQ wake could arrive before
+      the alarm. The release DTB has no sleep node, so mem_sleep stays s2idle.'
     state: broken
   display:
     aura: 1.0.0b19
@@ -143,12 +139,11 @@ features:
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/945c80b/evidence/display-20261206/README.txt
     issue: https://github.com/aurora-silicon/linux/issues/4774
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: >-
-      USB-C to DisplayPort drives an HKC IG27Q at 2560x1440 120/144 Hz,
-      but window dragging is visibly choppy. At 120 Hz the drag capture's
-      submission interval was median 16.352 ms, P95 33.675 ms; callback
-      timing is not an independent physical scanout measurement. KWin uses
-      the M5 GPU. Native HDMI and multiple external displays remain untested.
+    note: USB-C to DisplayPort drives an HKC IG27Q at 2560x1440 120/144 Hz, but window
+      dragging is visibly choppy. At 120 Hz the drag capture's submission interval
+      was median 16.352 ms, P95 33.675 ms; callback timing is not an independent physical
+      scanout measurement. KWin uses the M5 GPU. Native HDMI and multiple external
+      displays remain untested.
     state: partial
   gpu:
     aura: 1.0.0b19
@@ -164,10 +159,9 @@ features:
     date: '2026-12-12'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/04-gpu/ray-mesh-payload/README.txt
     kernel: ff4104ce635e6a00b6c835c743b99194a16458d0
-    note: minimal payloads pass on Apple M5 G17G with Mesa 26.3.0-devel; a
-      VK_KHR_ray_query compute shader hits a test triangle, and a
-      VK_EXT_mesh_shader pipeline renders a 64x64 triangle. No CTS,
-      validation-layer or real-workload qualification.
+    note: minimal payloads pass on Apple M5 G17G with Mesa 26.3.0-devel; a VK_KHR_ray_query
+      compute shader hits a test triangle, and a VK_EXT_mesh_shader pipeline renders
+      a 64x64 triangle. No CTS, validation-layer or real-workload qualification.
     state: working
   hdmi-cec:
     aura: 1.0.0b19
@@ -269,8 +263,8 @@ features:
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/raw-v4l2-prores-jpeg-scaler.txt
     issue: https://github.com/aurora-silicon/linux/issues/4094
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: raw V4L2 NV16 1280x720 -> PRES works and the decoder round-trips it;
-      prores_v4l2m2m still returns EINVAL for nv12/yuv422p10le
+    note: raw V4L2 NV16 1280x720 -> PRES works and the decoder round-trips it; prores_v4l2m2m
+      still returns EINVAL for nv12/yuv422p10le
     state: partial
   reboot:
     by: EliasJernberg
@@ -305,8 +299,8 @@ features:
     date: '2026-12-11'
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/raw-v4l2-prores-jpeg-scaler.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: raw V4L2 1280x720 -> 640x360 NV12 exact frame; also used as the AV1
-      decode format converter
+    note: raw V4L2 1280x720 -> 640x360 NV12 exact frame; also used as the AV1 decode
+      format converter
     state: working
   sdcard:
     by: EliasJernberg
@@ -318,15 +312,17 @@ features:
       stub 27.2
     state: working
   sensors-aop:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/diag-sensors.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4110
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: ALS 869 lux, colour temperature 4017 K and lid angle 117 deg work; no accel/gyro
-      nodes in the live device tree
-    state: partial
+    aura: 1.0.0b20
+    by: tony-nexartis
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261215-sensors-aop-84734bd09c79.log
+    kernel: 84734bd09c79f298a478c7483a1ba611621d6964
+    note: 'Stub 27.2, stock linux-aurora 7.3.0.aurora1-57 / aura 1.0.0b20-3: all 6
+      AOP IIO sensor devices bound and reading live values (aop-sensors-als 241 lux
+      / 4354 K, aop-sensors-als-temp 30.5 C, aop-sensors-las 114 deg, aop-sensors-accel
+      3-axis at 100 Hz, aop-sensors-gyro 3-axis at 100 Hz, aop-sensors-devmotion6
+      quaternion at 50 Hz)'
+    state: working
   sep:
     aura: 1.0.0b19
     by: wyr1028
