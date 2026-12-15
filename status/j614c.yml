@@ -344,6 +344,11 @@ features:
     note: 'lid closed with two external displays: no fingerprint prompt; lid open:
       prompt'
     state: working
+  usb-pd:
+    by: joske
+    date: '2026-12-15'
+    evidence: charging from each USB-C port not tested yet
+    state: untested
   vrr:
     aura: 1.0.0b20.r20261213
     by: joske
