@@ -14,6 +14,7 @@ Date: 2026-12-16 (AEDT). Board: j473. Firmware 27.2. Stage 2: aura dev-8785b07e4
 | 3700f0768836 | saved DTB | 1 x 60 s, netconsole; Ethernet and xHCI at defaults, the USB4 controller driver (`thunderbolt-apple-acio` on the CIO carrying the peer) unbound before the sleep and read back | no completed sleep: netconsole stops right after the freezer and the console switch; next boot's journal starts ~74 s after the sleep write |
 | 1cc5e411b65a (3700f076 + a debug-only commit giving each sleep stage a distinct watchdog timeout: 150/110/97/43 s) | saved DTB | 1 x 60 s, no netconsole, default log level, nothing unbound | no completed sleep: sleep written 19:34:59.7 UTC, next kernel boot stamped 19:36:13.8 UTC (74 s), same as before |
 | 3700f0768836 | saved DTB | 1 x 60 s, no netconsole, default log level, `pm_async=0` for that boot only (read back) | no completed sleep: sleep written 20:15:32.3 UTC, next kernel boot stamped 20:16:46.8 UTC (74.6 s) |
+| a3fa2580af75 (bisect first-parent #116) | saved DTB | 1 x 60 s, uninstrumented, default log level; config = 3700f076 control with only `KUNIT_ALL_TESTS`, `DRM_APPLE_DISPLAY_KUNIT_TEST` (and promptless `IWLWIFI_KUNIT_TESTS`) off, needed to link this midpoint | no completed sleep: sleep written 21:10:16 UTC, next kernel boot stamped 21:11:30.8 UTC (about 74 s) |
 
 The reset comes ~73 s after the write to `/sys/power/state` with both a 15 s and a 60 s RTC alarm. So the kernel stops while entering deep sleep, not on resume. Even with `journalctl --flush` and `sync` right before the sleep, the trial boot's journal never shows `PM: suspend entry (deep)`. pstore is empty.
 
@@ -49,6 +50,6 @@ A debug-only build of 3700f076 gave each Apple sleep stage its own watchdog time
 
 - The `deep-sleep` cell stays working for the saved default 07adaadd (re-verified 2026-12-16 02:29).
 - The main candidate stays held until J473 deep sleep passes on it.
-- Next: bisect 2a26332f..3700f076. Tracked in linux#6455.
+- Bisect: a3fa2580 (first-parent #116 of 232) is bad, so the change is in first-parent #1..#115 (#116 itself only adds the disabled drm/aurora driver and a clpc probe-defer tweak). Tracked in linux#6455.
 
-Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512`, `j473-wdst-12160626` and `j473-masy-12160706` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
+Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512`, `j473-wdst-12160626`, `j473-masy-12160706` and `j473-b116-12160753` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
