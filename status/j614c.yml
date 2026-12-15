@@ -206,6 +206,14 @@ features:
     date: '2026-12-15'
     evidence: the kernel hides SME (ID_AA64SMFR0_EL1 forced to 0)
     state: untested
+  speakers:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/speakerguardd/issues/193#issuecomment-7695633030
+    kernel: 1d14c97beaaf
+    note: speakerguardd-v2 1.0.0alpha.2-27; self-check passed
+    state: working
   stub-272:
     by: joske
     date: '2026-12-15'
