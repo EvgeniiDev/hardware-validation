@@ -140,15 +140,12 @@ features:
       dm-crypt 8 MiB round-trips SHA-256 bit-exact PASS.'
     state: working
   deep-sleep:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
-    issue: https://github.com/aurora-silicon/linux/issues/5923
-    kernel: 8b06c2bae9f9
-    note: Stub 27.2. No suspend return on 18-second rtc1 mem test. Boot ID changed
-      by 23:19:16 AEDT.
-    state: broken
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-d90cb868-272-deep-sleep.md
+    note: 3/3 committed rtc1 deep sleeps + 6/6 post-wake GL/VK GPU PASS on d90cb868
+      (os_fw/sys_fw 27.2, Stage 2 4baa5dd3, witnessed saved return d4c375c7); BT off
+      before Cycle 3 not verified (runner SIGPIPE rc 141)
+    state: working
   device-security:
     aura: dev-0b0660152462
     date: '2026-12-15'
