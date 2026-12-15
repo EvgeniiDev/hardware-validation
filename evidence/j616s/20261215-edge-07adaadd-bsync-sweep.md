@@ -617,3 +617,76 @@ CPU features: SYS_ID_AA64SMFR0_EL1[60:60]: already set to 0
 boot -4: Linux version 7.3.0-735485e60c8c-49092825627.1-aurora-edge forced=0
 boot -5: Linux version 7.3.0-735485e60c8c-49092825627.1-aurora-edge forced=0
 ```
+
+## Media follow-up (20:29-20:33, same boot 87e64ab5, lock held, read-only)
+
+ffmpeg prores_v4l2m2m on /dev/video17 (input nv16/nv24, 8 frames 1920x1080 testsrc2). The ffmpeg psnr filter pairs frames by timestamp and gave a false ~24 dB, so PSNR is per frame on raw decoded output (Y, 10-bit scale, 1/61 sampling). JPEG: v4l2-ctl m2m decode of a 640x480 JPEG on both apple-jpeg-dec nodes, PSNR vs FFmpeg software decode.
+
+```text
+## 2026-12-15T20:29:15+11:00 7.3.0+ boot=87e64ab5-415f-439d-a827-02c0353c624e
+video10=apple-jpeg video11=apple-jpeg-dec video12=apple-jpeg video13=apple-jpeg-dec video17=apple-prores video18=apple-prores-decode 
+prores enc profile=0 rc=0 bytes=770367 probe=[apco,yuv422p10le,8 ] psnr_vs_src=average:24.427828 err=
+prores enc profile=3 rc=0 bytes=3473445 probe=[apch,yuv422p10le,8 ] psnr_vs_src=average:24.472096 err=
+prores enc profile=4 rc=0 bytes=5572598 probe=[ap4h,yuv444p12le,8 ] psnr_vs_src=average:24.472247 err=
+--- jpeg HW decode
+640,480,yuvj420p
+'JPEG' <- out (/dev/video11)
+'NV12' 'NV16' 'NV24' <- cap
+EOS EVENT
+K
+psnr_vs_sw_decode=average:27.964513
+/dev/video11 rc=0 out_bytes=460800 fmt=	Width/Height : 1920/1088 	Pixel Format : 'NV12' (Y/UV 4:2:0) 
+'JPEG' <- out (/dev/video13)
+'NV12' 'NV16' 'NV24' <- cap
+EOS EVENT
+K
+psnr_vs_sw_decode=average:27.964513
+/dev/video13 rc=0 out_bytes=460800 fmt=	Width/Height : 1920/1088 	Pixel Format : 'NV12' (Y/UV 4:2:0) 
+new dmesg errors: 0
+per-frame Y PSNR vs source (raw, -fps_mode passthrough):
+hw-p0 (Proxy apco) frames 8: 39.8 40.2 40.3 40.7 39.8 40.1 40.3 40.1
+hw-p3 (HQ apch)    frames 8: 67.0 66.5 66.4 66.3 66.0 66.0 66.2 65.9
+hw-p4 (4444 ap4h)  frames 8: 67.0 66.4 66.4 66.2 66.0 65.9 66.2 66.0
+sw-p3 prores_ks reference : 61.1 61.3 61.2 61.0 61.0 61.0 60.5 60.6
+```
+
+## tb-p2p follow-up (20:34): direct USB4 link to J473 (0-1, 20 Gb/s x2)
+
+```text
+thunderbolt0     UP             169.254.155.73/16 fe80::[masked]/64 
+peer=169.254.155.1
+5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 1216ms
+pipe 5
+20.0 Gb/s
+2
+3
+peer6_found=yes
+5 packets transmitted, 5 received, 0% packet loss, time 1220ms
+rtt min/avg/max/mdev = 0.164/0.237/0.349/0.065 ms
+```
+IPv4: no 169.254 neighbour answered (the peer's link-local v4 address is unknown); IPv6 link-local 5/5.
+
+## Deep sleep on saved 07adaadd (reused CAMERA-CAL receipt, same saved install, earlier boot a76d2fa1, 19:24-19:28)
+
+CAMERA-CAL 3-resume gate: s2idle x3 then deep, suspend_stats fail=0, camera 20/20 frames after every wake (62,208,000 B). Journal excerpt:
+
+```text
+Dec 15 19:24:51 [host] kernel: PM: suspend entry (s2idle)
+Dec 15 19:25:12 [host] kernel: PM: suspend devices took 0.228 seconds
+Dec 15 19:25:12 [host] kernel: PM: suspend exit
+Dec 15 19:27:05 [host] kernel: PM: suspend entry (s2idle)
+Dec 15 19:27:11 [host] kernel: PM: suspend devices took 0.232 seconds
+Dec 15 19:27:11 [host] kernel: PM: suspend exit
+Dec 15 19:27:17 [host] kernel: PM: suspend entry (s2idle)
+Dec 15 19:27:23 [host] kernel: PM: suspend devices took 0.227 seconds
+Dec 15 19:27:23 [host] kernel: PM: suspend exit
+Dec 15 19:27:29 [host] kernel: PM: suspend entry (deep)
+Dec 15 19:27:36 [host] kernel: PM: suspend devices took 0.259 seconds
+Dec 15 19:27:36 [host] kernel: PM: suspend exit
+CAMERA_SLEEPS=boot,s2idle
+CAMERA_SLEEPS=boot,s2idle,s2idle
+CAMERA_SLEEPS=boot,s2idle,s2idle,s2idle
+CAMERA_SLEEPS=boot,s2idle,s2idle,s2idle,deep
+mem_sleep=s2idle [deep]
+suspend_stats: success=1 fail=0
+```

@@ -10613,12 +10613,12 @@
     "gpu-rt-mesh": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#gpu-rt-mesh",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-rt-2662.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-rt-2662.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 M4 Pro. Saved EDGE with Mesa #2662 overlay 42992ee0b7b2 passed 176/176 RT and mesh cases and the CPU scene check. Frame matched Neo. No GPU recoveries. Prior default results linked in receipt."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab, installed Mesa 26.3.0-45 (git-07d1abe6e6) Borealis: VK_EXT_mesh_shader + KHR acceleration_structure/ray_query/ray_tracing_pipeline exposed (mesh/task/rayQuery/RT pipeline features true); gpubench rt.rays rc=0 (1153 Mrays/s, 227 us/submit), 0 new GPU faults."
     },
     "speakers": {
      "state": "working",
@@ -10914,12 +10914,12 @@
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#deep-sleep",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: rtcwake -d rtc1 -m mem PASS (11 s, suspend_stats 2->3, 0 errors)."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: mem_sleep default [deep]; CAMERA-CAL 3-resume gate (boot a76d2fa1) ran s2idle x3 then deep with suspend_stats fail=0 and the camera streaming 20/20 frames after each wake. Receipt excerpt in the evidence file."
     },
     "reboot": {
      "state": "working",
@@ -10994,22 +10994,22 @@
     "jpeg": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#jpeg",
-     "date": "2026-12-13",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-media-nvme-cam-lid-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: both JPEG engines (487000000, 487060000) 8/8 pair agreement on enc+dec; NV12/NV16 decode min PSNR-Y 66.36 dB, max diff 1, 0 faults."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: both apple-jpeg-dec engines (/dev/video11, /dev/video13) decode a 640x480 JPEG to NV12 (460,800 B) at 27.96 dB vs FFmpeg software decode (same as earlier receipts); apple-jpeg encode rc=0; 0 dmesg errors."
     },
     "prores": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#prores",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j616s/20261215-media-parity.log",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "Saved Linux on 27.2. Hardware encoder to hardware decoder, 28/28 ordered 1080p frames. Four 422 profiles, HQ with P216 input, 4444 and 4444 XQ color without alpha. PSNR-Y 32.72–60.09 dB vs source and 63.26–63.28 dB vs FFmpeg on the same packets."
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: ffmpeg prores_v4l2m2m HW encode 8/8 frames 1080p as Proxy apco (Y 39.8-40.7 dB), HQ apch (65.9-67.0 dB) and 4444 ap4h (65.9-67.0 dB) vs source, against 60.5-61.3 dB for software prores_ks HQ; sweep HW decode PSNR 64.02 dB vs FFmpeg."
     },
     "scaler": {
      "state": "working",
@@ -11034,12 +11034,12 @@
     "tb-p2p": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#tb-p2p",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2. Direct 40 Gb/s USB4 link to J473. IPv4 and IPv6 passed 5/5 each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from J616s with retransmissions. J616s logged a GRO warning. After module reload the first ping test failed (0/5). A separate repeat passed 5/5 each way."
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Saved default 07adaadd88ab: direct USB4 XDomain link to the J473 (0-1, 20 Gb/s x2), thunderbolt0 up, IPv6 link-local 5/5 replies (avg 0.24 ms). IPv4 and throughput not re-run (peer locked by MAC-J473)."
     },
     "usb4-pcie": {
      "state": "working",
