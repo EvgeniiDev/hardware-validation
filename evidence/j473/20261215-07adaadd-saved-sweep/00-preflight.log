@@ -1,0 +1,34 @@
+DATE=2026-12-15T09:19:03Z
+KERNEL=7.3.0+
+UNAME_V=#1 SMP PREEMPT_DYNAMIC Tue, 15 Dec 2026 10:03:53 +1100
+BOOT_ID=76080424-<redacted>
+UPTIME_S=338
+MODEL=Apple Mac mini (M2, 2023)
+OSFW=27.2
+SYSFW=27.2
+STAGE1=1.0.0b20-179-gb8c198bd
+STAGE2=dev-8785b07e4bf4
+TRIAL=none
+BOOT_BIN_SHA256=a0c3b9cc41846dd8bbece4f5a3f2a539317e896fe97d03e09a322504c0694800
+AURA_TRY_EXISTS=no
+SELINUX=Enforcing
+FAILED=0
+SYSSTATE=running
+saved_entry=7ebac7681f1a4c23b42161b9c58009ba-7.3.0+
+boot_success=1
+boot_indeterminate=0
+menu_auto_hide=1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p6  974M  493M  414M  55% /boot
+/dev/nvme0n1p5  499M  251M  249M  51% /boot/efi
+/dev/nvme0n1p7  104G   49G   53G  49% /
+---PKGS---
+mesa-aurora-dri-drivers-26.3.0-46.fc45.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-46.fc45.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-46.fc45.aurora.aarch64
+mutter-51.1-31.fc45.aurora.aarch64
+pipewire-1.6.11-1.fc45.aurora5.aarch64
+speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
+aurora-audio-4.1-26.fc45.noarch
+fwupd-2.1.10-1.fc45.aarch64
+gnome-control-center-51.1-1.fc45.aurora4.aarch64

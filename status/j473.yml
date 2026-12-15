@@ -30,13 +30,12 @@ features:
       (https://browser.geekbench.com/v6/compute/7014915) PASS.
     state: working
   bluetooth:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: m2-mm Powered=yes, 18 devices discovered in 6 s scan, 0 HCI errors; remains
-      powered across 2x deep sleep
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   boot:
     aura: dev-8785b07e4bf4
@@ -78,22 +77,20 @@ features:
       MHz, Apple M2 T8112 CPU @ 3.5GHz)'
     state: working
   cpufreq:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'apple-cpufreq schedutil: E-cluster (cpu0) 600->2424->600 MHz, P-cluster
-      (cpu4) 660->3504->660 MHz under 1-core load'
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   cpuidle:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'apple_idle governor menu: CPU PD entered on all 8 CPUs (92.5-100.8% residency
-      over 3 s idle)'
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   crypto-aes:
     aura: dev-048369eb64c8
@@ -105,16 +102,12 @@ features:
       and ctr(aes) BIT-EXACT vs aes-ce, decrypt OK
     state: working
   deep-sleep:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'Stub 27.2, promoted EDGE 735485e60c8c (eGPU detached, HDMI-only): 2/2 committed
-      deep sleeps PASS (rtcwake -d rtc1 -m mem -s 15, boot object resumes 0->1->2,
-      6 coprocessors stopped, apple_pmp RTKit v12 wakes, 0 IOMMU faults, 0 oops, 0
-      DCP swap timeouts/retrain-limit hits on HDMI-A-1 1920x1080@120); GPU Vulkan,
-      NVMe O_DIRECT + btrfs, tg3 GbE, BT, audio restored.'
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   device-security:
     aura: dev-048369eb64c8
@@ -176,11 +169,11 @@ features:
     state: untested
   gpu:
     aura: dev-8785b07e4bf4
+    by: MAC-J473
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6
-      + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   hdcp:
     aura: dev-b8c198bdd3c1
@@ -204,13 +197,12 @@ features:
       path.
     state: na
   hdmi-out:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: Native HDMI-A-1 (Acer QG270 S3) 1920x1080@120 active scanout verified across
-      modeset and 2x deep-sleep resume on promoted EDGE 735485e60c8c
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   headphones:
     aura: dev-048369eb64c8
@@ -252,41 +244,36 @@ features:
       interfaces; parked off; enumeration only)
     state: working
   nvme:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'APPLE SSD AP0256Z: 256 MiB fsync write 1299 MB/s, cold read 1281 MB/s,
-      SHA-256 MATCH; fstrim 54.4 GiB; post-deep-sleep 16 MiB O_DIRECT SHA-256 MATCH;
-      btrfs device stats 0/0/0/0/0'
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   nvram:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: aurora-nvram reads 36 vars; write/read/delete/verify round-trip of system:aurora-hv-test
-      PASS (0 left)
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   perf-pmu:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'apple_blizzard_pmu (cpu0: 1.21B cycles / 4.10B insns) and apple_avalanche_pmu
-      (cpu4: 1.72B cycles / 9.93B insns) count cleanly'
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   power-profiles:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: balanced (E 2424 / P 3504 MHz) -> power-saver (E 2004 / P 1968 MHz) -> performance
-      (E 2424 / P 3504 MHz) -> restored balanced
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   prores:
     aura: dev-048369eb64c8
@@ -310,11 +297,11 @@ features:
     state: working
   s2idle:
     aura: dev-8785b07e4bf4
+    by: MAC-J473
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6
-      + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -337,23 +324,20 @@ features:
       still open (preserves 2026-12-07 enforcing Stage 2 trial).'
     state: partial
   sep:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: apple_sep ready in 3114 ms (12 endpoints incl. hdcp/stac/sbio/xars/sks,
-      key store open); apple-sep hwrng 64 B read (257 distinct in 4 KiB); trusted
-      key seal 226 B blob PASS
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   smc:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: macsmc_hwmon (45 temp channels) + macsmc_soc_die active; fan1_input=1700
-      RPM; rtc1=apple-pmu-rtc wakealarm=yes; CS42L84 DCID debugfs active
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   speakers:
     aura: 1.0.0b19
@@ -412,13 +396,12 @@ features:
       per-Mac apple/stac-host-chain.der. Reported on #5198/#5204.'
     state: broken
   usb:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: USB2/USB3 hubs, Silicon Motion flash drive, and USB4/TB4 domain0 (0-0/0-1
-      20.0 Gb/s peer) enumerated
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   usb-a:
     aura: dev-048369eb64c8
@@ -430,13 +413,12 @@ features:
       and Silicon Motion flash drive (090c:1000) enumerated
     state: working
   usb-pd:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: port0 (USB-C Back-left, 0-0038) host/source usb_power_delivery partner=yes;
-      port1 (USB-C Back-right, 0-003f) device/sink
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -479,13 +461,12 @@ features:
       pm_wakeup_irq=136 (PCIe PME)
     state: working
   wifi:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-audio.md
-    kernel: 735485e60c8c
-    note: 'brcmfmac fw 01-875a2d8a: 2.4/5 GHz scan (8 BSSes), transient 5 GHz WPA2-PSK
-      join (5745 MHz, -54 dBm, 360 Mbps VHT-MCS 9 NSS 2), 5/5 gateway ping 0% loss,
-      clean teardown on promoted EDGE 735485e6'
+    aura: dev-8785b07e4bf4
+    by: MAC-J473
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   wifi-6ghz:
     aura: dev-048369eb64c8

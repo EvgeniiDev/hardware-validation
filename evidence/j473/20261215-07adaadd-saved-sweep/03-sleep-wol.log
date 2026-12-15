@@ -1,0 +1,90 @@
+7.3.0+
+76080424-5c67-4127-8ec6-aeb3fccfd39b
+s2idle [deep]
+rtc0
+rtc1
+=== S2IDLE rtc1 freeze 10s
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using rtc1 at Tue Dec 15 09:21:50 2026
++ uname -r
++ cat /proc/sys/kernel/random/boot_id
++ cat /sys/power/mem_sleep
++ ls /sys/class/rtc
++ for i in 1
++ echo '=== S2IDLE rtc1 freeze 10s'
++ sudo rtcwake -d rtc1 -m freeze -s 10
+rc=0
++ echo rc=0
++ sleep 5
+=== DEEP x2
++ echo '=== DEEP x2'
++ for i in 1 2
++ echo deep
++ sudo tee /sys/power/mem_sleep
+deep
++ sudo rtcwake -d rtc1 -m mem -s 15
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Tue Dec 15 09:22:11 2026
+rc=0
++ echo rc=0
++ sleep 8
++ for i in 1 2
++ echo deep
++ sudo tee /sys/power/mem_sleep
+deep
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using rtc1 at Tue Dec 15 09:22:37 2026
++ sudo rtcwake -d rtc1 -m mem -s 15
+rc=0
++ echo rc=0
++ sleep 8
+3
+0
+Dec 15 09:21:39 m2-mm kernel: PM: suspend entry (s2idle)
+Dec 15 09:21:50 m2-mm kernel: ieee80211 phy0: brcmf_configure_lpas: LPAS setup failed (-107), using disconnect fallback
+Dec 15 09:21:50 m2-mm kernel: PM: suspend devices took 0.604 seconds
+Dec 15 09:21:50 m2-mm kernel: PM: resume devices took 0.143 seconds
+Dec 15 09:21:50 m2-mm kernel: PM: suspend exit
+Dec 15 09:21:55 m2-mm kernel: PM: suspend entry (deep)
+Dec 15 09:22:13 m2-mm kernel: ieee80211 phy0: brcmf_configure_lpas: LPAS setup failed (-107), using disconnect fallback
+Dec 15 09:22:13 m2-mm kernel: PM: suspend devices took 0.599 seconds
+Dec 15 09:22:13 m2-mm kernel: apple-sleep 23b700000.sleep: back from sleep, boot object resumes 0 -> 1
+Dec 15 09:22:13 m2-mm kernel: PM: resume devices took 1.083 seconds
+Dec 15 09:22:13 m2-mm kernel: PM: suspend exit
+Dec 15 09:22:21 m2-mm kernel: PM: suspend entry (deep)
+Dec 15 09:22:39 m2-mm kernel: ieee80211 phy1: brcmf_configure_lpas: LPAS setup failed (-107), using disconnect fallback
+Dec 15 09:22:39 m2-mm kernel: PM: suspend devices took 0.626 seconds
+Dec 15 09:22:39 m2-mm kernel: apple-sleep 23b700000.sleep: back from sleep, boot object resumes 1 -> 2
+Dec 15 09:22:39 m2-mm kernel: PM: resume devices took 1.146 seconds
+Dec 15 09:22:39 m2-mm kernel: PM: suspend exit
++ cat /sys/power/suspend_stats/success /sys/power/suspend_stats/fail
++ sudo journalctl -k -b --since -3min --no-pager
++ grep -iE 'PM: suspend|resume|error|fail|timeout|oops'
++ tail -40
++ ip -br a show end0 wld0
++ ping -c2 -W2 10.1.1.1
++ tail -1
+rtt min/avg/max/mdev = 0.739/0.814/0.890/0.075 ms
+      1 connected
+      2 disconnected
+0
++ sort
++ uniq -c
++ cat /sys/class/drm/card1-DP-1/status /sys/class/drm/card1-DP-2/status /sys/class/drm/card1-HDMI-A-1/status
++ systemctl --failed --no-legend
++ wc -l
++ vkcube --c 60
++ timeout 20 vulkaninfo --summary
++ grep -i deviceName
+	deviceName         = Apple M2 (G14G B0)
++ sudo dmesg
++ grep -ciE 'gpu.*(fault|timeout)'
+0
+=== POST-DEEP WIFI SCAN
+25
+=== BT
+	Powered: yes
+	Discovering: no
+=== DISPLAY BLANK
+Off
+ 09:23:16 up 9 min,  2 users,  load average: 0.65, 0.47, 0.30

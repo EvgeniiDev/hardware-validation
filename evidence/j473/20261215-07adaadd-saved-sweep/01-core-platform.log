@@ -1,0 +1,166 @@
+=== SECURE-BOOT ===
+#address-cells=
+apple,boot-manifest-hash=<redacted>
+apple,crypto-hash-method=sha2-384
+apple,effective-production-status-ap=
+apple,effective-security-mode-ap=
+apple,lp-coih=<redacted>
+apple,lp-hrlp=<redacted>
+apple,lp-lpnh=<redacted>
+apple,lp-nsih=<redacted>
+apple,lp-rpnh=<redacted>
+apple,lp-sip2=<redacted>
+apple,lp-smb0=<redacted>
+apple,lp-smb1=<redacted>
+apple,lp-stng=<redacted>
+apple,secure-boot=
+apple,security-domain=
+apple,trusted-boot-policy-measurement=<redacted>
+compatible=aurora,boot-security-v1
+flavour=dev
+measurement@0=
+measurement@1=
+measurement@2=
+measurement@3=
+measurement@4=
+name=aurora,boot-security
+policy=off
+#size-cells=
+stage=stage2
+stage1-flavour=dev
+state=unverified
+uefi-secure-boot=off
+[none] integrity confidentiality
+=== DEVICE-SECURITY (FWUPD HSI) ===
+active
+Idle
+Host Security ID (HSI) is not supported
+FWUPD_SECURITY_JSON_COUNT=0
+=== DISPLAY + HDMI + HDCP + SILENT AUDIO ===
+conn=card1-DP-1 status=disconnected enabled=disabled modes=
+conn=card1-DP-2 status=disconnected enabled=disabled modes=
+conn=card1-HDMI-A-1 status=connected enabled=enabled modes=1920x1080 1920x1080 1920x1080 1920x1080 
+/sys/bus/platform/drivers/apple-dcp/231c00000.dcp
+/sys/bus/platform/drivers/apple-dcp/271c00000.dcp
+[    1.151244] apple-dcp 231c00000.dcp: HDCP: transmitter on SEP channel 5
+[    1.151719] apple-dcp 271c00000.dcp: HDCP: transmitter on SEP channel 7
+[    1.195215] apple-dcp 271c00000.dcp: HDCP: started the DP device endpoint 0x27
+[    1.196585] apple-dcp 271c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[    1.196902] apple-dcp 231c00000.dcp: HDCP: started the DP device endpoint 0x27
+[    1.200377] apple-dcp 231c00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+[    2.602782] apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 5
+[    2.603722] apple-dcp 231c00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 7
+card 0: AppleJ473 [Mac mini J473], device 0: Primary (*) []
+card 0: AppleJ473 [Mac mini J473], device 1: Secondary (*) []
+card 8: HDMI [Apple HDMI], device 0: Apple HDMI [Apple HDMI]
+card 9: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort [Apple USB-C DisplayPort]
+hdmi_silent_aplay_rc=0
+=== SPEAKERS + HEADPHONES (SILENT STATUS) ===
+active
+status: unplugged
+generation: 1
+timestamp_ns: 8168552878
+range: 0
+gnd_sel: 0
+dac_code: 0
+u_code: 0
+d_code: 0
+delta: 0
+off_trim: 0x00
+gain_trim: 0x00
+pd_trim: 0x00
+r_pd_ohms: 0
+r_parallel_ohms: 0
+r_headphone_ohms: 0
+dac_ctl1: 0x60
+fullsc_comp: 0x00
+=== SEP ===
+[   10.139309] apple_sep 25e400000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
+[   13.257168] apple_sep 25e400000.sep: ready in 3118 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   13.705888] apple_sep 25e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+hwrng_cur=apple-sep
+hwrng_read=64
+trusted_key_add=561767576
+sealed_blob_bytes=226
+=== SMC + USB-PD + NFC ===
+hwmon nvme temps=1 fans=0
+hwmon tps6598x_source_psy_0_0038 temps=0 fans=0
+hwmon tps6598x_source_psy_0_003f temps=0 fans=0
+hwmon macsmc_hwmon temps=45 fans=1
+hwmon macsmc_soc_die temps=1 fans=0
+hwmon tas2764 temps=1 fans=0
+hwmon hid_<mac>_battery_144 temps=0 fans=0
+hwmon hid_<mac>_battery_144 temps=0 fans=0
+rtc0=macsmc-rtc macsmc-rtc wakealarm=no
+rtc1=apple-pmu-rtc 23d714000.spmi:pmic@e:rtc wakealarm=yes
+port0 dr=host [device] pr=[source] sink opmode=usb_power_delivery partner=yes
+port0-partner dr= pr= opmode= partner=no
+port1 dr=host [device] pr=source [sink] opmode=default partner=no
+/sys/bus/spmi/devices/3-08
+/sys/bus/spmi/drivers/apple-stockholm
+[    8.339365] apple-stockholm 3-08: NCI 1.0 controller, manufacturer 0x04, firmware 880102d2, 5 RF interfaces; parked off
+=== CPU-INFO + CPUFREQ + CPUIDLE + PERF-PMU + POWER-PROFILES ===
+CPU(s):                                  8
+Model name:                              Blizzard-M2
+Model name:                              Avalanche-M2
+cpufreq policy0 cpu0 idle=1284000 busy=2424000 max=2424000 after=1752000 gov=schedutil
+cpufreq policy4 cpu4 idle=660000 busy=3504000 max=3504000 after=660000 gov=schedutil
+cpuidle driver=apple_idle gov=menu
+WFI CPU PD 
+579490 189559 
+apple_avalanche_pmu apple_blizzard_pmu breakpoint kprobe software tracepoint uprobe 
+pp_orig=balanced
+PP balanced -> active=balanced p0_smax=2424000 p4_smax=3504000
+PP power-saver -> active=power-saver p0_smax=2004000 p4_smax=1968000
+PP performance -> active=performance p0_smax=2424000 p4_smax=3504000
+PP balanced -> active=balanced p0_smax=2424000 p4_smax=3504000
+=== NVRAM ===
+aurora-nvram_vars=36
+nvram_write_rc=0
+system:aurora-hv-test=edge07adaadd
+nvram_del_rc=0
+0
+=== NVME + BTRFS ===
+NAME    MODEL               SIZE TRAN
+nvme0n1 APPLE SSD AP0256Z 233.8G nvme
+nvme 64MiB fsync write 1205 MB/s, read 5902 MB/s, sha MATCH (f56d690a01a3bd46)
+[/dev/nvme0n1p7].write_io_errs    0
+[/dev/nvme0n1p7].read_io_errs     0
+[/dev/nvme0n1p7].flush_io_errs    0
+[/dev/nvme0n1p7].corruption_errs  0
+[/dev/nvme0n1p7].generation_errs  0
+=== CRYPTO-AES ===
+apple_skciphers: [('ctr(aes)', 'ctr-aes-apple-sio', 'passed'), ('cbc(aes)', 'cbc-aes-apple-sio', 'passed'), ('ecb(aes)', 'ecb-aes-apple-sio', 'passed')]
+=== ETHERNET + USB + USB-A + TB + WIFI + BT ===
+	Speed: 1000Mb/s
+	Duplex: Full
+	Supports Wake-on: g
+	Wake-on: g
+	Link detected: yes
+3 packets transmitted, 3 received, 0% packet loss, time 2063ms
+rtt min/avg/max/mdev = 0.682/0.696/0.712/0.012 ms
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 2109:2817 VIA Labs, Inc. USB2.0 Hub             
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 2109:0817 VIA Labs, Inc. USB3.0 Hub             
+Bus 002 Device 003: ID 090c:1000 Silicon Motion, Inc. - Taiwan (formerly Feiya Technology Corp.) Flash Drive
+tb 0-0: vendor=Apple Inc. dev=iOS rx= tx=
+tb 0-1: vendor=Linux dev=mbp rx=20.0 Gb/s tx=20.0 Gb/s
+tb 0-1.0: vendor= dev= rx= tx=
+tb 1-0: vendor=Apple Inc. dev=iOS rx= tx=
+tb domain0: vendor= dev= rx= tx=
+tb domain1: vendor= dev= rx= tx=
+end0:ethernet:connected
+thunderbolt0:ethernet:connected
+lo:loopback:connected (externally)
+wld0:wifi:disconnected
+wifi_bss_count=16
+country 00: DFS-UNSET
+	(57240 - 63720 @ 2160), (N/A, 0), (N/A)
+country 99: DFS-UNSET
+	(5925 - 7125 @ 160), (6, 20), (N/A)
+	Name: m2-mm
+	Powered: yes
+	Discovering: no
+Device <mac> Magic Trackpad
+Device <mac> Magic Keyboard
