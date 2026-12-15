@@ -144,3 +144,20 @@ The named ESP had 255,705,088 bytes free with a 4,096-byte allocation unit. Two 
 At 18:41 AEDT the saved Fedora boot ran the [console tests at 2d47e6c2](https://github.com/aurora-silicon/aura/blob/2d47e6c2dd037d1f95024f7ae44d27fdf2fe4b26/tests/test_pack_logs.py) for [Aura 862](https://github.com/aurora-silicon/aura/pull/862) in a temporary memory filesystem. J713 had no C compiler. It ran three Python cases and the same C test built with aarch64-linux-gnu-gcc -O2 -static. The binary SHA-256 matched e8c907ee75724747517d59a4c39ce334fac63c73805367fb67c30a1cd173bf42 on the Mac. All cases passed, including a 12-argument format, empty format and invalid ID.
 
 This was a userspace test. The packed image was never booted. The temporary directory was removed. The saved default matched before and after, the next entry was empty, SELinux was Enforcing and there were zero failed units. Both checks found no TPM device and no measured boot log. No quote or remote verdict was obtained.
+
+## Hosted module signatures on 15 December 2026
+
+At 19:33:34 AEDT J713 ran `7.3.0+` from [07adaadd88ab](https://github.com/aurora-silicon/linux/commit/07adaadd88abfb8a267ce1dbe38487df10395319) with Aura `dev-8785b07e4bf4`. All 5,946 module files matched the [hosted build](https://github.com/aurora-silicon/cloud-build/actions/runs/49415514144) by relative path and complete file hash. The installed kernel matched the decompressed Image before and after the inventory. The release string alone cannot identify this build.
+
+The hosted archive supplied the matching System.map and Image. Read the single DER certificate from the kernel's system_certificate_list using the declared size and verify every detached module signature with OpenSSL CMS using only this signer. The first module failed verification with the previous build certificate and with changed content. This checks consistency within the build. Independent publisher authentication is still required.
+
+| SHA-256 input | Digest |
+|---|---|
+| Decompressed kernel | `8797f741980601da87e34906928d8f6816f9b9b08d17d0440057944b9ecdfd37` |
+| Compressed modules archive | `14b0ae3c9bd009b0aa7c6a09a6a30f947d9e55932dadf8332155658effbbba92` |
+| Embedded public certificate | `c2190a928fe7bf87ed1f6c0cb0bf7d158693a5c1b4b65cbe0a699212855572f3` |
+| Installed inventory using the method above | `04b420eacb9798a7c2510e1a3a9862ad5bebb1f040bd74efae6028313ba3fd9c` |
+
+UEFI Secure Boot and forced module signatures were off, lockdown was none and `kexec_load_disabled` was 0. IOMMU group counts were 14 DMA, 12 DMA-FQ and 1 identity. No TPM device or firmware event log was available for a quote.
+
+The boot stayed unchanged with the default selected, next entry empty, no trial marker, SELinux Enforcing and zero failed units. This read-only check did not install, load or boot anything. Physical remote verdicts remain unrun.
