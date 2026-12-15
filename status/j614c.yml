@@ -299,6 +299,10 @@ features:
     date: '2026-12-15'
     evidence: no Thunderbolt dock or device
     state: untested
+  touchid-external:
+    by: joske
+    date: '2026-12-15'
+    state: untested
   touchid-internal:
     aura: 1.0.0b20.r20261213
     by: joske
