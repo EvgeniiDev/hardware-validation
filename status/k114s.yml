@@ -206,7 +206,7 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/278116eace39608bc96798502fe22b9acc98d27e/evidence/k114s/20261215-egpu-arc-a380.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/ba123ee540e2a883d51cccbef6fb4c972e9d492d/evidence/k114s/20261215-egpu-arc-a380.md
     issue: https://github.com/aurora-silicon/linux/issues/5793
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
