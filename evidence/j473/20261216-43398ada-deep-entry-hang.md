@@ -11,6 +11,7 @@ Date: 2026-12-16 (AEDT). Board: j473. Firmware 27.2. Stage 2: aura dev-8785b07e4
 | 43398ada4fb7 | saved DTB (byte-identical to saved Stage 2) | 1 x 60 s, journal flushed first | HANG: no wake, hardware watchdog reset after ~74 s |
 | 3700f0768836 (main alone, without #6313; same config) | saved DTB | 1 x 60 s, journal flushed, netconsole + pm_debug_messages + pm_print_times | HANG: same; netconsole's last line is `Freezing remaining freezable tasks completed` |
 | 3700f0768836 | saved DTB | 1 x 60 s, netconsole; before the sleep: Ethernet wake off (`wol d`, tg3 and its root port `power/wakeup` disabled) AND the ASMedia xHCI (USB-A and front USB-C) unbound, both read back | no completed sleep: netconsole again stops at `Freezing remaining freezable tasks completed`; next boot's journal starts ~74 s after the sleep write |
+| 3700f0768836 | saved DTB | 1 x 60 s, netconsole; Ethernet and xHCI at defaults, the USB4 controller driver (`thunderbolt-apple-acio` on the CIO carrying the peer) unbound before the sleep and read back | no completed sleep: netconsole stops right after the freezer and the console switch; next boot's journal starts ~74 s after the sleep write |
 
 The reset comes ~73 s after the write to `/sys/power/state` with both a 15 s and a 60 s RTC alarm. So the kernel stops while entering deep sleep, not on resume. Even with `journalctl --flush` and `sync` right before the sleep, the trial boot's journal never shows `PM: suspend entry (deep)`. pstore is empty.
 
@@ -26,7 +27,9 @@ Main 3700f076 on its own hangs the same way, so the regression is in main betwee
 
 The fourth run removed both desktop-only devices before the sleep: the tg3 Ethernet wake path (Wake-on-LAN off, wakeup disabled on the NIC and its PCIe root port) and the ASMedia xHCI PCI function (driver unbound). The flash drive on that controller was idle and unmounted first. Main still did not complete the sleep: netconsole again stops at freezer completion, and the next boot's journal starts ~74 s after the sleep write. So disabling the Ethernet wake path and unbinding the ASMedia controller together did not restore the sleep. tg3 itself stayed bound (it carries the netconsole), so this does not rule out every interaction with those devices. Where the stop happens and what restarts the Mac are still unconfirmed.
 
-Both hanging minis have a live USB4 host-to-host peer on a Thunderbolt port. On J473 that peer is a J616s used as the lab tether. The passing laptops have none. The peer link drops ~25-40 ms after `PM: suspend entry (deep)` on both the failing main kernel and the passing saved kernel. So the drop happens in both cases; what follows it may not. Next: one run with the USB4 controller (CIO) driver unbound before the sleep. If that passes, revert-test the Thunderbolt suspend changes in 07adaadd..3700f076; if it still hangs, bisect.
+Both hanging minis have a live USB4 host-to-host peer on a Thunderbolt port. On J473 that peer is a J616s used as the lab tether. The passing laptops have none. The peer link drops ~25-40 ms after `PM: suspend entry (deep)` on both the failing main kernel and the passing saved kernel. So the drop happens in both cases; what follows it may not. A fifth run unbound the USB4 controller driver from the CIO that carries the peer, with everything else at defaults. The sleep still did not complete, so removing the peer did not restore it either. Stop point and restart source remain unconfirmed.
+
+In every failing run the netconsole tail shows the display controller (DCP) driving the HDMI output through a full modeset during the console switch, right before the stop. On the minis the main DCP is the HDMI (external-role) one; on laptops it drives the internal panel. The current lead is the DCP suspend path for an external-role DCP. A kernel with 8128028a reverted (`drm/apple: dcp: unwind PMP, backlight, and external_suspended on suspend errors`) is being built for the next run.
 
 ## Method
 
@@ -40,6 +43,6 @@ Both hanging minis have a live USB4 host-to-host peer on a Thunderbolt port. On 
 
 - The `deep-sleep` cell stays working for the saved default 07adaadd (re-verified 2026-12-16 02:29).
 - The main candidate stays held until J473 deep sleep passes on it.
-- Next: main 3700f076 with the USB4 controller unbound before the sleep, then a revert test or a bisect. Tracked in linux#6455.
+- Next: main 3700f076 with 8128028a reverted, then a bisect if that does not settle it. Tracked in linux#6455.
 
-Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334` and `j473-m3700x-12160422` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
+Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422` and `j473-m3700c-12160512` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
