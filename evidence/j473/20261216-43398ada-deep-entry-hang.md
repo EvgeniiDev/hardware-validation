@@ -10,6 +10,7 @@ Date: 2026-12-16 (AEDT). Board: j473. Firmware 27.2. Stage 2: aura dev-8785b07e4
 | 43398ada4fb7 (`#6313` merged with main `3700f076`) | kit DTB (adds `wakeup-source` on wifi0) | 1 x 15 s | HANG: no wake, hardware watchdog reset after ~73 s |
 | 43398ada4fb7 | saved DTB (byte-identical to saved Stage 2) | 1 x 60 s, journal flushed first | HANG: no wake, hardware watchdog reset after ~74 s |
 | 3700f0768836 (main alone, without #6313; same config) | saved DTB | 1 x 60 s, journal flushed, netconsole + pm_debug_messages + pm_print_times | HANG: same; netconsole's last line is `Freezing remaining freezable tasks completed` |
+| 3700f0768836 | saved DTB | 1 x 60 s, netconsole; before the sleep: Ethernet wake off (`wol d`, tg3 and its root port `power/wakeup` disabled) AND the ASMedia xHCI (USB-A and front USB-C) unbound, both read back | HANG: same; last line again `Freezing remaining freezable tasks completed`, reset ~74 s after the sleep write |
 
 The reset comes ~73 s after the write to `/sys/power/state` with both a 15 s and a 60 s RTC alarm. So the kernel stops while entering deep sleep, not on resume. Even with `journalctl --flush` and `sync` right before the sleep, the trial boot's journal never shows `PM: suspend entry (deep)`. pstore is empty.
 
@@ -19,7 +20,13 @@ Before the sleep, both trial boots passed every awake row: boot completes, udev 
 
 ## Split (main without #6313)
 
-Main 3700f076 on its own hangs the same way, so the regression is in main between 07adaadd and 3700f076, not in #6313 (Touch ID). With netconsole streaming to the lab host, the last received lines are `PM: suspend entry (deep)`, the filesystem sync, a console switch, then the freezer finishing (`Freezing user space processes completed`, `Freezing remaining freezable tasks completed`). No device prepare/suspend callback line arrives. Next: one run with `pm_async=0`, so device callbacks run in order and the console path stays up longer.
+Main 3700f076 on its own hangs the same way, so the regression is in main between 07adaadd and 3700f076, not in #6313 (Touch ID). With netconsole streaming to the lab host, the last received lines are `PM: suspend entry (deep)`, the filesystem sync, a console switch, then the freezer finishing (`Freezing user space processes completed`, `Freezing remaining freezable tasks completed`). No device prepare/suspend callback line arrives. The planned `pm_async=0` run was dropped: on a J274 (M1 Mac mini) main hangs the same way with `pm_async` 0 or 1, while J413 and J316s laptops pass deep sleep on a main that contains 3700f076. That points at something only the desktops have.
+
+## Desktop paths ruled out
+
+The fourth run removed both desktop-only devices before the sleep: the tg3 Ethernet wake path (Wake-on-LAN off, wakeup disabled on the NIC and its PCIe root port) and the ASMedia xHCI PCI function (driver unbound). The flash drive on that controller was idle and unmounted first. Main still hung, with the same netconsole tail and the same reset timing. So neither the Ethernet/PME path nor the ASMedia controller is the cause.
+
+Both hanging minis have a live USB4 host-to-host peer on a Thunderbolt port. On J473 that peer is a J616s used as the lab tether. The passing laptops have none. The peer link drops ~25-40 ms after `PM: suspend entry (deep)` on both the failing main kernel and the passing saved kernel. So the drop happens in both cases; what follows it may not. Next: one run with the USB4 controller (CIO) driver unbound before the sleep. If that passes, revert-test the Thunderbolt suspend changes in 07adaadd..3700f076; if it still hangs, bisect.
 
 ## Method
 
@@ -33,6 +40,6 @@ Main 3700f076 on its own hangs the same way, so the regression is in main betwee
 
 - The `deep-sleep` cell stays working for the saved default 07adaadd (re-verified 2026-12-16 02:29).
 - The main candidate stays held until J473 deep sleep passes on it.
-- Next: `pm_async=0` run on main 3700f076 to name the last device, then bisect if needed. Tracked in linux#6455.
+- Next: main 3700f076 with the USB4 controller unbound before the sleep, then a revert test or a bisect. Tracked in linux#6455.
 
-Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334` with `netconsole.log`, `saved-deep-baseline-0230`).
+Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334` and `j473-m3700x-12160422` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
