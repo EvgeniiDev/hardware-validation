@@ -4791,12 +4791,12 @@
     "notch": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#notch",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-panel-geometry-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-panel-geometry-07adaadd.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "asahi,show-notch present, DT notch height 64 px, eDP-1 2560x1664@60 at 2.0 scale, 0 DCP BAD warnings (saved 07adaadd). 12-15 BOARD-SYNC: Kernel side re-checked on 07adaadd (chosen show-notch present, DCP notch-height 0x40); photo check is hands."
+     "note": "Promoted EDGE 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4, asahi,show-notch=1, Enforcing, 0 failed): live #6121/#6141 panel_geometry PASS (2560x1664 224 ppi, corner_radius 34 34 0 0, corner_exponent 2000, notch_rows 64, safe_area 0 64 2560 1600, safe_area_top_insets 34 34, safe_area_top_left 34 0 1082 64, safe_area_top_right 1444 0 1082 64, cutout 1125 0 310 58 0 20 9 9; completes 6/6 built-in display lab Mac families). Prior MAC-J413 eDP-1 2560x1664@60 2.0x sweep (evidence/j413/20261215-edge-07adaadd-sweep.md) preserved."
     },
     "ext-display": {
      "state": "partial",
