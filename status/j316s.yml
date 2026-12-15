@@ -65,6 +65,17 @@ features:
       and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
       Hardware admission remains closed.
     state: broken
+  boot-kbd-internal:
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md
+    issue: https://github.com/aurora-silicon/u-boot/pull/119
+    kernel: 07adaadd88ab
+    note: Exact-head u-boot#119 8607a47c4384 (including merged u-boot#112 SPI HID)
+      Stage 2 trial 0eeb4464 booted cleanly with Apple SPI Keyboard/Trackpad on spi2.0
+      (0 faults), restored 6764ab8f; headless M1 Pro has no internal screen so physical
+      GRUB menu keypress check stays pending external display.
+    state: partial
   cam-privacy-led:
     by: RyanTheTide
     date: '2026-12-06'
