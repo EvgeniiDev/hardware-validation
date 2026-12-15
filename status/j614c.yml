@@ -442,6 +442,15 @@ features:
     note: H.264, HEVC Main and VP9 bit-exact via VA-API; HEVC Main 10 hwdownload to
       P010 fails after 2 frames
     state: working
+  video-enc:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#mctf
+    kernel: acc5677327eb
+    note: H.264 46 dB and HEVC 43 dB (V4L2 and VA-API); MCTF 27.6 -> 29.8 dB, deterministic,
+      needs linux#6416
+    state: working
   vrr:
     aura: 1.0.0b20.r20261213
     by: joske
