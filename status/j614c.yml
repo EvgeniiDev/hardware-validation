@@ -45,6 +45,14 @@ features:
     kernel: acc5677327eb
     note: internal panel with brightness control
     state: working
+  ext-display:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/issues/4173#issuecomment-7703470435
+    kernel: 1d14c97beaaf
+    note: three USB-C displays plus the internal panel, 60 Hz and VRR, 100-225 % scale
+    state: working
   hdr:
     by: joske
     date: '2026-12-15'
