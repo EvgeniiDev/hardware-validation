@@ -4153,10 +4153,10 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 23,
+    "working": 29,
     "partial": 1,
     "broken": 0,
-    "untested": 25,
+    "untested": 19,
     "na": 0,
     "applicable": 49
    },
@@ -4251,6 +4251,16 @@
      "aura": "1.0.0b20",
      "note": "hci_bcm4377 (01:00.1, BCM4378, hci0) powered (SSP, BR/EDR, LE, secure-conn, ll-privacy); 6 s btmgmt find discovered 15 devices with 0 HCI errors."
     },
+    "sep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#sep",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "sep@242400000 bound to apple_sep cleanly on 9259190d."
+    },
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#smc",
@@ -4300,6 +4310,36 @@
      "kernel": "7.3.0-j274-sleep+",
      "aura": "1.0.0b20",
      "note": "apple_icestorm_pmu (type=10, cpu0: 14.65M cycles, 28.58M instr) and apple_firestorm_pmu (type=11, cpu4: 4.02M cycles, 28.58M instr) verified via perf_event_open"
+    },
+    "s2idle": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#s2idle",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "rtcwake -d /dev/rtc1 -m freeze -s 8 PASS (0 new err, 0.104 s resume) on 9259190d."
+    },
+    "deep-sleep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#deep-sleep",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "3/3 consecutive rtcwake -d /dev/rtc1 -m mem -s 8 cycles PASS (boot object resumes 0->1->2->3, ~0.63 s resume; end0/wld0/hci0/thunderbolt0/GPU all recover) on 9259190d."
+    },
+    "reboot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#reboot",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "Clean systemctl reboot transitions verified across stock 7.3.0-10-aurora and 9259190d."
     },
     "nvram": {
      "state": "working",
@@ -4360,6 +4400,26 @@
      "kernel": "7.3.0-j274-sleep+",
      "aura": "1.0.0b20",
      "note": "apple-jpeg (/dev/video11-14, HWREV 0xd2013): GStreamer v4l2jpegenc (5x 640x480 NV12 -> 108601 B) and v4l2jpegdec hardware round-trip passed"
+    },
+    "scaler": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#scaler",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "scaler@263000000 bound to apple-scaler cleanly on 9259190d."
+    },
+    "tb-p2p": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#tb-p2p",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "thunderbolt0 P2P to J813: 12.51 Gbps 512 MiB TCP + 0.222 ms ping on stock 7.3.0-10-aurora; 0.230 ms ping after 3x deep sleep on 9259190d."
     },
     "usb-a": {
      "state": "working",
@@ -15488,10 +15548,10 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 38,
+    "working": 41,
     "partial": 1,
     "broken": 0,
-    "untested": 30,
+    "untested": 27,
     "na": 0,
     "applicable": 69
    },
@@ -15744,6 +15804,26 @@
      "aura": "1.0.0b19",
      "note": "Suspend and resume work cleanly with audio on -56."
     },
+    "deep-sleep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#deep-sleep",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "3/3 consecutive rtcwake -d /dev/rtc0 -m mem -s 8 cycles PASS (boot object resumes 0->1->2->3, 0 new dmesg err; wlp1s0f0/hci0/thunderbolt0/GPU all recover) on 9259190d."
+    },
+    "reboot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#reboot",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "Clean systemctl reboot transitions verified across stock 7.3.0-10-aurora and 9259190d."
+    },
     "nvram": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#nvram",
@@ -15834,6 +15914,16 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261214-usb-usbc-usb4.md",
      "kernel": "7.3.0-10-aurora",
      "note": "Stub 27.2.1: dual xHCI USB 2.0/3.0 hubs + Realtek USB-C Ethernet (r8152) verified over USB-C on stock 7.3.0-10-aurora; both front (acio0) and rear (acio1) USB4 40 Gbps (20.0 Gb/s x2) NVMe links (3.0-3.3 GB/s, replug, flipped cable, s2idle/deep-sleep) verified in merged linux#2238."
+    },
+    "tb-p2p": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#tb-p2p",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261215-9259190d-release-val.log",
+     "kernel": "9259190d828f",
+     "aura": "1.0.0b20",
+     "note": "thunderbolt0 P2P to J274: 12.51 Gbps 512 MiB TCP + 0.222 ms ping on stock 7.3.0-10-aurora; 0.230 ms ping after 3x deep sleep on 9259190d."
     },
     "sensors-aop": {
      "state": "working",
