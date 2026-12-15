@@ -4823,13 +4823,13 @@
     "hdcp": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#hdcp",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-hdcp-07adaadd.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4990",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-sweep.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "SEP transmitter ch7 endpoints 0x27/0x2b started; DRM Content Protection=0 and HDCP Content Type=0 exposed on DP-1 and DP-2 at rest on 735485e60c8c; no HDCP 2.2 sink attached. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J413."
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-hdcp-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted EDGE 07adaadd88ab + Aura dev-8785b07e4bf4 (fw 27.2): CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp ready, 271c00000.dcp binds SEP ch 7 with DP ep 0x27 and HDCP ep 0x2b started, Content Protection + HDCP Content Type exposed on DP-1..2 (eDP-1 absent; disconnected, no HDCP 2.2 sink cabled)."
     },
     "gpu": {
      "state": "working",
@@ -7500,12 +7500,12 @@
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#camera",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 3-resume camera gate PASS on promoted 07adaadd88ab (s2idle->s2idle->deep: 20/20 + 20/20 + 20/20 real frames via apple-isp /dev/video0, camera_gate.py EXIT 0, 0 ENODEV, Enforcing, 0 failed)"
+     "note": "27.2 3-resume camera gate PASS on promoted 07adaadd88ab (s2idle->s2idle->deep: 20/20 + 20/20 + 20/20 real frames, suspend_stats 0->3 fail=0, 0 ENODEV/errors, camera_gate.py EXIT 0)"
     },
     "capture-privacy-overlay": {
      "state": "working",
@@ -7530,12 +7530,12 @@
     "wifi-6ghz": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#wifi-6ghz",
-     "date": "2026-12-07",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/41a374c1bac4012a3cbfb65c590e36eedbc2ae44/evidence/j615/20261207-wifi-6ghz.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/41a374c1bac4012a3cbfb65c590e36eedbc2ae44/evidence/j615/20261207-wifi-6ghz.log",
-     "kernel": "f5f6446c0265",
-     "aura": "1.0.0b19",
-     "note": "Joins the 5975 MHz WPA3-SAE fixture (HE-MCS 6 NSS 2, DHCP, 20/20 ping); 2/4 attempts joined (first: ASSOC-REJECT 16; second: not found right after an AP restart) 12-15 BOARD-SYNC: Needs a transient join of the 5975 MHz WPA3-SAE fixture on 735485e6 (drops the Wi-Fi ssh link: run detached with a rejoin, or on a wired/USB4 path)."
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-wifi-6ghz-07adaadd.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-wifi-6ghz-07adaadd.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Promoted 07adaadd88ab (7.3.0+) + dev-8785b07e4bf4 zero-reboot 5975 MHz WPA3-SAE join PASS (HE-MCS 3 NSS 2, RX 172 Mbps, DHCP, 20/20 ping 0% loss, clean LAN restore, Enforcing, 0 failed)"
     },
     "bluetooth": {
      "state": "working",
@@ -7729,12 +7729,12 @@
     "reboot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#reboot",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Clean reboot to promoted 07adaadd88ab + dev-8785b07e4bf4 (boot_id=d26f43eb, boot_success=1, next_entry empty, Enforcing, 0 failed)"
+     "note": "Clean saved-default boot verified on promoted 07adaadd88ab + dev-8785b07e4bf4 (boot_success=1, next_entry empty, Enforcing, 0 failed)"
     },
     "nvram": {
      "state": "working",
@@ -7947,22 +7947,22 @@
     "bench-cpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#bench-cpu",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
-     "kernel": "7.3.0+ (07adaadd88ab)",
+     "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
      "note": "Geekbench 6.7.1 Preview CPU PASS on promoted 07adaadd88ab (AC 100%, Enforcing, 0 oops): https://browser.geekbench.com/v6/cpu/19600695"
     },
     "bench-gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#bench-gpu",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
-     "kernel": "7.3.0+ (07adaadd88ab)",
+     "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Geekbench 6.7.1 Preview GPU Vulkan compute PASS on promoted 07adaadd88ab (Apple M3 G15G C0, mesa-aurora 26.3.0-46): https://browser.geekbench.com/v6/compute/7017247 (Rusticl OpenCL LLVM compile err rc=255)"
+     "note": "Geekbench 6.7.1 Preview GPU Vulkan + OpenCL (Rusticl) PASS on promoted 07adaadd88ab (Apple M3 G15G C0, mesa-aurora 26.3.0-46): Vulkan https://browser.geekbench.com/v6/compute/7017247 , OpenCL https://browser.geekbench.com/v6/compute/7017357"
     },
     "boot-kbd-internal": {
      "state": "partial",
@@ -16075,13 +16075,23 @@
    ],
    "counts": {
     "working": 1,
-    "partial": 0,
+    "partial": 1,
     "broken": 0,
-    "untested": 77,
+    "untested": 76,
     "na": 0,
     "applicable": 78
    },
    "features": {
+    "ext-display": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714c.md#ext-display",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/2283#issuecomment-7738492644",
+     "issue": "https://github.com/aurora-silicon/linux/issues/6443",
+     "url": "https://github.com/aurora-silicon/linux/pull/2283#issuecomment-7738492644",
+     "kernel": "cea2310813786d",
+     "note": "linux#2283 head cea23108 (not in main yet), Aura Stage 2 1.0.0b20-gfaaeed17. One monitor via USB-C hub (DP Alt Mode): left rear DP-5 PHY0, left front DP-2 PHY1, right DP-1 PHY2, all 2560x1440@60 on hotplug; HDMI-A-1 2560x1440@60 picture. Gap: hub attached to the right port at boot is not detected (#6443). No USB4 tunnel or multi-display test."
+    },
     "sdcard": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714c.md#sdcard",
