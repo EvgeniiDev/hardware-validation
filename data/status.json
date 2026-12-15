@@ -7612,7 +7612,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Native verifier replay passed 8 signed lab profiles and refused 48 changes. Saved boot has no TPM or firmware log. No physical attestation verdict."
+     "note": "Saved EDGE lacks a hardware TPM and event log. Native verifier accepted 8 fresh software TPM controls and refused 48 changes and 56 repeats."
     },
     "smc": {
      "state": "working",
