@@ -73,7 +73,7 @@ features:
     note: Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device
       challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures
       and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
-      Hardware admission remains closed.
+      Hardware admission remains closed. DMA audit 44dd5c05 failed both policies.
     state: broken
   boot-kbd-internal:
     aura: dev-048369eb64c8
