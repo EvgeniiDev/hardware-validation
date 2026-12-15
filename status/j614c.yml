@@ -52,6 +52,14 @@ features:
       no visible or measurable HDR boost at backlight 38/600; see the evidence file's
       Displays section
     state: untested
+  notch:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use
+    kernel: acc5677327eb
+    note: desktop kept below the notch
+    state: working
   nvram:
     aura: 1.0.0b20.r20261213
     by: joske
