@@ -264,6 +264,13 @@ features:
     kernel: acc5677327eb
     note: exact instruction counts and plausible cycles on P and E cores
     state: working
+  power-profiles:
+    aura: 1.0.0b20.r20261213
+    by: joske
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/linux/pull/1796
+    kernel: Low Power mode with the 2616 MHz P ceiling measured on battery
+    state: working
   reboot:
     aura: 1.0.0b20.r20261213
     by: joske
