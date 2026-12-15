@@ -203,3 +203,11 @@ Each channel refused a changed Mach-O digest, a changed channel and either missi
 A separate offline check of the 07adaadd diagnostic receipts matched the host output byte for byte. It verified one virtual UKI boot and 56 archived composite software TPM responses, including 8 approved profiles, 48 rejected changes and 56 recorded duplicate refusals. The archive SHA-256 was baba549d3af2d34423b09c51d93acdc0457347b5efb5034514ee59a0235bb7b1. These receipts are independent of the fresh challenge run above.
 
 Both checks left the saved boot unchanged. No physical TPM, firmware event log, enrollment or boot-time hybrid enforcement was demonstrated.
+
+### Joint Stage 1 and quote appraisal on 15 December
+
+At 21:15 AEDT the saved J615 Linux boot ran the unprivileged [Platform integration tests](https://github.com/aurora-silicon/aurora-platform/blob/f2b70dca80c0259a2209de639b25cd9ae6711a41/attestation/test_stage1_service.py) from memory. OpenSSL 4.0.4 verified the Ed25519 and ML-DSA-87 manifest signatures with independently pinned public key hashes. All eight tests passed in 3.094 seconds with zero skipped. The certificates, signed device response, release and TPM quote were synthetic.
+
+The loopback verifier checked the same fresh challenge on both proofs and compared the measured first event with the authenticated installation digest. Even with both components verified it returned HTTP 400 and REJECT because control of the quote key by the authenticated boot remains unproven. The suite also checked a stale response, duplicate submission, different device, expiry, trust pins, missing signatures and changes to Stage 1, Stage 2, U-Boot, UKI, command line and module inventory.
+
+The running and saved kernel were both 735485e60c8c with Aura dev-048369eb64c8. Boot ID and kernel digest were unchanged, the next entry was empty, SELinux was enforcing and there were zero failed units. The Mac still had no TPM or firmware event log. No hardware attestation decision was made. Local receipt SHA-256 was `9257e378c7b7f46a10d5678a620dd8fc6fdcb05aa03602e3d351bacdedc0e4ae`.
