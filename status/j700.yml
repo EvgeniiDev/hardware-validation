@@ -56,12 +56,14 @@ features:
       reported 24 device lines, 0 HCI errors.'
     state: working
   boot:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994
-      + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)'
+    date: '2026-12-16'
+    evidence: evidence/j700/20261216-stable-9259190d.md
+    kernel: 9259190d
+    note: '27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact
+      16935379848) guarded one-shot trial PASS: boot 381c9960, glmark2 17086/17182/17224,
+      compute 4/4, s2idle PASS, deep 1/1 PASS (rtc0 60s +1/0, post-deep glmark2 17288,
+      Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
+      saved 54533192 restored.'
     state: working
   boot-attestation:
     aura: dev-8785b07e4bf4
@@ -151,21 +153,24 @@ features:
       xts(aes) and cbc(aes) round-trip PASS.'
     state: working
   deep-sleep:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
-    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 Timed deep sleep returned after 16 s. Boot object resumes 0 to 1. PMU
-      wake source, no suspend failures. Wi-Fi first reply after 201 ms.
+    date: '2026-12-16'
+    evidence: evidence/j700/20261216-stable-9259190d.md
+    kernel: 9259190d
+    note: '27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact
+      16935379848) guarded one-shot trial PASS: boot 381c9960, glmark2 17086/17182/17224,
+      compute 4/4, s2idle PASS, deep 1/1 PASS (rtc0 60s +1/0, post-deep glmark2 17288,
+      Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
+      saved 54533192 restored.'
     state: working
   display:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994
-      + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)'
+    date: '2026-12-16'
+    evidence: evidence/j700/20261216-stable-9259190d.md
+    kernel: 9259190d
+    note: '27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact
+      16935379848) guarded one-shot trial PASS: boot 381c9960, glmark2 17086/17182/17224,
+      compute 4/4, s2idle PASS, deep 1/1 PASS (rtc0 60s +1/0, post-deep glmark2 17288,
+      Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
+      saved 54533192 restored.'
     state: working
   display-audio:
     aura: dev-048369eb64c8
@@ -190,12 +195,14 @@ features:
       HDR+VRR also verified.
     state: working
   gpu:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994
-      + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)'
+    date: '2026-12-16'
+    evidence: evidence/j700/20261216-stable-9259190d.md
+    kernel: 9259190d
+    note: '27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact
+      16935379848) guarded one-shot trial PASS: boot 381c9960, glmark2 17086/17182/17224,
+      compute 4/4, s2idle PASS, deep 1/1 PASS (rtc0 60s +1/0, post-deep glmark2 17288,
+      Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
+      saved 54533192 restored.'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
@@ -333,12 +340,14 @@ features:
       s). Cold power-off/on queued.
     state: working
   s2idle:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e922e994
-      + saved 3939569b PASS: glmark2 16747->17289, compute.heavy 4/4, s2idle PASS)'
+    date: '2026-12-16'
+    evidence: evidence/j700/20261216-stable-9259190d.md
+    kernel: 9259190d
+    note: '27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact
+      16935379848) guarded one-shot trial PASS: boot 381c9960, glmark2 17086/17182/17224,
+      compute 4/4, s2idle PASS, deep 1/1 PASS (rtc0 60s +1/0, post-deep glmark2 17288,
+      Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
+      saved 54533192 restored.'
     state: working
   scaler:
     aura: dev-8785b07e4bf4
