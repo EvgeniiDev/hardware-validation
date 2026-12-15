@@ -43,3 +43,11 @@ Lab traces: `traces/boot/20261215-j615-promote-07adaadd-sweep/sweep.log`.
 ## USB4 Thunderbolt P2P Re-Verification (`boot_id=d26f43eb`, zero reboot)
 
 22. **`tb-p2p`:** Direct USB4 host-to-host networking between promoted `j615` (`07adaadd88ab`, `dev-8785b07e4bf4`) and promoted `j316s` (`07adaadd88ab`, `dev-8785b07e4bf4`, `boot_id=c8d32d4b`): `boltctl domains` `iommu+user`, xdomain `0-1` `10.0 Gb/s x 2` (`thunderbolt0`, `20000Mb/s Full`), IPv4 + IPv6 link-local ping `5/5` `0%` loss both directions (`0.230–0.691 ms`), `iperf3` 10s TCP: `j316s -> j615` **16.3 Gbps** (1-stream) / **13.7 Gbps** (4-stream), `j615 -> j316s` **17.7 Gbps** (1-stream) / **12.2 Gbps** (4-stream), `0` new kernel warnings/errors during test (`traces/usb/20261215-j615-j316s-tb-p2p-07adaadd/tb-p2p.log`).
+
+## 23. Geekbench 6.7.1 Benchmarks (`bench-cpu`, `bench-gpu`)
+
+- Zero-reboot run on promoted `07adaadd88ab` (`7.3.0+`, `boot_id=d26f43eb-26b8-4360-a3b0-a225272e49e2`), Stage 2 `dev-8785b07e4bf4`, `mesa-aurora-vulkan-drivers-26.3.0-46.fc45.aurora.aarch64`, AC plugged (`100%`), SELinux `Enforcing`, `0` failed units, `0` oops.
+- **CPU (`bench-cpu`):** `GB6_CPU_RC=0` -> https://browser.geekbench.com/v6/cpu/19600695
+- **GPU Vulkan Compute (`bench-gpu`):** `GB6_VK_RC=0` (`Apple M3 (G15G C0)`, Borealis Vulkan ICD) -> https://browser.geekbench.com/v6/compute/7017247
+- **GPU OpenCL (Rusticl):** `GB6_OCL_RC=255` (`Error executing LLVM compilation action.` on `26.3.0-devel git-e186063e44`); Vulkan compute passed cleanly.
+- Trace: `traces/perf/20261215-j615-07adaadd-geekbench6/gb6.log` (claim URLs stripped).

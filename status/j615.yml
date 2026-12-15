@@ -26,27 +26,21 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   bench-cpu:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://browser.geekbench.com/v6/cpu/19569385
-    kernel: f5f6446c0265
-    note: 'Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, idle, default cmdline);
-      sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-hw-validate-night.log
-      12-15 BOARD-SYNC: Re-run GB6 CPU on 735485e6 when J615 is free (hands-free,
-      ~5 min).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab)
+    note: 'Geekbench 6.7.1 Preview CPU PASS on promoted 07adaadd88ab (AC 100%, Enforcing,
+      0 oops): https://browser.geekbench.com/v6/cpu/19600695'
     state: working
   bench-gpu:
-    aura: dev-12e72d8212bb
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://browser.geekbench.com/v6/compute/7009471
-    kernel: 669c36d9743b
-    note: 'Vulkan + OpenCL scores. OpenCL (rusticl, mesa-aurora-libOpenCL 26.3.0-39
-      from the default Fedora 45 GNOME image root, no added packages) 8/8 https://browser.geekbench.com/v6/compute/7009471
-      with clinfo Apple M3 (G15G C0) and two exact OpenCL kernels; Vulkan 8/8 https://browser.geekbench.com/v6/compute/7008672.
-      Receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261208-opencl-default-root.log
-      12-15 BOARD-SYNC: Re-run GB6 Vulkan + OpenCL on 735485e6 when J615 is free (hands-free).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-15'
+    evidence: evidence/j615/20261215-promote-07adaadd-sweep.md
+    kernel: 7.3.0+ (07adaadd88ab)
+    note: 'Geekbench 6.7.1 Preview GPU Vulkan compute PASS on promoted 07adaadd88ab
+      (Apple M3 G15G C0, mesa-aurora 26.3.0-46): https://browser.geekbench.com/v6/compute/7017247
+      (Rusticl OpenCL LLVM compile err rc=255)'
     state: working
   bluetooth:
     aura: dev-8785b07e4bf4
