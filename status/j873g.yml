@@ -82,15 +82,16 @@ features:
       detect miss on repeated cycles.'
     state: working
   display-audio:
-    aura: 1.0.0b19-g4d795572
+    aura: 1.0.0b21-g8785b07e
     by: sithglan
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/pull/5385
-    kernel: b9363b501fd3
-    note: 'External DCP connector-type merged in linux#5385: ALSA exposes Apple HDMI
-      (card 1) and Apple USB-C DisplayPort (card 2) playback PCM devices cleanly;
-      audible sink playback not separately verified.'
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md
+    kernel: 599ff4008dd2
+    note: 'Apple HDMI (card 8) and Apple USB-C DisplayPort (card 9) bound; HDMI/DP
+      Jack=on, ELD populated (EIZO EV2780, LPCM 2ch), PipeWire HDMI1 sink exposed,
+      and 48 kHz S16_LE stereo silent playback rc=0 pre- and post-deep-sleep with
+      0 DCP audio errors.'
+    state: working
   ethernet:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -234,11 +235,15 @@ features:
       support Type 1; 42/42 KUnit pass.'
     state: working
   hdmi-cec:
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave4-codecs-cec.log
-    note: T8152 iBoot dcpav-cec-interface-ep (linux#5336, 78bbe7994e1e) registers
-      /dev/cec0 on 32ae00000.display with Open + GetEdidAttrs passing; attached base-EDID
-      sink behind PS190 has no CEC PA (0xffff), so live bus TX/RX is untested.
+    aura: 1.0.0b21-g8785b07e
+    by: sithglan
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md
+    kernel: 599ff4008dd2
+    note: 'T8152 iBoot dcpav-cec-interface-ep registers /dev/cec0 on 32ae00000.display
+      and reads phys_addr 1.0.0.0 via GetEdidAttrs; LA polling fails (tx_status=0x00a0)
+      on attached desktop monitor without a live CEC responder, so live bus TX/RX
+      still needs a CEC-capable TV/AVR sink.'
     state: partial
   hdmi-out:
     aura: 1.0.0b20-g3e3cc568
@@ -291,14 +296,15 @@ features:
       2T discard.'
     state: working
   nvram:
-    aura: 1.0.0b19-g4d795572
+    aura: 1.0.0b21-g8785b07e
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave2-rows.log
-    kernel: 63108936100b
-    note: SPI NOR /dev/mtd0 (/dev/mtd0ro readable) and spmi_nvmem0 bound; write/persistence
-      not exercised.
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md
+    kernel: 599ff4008dd2
+    note: 'aurora-nvram on /dev/mtd/by-name/nvram (/dev/mtd3): 32 vars read; wrote
+      system:aurora-hv-test, confirmed persistence across reboot into 599ff4008dd2,
+      deleted and verified VariableNotFound with all 32 original vars intact.'
+    state: working
   perf-pmu:
     aura: 1.0.0b20-g3e3cc568
     by: sithglan
@@ -329,15 +335,16 @@ features:
       Y-PSNR 75.05 dB, UV-PSNR 99.90 dB).'
     state: working
   reboot:
-    aura: dev-8a881300c775
+    aura: 1.0.0b21-g8785b07e
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave6-reboot.log
-    kernel: d4d3283ec719
-    note: Clean warm reboots verified across EDGE cut d4d3283ec719 and stock kernel;
-      /dev/watchdog0 (Apple SoC Watchdog, 30s timeout, KEEPALIVEPING=1) bound. Power-off
-      and watchdog reset not separately exercised.
-    state: partial
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md
+    kernel: 599ff4008dd2
+    note: 'Clean warm reboots verified across trial and saved boots; /dev/watchdog0
+      (Apple SoC Watchdog) ioctls (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic
+      close) and live 5 s hardware expiry self-reset verified cleanly back to saved
+      kernel. Power-off not exercised remotely.'
+    state: working
   s2idle:
     aura: 1.0.0b19-g4d795572
     by: sithglan
