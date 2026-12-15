@@ -1,0 +1,173 @@
+Saved Linux media measurements, 2026-12-15 AEDT
+Platform board=apple,j616s apple,t6040 apple,arm-platform
+Kernel 7.3.0-735485e60c8c-49092825627.1-aurora-edge
+Aura dev-048369eb64c8
+Linux commit 735485e60c8cc28bd195ea846793cd54a53c916c
+Kernel image SHA-256 0e0e8a60c19204527999fbcede22ecf3ecee17a4c00fcfead0f69a398d01f688
+Stub 27.2
+Saved boot verified unchanged. Empty next entry, Enforcing, zero failed units.
+No package, boot or module changes. All data came from local video test clips.
+Fixtures include Big Buck Bunny by the Blender Foundation, CC BY 3.0.
+https://peach.blender.org/
+/sys/class/video4linux/video0/name apple-isp 580000000.isp
+/sys/class/video4linux/video10/name avd 281080000.avd
+/sys/class/video4linux/video11/name apple-ave 283100000.video-codec
+/sys/class/video4linux/video12/name apple-ave-mctf 283100000.video-codec
+/sys/class/video4linux/video13/name apple-jpeg 487000000.jpeg
+/sys/class/video4linux/video14/name apple-jpeg-dec 487000000.jpeg
+/sys/class/video4linux/video15/name apple-jpeg 487060000.jpeg
+/sys/class/video4linux/video16/name apple-jpeg-dec 487060000.jpeg
+/sys/class/video4linux/video17/name apple-prores 301000000.video-codec
+/sys/class/video4linux/video18/name apple-prores-decode 301000000.video-codec
+/sys/class/video4linux/video19/name apple-scaler 521000000.scaler
+GStreamer 1.28.9
+
+AVD via v4l2sl{h264,h265,vp9,av1}dec, GStreamer videoconvert dither=none.
+Compared every visible planar frame to the FFmpeg software reference.
+The hash in the last column is SHA-256 of the ordered list of per-frame MD5s.
+19/19 exact clips, 2407/2407 exact frames. Zero scoped decoder or IOMMU faults.
+EXACT av1-10.mkv av1 I420_10LE 1920x1080 120 frames 6220800 bytes_per_frame 0f014958875326c5f24b1abc8eaae6ff8b705d58b9ef348ef2b12d5bcba40efd
+EXACT av1-1080-t1x2.mkv av1 I420 1920x1080 30 frames 3110400 bytes_per_frame 3df17ac02051bce611ca1764c3d97e40e62f4a6f65fbfe1f4fec3a173c94f7b8
+EXACT av1-1080-t2x1.mkv av1 I420 1920x1080 30 frames 3110400 bytes_per_frame cd01462a9443abd3e2ecb6aa59ad26dcf7478dd3e425d1895766617cde38d140
+EXACT av1-1080-t2x2.mkv av1 I420 1920x1080 30 frames 3110400 bytes_per_frame 9eda0eb2e47d7736e5af3482b95fc84fab386a4a95b16db13170b046db43e8a7
+EXACT av1-4k-10.mkv av1 I420_10LE 3840x2160 60 frames 24883200 bytes_per_frame 99c5108f52b745f912090eb51bc5821f2acb1c713f8cf21572b022de70de2045
+EXACT av1-4k-t4x1.mkv av1 I420_10LE 3840x2160 10 frames 24883200 bytes_per_frame 6ed8bde3f374cb7c083178a2c7cc684333f209a2d67c450b2823e621715c2eb0
+EXACT av1-8.mkv av1 I420 1920x1080 300 frames 3110400 bytes_per_frame 131791ef2a09c00b0b162b06512b00640e3f8ca50a45fbfb7e853da3c968e740
+EXACT av1-8k-10.mkv av1 I420_10LE 7680x4320 3 frames 99532800 bytes_per_frame b66be640f0c1c44e48c8333062ca86fcb1e439541e8d8f82145662d6c508334b
+EXACT av1-8k-t2x1.mkv av1 I420_10LE 7680x4320 4 frames 99532800 bytes_per_frame 53b90c5927fda863763c12f27de99c39f24a4646764547b8e9edd640317427c9
+EXACT h264-4k.mp4 h264 I420 3840x2160 60 frames 12441600 bytes_per_frame a1945002767024cc774dfb01ba6156c42e45ca9c0e6435cda00da927486eafab
+EXACT h264-high8.mp4 h264 I420 1920x1080 600 frames 3110400 bytes_per_frame 45cfbcdf2ba2a2ad292ec3e5ccc7471135b0460423c356b30610e4e4a0743dca
+EXACT hevc-4k-main10-hdr10.mp4 hevc I420_10LE 3840x2160 60 frames 24883200 bytes_per_frame 5c12c61ff0a2559b56fe120c20a9d9673d5306c23ae2355adf916bbaca7f8fcd
+EXACT hevc-8k-main10.mkv hevc I420_10LE 7680x4320 10 frames 99532800 bytes_per_frame c29184f129f0625f97d918cd35cb9a93118c756416823a708b0a367ecfa22b90
+EXACT hevc-8k-main8.mkv hevc I420 7680x4320 10 frames 49766400 bytes_per_frame 18307596a9b6f971a6c4fa74cf491e2da0b3c547ec7eb5642ff934e75d329b63
+EXACT hevc-main10.mkv hevc I420_10LE 1920x1080 300 frames 6220800 bytes_per_frame 87612164b4ec91b4473ea0f0cabcf1856019007462fc3c82a00676ab5c9f0cca
+EXACT hevc-main8.mp4 hevc I420 1920x1080 300 frames 3110400 bytes_per_frame d6dcff1e36131c3137dab300acbc607ab6ffd18f4471013ef3afabe681cfe7c1
+EXACT vp9-4k.webm vp9 I420 3840x2160 60 frames 12441600 bytes_per_frame 730ae8cbc9103e7377973561988670d1a812e61170caa5b5f769715b3e27a53b
+EXACT vp9-p0.webm vp9 I420 1920x1080 300 frames 3110400 bytes_per_frame 1a97cb0f1921a231457b71d8951c15082d9b0be114ec9d2b3b8660ce9bb5a7f4
+EXACT vp9-p2.webm vp9 I420_10LE 1920x1080 120 frames 6220800 bytes_per_frame bad7831017c19b05b2aab1c75ee9e6fd74d08cd2b92f550bcea0c7d366df2f09
+
+Bound V4L2 factories, 1920x1080, four frames per format and physical engine.
+ENC compares libjpeg-turbo output to raw input. DEC compares hardware to libjpeg-turbo.
+No RGB conversion or resampling of the 4:2:0 and 4:2:2 planes. PSNR in dB.
+Decoder max is the maximum absolute sample error over all three planes.
+AVE output was decoded by FFmpeg in software and compared to NV12 input.
+The scaler converts NV12 to AL8V on input to MCTF and back to NV12 on output.
+MCTF PSNR covers frames 2 through 29, with the first two frames omitted for warmup.
+fec1c05487f5cec7d59a7b3d17aab289e74f984b037b1c5d42095cb878afb1db  nv12-1080-4f.raw
+365e825cdb0a9f12f61990c5b89d17b3f1b7993dc7233ad8a416a69568fff4d2  bbb-1080-4f.nv16
+4882f19a6cf3e49a365c7a65d0bd5a0d380f6c3df8bac2f4e1b33f4ea9f94b22  noisy-1080-30f.nv12
+scalers=video19 encoder=video13 video15 decoder=video14 video16
+device /dev/video12: driver apple-ave card Apple AVE MCTF
+scaler /dev/video19: driver apple-scaler card Apple scaler/CSC
+MCTF Level -1
+AL8V 1920x1080 pitch 61440, sizeimage OUTPUT 3297280 CAPTURE 3297280 (NV12 stride 1920)
+30 frames in 0.30 s (98.6 fps); latency median 9.32 ms, p90 12.37 ms, max 16.93 ms
+timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+3a2b099d6fd91b5c752ee843bda288d41298e2533164ebc2cbb7e72d235ec2d2  results/video19-mctf-default.nv12
+device /dev/video12: driver apple-ave card Apple AVE MCTF
+scaler /dev/video19: driver apple-scaler card Apple scaler/CSC
+MCTF Level -1
+AL8V 1920x1080 pitch 61440, sizeimage OUTPUT 3297280 CAPTURE 3297280 (NV12 stride 1920)
+30 frames in 0.38 s (78.9 fps); latency median 10.23 ms, p90 19.84 ms, max 31.16 ms
+timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+3a2b099d6fd91b5c752ee843bda288d41298e2533164ebc2cbb7e72d235ec2d2  results/video19-mctf-repeat.nv12
+device /dev/video12: driver apple-ave card Apple AVE MCTF
+scaler /dev/video19: driver apple-scaler card Apple scaler/CSC
+MCTF Level 31
+AL8V 1920x1080 pitch 61440, sizeimage OUTPUT 3297280 CAPTURE 3297280 (NV12 stride 1920)
+30 frames in 0.40 s (75.7 fps); latency median 10.51 ms, p90 21.71 ms, max 31.90 ms
+timestamps copied: yes; blank outputs: 0; outputs identical to input in the region: 1
+202e1d643d9672d2736b3323a7b65aa3b1f795e25a8f129892e9864076fa7018  results/video19-mctf-l31.nv12
+a4686de3edda8fc8981b36f157cc84f35e35787a741c04096950611e114b9a44  results/487000000.jpeg-nv12-0.jpg
+4ad53da91f0672612132a655d719b6d9a314d9ca5b4c522da1bd550adc2d9cd6  results/487000000.jpeg-nv12-1.jpg
+5c5e8111c4087dd3b07c378c439ecff205af1a38183c07610f6f73d5fb7001a8  results/487000000.jpeg-nv12-2.jpg
+6d83992f33fbc0ae8a41d9a4123319d04058e80975d8ef232e4ee6c82798e27c  results/487000000.jpeg-nv12-3.jpg
+0fc330b2c33dd13cd5695916b9270c43f36a4d10c1bda86f5068a90c1e8a0685  results/487000000.jpeg-nv16-0.jpg
+49c72a11de8624149e5af6dac63c524e05edc3b25c5f143f5b79663a72e7e76a  results/487000000.jpeg-nv16-1.jpg
+330b95d95149816ac188d3c99f87def5cdf5440cc0aeb0084fa06baa877c7c96  results/487000000.jpeg-nv16-2.jpg
+9efa5d404cd0504f8dbc8a73453d009c4cce84d47efdc02a0bb86104618e9f59  results/487000000.jpeg-nv16-3.jpg
+a4686de3edda8fc8981b36f157cc84f35e35787a741c04096950611e114b9a44  results/487060000.jpeg-nv12-0.jpg
+4ad53da91f0672612132a655d719b6d9a314d9ca5b4c522da1bd550adc2d9cd6  results/487060000.jpeg-nv12-1.jpg
+5c5e8111c4087dd3b07c378c439ecff205af1a38183c07610f6f73d5fb7001a8  results/487060000.jpeg-nv12-2.jpg
+6d83992f33fbc0ae8a41d9a4123319d04058e80975d8ef232e4ee6c82798e27c  results/487060000.jpeg-nv12-3.jpg
+0fc330b2c33dd13cd5695916b9270c43f36a4d10c1bda86f5068a90c1e8a0685  results/487060000.jpeg-nv16-0.jpg
+49c72a11de8624149e5af6dac63c524e05edc3b25c5f143f5b79663a72e7e76a  results/487060000.jpeg-nv16-1.jpg
+330b95d95149816ac188d3c99f87def5cdf5440cc0aeb0084fa06baa877c7c96  results/487060000.jpeg-nv16-2.jpg
+9efa5d404cd0504f8dbc8a73453d009c4cce84d47efdc02a0bb86104618e9f59  results/487060000.jpeg-nv16-3.jpg
+scoped kernel lines 0
+libjpeg-turbo version 3.1.4.1 (build 20260328)
+binding 487000000.jpeg video13 jpegenc v4l2jpegenc
+ENC video13 nv12 0 jpegMD5 f4893f4ed191f4725b3010da145df553 libMD5 e09738f5511f47216ec189077a361287 PSNR_Y_U_V_all 36.823801 40.410561 40.451015 37.728564
+ENC video13 nv12 1 jpegMD5 def97679f7f8b35a7987b4658e5ab2e6 libMD5 a0a35a19a3d101352f0dd4705c8f3475 PSNR_Y_U_V_all 37.326514 40.837471 40.836087 38.21382
+ENC video13 nv12 2 jpegMD5 931145f17dd202ef2c98d8ea5381cc0b libMD5 b0bcc0bb344c2f16a27a4dac3b7c288f PSNR_Y_U_V_all 37.489554 41.266519 41.296075 38.426805
+ENC video13 nv12 3 jpegMD5 0c032e2aeb4a45c6949bf5ccccbc2d01 libMD5 e6f23ad8aa65342e60d3bee131726e19 PSNR_Y_U_V_all 37.534667 41.599468 41.685806 38.524898
+ENC video13 nv16 0 jpegMD5 0d8ca62e21b75f0adad619dcbbd8b790 libMD5 b74b80947dfd33dec4b618da9f68cbdd PSNR_Y_U_V_all 36.823801 42.532073 42.719468 38.820175
+ENC video13 nv16 1 jpegMD5 bbc7b7a393c234d23781650af7fd67a7 libMD5 97443d6075f38efc339846fa94e36bf3 PSNR_Y_U_V_all 37.326514 42.91528 43.070079 39.294328
+ENC video13 nv16 2 jpegMD5 3310ffce4731bbf6c957f7ef43030687 libMD5 4d6c91bde125e2b86b0c05e761332cf0 PSNR_Y_U_V_all 37.489554 43.307775 43.496869 39.508762
+ENC video13 nv16 3 jpegMD5 5d10b764581aceec2058c7e6d95a05bc libMD5 048918edaa7efa07e3f0d44c4bccf9cd PSNR_Y_U_V_all 37.534667 43.610513 43.866851 39.61157
+binding 487060000.jpeg video15 jpegenc v4l2video15jpegenc
+ENC video15 nv12 0 jpegMD5 f4893f4ed191f4725b3010da145df553 libMD5 e09738f5511f47216ec189077a361287 PSNR_Y_U_V_all 36.823801 40.410561 40.451015 37.728564
+ENC video15 nv12 1 jpegMD5 def97679f7f8b35a7987b4658e5ab2e6 libMD5 a0a35a19a3d101352f0dd4705c8f3475 PSNR_Y_U_V_all 37.326514 40.837471 40.836087 38.21382
+ENC video15 nv12 2 jpegMD5 931145f17dd202ef2c98d8ea5381cc0b libMD5 b0bcc0bb344c2f16a27a4dac3b7c288f PSNR_Y_U_V_all 37.489554 41.266519 41.296075 38.426805
+ENC video15 nv12 3 jpegMD5 0c032e2aeb4a45c6949bf5ccccbc2d01 libMD5 e6f23ad8aa65342e60d3bee131726e19 PSNR_Y_U_V_all 37.534667 41.599468 41.685806 38.524898
+ENC video15 nv16 0 jpegMD5 0d8ca62e21b75f0adad619dcbbd8b790 libMD5 b74b80947dfd33dec4b618da9f68cbdd PSNR_Y_U_V_all 36.823801 42.532073 42.719468 38.820175
+ENC video15 nv16 1 jpegMD5 bbc7b7a393c234d23781650af7fd67a7 libMD5 97443d6075f38efc339846fa94e36bf3 PSNR_Y_U_V_all 37.326514 42.91528 43.070079 39.294328
+ENC video15 nv16 2 jpegMD5 3310ffce4731bbf6c957f7ef43030687 libMD5 4d6c91bde125e2b86b0c05e761332cf0 PSNR_Y_U_V_all 37.489554 43.307775 43.496869 39.508762
+ENC video15 nv16 3 jpegMD5 5d10b764581aceec2058c7e6d95a05bc libMD5 048918edaa7efa07e3f0d44c4bccf9cd PSNR_Y_U_V_all 37.534667 43.610513 43.866851 39.61157
+binding 487000000.jpeg video14 jpegdec v4l2jpegdec
+DEC video14 nv12 0 hwMD5 e2951eb3eeeba10c2203f56768d86b9e libMD5 e09738f5511f47216ec189077a361287 PSNR_Y_U_V_all 66.358596 68.653653 68.72703 67.005916 max 1
+DEC video14 nv12 1 hwMD5 51d31389512c0b8925e5b0520fb9a3d3 libMD5 a0a35a19a3d101352f0dd4705c8f3475 PSNR_Y_U_V_all 66.428792 68.731838 68.788976 67.076096 max 1
+DEC video14 nv12 2 hwMD5 13841de0b612a46ab3cf49e4a7915e64 libMD5 b0bcc0bb344c2f16a27a4dac3b7c288f PSNR_Y_U_V_all 66.463322 68.727991 68.791902 67.102681 max 1
+DEC video14 nv12 3 hwMD5 18948d3c7c7936c93f100c5ad3874b0e libMD5 e6f23ad8aa65342e60d3bee131726e19 PSNR_Y_U_V_all 66.461895 68.679242 68.811456 67.098166 max 1
+DEC video14 nv16 0 hwMD5 ce912729d408876b5f8c18209a7df4bd libMD5 b74b80947dfd33dec4b618da9f68cbdd PSNR_Y_U_V_all 66.358596 69.738623 70.240227 67.802947 max 1
+DEC video14 nv16 1 hwMD5 e28ff361e4cba8da541b13f264896404 libMD5 97443d6075f38efc339846fa94e36bf3 PSNR_Y_U_V_all 66.428792 69.761734 70.199569 67.849613 max 1
+DEC video14 nv16 2 hwMD5 00349479c67809cb30890d025faa3c5d libMD5 4d6c91bde125e2b86b0c05e761332cf0 PSNR_Y_U_V_all 66.463322 69.832432 70.230027 67.889351 max 1
+DEC video14 nv16 3 hwMD5 f521dc7c03f76e95a9786ed5312347da libMD5 048918edaa7efa07e3f0d44c4bccf9cd PSNR_Y_U_V_all 66.461895 69.742264 70.257965 67.877875 max 1
+binding 487060000.jpeg video16 jpegdec v4l2video16jpegdec
+DEC video16 nv12 0 hwMD5 e2951eb3eeeba10c2203f56768d86b9e libMD5 e09738f5511f47216ec189077a361287 PSNR_Y_U_V_all 66.358596 68.653653 68.72703 67.005916 max 1
+DEC video16 nv12 1 hwMD5 51d31389512c0b8925e5b0520fb9a3d3 libMD5 a0a35a19a3d101352f0dd4705c8f3475 PSNR_Y_U_V_all 66.428792 68.731838 68.788976 67.076096 max 1
+DEC video16 nv12 2 hwMD5 13841de0b612a46ab3cf49e4a7915e64 libMD5 b0bcc0bb344c2f16a27a4dac3b7c288f PSNR_Y_U_V_all 66.463322 68.727991 68.791902 67.102681 max 1
+DEC video16 nv12 3 hwMD5 18948d3c7c7936c93f100c5ad3874b0e libMD5 e6f23ad8aa65342e60d3bee131726e19 PSNR_Y_U_V_all 66.461895 68.679242 68.811456 67.098166 max 1
+DEC video16 nv16 0 hwMD5 ce912729d408876b5f8c18209a7df4bd libMD5 b74b80947dfd33dec4b618da9f68cbdd PSNR_Y_U_V_all 66.358596 69.738623 70.240227 67.802947 max 1
+DEC video16 nv16 1 hwMD5 e28ff361e4cba8da541b13f264896404 libMD5 97443d6075f38efc339846fa94e36bf3 PSNR_Y_U_V_all 66.428792 69.761734 70.199569 67.849613 max 1
+DEC video16 nv16 2 hwMD5 00349479c67809cb30890d025faa3c5d libMD5 4d6c91bde125e2b86b0c05e761332cf0 PSNR_Y_U_V_all 66.463322 69.832432 70.230027 67.889351 max 1
+DEC video16 nv16 3 hwMD5 f521dc7c03f76e95a9786ed5312347da libMD5 048918edaa7efa07e3f0d44c4bccf9cd PSNR_Y_U_V_all 66.461895 69.742264 70.257965 67.877875 max 1
+jpegenc pair agreement 8 of 8
+jpegdec pair agreement 8 of 8
+MCTF input PSNR-Y 25.499439
+AVE ave.h264 153016 bytes 4 decoded frames 9564fe5c381d8dab49b52687d5194ca5 PSNR-Y 32.741975
+AVE ave.h265 154887 bytes 4 decoded frames 407fa6dd76f6f0e46ee049e8cdb50a6c PSNR-Y 34.930721
+SCALE video19-720.nv12 4 frames ad0d81f8dc593cba3be9ae7369afb619 vs Lanczos PSNR-Y 50.833828
+Colour conversion on the same boot used BA24 after AR24 was rejected with zero output.
+CSC video19-csc.bgra 1 frame 10d4777b895ababb000799fb764e9229 vs BT.709 limited bilinear PSNR-BGR 35.531799 42.038465 37.364799
+MCTF video19-mctf-default.nv12 30 frames 85ef7470c566ee7a95639222ea3592ae PSNR-Y vs clean 30.713461 vs noisy 28.763077
+MCTF video19-mctf-l31.nv12 30 frames 1041f14f08a33bdf1ecd983541daadd8 PSNR-Y vs clean 25.499623 vs noisy 74.927018
+MCTF video19-mctf-repeat.nv12 30 frames 85ef7470c566ee7a95639222ea3592ae PSNR-Y vs clean 30.713461 vs noisy 28.763077
+
+Hardware ProRes encode video17 to hardware decode video18 at 1920x1080, 4 ordered frames per case.
+10-bit PSNR in dB, Y Cb Cr average. 4444 and XQ cover color only, no alpha.
+Source vs hardware is the direct round trip. FFmpeg decoded the same encoded packets.
+422 Proxy nv16 packets SHA256 2f3e932f9f9226a8fbb3d91667518471a97187d509eae416487d825abf07055f decoded SHA256 cb98886c244d81bf65297f7c73e797a1089f616b9d95cb8258c3f6be8717b161
+  Source vs hardware 32.722078 41.486194 41.653291 35.200015
+  FFmpeg vs hardware 63.261881 63.194156 63.206368 63.230960
+422 LT nv16 packets SHA256 afe9e756296547ca31e5c82ea1de570858184883bd370cdd69d9558ea4f1e655 decoded SHA256 79a1d57703089979470eccde88ce699eebf1b1fc8c4d230e0eb6d50aa17d9885
+  Source vs hardware 38.267672 46.072599 46.209691 40.621447
+  FFmpeg vs hardware 63.275786 63.484471 63.506559 63.384254
+422 nv16 packets SHA256 c84069f4a363a99c76f56a1015ced06993d365e24faf2cadb2c391f0b815b3f3 decoded SHA256 f3ca6137ee978817cfbda6da7674a02105a57dc47aa116d887a44e193b0f6db2
+  Source vs hardware 42.313560 48.796324 48.917669 44.454336
+  FFmpeg vs hardware 63.276140 63.264794 63.359398 63.293953
+422 HQ nv16 packets SHA256 358e69d30b879cb8b375e4d02e76f6e2ffc4e5e3d16159366c1a853d38d71018 decoded SHA256 313c9d5a65da2266564ace740a676a1bd04f5828c31e9f52b57626759fde232b
+  Source vs hardware 48.478627 52.153218 52.388435 49.972863
+  FFmpeg vs hardware 63.274644 63.239001 63.217840 63.251464
+422 HQ p216 packets SHA256 523717d3045ca1a519264cbd3af4e547aa317b4395c34a667c0cc48f46439793 decoded SHA256 919e76cfdbeeae962a8cebad8e86b6b0d7ec819a883ee8bf6608df0f8d48b466
+  Source vs hardware 48.478627 52.581168 52.779739 50.089731
+  FFmpeg vs hardware 63.274644 63.239041 63.220349 63.252107
+4444 nv24 packets SHA256 8e5b704a1b033ba6b350f473641d6571fb3367e1e62b3839ff99bbf76944520f decoded SHA256 052d61132dd6533642b9187bd24a6d518f3b010ff47ac6e5add606d8f3d285d3
+  Source vs hardware 52.594951 55.989673 56.320671 54.620649
+  FFmpeg vs hardware 63.279493 63.731033 63.933802 63.639426
+4444 XQ nv24 packets SHA256 dd69757e3c6accd44d77d6b88c2b19051d558a77fdadfafa68ec690797481449 decoded SHA256 005ef6614799beefa6731fc12c1ef7f139f38442dfc268a45691e6593c1ed051
+  Source vs hardware 60.091828 57.973791 58.300852 58.694108
+  FFmpeg vs hardware 63.277671 63.356421 63.357723 63.330443
+
+Separate earlier alpha decode evidence with a different kernel and userspace
+https://github.com/aurora-silicon/fedora-aurora/pull/742#issuecomment-7656387134
