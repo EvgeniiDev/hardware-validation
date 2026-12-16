@@ -21568,12 +21568,12 @@
     "stub-272": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#stub-272",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md",
-     "kernel": "07adaadd88ab",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: OS/sys FW 27.2, Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-8785b07e4bf4.",
+     "note": "Live OS and system firmware both report 27.2. Saved kernel and Aura Stage 2 match the promotion hashes.",
      "matches_pin": false
     },
     "display": {
@@ -21713,12 +21713,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#wifi",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: wld0 (mt7932-fullmac, 5220.0 MHz, -59 dBm) linked pre- and post-3x deep sleep (aurora-diag@9814ad3 radio 3/3 pass).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 saved boot. MT7932 interface up, four of four gateway replies over Wi-Fi with 1.585 ms mean RTT. See the receipt for the separate 26.6.2 sleep control.",
      "matches_pin": false
     },
     "wifi-6ghz": {
@@ -21746,12 +21746,12 @@
     "input": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#input",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log",
-     "kernel": "8537edfad77b",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "unmodified linux@main 8537edfad77b: MTP 4/4 bound (apple-dockchannel-uart, dockchannel, dockchannel-hid, rtkit-helper); keyboard, trackpad, lid switch and power button active",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md",
+     "kernel": "07adaadd88abfb8a267ce1dbe38487df10395319",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 saved boot. Four MTP drivers bound. Keyboard, multi-touch and SMC power/lid event handlers registered in Linux.",
      "matches_pin": false
     },
     "touchid-internal": {
