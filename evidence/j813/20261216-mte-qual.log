@@ -1,0 +1,22 @@
+# Hardware validation evidence: J813 (MacBook Air M5, apple,j813, T8142)
+# Date: 2026-12-16
+# Kernel: 7.3.0-10-aurora (CONFIG_ARM64_MTE=y, one-shot GRUB without arm64.nomte)
+# Aura: Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21.3-ga50b4a4c
+
+## mte (7.3.0-10-aurora, without arm64.nomte)
+- OF: reserved mem: 0x00000103bc600000..0x00000103dc4affff (522944 KiB) nomap non-reusable mte-tag-storage@103bc600000
+- CPU features: detected: Memory Tagging Extension; detected: Store Only MTE Tag Check; detected: FAR on MTE Tag Check Fault
+- /proc/cpuinfo Features include: mte mtefar mtestoreonly
+- Boot health: 0 failed systemd units, dmesg clean
+- Pre-S2R userspace MTE test (mmap PROT_MTE, PR_TAGGED_ADDR_ENABLE | PR_MTE_TCF_SYNC):
+  - AT_HWCAP2=0x17e53fbe6181 MTE=1
+  - PR_GET_TAGGED_ADDR_CTRL=0x7fff3
+  - granule tags readback (stg/ldg): g0=5 g1=9 PASS
+  - matching tagged r/w: OK (0x5a, 0xa5)
+  - mismatched tag write (tag 3 on granule tagged 5): SIGSEGV SEGV_MTESERR (9) PASS
+- Physical deep sleep (rtcwake -d /dev/rtc0 -m mem -s 8) with MTE enabled:
+  - suspend_stats/success: 0 -> 1 PASS
+- Post-S2R userspace MTE test:
+  - AT_HWCAP2=0x17e53fbe6181 MTE=1, PR_GET_TAGGED_ADDR_CTRL=0x7fff3
+  - granule tags readback: g0=5 g1=9, matching tagged r/w: OK, mismatched tag: SIGSEGV SEGV_MTESERR (9) PASS
+- Kernel dmesg: clean (0 BUG/Oops/WARNING/MTE errors)

@@ -183,6 +183,16 @@ features:
     note: 'apple_icestorm_pmu (type=10, cpu0: 14.65M cycles, 28.58M instr) and apple_firestorm_pmu
       (type=11, cpu4: 4.02M cycles, 28.58M instr) verified via perf_event_open'
     state: working
+  power-profiles:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-power-profiles.log
+    kernel: 7.3.0-10-aurora
+    note: 'power-profiles-daemon + aurora-power-budget (4559 mW CPU budget): power-saver
+      caps policy4 to 1956 MHz (6.35M iters/s) vs balanced 3204 MHz (9.80M iters/s);
+      restored cleanly to balanced.'
+    state: working
   reboot:
     aura: 1.0.0b21-g500e5111
     by: sithglan

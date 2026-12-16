@@ -1,0 +1,17 @@
+# Hardware validation evidence: J274 (Mac mini M1, apple,j274, T8103)
+# Date: 2026-12-16
+# Kernel: 7.3.0-10-aurora
+# Aura: Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21-g500e5111
+
+## power-profiles (power-profiles-daemon + aurora-power-budget + aurora-power-modes)
+- Services active (running): power-profiles-daemon.service, aurora-power-budget.service, aurora-power-modes.service
+- aurora-power-budget: clusters: policy0 600000-2064000 kHz x4, ceiling 2064000, policy4 600000-3204000 kHz x4, ceiling 1956000; power-saver CPU budget 4559 mW (energy-model units)
+- balanced (initial): policy0 scaling_max_freq=2064000 kHz, policy4 scaling_max_freq=3204000 kHz
+- Switch to power-saver (powerprofilesctl set power-saver):
+  - journal: power-saver: CPU budget 4559 mW active
+  - policy0 scaling_max_freq=2064000 kHz, policy4 scaling_max_freq=1956000 kHz (cur=1956000 kHz)
+  - single-thread CPU loop pinned to cpu4: 6.35M iters/s
+- Restore to balanced (powerprofilesctl set balanced):
+  - journal: profile balanced: CPU caps released
+  - policy0 scaling_max_freq=2064000 kHz, policy4 scaling_max_freq=3204000 kHz
+  - single-thread CPU loop pinned to cpu4: 9.80M iters/s
