@@ -1,0 +1,62 @@
+# J516s (Apple MacBook Pro 16-inch, M3 Pro, T6030 / G15S B1) — RTB-1 final e5ad5200 Receipt
+Date: 2026-12-16
+Host: J516s (apple,j516s / apple,t6030, FW 27.2, Aura Stage 1 1.0.0b17-gf52d8324, Stage 2 1.0.0b21-10-gf05476d7)
+Kernel: 7.3.0-1-71-ARCH (shipped linux-aurora 7.3.0.aurora1-71 = aurora-silicon/linux@rtb-1 e5ad5200035c, after the linux#6602 revert of #6525)
+Packages (alarm-aurora testing/aarch64, sha256 verified, not installed; one-shot aura-try boot):
+- linux-aurora-7.3.0.aurora1-71: vmlinuz + t6030-j516s.dtb (89bd5442bc3d460a)
+- aura-1.0.0b21.r20261216-1: aura.bin (36ba5dd0c5cbb595, 1.0.0b21-10-gf05476d7)
+- uboot-aurora-2026.07.aurora15-15: U-Boot tail (0506a05efaa3f430, 2026.07-aurora-src.20261215133403-g1a09488a581d)
+- Mesa (rootfs): Borealis 27.0.0-devel, Vulkan 1.4.370
+Boot ID: a83e5614-796f-49e9-a649-c5a6db800417 (aurora-diag, CTS smoke, gpubench, 3/3 deep S2R)
+Config: CONFIG_DRM_ASAHI=m (aurora.ko, platform driver aurora-g16), CONFIG_TYPEC_TPS6598X_DEBUG_COMMANDS=y
+Safety: deadman-9305 watchdog armed from Mini (mac-reset.sh m3 VDM route) for the whole trial; persistent ESP boot.bin
+untouched (0b2553fd3999d385); rolled back to the M3-MAIN-9305 default afterwards.
+System health: /lib -> usr/lib OK, every sink 0.00 [MUTED], OOPS_WARN_BUG=0, GPU_FAULTS=0
+
+This replaces the pre-revert 9017509234a5 receipt (rtb1-90175092.txt).
+
+## Displays
+- card1-eDP-1: 3456x2234@120.0 Hz active [ProMotion], 18 modes
+- card1-HDMI-A-1 (Dell, 2d2c00000.dcp): 3840x2160@60.0 Hz active; 3840x2160@120/119.88 also offered (modetest)
+
+## 3/3 Physical Deep Sleep (mem_sleep=s2idle [deep], rtcwake -m mem -s 10)
+- suspend_stats: success=3 fail=0
+- PM: suspend entry (deep) / suspend exit at 10:50:48/10:51:05, 10:51:21/10:51:38, 10:51:54/10:52:11 EST
+- aurora-g16 292400000.gpu: "GPU firmware restart: ASC control 0x0 with GFX back on" once per wake (3/3)
+- Both displays back after every wake at the same modes (eDP-1 3456x2234@120, HDMI-A-1 3840x2160@60)
+- Post-wake gpubench-vk render.deferred (depth=2), crc=2cfe9a54 valid=true each time:
+  - Wake 1: 3336.7 FPS
+  - Wake 2: 3343.3 FPS
+  - Wake 3: 3393.3 FPS
+
+## DCP Crash-Signature Check (boot + post-3x S2R)
+Command: journalctl -b -k | grep -E "co-processor has crashed|warm restart failed|unable to match service DCP"
+- co-processor has crashed: 0 hits
+- warm restart failed: 0 hits
+- unable to match service DCP: 4 hits (1 at boot + 1 per wake, as on 9017509234a5; HDMI stayed active):
+  - Dec 16 10:49:02 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 1
+  - Dec 16 10:51:04 alarm kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 5
+  - Dec 16 10:51:38 alarm kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 9
+  - Dec 16 10:52:11 alarm kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 13
+- Baseline per-wake messages also present on the M3-MAIN default kernel: 3 IOAV open failed, 3 audio -22, 4 pmu ram read error
+
+## GPU Benchmarks & Vulkan CTS (Borealis Mesa 27.0.0-devel, G15S B1)
+- gpubench-vk render.deferred: 3326.7 FPS (crc=2cfe9a54 valid=true)
+- gpubench-vk render.mdi: 59.87 Mdraws/s (crc=06f8412a valid=true)
+- gpubench-vk compute.light: 18.22 us/submit
+- gpubench-vk sync.signal: 79.52 us latency
+- dEQP-VK.api.smoke.*: 8/8 PASS
+- dEQP-VK.synchronization.smoke.*: 12/12 PASS
+
+## aurora-diag@9814ad3 (read-only suite, 2026-12-16T15:50:25Z)
+- boot: FAIL only on the legacy speakersafetyd.service unit (same as main; speakerguardd-v2 owns speaker protection); taint 4 (S), 0 oops
+- display: PASS — 3 DCPs (fw 27.2.0), card1-eDP-1 3456x2234@120.0 Hz [ProMotion], card1-HDMI-A-1 3840x2160@60.0 Hz
+- gpu: PASS — aurora-g16 (/dev/dri/renderD128), 13 OPP states (338-1380 MHz), Vulkan 1.4.370, GL 4.6 / GLES 3.2, gles-compute smoke pass, 0 new dmesg errors
+- audio: PASS — 4 ALSA cards, speakerguardd-v2 active (graph=pass), jack + hq/lp mics present (read-only, no playback)
+- radio: WARN — wld0 linked (brcmfmac, 5220.0 MHz, -54 dBm); hci0 bound but powered off
+- usb: PASS — 2 root hubs, 4 Type-C ports/partners, 4/4 PD roles (PD rev 2.0), 3 TB domains
+- storage: WARN — APPLE SSD AP0512Z fw 591.40.3 live; /boot 61 MiB free during the trial (trial files; 133 MB after cleanup)
+- sensors: PASS — macsmc-battery 100% (387 cycles), 6 IIO AOP sensors, 37 temp channels (peak 53.7 C), 2 fans
+- camera: PASS — apple-isp, /dev/video0 enumerated (no capture)
+- touchid: PASS — apple_sep bound (5 state files), /dev/sep-bio present
+- sleep: WARN — mem_sleep deep active; no apple-pmu wake RTC (macsmc-rtc used, live 3/3 deep sleep above)
