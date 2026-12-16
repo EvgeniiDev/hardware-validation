@@ -1,0 +1,93 @@
+# RTB-1 Sweep — j813 (Apple MacBook Air 13-inch, M5, T8142)
+# Kernel: 9017509234a5 (7.3.0-rtb1-90175092, runtime-identical to c7eccabb)
+# Aura: Stage 1 1.0.0b21 / Stage 2 1.0.0b21-g500e5111, FW 27.2
+# Deep sleep (rtcwake -d rtc0 -m mem -s 8, 3x):
+#   WAKE_1: success=1 fail=0 (boot object resumes 0 -> 1)
+#   WAKE_2: success=2 fail=0 (boot object resumes 1 -> 2, apple_centauri Wi-Fi associated, aurora GPU domain 0xf0003ff)
+#   WAKE_3: success=3 fail=0 (boot object resumes 2 -> 3, 9 cores started in one burst, apple_centauri Wi-Fi associated, apple_sep + aurora GPU + apple-dcp eDP 2560x1664@60Hz back)
+#   Post-3x-S2R: 0 failed units, 0 kernel oops/BUG/WARNING.
+
+aurora-diag suite  board=j813  (Apple MacBook Air (13-inch, M5, 2026), apple,t8142)
+kernel: 7.3.0-rtb1-90175092  mode: read-only  generated: 2026-12-16T06:07:25Z
+
+[boot] Boot health: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.04s)
+  PASS  boot.failed_units  0 failed systemd units
+  PASS  boot.taint         tainted 4 (S:out-of-spec SMP, expected on Apple silicon heterogeneous cores)
+  PASS  boot.oops          0 kernel oops/BUG/panic or WARNING traces
+  SKIP  boot.selinux       SELinux not active on this distribution
+[display] Display: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  display.dcp         3 DCP device(s) bound (apple-dcp, fw 27.2.0)
+  PASS  display.connectors  3 connector(s), 1 connected (card1-eDP-1)
+  PASS  display.internal    card1-eDP-1 connected (2560x1664@60.0 Hz active, 7 modes)
+  PASS  display.backlight   apple-panel-bl brightness=140/500 bl_power=0
+  SKIP  display.external    no external display connected
+[gpu] GPU: PASS (6 pass, 0 warn, 0 skip, 0 fail, 0.92s)
+  PASS  gpu.driver  1 render device(s): aurora (/dev/dri/renderD128)
+  PASS  gpu.opp     12 OPP states (338-1578 MHz)
+  PASS  gpu.vulkan  Apple M5 (G17G C0) (Borealis, API 1.4.363)
+  PASS  gpu.gl      GL 4.6 (Core Profile) Mesa 26.3.0~devel.202612070125.73256d5c5e0-3 (git-73256d5c5e) (Apple M5 (G17G C0), native); GLES OpenGL ES 3.2 Mesa 26.3.0~devel.202612070125.73256d5c5e0-3 (git-73256d5c5e) (Apple M5 (G17G C0), native)
+  PASS  gpu.smoke   gles-compute smoke verified cleanly
+  PASS  gpu.dmesg   0 new matching kernel errors (0 total new dmesg err lines)
+[audio] Audio: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.29s)
+  PASS  audio.cards             4 ALSA card(s) (AppleJ813Mic, AppleJ813, USBC, USBC_1), 6 PCM(s)
+  PASS  audio.speakerguardd_v2  speakerguardd-v2 active (graph=pass, amps=0)
+  PASS  audio.headphones        headphone jack endpoint present (MacBook Air J813 Headphone Jack)
+  PASS  audio.mics              built-in mic PCM(s): hq-mic=hpai (read-only)
+  SKIP  audio.playback          read-only mode; no playback (pass --audible --owner-allow-audible to opt in)
+[radio] Wi-Fi & Bluetooth: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.01s)
+  PASS  radio.rfkill     2 rfkill device(s), all unblocked (bluetooth, wlan)
+  PASS  radio.wifi       wlp1s0f0 linked (apple_centauri, 2462.0 MHz, -55 dBm)
+  PASS  radio.bluetooth  hci0 bound (btcentauri) and powered
+[usb] USB-C & Thunderbolt: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  usb.controllers  2 USB root hub(s), 0 authorized device(s)
+  PASS  usb.typec        3 Type-C port(s), 2 partner(s) (port0:sink/host, port1:sink/device, port2:sink/device)
+  PASS  usb.pd           3/3 port(s) report PD roles, PD rev 2.0
+  PASS  usb.thunderbolt  2 Thunderbolt/USB4 domain(s), 4 device(s)
+[storage] Storage & NVMe: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  storage.nvme.controller  1 controller(s) live (APPLE SSD AP0512Z fw 241.40.4, 3 namespace(s))
+  PASS  storage.nvme.namespaces  nvme0n1 (465.92 GiB), nvme0n2 (0.0 GiB), nvme0n3 (0.12 GiB)
+  PASS  storage.nvme.health      NVMe hwmon 25.9 C (SMART command not found: smartctl)
+  PASS  storage.filesystems      / 2% used (353324 MiB free), /boot 22% used (762 MiB free), /boot/efi 64% used (184 MiB free)
+[sensors] Sensors, Battery & AC: PASS (5 pass, 0 warn, 0 skip, 0 fail, 2.00s)
+  PASS  sensors.hwmon    14 hwmon device(s), 62 temp channels (22.0-29.0 C), 44 power rail(s)
+  PASS  sensors.fans     fanless (no fan hwmon channels)
+  PASS  sensors.ac       4 AC/USB supply(s) (macsmc-ac=online, tps6598x-source-psy-3-08=online, tps6598x-source-psy-3-0a=online, tps6598x-source-psy-3-0c=offline)
+  PASS  sensors.battery  macsmc-battery 100% (Full, 7 cycles)
+  PASS  sensors.iio      6 IIO sensor(s): aop-sensors-als, aop-sensors-accel, aop-sensors-als-temp, aop-sensors-gyro, aop-sensors-devmotion6, aop-sensors-las
+[camera] Camera: PASS (2 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  camera.isp   1 ISP device(s) bound (apple-isp)
+  PASS  camera.v4l2  1 V4L2 camera node(s): /dev/video0 (apple-isp) (enumeration only, no capture)
+[touchid] Touch ID & SEP: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.25s)
+  PASS  touchid.sep      SEP bound (apple_sep), 6 host state file(s)
+  PASS  touchid.sensor   /dev/sep-bio present
+  PASS  touchid.fprintd  fprintd D-Bus activatable, 0 print(s), PAM=common-auth
+[sleep] Sleep capability: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  PASS  sleep.wake_rtc    PMU wake RTC rtc0 (apple-pmu-rtc 388714000.spmi:pmic@e:rtc) present with wakealarm
+  PASS  sleep.stats       suspend_stats: 3 success, 0 fail
+  SKIP  sleep.transition  read-only mode; actual sleep disabled (pass --sleep to test suspend/resume)
+
+Hardware-validation cells (j813)
+  cell              status  hv_state  suite       summary
+  boot              PASS    working   boot        0 failed units, taint=4, oops=0
+  display           PASS    working   display     card1-eDP-1 2560x1664@60.0 Hz active; backlight 140/500
+  ext-display       SKIP    untested  display     no external display connected
+  gpu               PASS    working   gpu         aurora (/dev/dri/renderD128); VK 1.4.363; gles-compute smoke pass
+  speakers          PASS    partial   audio       speakerguardd-v2 active (graph=pass; read-only, no playback)
+  headphones        PASS    partial   audio       jack endpoint present (read-only)
+  mics              PASS    partial   audio       hq-mic=hpai present (read-only)
+  wifi              PASS    working   radio       wlp1s0f0 linked (apple_centauri, 2462.0 MHz, -55 dBm)
+  bluetooth         PASS    working   radio       hci0 (btcentauri) powered
+  usb-pd            PASS    partial   usb         3 port(s) PD roles (port0:sink/host, port1:sink/device, port2:sink/device, PD rev 2.0; read-only)
+  usb               PASS    working   usb         2 root hubs, 3 Type-C ports, 2 TB domains
+  nvme              PASS    working   storage     APPLE SSD AP0512Z fw 241.40.4 (3 ns, state=live)
+  battery           PASS    working   sensors     macsmc-battery 100% (Full, 7 cycles)
+  sensors-aop       PASS    working   sensors     6 IIO sensors (aop-sensors-als, aop-sensors-accel, aop-sensors-als-temp, aop-sensors-gyro, aop-sensors-devmotion6, aop-sensors-las)
+  smc               PASS    working   sensors     62 temp channels (peak 29.0 C), 0 fans
+  camera            PASS    partial   camera      apple-isp, 1 V4L2 node(s) enumerated (read-only, no capture)
+  sep               PASS    working   touchid     apple_sep bound (6 state file(s))
+  touchid-internal  PASS    partial   touchid     /dev/sep-bio present; fprintd inactive (read-only presence)
+  s2idle            PASS    partial   sleep       s2idle advertised; wake RTC rtc0 (read-only, no sleep)
+  deep-sleep        PASS    partial   sleep       deep advertised; wake RTC rtc0 (read-only, no sleep)
+
+RESULT: PASS (41 pass, 0 warn, 4 skip, 0 fail, 3.52s)
