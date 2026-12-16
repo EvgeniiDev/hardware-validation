@@ -1,0 +1,31 @@
+# J615 graphics on the signed ALARM Testing drivers
+
+On the same M3 Air 15 boot, the [signed ALARM Testing 20261216.7](https://github.com/aurora-silicon/alarm-aurora/releases/tag/testing-20261216.7) libraries passed **80 Vulkan cases** that the installed Fedora 45 driver reported as unsupported. No passing case regressed. All 128 OpenGL ES outcomes matched. [View the 624 named results](20261217-signed-alarm.csv).
+
+| Offscreen test | Installed Fedora 45 e186063e44 | ALARM 64e8a270a7 |
+| --- | --- | --- |
+| OpenGL ES, 128 | 127 pass, 1 compatibility warning | 127 pass, same warning |
+| Vulkan, 496 | 378 pass, 118 unsupported | 458 pass, 38 unsupported |
+| Pixel and buffer readback | 4,096 pixels and 65,536 bytes verified | 4,096 pixels and 65,536 bytes verified |
+
+The original equality check returned 1 because it expects every case to be identical. A separate comparison verified all four test log hashes, parsed each XML result and required one outcome per listed case. Exactly 80 changed, all in `dEQP-VK.spirv_assembly.constant_data`. The installed driver reported `VK_KHR_shader_constant_data` unsupported on each. The shared GL warning was `dEQP-GLES3.functional.rasterization.fbo.rbo_multisample_4.primitives.lines_wide`. No test failed. The signed driver results also matched the earlier 15 December J615 comparison case for case.
+
+## Reproduction and scope
+
+At 15:27 UTC on 16 December (17 December in Sydney), the saved 27.2 system was running kernel `07adaadd88ab` (7.3.0+, digest `8797f7419806`) and Aura `dev-8785b07e4bf4` (Stage 2 digest `35147ed8e0be`). Used a surfaceless EGL pbuffer and the Vulkan CTS on Apple M3 (G15G C0). Both clients confirmed the mapped driver files and read back the output. The Vulkan render device was 226:128.
+
+The signed GL binary differed from the PR build. This test used the released binary. Fedora lacked `libsensors.so.5`, so the first attempt stopped before candidate GL ran. The loader confirmed the missing dependency. Supplied it from the signed Arch Linux ARM lm_sensors 1:3.6.2-1 package only for the candidate process. The run used temporary files in /run with the shader cache disabled. Fedora remained installed throughout.
+
+| Input | SHA-256 |
+| --- | --- |
+| mesa-aurora package | 7e0391cee6378450d467c31c9c93155b5dfc56c4de5519dee2a52645923f4c9a |
+| libgallium | 5fbdf3c7ca44b757d39d38984f37d78a2e02e6d0bcf85f1f971428781cd3acf5 |
+| vulkan-aurora package | c033a848d8d003c8a7b6a5b4f959148991614148f00f2b0c4fdb0f9a4a3eb715 |
+| Borealis | f8be67af9ed5649fec177c8d82feadf8c2b5e9b8a68b916c0c371082b87badfa |
+| libsensors.so.5 | 66f3ef8beae7a03ddb0d9d3732edb481552b929c19067ce32e67716a27bdfd01 |
+| OpenGL ES case list | 7c86956eb7cab392ea8ec78571ea4ce125be772d29271183fd14adcede6578f9 |
+| Vulkan case list | 433b917273b86a6ebb3bcf809060f70dade7b7517e095b300470df2421891a83 |
+| GL CTS | 74373818b65e4270f8f4d1d45feffc499c833f384615c21cb998465e6b1eaa7c |
+| Vulkan CTS | d3ef839af652df22ee79e3c9746ff43175feb4776ceb40cce94bbbe339ec3c7f |
+
+After each suite the kernel journal showed zero GPU faults, oopses or coprocessor crashes. The saved boot, kernel and Stage 2 hashes, enforcing SELinux, zero failed units, successful boot flag and empty next entry were unchanged. Removed the temporary files. See also the [installed driver benchmarks](20261216-saved-gpu.md), [development build smoke test](20261217-fleet-mesa.md) and [acceleration structure retest](20261217-mesa-rt.md#signed-alarm-retest).
