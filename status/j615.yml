@@ -66,10 +66,11 @@ features:
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: fbdfe8e19eb1
     note: 'Exact-head linux#6536 fbdfe8e19eb1 (7.3.0-aurora-6536v5) one-shot kernel-only
-      PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON + DAK CSR
-      checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT + tamper reject (aurora-platform#99/#102),
-      0 oops/warn, clean saved return 93961642. x509_dcrt_chain NOT RUN (no Apple BAA root/dcrt
-      on Linux); paired Aura v1.0.0b22 Stage 2 handoff_active=1 and PR merge pending.'
+      PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON
+      + DAK CSR checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT + tamper reject
+      (aurora-platform#99/#102), 0 oops/warn, clean saved return 93961642. x509_dcrt_chain
+      NOT RUN (no Apple BAA root/dcrt on Linux); paired Aura v1.0.0b22 Stage 2 handoff_active=1
+      and PR merge pending.'
     state: partial
   boot-kbd-internal:
     aura: dev-048369eb64c8
@@ -152,15 +153,15 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   device-security:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-device-security.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/pull/802
-    kernel: 735485e60c8c
-    note: '27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary
-      runtime build (/run staging) returned 19 distinct HSI checks including all 6
-      Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package
-      install test pending.'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md
+    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
+    kernel: 07adaadd88ab
+    note: 27.2 stub. Installed F45 fwupd 2.1.10-1.fc45 returns HSI disabled over D-Bus
+      and FwupdError 10 in the CLI. The 14 Dec temporary build returned 19 checks.
+      Signed package install and Settings verification pending.
     state: partial
   display:
     aura: dev-8785b07e4bf4
@@ -388,11 +389,12 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: fbdfe8e19eb1
-    note: 'Enforce chain previously proven on 2026-12-07 (evidence/j615/20261207-secure-boot-enforce.log,
-      unsigned/tampered UKI, Stage 2, module, kexec, /dev/mem refused). 2026-12-16 linux#6536
-      fbdfe8e19eb1 one-shot kernel-only PASS (29/29 /dev/sep-attest + dual 4/4 ECDSA ACCEPT
-      on saved Stage 2 dev-8785b07e4bf4). Paired Aura v1.0.0b22 Stage 2 handoff_active=1,
-      enforcing Stage 1 enrolment, release keys, read-only root still open (aurora-platform#57).'
+    note: Enforce chain previously proven on 2026-12-07 (evidence/j615/20261207-secure-boot-enforce.log,
+      unsigned/tampered UKI, Stage 2, module, kexec, /dev/mem refused). 2026-12-16
+      linux#6536 fbdfe8e19eb1 one-shot kernel-only PASS (29/29 /dev/sep-attest + dual
+      4/4 ECDSA ACCEPT on saved Stage 2 dev-8785b07e4bf4). Paired Aura v1.0.0b22 Stage
+      2 handoff_active=1, enforcing Stage 1 enrolment, release keys, read-only root
+      still open (aurora-platform#57).
     state: partial
   sensors-aop:
     aura: dev-8785b07e4bf4
