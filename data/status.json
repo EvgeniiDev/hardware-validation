@@ -16150,9 +16150,9 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 31,
+    "working": 32,
     "partial": 14,
-    "broken": 1,
+    "broken": 0,
     "untested": 29,
     "na": 0,
     "applicable": 75
@@ -16447,15 +16447,14 @@
      "note": "s2idle completes on the release device tree. With a tree that carries soc/sep@30a600000 the suspend crashes apple_pmp (RTKit: co-processor has crashed) and the trackpad loses its haptic click until reboot; reported in #3791. mem_sleep offers s2idle only."
     },
     "deep-sleep": {
-     "state": "broken",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#deep-sleep",
-     "date": "2026-12-06",
-     "evidence": "https://github.com/wyr1028/j704-m5-linux-report/blob/76d518c/findings/15-ff41-rtc-alarm-wake.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/4531",
-     "url": "https://github.com/aurora-silicon/linux/issues/4531",
-     "kernel": "1675a62307d2a1033e06be35d8b2a97b06600701",
-     "aura": "1.0.0b19",
-     "note": "On the tested release kernel with a #3791 sleep DTB, apple-sleep probes and offers deep, but MTP crashes at 0.9 s, the login screen has no input, and SMC forces shutdown. The local pin+#3736 build and a DTB variant without apple,sleep-late-notice failed similarly. A newer ff4104ce635 + #3791 kernel/DTB, with the merged #4365 PMU RTC nodes added, completed three deep suspend/resume cycles: one manual power-button wake and two rtcwake alarm wakes (8 s and 15 s) that returned in the alarm second with wake source NUB.SPMI0.SW3; the two alarm runs advanced suspend_stats success from 5 to 6 to 7, with fail 0. The starting count includes earlier suspend cycles in the same boot, including early MTP wakes. While the trackpad was in active use an MTP.DOCK.CHANNELS.AP0.IRQ wake could arrive before the alarm. The release DTB has no sleep node, so mem_sleep stays s2idle."
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-deep-sleep-acc5677327eb.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-deep-sleep-acc5677327eb.log",
+     "kernel": "acc5677327eb01f2ae9c0411d46c4ce13666cfa3",
+     "aura": "1.0.0b20.r20261213-1",
+     "note": "Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (default kernel and DTB): mem_sleep defaults to s2idle [deep], apple-pmu-rtc registered as rtc0 with wakealarm, and two consecutive lid-close deep suspend/resume cycles (76 s on battery and 207 s on AC) completed cleanly (10 coprocessors stopped, TEST: SMC notice after peer stops: 0, boot object resumes 0 -> 1 -> 2, 135/222 AP pins restored, radio PCIe retrained, apple_sep/GPU/NVMe/Bluetooth/MTP haptics recovered, suspend_stats fail=0, 0 failed units)."
     },
     "reboot": {
      "state": "working",
