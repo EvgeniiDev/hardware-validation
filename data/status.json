@@ -8174,11 +8174,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#gpu",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-fleet-mesa.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-fleet-mesa.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-signed-alarm.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-signed-alarm.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved 27.2 system, Apple M3 G15G C0. Process-only Mesa 4b5e037d776d Vulkan overlay passed both render and compute CRC checks with zero GPU faults. Installed driver results linked separately. No EDGE boot.",
+     "note": "27.2 saved F45. Signed ALARM 20261216.7 drivers loaded per process. All 128 GL outcomes matched. Vulkan 458/496 passed, 38 unsupported, 80 new passes vs installed. Both readbacks verified. Zero faults. No ALARM install.",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
