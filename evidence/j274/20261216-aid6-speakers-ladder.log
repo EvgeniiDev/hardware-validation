@@ -1,0 +1,45 @@
+# J274 (Apple Mac mini M1, T8103) AID6 Protected Speaker Qualification Ladder
+# Date: 2026-12-16 12:04 UTC
+# Kernel: 7.3.0-10-aurora (Debian Testing)
+# Aura: Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21-g500e5111, System FW 27.2 (26B123)
+# Packages: speakerguardd-v2 1.0.0~alpha.2-14 (4975d8e1), aurora-speaker-upgrade 0.1-17
+# Audio card: AppleJ274 (speaker PCM 1, sense PCM 2, 1x tas2770 @ 1-0031, AID6 atsp)
+
+## 1. Provisioning & Silent Hardware Self-Check
+- aurora-speaker-upgrade run: PASS (AID6 tuning extracted from macOS 27.2 26B123 restore image, params_sha256 ace6058dcd92e26efd3768a51d4d4e52ce81724e36856f1152d0cecde3c9e2f7, compile_refusals=0, voicing_pre=true, protection_units=atsp)
+- speakerguardd-selfcheck: PASS (wiring 5429615c46b1b4c1 derived, 1x tas2770 amp, 2 V/I sense slots proven via VSENSE/ISENSE toggle readback, Speaker Protection lease interface verified, Speaker Volume Unlock refused)
+- Direct bypass check (aplay -D hw:0,1): refused (-EIO, Speaker Volume Unlock stayed 0)
+
+## 2. 420 s Audible Pink-Noise Ladder + Supervisor SIGKILL Failover
+Signal: stereo 48 kHz f32 pink noise (-8.18 dBFS RMS, -0.18 dBFS peak) through PipeWire sink sgv2.voicing.j274 -> sgv2.protect.j274.out -> sgv2.speaker.j274 (512-frame quantum)
+Schedule: slider 0.30 (0..60 s) -> 0.60 (60..120 s) -> 1.00 (120..420 s), kill -9 speakerguardd-v2 at t=270.0 s (+150 s of 1.0 hold), 10 s cool-down
+
+Telemetry (/run/speakerguardd/1000/engine, 50 Hz reader):
+  records:              39,736
+  lost:                 0
+  health_or:            0x0
+  first_coil_c:         46.00 C
+  phase 0.3 (60 s):     5,610 records, coil max 49.58 C, mag max 46.86 C, Pmod max 0.120 W, min gain 1.0000 (0.000 dB)
+  phase 0.6 (60 s):     5,625 records, coil max 80.39 C, mag max 54.85 C, Pmod max 1.077 W, min gain 1.0000 (0.000 dB)
+  phase 1.0 pre-kill:   14,068 records, coil max 146.12 C, mag max 92.24 C, Pmod max 3.517 W, min gain 0.7200 (-2.853 dB)
+  phase 1.0 post-kill:  13,958 records, coil max 142.75 C, mag max 100.12 C, Pmod max 2.067 W, min gain 0.6567 (-3.652 dB)
+  cooldown (10 s):      475 records, coil cooled smoothly 139.54 C -> 109.10 C
+  overall max coil:     146.12 C (magnet max 100.12 C, modeled power max 3.517 W, limiter min gain -3.652 dB)
+
+PipeWire timing snapshot (pw-top during 1.0 hold, 512 frames @ 48 kHz):
+  sgv2.voicing.j274.out:  BUSY 2.4 ms, B/Q 0.22, ERR 0
+  sgv2.protect.j274.out:  BUSY 28.5 us, B/Q 0.00, ERR 0
+  pw-cat:                 ERR 0
+
+## 3. Supervisor SIGKILL Failover & Kernel Lease Audit (dmesg)
+[  869.155982] snd-soc-macaudio sound: Speaker protection granted
+[ 1139.103377] snd-soc-macaudio sound: Speaker protection withdrawn: owner gone
+[ 1140.465620] snd-soc-macaudio sound: Speaker protection granted (1 speaker starts refused before)
+[ 1294.122905] snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+
+- At t=270.0 s (kill -9): Speaker Playback Volume immediately dropped 201 -> 0; systemd restarted speakerguardd-v2 cleanly.
+- Saved thermal hand-off: "thermal: offering the state saved 0 s ago" (pre-kill 141.22 C -> post-kill 140.51 C).
+- Lease re-granted in 1.362 s (1139.103377 -> 1140.465620, 1 speaker start refused before).
+- Wake preroll: "wake: the first 105 frames (2.2 ms) held until the amps played; 0 frames over capacity since start".
+- Post-idle ALSA: Speaker Protection=0, Speaker Playback Volume=0, Speaker Volume Unlock=0, Amp Gain Volume=20, VSENSE=on, ISENSE=on.
+- Errors: 0 kernel audio/TDM/DART/tas2770 errors, 0 Oops/BUG/WARNING, 0 failed systemd units.
