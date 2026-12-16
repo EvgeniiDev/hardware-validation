@@ -1,0 +1,68 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) display-audio live validation — 2026-12-16
+# Hostname and username redacted.
+
+RESULT display-audio working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+mesa_package: mesa-aurora 1:27.0.0_devel.202612130948.53d0ae50e04-1
+stub_firmware: 27.2
+
+=== ALSA HDMI / DisplayPort cards ===
+card 8: HDMI [Apple HDMI], device 0: Apple HDMI [Apple HDMI]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 9: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort [Apple USB-C DisplayPort]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+=== PipeWire HDMI sink ===
+Name: alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink
+	Description: SAMSUNG
+	Driver: PipeWire
+	Sample Specification: s24-32le 2ch 48000Hz
+	Channel Map: front-left,front-right
+	Owner Module: 4294967295
+	Mute: no
+	Volume: front-left: 26214 /  40% / -23.88 dB,   front-right: 26214 /  40% / -23.88 dB
+	        balance 0.00
+	Base Volume: 65536 / 100% / 0.00 dB
+	Monitor Source: alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink.monitor
+	Latency: 0 usec, configured 0 usec
+	Flags: HARDWARE DECIBEL_VOLUME LATENCY 
+	Properties:
+		object.path = "alsa:acp:HDMI:0:playback"
+		api.alsa.path = "hw:HDMI,0"
+		api.alsa.open.ucm = "true"
+		api.alsa.pcm.card = "8"
+		api.alsa.pcm.stream = "playback"
+		port.group = "playback"
+		device.icon_name = "video-display"
+		audio.channels = "2"
+		audio.position = "[ FL, FR ]"
+		iec958.codecs = "[\"PCM\"]"
+		device.routes = "1"
+		hdmi.product.name = "SAMSUNG"
+		device.description = "HDMI"
+		node.nick = "SAMSUNG"
+		alsa.mixer_device = "_ucm0002.hw:HDMI"
+		alsa.resolution_bits = "16"
+		alsa.card = "8"
+		alsa.card_name = "Apple HDMI"
+		alsa.long_card_name = "Apple HDMI audio"
+		alsa.driver_name = "appledrm"
+		alsa.id = "HDMI"
+
+=== live playback verification ===
+paplay 2.0s 48000Hz 2ch S16_LE -> alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink: exit=0 stderr=none
+
+=== kernel audio errors ===
+none

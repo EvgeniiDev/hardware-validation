@@ -130,6 +130,18 @@ features:
     evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/backlight.txt
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
+  display-audio:
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-display-audio-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2: card 8 (Apple HDMI,
+      hw:HDMI,0) and card 9 (Apple USB-C DisplayPort) bound by apple_dcp; PipeWire
+      sink alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink (SAMSUNG, s24-32le
+      2ch 48000Hz, UCM) completed 2.0 s 48 kHz stereo PCM playback cleanly with 0
+      XRUNs and 0 kernel audio errors.'
+    state: working
   ext-display:
     aura: 1.0.0b19
     by: wyr1028
