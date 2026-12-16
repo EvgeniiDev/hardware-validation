@@ -212,8 +212,7 @@ features:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/ad166903aceb12df0f348cd82f6ed26feffd41b2/evidence/k114s/20261216-egpu-arc-a380.md
-    issue: https://github.com/aurora-silicon/linux/issues/5793
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/7cd842b00fd7de8c3fd523508276e45e5b533ee0/evidence/k114s/20261216-egpu-arc-a380-day.md
     kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
       TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether
@@ -241,9 +240,13 @@ features:
       with the three Xe fixes alone bound on 8a9269d6. ANV copy and compute passed
       10/10 each. Direct vkcube wedged the BCS0 migration queue before a recorded
       buffer attachment. 57 black HDMI samples. DART invalid reads after reset. Normal
-      attached recovery to f1c35188 passed. On 16 December the headless trial stopped
-      at the display power check before probe. The automatic attached return to 243cb405
-      passed with the link at 16 GT/s ×4. No new workload result.
+      attached recovery to f1c35188 passed. On 16 December a headless trial stopped
+      at the display power check, then returned automatically. Two daytime one-shots
+      with the three fixes bound in 0.5 s (BAR2 8 GiB -ENOSPC, 256 MiB). ANV copy
+      passed 10/10 twice. Compute stalled once at pass 7 in a BCS0 2 MiB migration
+      (CCS blit), with DART faults after reset and a wedge. With DMA tracing on, compute
+      passed 3/3 and every unmap followed job completion. Both returned automatically
+      to a verified saved boot. Desktop and removal remain open.
     state: partial
   ext-display:
     aura: 1.0.0b19
