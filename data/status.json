@@ -18030,14 +18030,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 48,
+    "working": 49,
     "partial": 8,
     "broken": 3,
-    "untested": 19,
+    "untested": 18,
     "na": 0,
     "applicable": 78,
     "working_on_pin": 0,
-    "stale_working": 48
+    "stale_working": 49
    },
    "features": {
     "boot": {
@@ -18424,6 +18424,17 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: 3/3 consecutive 5 s rtcwake -d /dev/rtc1 -m freeze cycles PASS (wall 5.83-6.00 s, suspend 0.16-0.26 s, resume 0.26 s); post-wake DCP, GPU vkcube, Wi-Fi, BT, enu1, reserved_regions (43 groups), and Volume 0.00 MUTED all PASS.",
+     "matches_pin": false
+    },
+    "deep-sleep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#deep-sleep",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/deep-sleep-8537edfa.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/deep-sleep-8537edfa.txt",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: 3/3 real physical mem deep-sleep cycles (rtcwake -d /dev/rtc1 -m mem -s 8): suspend_stats success=3 fail=0, boot object resumes 0->1->2->3 (14 coprocessors stopped, AUSS 0x3ff->0x300, 0 timeouts, suspend ~0.38s / resume ~0.30s); post-wake reserved_regions 10x, eDP-1 3024x1964@120Hz, Wi-Fi, vkcube PASS, 0 faults.",
      "matches_pin": false
     },
     "reboot": {
