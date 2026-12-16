@@ -10,3 +10,36 @@ j713 (M4 Air) eGPU evidence summary, compiled 2026-12-06 by ORCH5 from traces/gp
 ## Follow-up 09:47-10:23 (ORCH5 08:49 item 1: RADEON-STABILITY stack)
 - **What:** Before/after verification of GNOME 51.1 on J713 (M4 Air, T8132, `7.3.0-aurora-fleet91`) with EG02 (AMD Radeon RX 7900 XTX, `0001:05:00.0`, `card2`) driving two external monitors (`DP-6` 2560x1440@60, `HDMI-A-1` 1920x1080@60) using the signed Fedora 45 Testing (`testing-f45-20261130.2`) six-RPM cohort from `kits/test/20261201-j713-signed-gnome/` (`mesa-aurora 26.3.0-34` carrying `fedora
 - **Result:** PASS.
+
+## Follow-up on 1 December, 13:28 AEDT, fleet91
+
+The later test separated a Thunderbolt reconnect from a global PCI rescan.
+On Linux 7.3.0-aurora-fleet91 the RX 7900 XTX (1002:744c) completed a
+30-second s2idle cycle. After removing the PCI subtree and cycling Thunderbolt
+authorization, automatic hotplug enumeration rebound amdgpu. No explicit
+PCI rescan was requested. The Mac stayed up through 60 one-second heartbeat
+samples after GDM restarted. This was a software reconnect.
+
+    02:25:04 UTC  vkmark before sleep     15061
+    02:25:53 UTC  vkmark after s2idle     15486
+    02:26:29 UTC  amdgpu bound again at 0001:05:00.0
+    02:26:39 UTC  vkmark after reconnect  14984
+    02:27:44 UTC  heartbeat 60
+    02:27:45 UTC  REPLUG-NORESCAN DONE
+
+Separate rescans of the eGPU subtree and the Thunderbolt root bus each
+returned 0. The post-sleep reset reproduced when a rescan reached the
+internal Wi-Fi bus. The kernel subsequently restricted userspace rescans
+on reset-sensitive host bridges. J713 on EDGE 5afe919c8cc7 rejected the
+targeted rescan, completed the global rescan and retained Wi-Fi (3/3 pings).
+
+Isolation and verification
+https://github.com/aurora-silicon/linux/issues/3755
+https://github.com/aurora-silicon/linux/pull/4569
+https://github.com/aurora-silicon/linux/issues/3755#issuecomment-7465494743
+
+On 17 December the saved 07adaadd88ab boot (Aura dev-8785b07e4bf4,
+27.2 stub) exposed only Thunderbolt host routers 0-0 and 1-0 and no
+external graphics device. Current acceleration, desktop rendering and
+physical reconnect remain open.
+https://github.com/aurora-silicon/hardware-validation/issues/120
