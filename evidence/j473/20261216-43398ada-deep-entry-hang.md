@@ -76,4 +76,9 @@ Same config and method, kernel-only one-shot of main d2bfecf5. Three results, re
 
 The return to the saved default passed and HDMI was back with no DCP crash on the saved boot.
 
-Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512`, `j473-wdst-12160626`, `j473-masy-12160706`, `j473-b116-12160753`, `j473-b58-12160841`, `j473-b87b-12161017`, `j473-b73-12161100` `j473-b66-12161140`, `j473-m8537-12161248`, `j473-b62-12161329`, `j473-b65-12161410`, `j473-p6550-12161521`, `j473-q6550-12161604` and `j473-pm2bf-12161649` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
+
+## Release candidate 90175092
+
+Main 90175092 (d2bfecf5 plus 16 merged PRs), same config and method, plain boot first. **Boot: FAIL.** After the one-shot reboot the Mac stayed silent for about six minutes. With the tether Mac in macOS, the recovery was a manual VDM reboot from the macOS side, which brought it back on the saved default (return checks passed, HDMI enabled with 31 modes). No journal exists for the trial boot and pstore is empty. No sleep was attempted. So far on this Mac, kernels on the 8537edfa base booted every time, while the later a10276 base has failed to boot twice (ca4a576d, 90175092) and booted once with an HDMI DCP crash (d2bfecf5). The asynchronous-probe changes (linux#6525 to #6529) entered between those bases and are being tested first, one at a time, starting with the display subsystem (#6529).
+
+Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512`, `j473-wdst-12160626`, `j473-masy-12160706`, `j473-b116-12160753`, `j473-b58-12160841`, `j473-b87b-12161017`, `j473-b73-12161100` `j473-b66-12161140`, `j473-m8537-12161248`, `j473-b62-12161329`, `j473-b65-12161410`, `j473-p6550-12161521`, `j473-q6550-12161604`, `j473-pm2bf-12161649` and `j473-r9017a-12161734` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
