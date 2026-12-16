@@ -170,10 +170,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-settings.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
     kernel: 07adaadd88ab
-    note: 27.2 stub. F45 installed Settings reports no physical hardware. Settings
-      aurora8 alone has no data. With fwupd aurora4 alone the API and CLI return 19
-      checks but Settings reports failure. Only the temporary pair displayed all 19.
-      Awaiting signed install.
+    note: 27.2 stub. Installed Settings reports no physical hardware. Only temporary
+      Settings aurora8 with fwupd aurora4 displayed all 19 checks. All seven tested
+      binaries match the new F45 plan. Signed upgrade still pending.
     state: partial
   display:
     aura: dev-8785b07e4bf4
