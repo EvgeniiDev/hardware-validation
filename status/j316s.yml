@@ -1,13 +1,15 @@
 # Status for j316s. Edit with tools/hv set; history: git log -p status/j316s.yml
 features:
   ane:
-    aura: dev-b93a92cf49ae
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Stub 27.2: 285c04000.ane (/dev/accel/accel0) bound, DART containment armed,
-      ane 1.0.0 loaded.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-edge-07adaadd-ane-lid-usb.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab (fw 27.2, /dev/accel/accel0 H13 apple,t6000-ane):
+      bosize PASS (16K=0, 4G+=-7), classify-model single 20/20 fails=0 bit-identical
+      d204a71ab8e044be (p50 3662 us) and 2-client pair 2x10/10 fails=0 bit-identical
+      (p50 7430/7460 us).'
     state: working
   battery:
     aura: dev-8785b07e4bf4
@@ -76,6 +78,12 @@ features:
       (0 faults), restored 6764ab8f; headless M1 Pro has no internal screen so physical
       GRUB menu keypress check stays pending external display.
     state: partial
+  boot-kbd-usb:
+    by: RyanTheTide
+    date: '2026-12-16'
+    note: No USB keyboard tested in U-Boot or GRUB on J316s yet (needs hands-on USB
+      keyboard at boot menu; u-boot#118 landed USB preboot preservation).
+    state: untested
   cam-privacy-led:
     by: RyanTheTide
     date: '2026-12-06'
@@ -149,6 +157,7 @@ features:
     aura: dev-0b0660152462
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-device-security.md
+    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
     kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
     note: '27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary
       runtime build (/run staging) returned 18 distinct HSI checks (19 entries, incl.
@@ -291,13 +300,14 @@ features:
       (AC/charging path healthy).'
     state: working
   mic-lid-disconnect:
-    aura: dev-b93a92cf49ae
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Stub 27.2: emulated uinput SW_LID under systemd-inhibit removes sgv2.mic.j316
-      as default PipeWire source on close and restores sgv2.mic.j316 on open.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-edge-07adaadd-ane-lid-usb.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab (fw 27.2): inhibited uinput SW_LID=1 removes
+      sgv2.mic.j316 PipeWire source (2 -> 0 nodes) in 1.1 s; SW_LID=0 restores default
+      source (0 -> 2 nodes) in 1.1 s.'
     state: working
   mics:
     aura: dev-b93a92cf49ae
@@ -500,22 +510,23 @@ features:
       match true, lockout clear.'
     state: working
   touchid-lid-disable:
-    aura: dev-b93a92cf49ae
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Stub 27.2: emulated uinput SW_LID under systemd-inhibit hides fprintd Device/0
-      on close (ao 0) and restores Device/1 on open.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-edge-07adaadd-ane-lid-usb.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab (fw 27.2): inhibited uinput SW_LID=1 hides fprintd
+      Device/0 -> [] in 1.1 s; SW_LID=0 restores Device/1 in 1.1 s.'
     state: working
   usb:
-    aura: dev-b93a92cf49ae
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Stub 27.2: dwc3 + thunderbolt_apple + phy_apple_atc bound; active USB4
-      20 Gbps (10.0 Gb/s x2) link to m3-mba (thunderbolt0 UP, ping PASS).'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-edge-07adaadd-ane-lid-usb.md
+    kernel: 07adaadd88ab
+    note: 'Promoted EDGE 07adaadd88ab (fw 27.2): 2 xHCI root hubs (480M/10000M), 4
+      Type-C ports (port0..3, PD rev 2.0, port1-partner active), 3 TB4 root domains
+      authorized (0-0/1-0/2-0=1).'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4

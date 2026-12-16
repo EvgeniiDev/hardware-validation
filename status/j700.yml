@@ -91,6 +91,12 @@ features:
       keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check
       still pending.'
     state: partial
+  boot-kbd-usb:
+    by: RyanTheTide
+    date: '2026-12-16'
+    note: No USB keyboard tested in U-Boot or GRUB on J700 yet (needs hands-on USB
+      keyboard at boot menu; see u-boot#118 and u-boot#126).
+    state: untested
   cam-privacy-led:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide

@@ -84,6 +84,12 @@ features:
     note: U-Boot 2026.07-g5c0d5fe1a222 skips MTP keyboard startup. Built-in arrows
       cannot select a GRUB entry. Linux keyboard and touch input verified after restore.
     state: broken
+  boot-kbd-usb:
+    by: RyanTheTide
+    date: '2026-12-16'
+    note: No USB keyboard tested in U-Boot or GRUB on K114s yet (needs hands-on USB
+      keyboard at boot menu; see u-boot#100 and u-boot#126).
+    state: untested
   cam-privacy-led:
     aura: dev-10f2289c6eb7
     by: PRIVACY-V2
@@ -213,6 +219,7 @@ features:
     by: RyanTheTide
     date: '2026-12-16'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/7cd842b00fd7de8c3fd523508276e45e5b533ee0/evidence/k114s/20261216-egpu-arc-a380-day.md
+    issue: https://github.com/aurora-silicon/linux/issues/4494
     kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
     note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
       TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether
@@ -639,6 +646,12 @@ features:
       and DP2X admission -ENODEV. Native DP Alt Mode and paired candidate HDR remain
       open. https://github.com/aurora-silicon/linux/pull/4475#issuecomment-7438939158
     state: partial
+  tb-p2p:
+    by: RyanTheTide
+    date: '2026-12-16'
+    note: Thunderbolt 5 / USB4 P2P networking not yet tested on K114s (needs a direct
+      Thunderbolt cable to a second peer Mac; hands).
+    state: untested
   tb5:
     aura: 1.0.0b19
     by: MAC-K114S
