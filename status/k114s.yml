@@ -57,12 +57,13 @@ features:
       discovery returned 24 entries with 0 HCI errors.'
     state: working
   boot:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
-      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
+    aura: 1.0.0b21.3
+    by: MAC-K114S
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md
+    kernel: e5ad5200035c
+    note: tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit
+      row, HANDSON witnessed
     state: working
   boot-attestation:
     aura: dev-8785b07e4bf4
@@ -275,12 +276,13 @@ features:
       all CRTCs active, DPMS on, saved default.'
     state: working
   gpu:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
-      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
+    aura: 1.0.0b21.3
+    by: MAC-K114S
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md
+    kernel: e5ad5200035c
+    note: tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit
+      row, HANDSON witnessed
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
@@ -539,15 +541,13 @@ features:
       including 3024x1986 and 5040x3312 with vrr_capable=1.'
     state: working
   s2idle:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261216-rtb1-90175092-smoke.md
-    kernel: 9017509234a5224a66671c390d3674a35312389c
-    note: 'RTB-1 pre-cut smoke on linux main 90175092 (one-shot, matched K114s DTB
-      e0b9f7cf, saved aura dev-8785b07e): one rtc1 s2idle PASS, 0 DCP crashes/warm-restart
-      failures, eDP + DP-2 dock monitor back with modes. Warning, cause unconfirmed:
-      ''392e00000.dcp: scanout stop was not confirmed'' at suspend (DP-2 recovered).'
+    aura: 1.0.0b21.3
+    by: MAC-K114S
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md
+    kernel: e5ad5200035c
+    note: tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit
+      row, HANDSON witnessed
     state: working
   scaler:
     aura: dev-048369eb64c8
