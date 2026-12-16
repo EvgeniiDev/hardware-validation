@@ -2251,13 +2251,13 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#gpu",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/4096830/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md",
-     "issue": "https://github.com/aurora-silicon/aura/pull/893",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/4096830/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/c15a8a6/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md",
+     "issue": "https://github.com/aurora-silicon/aura/pull/894",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/c15a8a6/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md",
      "kernel": "e5ad5200",
-     "aura": "dev-c990d9e908b9",
-     "note": "27.2 RTB-1 kernel: GPU works with aura#893 (b21.x backport of #831/#837); Aura b21.2 disables the GPU on 27.2 T6000 (fw 12.3.0, softpipe)",
+     "aura": "dev-0efe389fa74b",
+     "note": "27.2 RTB-1: GPU works with aura#894 (b21.3 candidate: 27.2 GPU handoff backport) and #893; Aura b21.2 disables the GPU on 27.2 T6000",
      "matches_pin": false
     },
     "speakers": {
