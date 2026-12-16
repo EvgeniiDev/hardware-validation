@@ -145,13 +145,13 @@ features:
       xts(aes) and cbc(aes) round-trip PASS.'
     state: working
   deep-sleep:
-    aura: dev-c990d9e908b9
+    aura: v1.0.0b21.3
     by: MAC-J316S
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md
     kernel: e5ad5200
-    note: 'RTB-1 tree 0d57b12e (e5ad5200), local build 7.3.0-rtb1: 3/3 rtc1 deep on
-      b21.2 and aura#893/#894 Stage 2; GPU fw back each wake'
+    note: '27.2 release row: 3/3 rtc1 deep on published v1.0.0b21.3 + hosted RTB-1
+      e5ad5200; Wi-Fi back after wakes (linux#6606 D3hot lines still logged); witnessed'
     state: working
   device-security:
     aura: dev-0b0660152462
