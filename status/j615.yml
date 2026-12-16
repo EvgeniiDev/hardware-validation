@@ -182,17 +182,15 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   display-audio:
-    aura: dev-b93a92cf49ae
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0cfbee0875e9d4af13aa0b381b846cbd2feee55a/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-dp-audio.md
     issue: https://github.com/aurora-silicon/linux/issues/4301
-    kernel: 923daa93ee74
-    note: '27.2. Card 8 PCM 0 has the expected DCP and SIO drivers on TX 0x66. With
-      no monitor, its 128-byte ELD read all zero and PipeWire exposed the device with
-      no output sink. EG02 previously passed stereo. Direct USB-C and Plugable DP
-      playback on this saved kernel still need a monitor. 12-15 BOARD-SYNC: Needs
-      a DP/HDMI monitor with speakers on a USB-C port (hands); linux#4301 open.'
+    kernel: 07adaadd88ab
+    note: 27.2 stub. DCP and SIO TX 0x66 bound, ALSA card 8 PCM 0 present. Both DP
+      ports disconnected. Jack off, ELD all zero, PipeWire one device and no sink.
+      Need a connected monitor for routing, playback and replug.
     state: partial
   egpu:
     aura: 1.0.0b19
