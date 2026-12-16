@@ -8195,13 +8195,13 @@
     "speakers": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#speakers",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j615",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-sgv2-082.md",
      "issue": "https://github.com/aurora-silicon/speakerguardd/issues/415",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j615",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-sgv2-082.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, SGV2 0.75. The verifier recorded one speaker xrun in five silent starts.",
+     "note": "27.2 Fedora 45. SGv2 0.82 passed 600 s of protected silence, 886 short stream attempts, 59 system huge-page collapses and zero resyncs. Restored 0.75 refused the first check with one nearby follower resync, then passed. Default retest and audible measurements pending.",
      "matches_pin": false
     },
     "headphones": {
