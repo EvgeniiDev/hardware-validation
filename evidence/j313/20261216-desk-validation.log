@@ -1,0 +1,39 @@
+# J313 (Apple MacBook Air M1, T8103) Interactive Hardware Validation
+# Date: 2026-12-16 12:33-12:41 UTC
+# Kernel: 7.3.0-10-aurora (Debian Testing)
+# Aura: Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21-g500e5111, U-Boot 2026.07, FW 27.2
+
+## 1. Camera Privacy LED (cam-privacy-led)
+- Opened /dev/video0 (apple-isp) via V4L2 MMAP at 1280x720 NV12, streamed 150 frames over 5.07 s (4096/4096 non-zero sample bytes), then VIDIOC_STREAMOFF and closed fd.
+- Physical visual confirmation: green camera privacy LED beside the webcam turned ON while streaming and turned OFF cleanly on close.
+
+## 2. 3.5 mm Headphones (headphones)
+- Plugged 3.5 mm earphones into MacBook Air J313 Headphone Jack: ALSA card 1 Headphone Jack = on, Headphone Switch = on; PipeWire auto-switched default sink to External Headphones (alsa_output.platform-sound.HiFi__Headphones__sink).
+- Played 3-segment -20 dBFS stereo chime (440 Hz Left 0.7 s -> 554.37 Hz Right 0.7 s -> 659.25 Hz Both 0.8 s) to External Headphones sink: owner confirmed clean Left, Right, and stereo output.
+- Unplugged earphones: ALSA Headphone Jack transitioned cleanly on -> off.
+
+## 3. Hardware Mic Disconnect & Touch ID Lid Disable (mic-lid-disconnect, touchid-lid-disable)
+- Held systemd-inhibit --what=handle-lid-switch:sleep to keep the Mac awake across physical lid closure.
+- Open-lid baseline (t=0.0..37.7 s, SW_LID=0 on Apple SMC power/lid events):
+  - ALSA card 0 (AppleJ313HPAI): Internal Mic Jack = on
+  - Live 3-channel 48 kHz FLOAT_LE capture (hw:0,0): 143,994/144,000 non-zero samples, RMS 0.000111-0.000277
+  - fprintd GetDevices: ao 1 "/net/reactivated/Fprint/Device/0"
+- Closed-lid samples (t=38.3..43.7 s, SW_LID=1, no suspend):
+  - ALSA card 0 (AppleJ313HPAI): Internal Mic Jack = off
+  - Live 3-channel 48 kHz FLOAT_LE capture (hw:0,0): 0/144,000 non-zero samples (RMS 0.0, peak 0.0 — hardware disconnected)
+  - fprintd GetDevices: ao 0 (Touch ID reader disabled while lid closed)
+- Post-reopen recovery (SW_LID=0):
+  - ALSA card 0 (AppleJ313HPAI): Internal Mic Jack = on
+  - Live 3-channel 48 kHz FLOAT_LE capture (hw:0,0): recovered 143,994/144,000 non-zero samples, RMS 0.0002776
+  - fprintd GetDevices: ao 1 "/net/reactivated/Fprint/Device/2" (Touch ID reader re-enabled cleanly)
+
+## 4. External USB-C Display (ext-display)
+- Plugged external USB-C display into J313 alongside internal panel:
+  - card1-DP-2 (apple-dcp 271c00000.dcp): status=connected, enabled=enabled, dpms=On, 1920x1080@60 Hz (pixel_clock 148500000, htot 2200 vtot 1125, 10 modes advertised, set_digital_out_mode finished)
+  - Simultaneous dual output with internal card1-eDP-1 (2560x1600@60 Hz, enabled=enabled, dpms=On)
+  - Dual Type-C PD ports simultaneously active: port0 (sink/host, usb_power_delivery) + port1 (source/host, usb_power_delivery)
+  - Owner visually confirmed crisp image on external monitor; 0 kernel/DCP errors.
+
+## 5. Built-in Bootloader Keyboard (boot-kbd-internal)
+- Rebooted J313 (Aura Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21-g500e5111, U-Boot 2026.07) with visible 10-second GRUB menu.
+- Owner physically tested built-in SPI keyboard (Up/Down arrow keys + Enter) in GRUB and booted cleanly into 7.3.0-10-aurora.

@@ -1,0 +1,46 @@
+# J313 (Apple MacBook Air M1, T8103) Final RTB-1 Kernel Validation
+# Date: 2026-12-16 12:28 UTC
+# Kernel: 7.3.0-rtb1-6602 (commit 2e0e064be237, tree 0d57b12e = linux@rtb-1 e5ad5200035c)
+# Aura: Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21-g500e5111, U-Boot 2026.07, FW 27.2
+# Distro: Debian Testing
+
+## 1. Boot & 3x Physical Deep Sleep (mem)
+mem_sleep: s2idle [deep]
+rtcwake -d rtc1 -m mem -s 8 x3:
+  suspend_stats/success: 3
+  suspend_stats/fail:    0
+  last_failed_dev:       (empty)
+
+dmesg (apple-sleep / apple-dcp / pcie-apple):
+  [    0.037503] apple-sleep 23b700000.sleep-controller: deep sleep is the default: boot object resumes 0
+  [   13.936262] apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+  [   13.936264] apple-sleep 23b700000.sleep-controller: wake source: NUB.SPMI0Sw3IRQ
+  [   13.959205] apple-dcp 271c00000.dcp: RTKit: sleep return: ASC control 0x0, setting RUN
+  [   14.168249] pcie-apple 690000000.pcie: S2R: /soc/pcie@690000000/pci@0,0 link back, PWREN and PERST# cycled as at probe
+  [   18.825261] apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+  [   18.825263] apple-sleep 23b700000.sleep-controller: wake source: NUB.SPMI0Sw3IRQ
+  [   18.848604] apple-dcp 271c00000.dcp: RTKit: sleep return: ASC control 0x0, setting RUN
+  [   19.056227] pcie-apple 690000000.pcie: S2R: /soc/pcie@690000000/pci@0,0 link back, PWREN and PERST# cycled as at probe
+  [   23.732196] apple-sleep 23b700000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+  [   23.732199] apple-sleep 23b700000.sleep-controller: wake source: NUB.SPMI0Sw3IRQ
+  [   23.755372] apple-dcp 271c00000.dcp: RTKit: sleep return: ASC control 0x0, setting RUN
+  [   23.960175] pcie-apple 690000000.pcie: S2R: /soc/pcie@690000000/pci@0,0 link back, PWREN and PERST# cycled as at probe
+
+Kernel error scan (Oops / BUG / Call Trace / WARNING / DCP crash / NVMe timeout / segfault): CLEAN (0 lines)
+Wi-Fi (brcmfmac wld0): UP and serving SSH traffic across all 3 cycles
+speakerguardd-v2: active (graph=pass, amps=0) across boot and all 3 cycles
+
+## 2. aurora-diag suite (0.6.0, read-only, post-3x-S2R)
+[boot] boot.taint PASS (tainted 4); boot.oops PASS (0 oops/BUG/WARNING); 1 pre-existing non-kernel unit failed (aurora-touchid-setup.service; fprintd print already enrolled and active)
+[display] PASS (4 pass): 2 DCP devices (fw 27.2.0), card1-eDP-1 2560x1600@60.0 Hz active, apple-panel-bl 140/420
+[gpu] PASS (6 pass): aurora (/dev/dri/renderD128, 6 OPP 396-1278 MHz), Borealis VK 1.4.363, GL 4.6 / GLES 3.2, gles-compute smoke PASS, 0 GPU dmesg errors
+[audio] PASS (4 pass): 4 ALSA cards (AppleJ313Mic, AppleJ313, DisplayPort, USBC), speakerguardd-v2 active (graph=pass, amps=0), headphone jack & built-in mic PCMs (hpai/lpai) present
+[radio] rfkill PASS (wlan/bluetooth unblocked), bluetooth PASS (hci0 hci_bcm4377 powered), wld0 brcmfmac linked (finished re-associating immediately after S2R cycle 3)
+[usb] PASS (4 pass): 2 USB controller/PHY drivers bound, 2 Type-C ports (port0:sink/host, port1:sink/device, PD rev 2.0), 2 Thunderbolt/USB4 domains (2 devices)
+[storage] PASS (4 pass): APPLE SSD AP0512Q fw 591.40.3 live (3 namespaces, 23.9 C)
+[sensors] PASS (5 pass): 9 hwmon devices, 30 temp channels (20.8-49.7 C), 11 power rails, fanless, macsmc-ac online, macsmc-battery 100% (Full, 424 cycles), aop-sensors-als IIO live
+[camera] PASS (2 pass): apple-isp bound, /dev/video0 enumerated
+[touchid] PASS (3 pass): apple_sep bound (4 host state files), /dev/sep-bio present, fprintd D-Bus activatable (1 print)
+[sleep] PASS (3 pass): state=mem (active=deep), wake RTC rtc1, suspend_stats 3 success / 0 fail
+
+Clean one-shot grub-reboot into 7.3.0-rtb1-6602 and clean reboot back to stock 7.3.0-10-aurora.

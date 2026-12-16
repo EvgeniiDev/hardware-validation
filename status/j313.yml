@@ -11,35 +11,49 @@ features:
       errors, 0 DART faults).'
     state: working
   battery:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'macsmc-battery: 100% Full, 210 cycles (40.3/50.0 Wh), charge_control_end_threshold=100
-      and charge_behaviour exposed (threshold write requires root, not tested)'
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: macsmc-battery 100% (Full, 424 cycles), macsmc-ac online.'
     state: working
   bluetooth:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: hci_bcm4377 powered, 2 paired, 5s scan discovered 20 devices (no active
-      HID/audio pairing run)
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: hci_bcm4377 hci0 bound and powered after 3x deep sleep.'
     state: working
   boot:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'default cmdline, Startup finished in 251ms (kernel) + 22.342s (initrd)
-      + 8.568s (userspace) = 31.163s , Enforcing, 0 failed units, taint 4 (kvm non-architectural
-      vgic); stub 13.5, aura 1.0.0b20-gfaaeed17. Separate Mu #58 contributor Aurora
-      CSM test at b41694206ca6: eight OS boots passed. Windows 7 SP1 x64 reached the
-      installer in 35 seconds and Windows 10 x64 reached setup. This is the unified-windows
-      branch trial. https://github.com/aurora-silicon/mu/pull/58'
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c (tree 0d57b12e, 7.3.0-rtb1-6602): clean one-shot boot
+      (fixes pre-rootfs hang hit on 90175092), taint=4, 0 oops/BUG/WARNING.'
+    state: working
+  boot-kbd-internal:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; Aura Stage 1 1.0.0b20-gfaaeed17 / Stage 2 1.0.0b21-g500e5111 /
+      U-Boot 2026.07: built-in SPI keyboard physically verified navigating the GRUB
+      menu (Up/Down arrow keys + Enter) and booting cleanly into 7.3.0-10-aurora.'
+    state: working
+  cam-privacy-led:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; /dev/video0 (apple-isp) V4L2 MMAP stream 1280x720 NV12 (150 frames,
+      5.07 s, 4096/4096 non-zero): green webcam privacy LED visually confirmed ON
+      during capture and OFF on close.'
     state: working
   camera:
     aura: 1.0.0b19-gb226aae1
@@ -87,41 +101,54 @@ features:
       selftest passed in /proc/crypto
     state: working
   deep-sleep:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: 'rtcwake -d /dev/rtc1 -m mem -s 4 entered deep sleep and woke via NUB.SPMI0Sw3IRQ
-      (apple-sleep: back from sleep, boot object resumes 0 -> 1); Wi-Fi/SSH intact'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: 3/3 physical mem deep sleeps (rtcwake -d rtc1 -m mem
+      -s 8, suspend_stats 3/0, boot object resumes 0->1->2->3, wake source NUB.SPMI0Sw3IRQ);
+      apple-dcp, pcie-apple, brcmfmac wld0, and speakerguardd-v2 all recovered cleanly.'
     state: working
   display:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: eDP-1 2560x1600@60 Hz enabled; brightness via org.kde.ScreenBrightness (4467/10000
-      -> 2500/10000 -> apple-panel-bl 106/420, restored to 188/420)
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: 2 DCP devices (fw 27.2.0), card1-eDP-1 2560x1600@60.0
+      Hz active, apple-panel-bl 140/420 across 3x deep sleep.'
+    state: working
+  ext-display:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: FW 27.2; external USB-C display on card1-DP-2 (apple-dcp 271c00000.dcp)
+      connected and enabled at 1920x1080@60 Hz (pixel_clock 148.5 MHz, 10 modes, dpms=On)
+      simultaneously alongside internal card1-eDP-1 (2560x1600@60 Hz); picture visually
+      confirmed crisp, 0 errors.
     state: working
   gpu:
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571
-    kernel: 7.3.0-daily15+
-    note: 'aurora DRM driver on G13G B1 (/dev/dri/card0, renderD128), Borealis Vulkan
-      1.4.363 (vkcube 10 frames OK) + OpenGL 4.6 (Mesa 26.3.0-40, glxgears OK). Contributor
-      row mesa#2347 exact 0febcd49fd4f on 7.3.0-7-aurora: D32/S8 renderpass2 dedicated
-      and suballocation each passed 129/129. Zero GPU faults or admission rejections.
-      https://github.com/aurora-silicon/mesa/pull/2347 Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9
-      on 7.3.0-7-aurora: the 4x MSAA two-tile direct-resolve probe improved from 2/7
-      on d0d4c6b1949 to 7/7 on the PR head. All 2,048 pixels matched in each case,
-      the diagonal edge matched the unsplit resolve across 32 antialiased pixels,
-      and there were zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2362
-      Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-      . J313 contributor, stock Arch 7.3.0-daily15+, Borealis Mesa #2198 at 4d9264185fe7
-      vs df8eba7ac66a. Both CTS arms 44,612 pass, 14,904 skip, zero fail. All 59,516
-      case statuses match. No GPU faults, new kernel messages or failed units.'
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: aurora (/dev/dri/renderD128, G13G B1, 6 OPP states
+      396-1278 MHz); Borealis VK 1.4.363 + GL 4.6 / GLES 3.2 + gles-compute smoke
+      PASS after 3x deep sleep, 0 GPU errors.'
+    state: working
+  headphones:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; 3.5 mm earphones plugged into MacBook Air J313 Headphone Jack:
+      ALSA Headphone Jack on -> off verified, PipeWire auto-switched to External Headphones,
+      L/R/Both stereo chime (-20 dBFS) heard cleanly in left, right, and both channels.'
     state: working
   input:
     by: sithglan
@@ -153,6 +180,18 @@ features:
     note: UPower KbdBacklight SetBrightness(96) read back 96/255 in sysfs and 96 via
       D-Bus, restored to 0/255
     state: working
+  mic-lid-disconnect:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; physical lid close/reopen without suspend (systemd-inhibit handle-lid-switch):
+      AppleJ313HPAI Internal Mic Jack transitioned on -> off -> on; live 3ch 48 kHz
+      capture hw:0,0 dropped from 143,994/144,000 non-zero (RMS 0.000277) to 0/144,000
+      (RMS 0.0) while closed and recovered cleanly to 143,994/144,000 (RMS 0.000278)
+      on reopen.'
+    state: working
   mics:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
@@ -174,14 +213,13 @@ features:
       s2idle via /dev/rtc1 + post-resume unbind/rebind PASS.
     state: working
   nvme:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: 'APPLE SSD AP0512Q (fw 591.40.3): 128 MiB write+fsync on /var/tmp 1845 MB/s,
-      read+sha256 MATCH, discard_max_bytes=2199023255040 + fstrim.timer active (across-sleep
-      flush not tested)'
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: APPLE SSD AP0512Q fw 591.40.3 live (3 namespaces, 23.9
+      C).'
     state: working
   nvram:
     aura: 1.0.0b20-gfaaeed17
@@ -213,15 +251,13 @@ features:
       1956 MHz (5.97M iters/s) vs balanced 3204 MHz (8.93M iters/s); restored to balanced'
     state: working
   reboot:
-    aura: 1.0.0b20-gfaaeed17
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md
-    kernel: 7.3.0-10-aurora
-    note: Clean warm reboots verified; /dev/watchdog0 (Apple SoC Watchdog) ioctls
-      (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic close) and live 5 s hardware
-      expiry self-reset verified cleanly back to saved kernel. Power-off not exercised
-      remotely.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: clean one-shot grub-reboot into 7.3.0-rtb1-6602 and
+      clean reboot back to stock 7.3.0-10-aurora.'
     state: working
   s2idle:
     aura: 1.0.0b19-gb226aae1
@@ -243,32 +279,30 @@ features:
       exact output pixels and zero DART faults.
     state: working
   sensors-aop:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: 'aop-sensors-als (ALSCT720) live via IIO: illuminance 44.68 lux, colortemp
-      5933 K, RGBC 89/125/75/273'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: aop-sensors-als IIO sensor live after 3x deep sleep.'
     state: working
   sep:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log
-    kernel: 7.3.0-7-aurora
-    note: apple_sep ready in 3534 ms (12 endpoints, key store open, xART writes enabled,
-      trusted keys registered, /dev/hwrng 32 B read with 30 unique non-zero bytes)
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: apple_sep bound (4 host state files), /dev/sep-bio
+      present, fprintd 1 print intact after 3x deep sleep.'
     state: working
   smc:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: macsmc-hwmon (5 temp channels, 5 power rails), macsmc-ac online=1, RTCs
-      (macsmc-rtc, apple-pmu-rtc), lid/power events active; fanless hardware, RTC
-      wake not exercised
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: 9 hwmon devices, 30 temp channels (20.8-49.7 C), 11
+      power rails, fanless, macsmc-ac online.'
     state: working
   speakers:
     aura: 1.0.0b19-gb226aae1
@@ -311,24 +345,34 @@ features:
       user/master catacomb persisted) and fprintd-verify (verify-match, SCRD unlock
       policy satisfied)
     state: working
-  usb:
+  touchid-lid-disable:
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-usb-usbc-data.md
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log
     kernel: 7.3.0-10-aurora
-    note: 'Stub 27.2.1: Realtek USB-C Ethernet (r8152) enumerates over xHCI and sustains
-      DHCP/SSH/build traffic on stock 7.3.0-10-aurora; USB4 peer link (thunderbolt-apple-acio
-      381ac0000.cio Gen2/3 CL0, thunderbolt 0-1) verified in evidence/j313/20261209-board-rows.log.'
+    note: 'FW 27.2; physical lid close/reopen without suspend (systemd-inhibit handle-lid-switch):
+      fprintd GetDevices reported 1 reader (Device/0) while open, 0 readers (ao 0)
+      across all closed-lid samples, and re-enabled cleanly (Device/2) on reopen.'
+    state: working
+  usb:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: 2 USB controller/PHY drivers bound, 2 Type-C ports
+      (PD rev 2.0), 2 Thunderbolt/USB4 domains (2 devices).'
     state: working
   usb-pd:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: tps6598x port0+port1 bound; active USB-C PD sink negotiation verified on
-      port1 (tps6598x-source-psy-0-0038 online=1 [PD]); second port swap and source
-      power-out not separately tested
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: FW 27.2; both Type-C PD ports verified active simultaneously (port0 sink/host
+      usb_power_delivery + port1 source/host usb_power_delivery with external USB-C
+      display).
     state: working
   video:
     aura: 1.0.0b19-gb226aae1
@@ -351,12 +395,11 @@ features:
       avg / 53.59 dB Y PSNR).'
     state: working
   wifi:
-    aura: 1.0.0b20
-    by: Yasuno-5555
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log
-    kernel: f5f6446c
-    note: wld0 brcmfmac (fw 01-b37727a5) associated and passing traffic; gateway ping
-      3 packets transmitted, 3 received, 0% packet loss, time 2002ms | rtt min/avg/max/mdev
-      = 7.021/7.805/8.271/0.557 ms
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log
+    kernel: e5ad5200035c
+    note: 'RTB-1 e5ad5200035c: brcmfmac wld0 linked and serving SSH traffic cleanly
+      across boot and all 3 deep-sleep cycles.'
     state: working
