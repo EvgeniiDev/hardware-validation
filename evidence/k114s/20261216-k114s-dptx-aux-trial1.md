@@ -3,7 +3,7 @@
 ## Scope & Build
 
 - **Target:** K114s (MacBook Pro 14-inch, M5 Pro / T6050), Fedora Asahi Remix
-- **Saved baseline:** `7.3.0+` (`boot_id=1c67daa8-c2f2-4a2b-868c-fb8c760153a3`, Stage 2 `m1n1/boot-ctxr.bin` `sha256 78f374d3eff92c720b9ccf7d2542fda073a5aef62079e3cf45f7708481e31fc6`)
+- **Saved baseline:** `7.3.0+` (`boot_id=1c67daa8-9a54-4313-8ac8-b1d5ce3edb7d`, Stage 2 `m1n1/boot-ctxr.bin` `sha256 78f374d3eff92c720b9ccf7d2542fda073a5aef62079e3cf45f7708481e31fc6`)
 - **Trial kernel kit:** `7.3.0-aurora-dpmstaux` (source commit `fbe48a7328efa` above `aurora/main` `a10276778e8a0`, `vmlinuz` `sha256 b80654f2ebc16972`, `modules` `sha256 55ef8b19ec18`, `5952` modules, opt-in `appledrm.mst_probe=1`, trial-only `ramoops` preload)
 - **Matched-DTB one-shot Stage 2 candidate:** `m1n1/msttry.bin` (`sha256 0f9c11291086e43b`, `t6050-k114s.dtb` `sha256 ee29a30683be` enabling `dptx0_aux` and `dptx1_aux`)
 - **Attached USB-C fixture:** Satechi 13-in-1 USB-C Slim Hub on Type-C `port1` (`svid=ff01`, `active=yes`, `ATC1`)
