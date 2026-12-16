@@ -5291,8 +5291,8 @@
    ],
    "counts": {
     "working": 44,
-    "partial": 10,
-    "broken": 1,
+    "partial": 11,
+    "broken": 0,
     "untested": 5,
     "na": 0,
     "applicable": 60,
@@ -5536,13 +5536,13 @@
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#secure-boot",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md",
-     "kernel": "07adaadd88ab",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md",
+     "kernel": "fbdfe8e19eb1",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab read-only: SecureBoot disabled (Setup Mode), lockdown [none], SELinux Enforcing. Enforcing chain tracked in aurora-platform#57.",
+     "note": "Saved default 07adaadd88ab read-only has SecureBoot disabled, lockdown [none], SELinux Enforcing. 2026-12-16 linux#6536 fbdfe8e19eb1 one-shot kernel-only PASS (29/29 /dev/sep-attest + dual 4/4 ECDSA ACCEPT on saved Stage 2 dev-8785b07e4bf4). Paired Aura v1.0.0b22 Stage 2 handoff_active=1, enforcing Stage 1/2 + UEFI SB + release keys tracked in aurora-platform#57.",
      "matches_pin": false
     },
     "device-security": {
@@ -5558,15 +5558,15 @@
      "matches_pin": false
     },
     "boot-attestation": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#boot-attestation",
      "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-boot-attestation.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "07adaadd88ab",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md",
+     "kernel": "fbdfe8e19eb1",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed.",
+     "note": "Exact-head linux#6536 fbdfe8e19eb1 (7.3.0-aurora-6536v5) one-shot kernel-only PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON + DAK CSR checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT (aurora-platform#99/#102), 0 oops/AVC, clean saved return 03c84184 (separate 2s switchtest timeout auto-cleared). x509_dcrt_chain NOT RUN (no Apple BAA root/dcrt on Linux); paired Aura v1.0.0b22 Stage 2 handoff_active=1 and PR merge pending.",
      "matches_pin": false
     },
     "smc": {
@@ -8080,8 +8080,8 @@
    ],
    "counts": {
     "working": 51,
-    "partial": 7,
-    "broken": 1,
+    "partial": 8,
+    "broken": 0,
     "untested": 4,
     "na": 0,
     "applicable": 63,
@@ -8351,13 +8351,13 @@
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#secure-boot",
-     "date": "2026-12-07",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-secure-boot-enforce.log",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-secure-boot-enforce.log",
-     "kernel": "f5f6446c",
-     "aura": "698ae1db",
-     "note": "Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open. 12-15 BOARD-SYNC: Enforcing chain re-row is SECBOOT-SHIP work (aurora-platform#57).",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md",
+     "kernel": "fbdfe8e19eb1",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Enforce chain previously proven on 2026-12-07 (evidence/j615/20261207-secure-boot-enforce.log, unsigned/tampered UKI, Stage 2, module, kexec, /dev/mem refused). 2026-12-16 linux#6536 fbdfe8e19eb1 one-shot kernel-only PASS (29/29 /dev/sep-attest + dual 4/4 ECDSA ACCEPT on saved Stage 2 dev-8785b07e4bf4). Paired Aura v1.0.0b22 Stage 2 handoff_active=1, enforcing Stage 1 enrolment, release keys, read-only root still open (aurora-platform#57).",
      "matches_pin": false
     },
     "device-security": {
@@ -8373,15 +8373,15 @@
      "matches_pin": false
     },
     "boot-attestation": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-attestation",
      "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-boot-attestation.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "07adaadd88ab",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md",
+     "kernel": "fbdfe8e19eb1",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed.",
+     "note": "Exact-head linux#6536 fbdfe8e19eb1 (7.3.0-aurora-6536v5) one-shot kernel-only PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON + DAK CSR checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT + tamper reject (aurora-platform#99/#102), 0 oops/warn, clean saved return 93961642. x509_dcrt_chain NOT RUN (no Apple BAA root/dcrt on Linux); paired Aura v1.0.0b22 Stage 2 handoff_active=1 and PR merge pending.",
      "matches_pin": false
     },
     "smc": {

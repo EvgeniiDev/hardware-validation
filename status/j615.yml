@@ -62,14 +62,15 @@ features:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261214-boot-attestation.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 07adaadd88ab
-    note: Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device
-      challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures
-      and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
-      Hardware admission remains closed.
-    state: broken
+    kernel: fbdfe8e19eb1
+    note: 'Exact-head linux#6536 fbdfe8e19eb1 (7.3.0-aurora-6536v5) one-shot kernel-only
+      PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON + DAK CSR
+      checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT + tamper reject (aurora-platform#99/#102),
+      0 oops/warn, clean saved return 93961642. x509_dcrt_chain NOT RUN (no Apple BAA root/dcrt
+      on Linux); paired Aura v1.0.0b22 Stage 2 handoff_active=1 and PR merge pending.'
+    state: partial
   boot-kbd-internal:
     aura: dev-048369eb64c8
     by: RyanTheTide
@@ -381,17 +382,17 @@ features:
       62-66 fps, scaler; Enforcing, 0 failed, 0 oops)
     state: working
   secure-boot:
-    aura: 698ae1db
-    by: SECBOOT-SHIP
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261207-secure-boot-enforce.log
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: f5f6446c
-    note: 'Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE:
-      unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module,
-      kexec, /dev/mem refused; only owner-signed cmdline addons applied. Enforcing
-      Stage 1 enrolment, release keys, installer option, read-only root still open.
-      12-15 BOARD-SYNC: Enforcing chain re-row is SECBOOT-SHIP work (aurora-platform#57).'
+    kernel: fbdfe8e19eb1
+    note: 'Enforce chain previously proven on 2026-12-07 (evidence/j615/20261207-secure-boot-enforce.log,
+      unsigned/tampered UKI, Stage 2, module, kexec, /dev/mem refused). 2026-12-16 linux#6536
+      fbdfe8e19eb1 one-shot kernel-only PASS (29/29 /dev/sep-attest + dual 4/4 ECDSA ACCEPT
+      on saved Stage 2 dev-8785b07e4bf4). Paired Aura v1.0.0b22 Stage 2 handoff_active=1,
+      enforcing Stage 1 enrolment, release keys, read-only root still open (aurora-platform#57).'
     state: partial
   sensors-aop:
     aura: dev-8785b07e4bf4
