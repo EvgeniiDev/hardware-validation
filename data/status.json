@@ -21097,14 +21097,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 48,
+    "working": 49,
     "partial": 4,
     "broken": 1,
-    "untested": 3,
+    "untested": 2,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 48
+    "stale_working": 49
    },
    "features": {
     "boot": {
@@ -21186,15 +21186,14 @@
      "matches_pin": false
     },
     "gpu-rt-mesh": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#gpu-rt-mesh",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-rt-5996.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/5996",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-rt-5996.md",
-     "kernel": "699f7a28af6ef68ba31a00916a52b7617860d8f7",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 trial passed 44,560/44,560 RT and mesh cases and the CPU scene check with zero GPU recoveries. Linux baae10a0b4a1 and Mesa 08c5d093d630 merged the tested changes. Saved EDGE 735485e6 with Mesa e186063e44 still lacks RT.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "Promoted to working on linux@main 8537edfad77b (shipping drm/asahi + Borealis Mesa 27.0.0-devel, Vulkan 1.4.370): VK_EXT_mesh_shader, VK_KHR_acceleration_structure, VK_KHR_ray_query and VK_KHR_ray_tracing_pipeline advertised out of the box; dEQP-VK.ray_query.misc.* 49/49 and dEQP-VK.mesh_shader.ext.smoke.* 61/61 supported PASS on shipping drm/asahi, plus extended mesh_shader.ext.query.* 24,680/24,680 and mesh_shader.ext.synchronization.* 81/81 PASS on drm/aurora, 0 FAIL, 0 GPU faults. Builds on prior 27.2 44,560/44,560 RT+mesh CTS receipt (evidence/j700/20261214-rt-5996.md).",
      "matches_pin": false
     },
     "speakers": {
@@ -21359,6 +21358,18 @@
      "note": "27.2 full enforcing chain proven on saved EDGE 735485e60c8c via guarded aura-try (Aura 048369eb SECBOOT=enforce secure + owner keys + signed UKI + vendorfw digest): SecureBoot=1, lockdown=integrity, 30/30 DMA IOMMU, signed addon applied, unsigned/stranger addons excluded, 7/7 runtime refusals (unsigned/tampered module, kexec_file_load/kexec_load, lockdown lift, /dev/mem, kexec re-enable) PASS. All 4 negative trials (unsigned/stranger/tampered UKI, tampered Stage 2 payload) refused and self-reverted in 50-52 s; re-signed tampered DTB control booted cleanly. Restored saved default verified.",
      "matches_pin": false
     },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#device-security",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/724",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "Stock Fedora 44 fwupd-2.1.9-1.fc44.aarch64 reports 'Host Security ID (HSI) is not supported'. fedora-aurora#805 (2a9e0e186c6c) merged the Apple Silicon HSI plugin/Settings refresh; signed Aurora fwupd package delivery and installed verification on Fedora 44/45 feed pending.",
+     "matches_pin": false
+    },
     "boot-attestation": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#boot-attestation",
@@ -21368,7 +21379,7 @@
      "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. DMA audit 44dd5c05 passed default only.",
+     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. DMA audit 44dd5c05 passed default only. Re-confirmed on 8537edfad77b (/dev/sep-key present, /dev/tpm0 and binary_bios_measurements absent; evidence/j700/20261216-gaps-rt-mesh-security.log).",
      "matches_pin": false
     },
     "smc": {
@@ -21457,7 +21468,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf, arm64.nosme stopgap for SME-without-SVE userspace SIGILL; tracked in linux#5960): SYS_ID_AA64SMFR0_EL1 forced to 0, no sme in /proc/cpuinfo, sme_default_vector_length absent, prctl(PR_SME_GET_VL)=-1/EINVAL. Hardware SME/SME2 previously verified on 735485e6 (opt-in via id_aa64pfr1.sme=2).",
+     "note": "Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf, arm64.nosme stopgap for SME-without-SVE userspace SIGILL; tracked in linux#5960): SYS_ID_AA64SMFR0_EL1 forced to 0, no sme in /proc/cpuinfo, sme_default_vector_length absent, prctl(PR_SME_GET_VL)=-1/EINVAL. Hardware SME/SME2 previously verified on 735485e6 (opt-in via id_aa64pfr1.sme=2). Re-confirmed on 8537edfad77b (no sme in /proc/cpuinfo, /proc/sys/abi/sme* absent; evidence/j700/20261216-gaps-rt-mesh-security.log).",
      "matches_pin": false
     },
     "s2idle": {
