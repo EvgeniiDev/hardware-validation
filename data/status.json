@@ -16135,8 +16135,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 29,
-    "partial": 15,
+    "working": 30,
+    "partial": 14,
     "broken": 2,
     "untested": 29,
     "na": 0,
@@ -16569,15 +16569,14 @@
      "note": "sdhci-pci 17a0:9755, UHS-I SDR104 SDHC card; O_DIRECT read 32-35 MB/s, 64 MiB write read back with matching sha256, 0 mmc errors; non-default cmdline, stub 27.2"
     },
     "sensors-aop": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md#sensors-aop",
-     "date": "2026-12-05",
-     "evidence": "https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/diag-sensors.txt",
-     "issue": "https://github.com/aurora-silicon/linux/issues/4110",
-     "url": "https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/diag-sensors.txt",
-     "kernel": "1675a62307d2a1033e06be35d8b2a97b06600701",
-     "aura": "1.0.0b19",
-     "note": "ALS 869 lux, colour temperature 4017 K and lid angle 117 deg work; no accel/gyro nodes in the live device tree"
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261215-sensors-aop-84734bd09c79.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261215-sensors-aop-84734bd09c79.log",
+     "kernel": "84734bd09c79f298a478c7483a1ba611621d6964",
+     "aura": "1.0.0b20",
+     "note": "Stub 27.2, stock linux-aurora 7.3.0.aurora1-57 / aura 1.0.0b20-3: all 6 AOP IIO sensor devices bound and reading live values (aop-sensors-als 241 lux / 4354 K, aop-sensors-als-temp 30.5 C, aop-sensors-las 114 deg, aop-sensors-accel 3-axis at 100 Hz, aop-sensors-gyro 3-axis at 100 Hz, aop-sensors-devmotion6 quaternion at 50 Hz)"
     },
     "kbd-backlight": {
      "state": "working",

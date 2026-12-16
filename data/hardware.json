@@ -2651,7 +2651,7 @@
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
-    "working": 29,
+    "working": 30,
     "applicable": 75,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md"
    }
