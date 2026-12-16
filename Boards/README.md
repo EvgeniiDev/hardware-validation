@@ -10,7 +10,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 |---|---|---|---|---|---|
 | [`j316s`](j316s.md) | MacBook Pro 16" M1 Pro | [M1 Pro](../Chips.md#m1-pro) | [G13X](../GPUs.md#g13x) AGX2, 14/16 cores | 16.2" 3456x2234 120 Hz | [0/61 on pin (46 stale)](../Series/M1.md) |
 | [`j313`](j313.md) | MacBook Air M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 13.3" 2560x1600 60 Hz | [0/56 on pin (44 stale)](../Series/M1.md) |
-| [`j293`](j293.md) | MacBook Pro 13" M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 13.3" 2560x1600 60 Hz | [0/57 on pin (8 stale)](../Series/M1.md) |
+| [`j293`](j293.md) | MacBook Pro 13" M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 13.3" 2560x1600 60 Hz | [0/57 on pin (13 stale)](../Series/M1.md) |
 | [`j314s`](j314s.md) | MacBook Pro 14" M1 Pro | [M1 Pro](../Chips.md#m1-pro) | [G13X](../GPUs.md#g13x) AGX2, 14/16 cores | 14.2" 3024x1964 120 Hz | [0/67 on pin (2 stale)](../Series/M1.md) |
 | [`j314c`](j314c.md) | MacBook Pro 14" M1 Max | [M1 Max](../Chips.md#m1-max) | [G13X](../GPUs.md#g13x) AGX2, 24/32 cores | 14.2" 3024x1964 120 Hz | [0/67 working](../Series/M1.md) |
 | [`j316c`](j316c.md) | MacBook Pro 16" M1 Max | [M1 Max](../Chips.md#m1-max) | [G13X](../GPUs.md#g13x) AGX2, 24/32 cores | 16.2" 3456x2234 120 Hz | [0/66 on pin (43 stale)](../Series/M1.md) |
