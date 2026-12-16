@@ -1,0 +1,152 @@
+# J773g (Apple M4 Mac mini, Mac16,10 / apple,t8132) — Wave 2 Remaining Cells + aurora-diag@9814ad3 11-Suite Log
+# Date: 2026-12-16 (UTC)
+# Firmware / Stub: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3
+# Aura Stage 2: 1.0.0b20-g12c923bf
+# Audio state: all 3 sinks 0.00 [MUTED] (read-only zero-sound policy)
+
+=== 1. HDMI-CEC (/dev/cec0 on apple-dcp 286e00000.dcp, card1-HDMI-A-1 disconnected) ===
+$ cec-ctl -d /dev/cec0 --playback
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 286e00000.dcp
+	Capabilities               : 0x0000034e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 1, connector 62
+	Physical Address           : f.f.f.f
+	Logical Address Mask       : 0x0000
+	CEC Version                : 2.0
+	Vendor ID                  : 0x000c03 (HDMI)
+	OSD Name                   : 'Playback'
+	Logical Addresses          : 1 (Allow RC Passthrough)
+
+	  Logical Address          : Not Allocated
+	    Primary Device Type    : Playback
+	    Logical Address Type   : Playback
+	    All Device Types       : Playback
+	    RC TV Profile          : None
+	    Device Features        :
+		None
+
+$ cec-ctl -d /dev/cec0 -S
+(Logical Address: Not Allocated; Topology empty because card1-HDMI-A-1 status=disconnected, Needs HPD)
+
+=== 2. WIFI 6 GHz LIVE SCAN (BCM4388c2 wld0, country CA) ===
+$ iw reg get (global): (5925 - 7125 @ 320), (N/A, 12), NO-OUTDOOR
+$ iw reg get (phy#0):  (5925 - 7125 @ 160), (6, 20)
+$ iw dev wld0 scan freq 5975 6055 6135 6215 6295 6375 6455 6535 6615 6695 6775 6855 6935 7015 7095
+$ iw dev wld0 scan flush && iw dev wld0 scan dump | awk '/freq:/{print int($2/1000)"GHz", $2}' | sort | uniq -c
+      1 2GHz 2412.0
+      2 2GHz 2437.0
+      2 2GHz 2462.0
+      2 5GHz 5220.0
+      3 5GHz 5300.0
+(0 6 GHz APs in physical range of lab Mac mini; 6 GHz Band 4 scan completes cleanly with 0 errors)
+
+=== 3. MULTI-EXTERNAL DISPLAY STATE (ext-display-max: 2 of Apple's max 3 attached) ===
+card2-DP-3: status=connected enabled=enabled mode=3840x2160 (DELL S2725QC 3840x2160@120.0 Hz active VRR HDR, behind TREBLEET TB5 dock)
+card2-DP-6: status=connected enabled=enabled mode=3840x2160 (Odyssey G81SF 3840x2160@120.0 Hz active VRR HDR)
+card2-HDMI-A-1: status=disconnected (3rd external display not physically connected)
+
+=== 4. BOOT ATTESTATION (SEP CSR + /dev/sep-attest ABI v1 + aurora-platform#99) ===
+Kernel: 7.3.0-j773g-sep6536+ (aurora-silicon/linux#6536 4bf40e07c5ce) + aurora-silicon/aurora-platform#99 (c02e03ed3877)
+- Phase 1 volatile SEP CSR proof on J773g: write-once RO (0x00), streaming SHA-384 ratchet+lock (0x02->0x06),
+  4/4 oska(DAK) offline ECDSA verification against pinned Basic Attestation User Root CA, and rko=0x100 sealedHashesBound (-19 -ENODEV post-mutation).
+- linux#6536 4bf40e07c5ce live on J773g: 86/86 KUnit PASS, /dev/sep-attest (0600), ATTEST_INFO_CMD (version=1, sks_ready=1, pnon_available=1, machine_refkey_present=1),
+  ATTEST_PNON_RO_CMD (0x26 4132 B, 0x36 16420 B, 0x3e 36 B PASS; disallowed 0x01/0x25 -EINVAL), ATTEST_MBL_READ_CMD (-ENODATA), nonce bounds (-EINVAL).
+- aurora-platform#99 c02e03ed3877: 80/80 unit tests PASS; live aurora-attest-collect --sep-csr emits structured fail-closed refusal JSON (reason: handoff-absent).
+- Pending: Stage 2 /chosen/aurora,sep-handoff and linux#6536 attest_cached_machine Variant5 policy_window fix (https://github.com/aurora-silicon/linux/pull/6536#issuecomment-7757468887).
+
+=== 5. AURORA-DIAG@9814ad3 11-SUITE READ-ONLY OUTPUT ===
+aurora-diag suite  board=j773g  (Apple Mac mini (M4, 2024), apple,t8132)
+kernel: 7.3.0-j773g-stack35+  mode: read-only  generated: 2026-12-16T02:49:01Z
+
+[boot] Boot health: WARN (2 pass, 1 warn, 1 skip, 0 fail, 0.06s)
+  PASS  boot.failed_units  0 failed systemd units
+  WARN  boot.taint         tainted 262148 (S:out-of-spec SMP, N:in-kernel test (KUnit))
+  PASS  boot.oops          0 kernel oops/BUG/panic or WARNING traces
+  SKIP  boot.selinux       SELinux not active on this distribution
+[display] Display: PASS (4 pass, 0 warn, 2 skip, 0 fail, 0.01s)
+  PASS  display.dcp            2 DCP device(s) bound (apple-dcp, fw 27.2.0)
+  PASS  display.connectors     7 connector(s), 2 connected (card2-DP-3, card2-DP-6)
+  SKIP  display.internal       no internal panel hardware (desktop/headless)
+  SKIP  display.backlight      no internal panel backlight
+  PASS  display.external.DP-3  card2-DP-3 (3840x2160@120.0 Hz active)
+  PASS  display.external.DP-6  card2-DP-6 (3840x2160@120.0 Hz active)
+[gpu] GPU: FAIL (2 pass, 1 warn, 1 skip, 2 fail, 0.18s)
+  PASS  gpu.driver  1 render device(s): drm_aurora (/dev/dri/renderD128)
+  SKIP  gpu.opp     no static DT opp-table-gpu exposed
+  FAIL  gpu.vulkan  vulkaninfo: vulkaninfo --summary failed: ariable not set... skipping surface info
+ERROR: [Loader Message] Code 0 : setup_loader_term
+  WARN  gpu.gl      GL 3.3 (Core Profile) Mesa 27.0.0-devel (git-17e007aeb1) (softpipe, llvmpipe); GLES OpenGL ES 3.1 Mesa 27.0.0-devel (git-17e007aeb1) (softpipe, llvmpipe)
+  FAIL  gpu.smoke   gles-compute failed: RuntimeError: expected an Apple GPU renderer
+  PASS  gpu.dmesg   0 new matching kernel errors (0 total new dmesg err lines)
+[audio] Audio: PASS (3 pass, 0 warn, 2 skip, 0 fail, 0.31s)
+  PASS  audio.cards             4 ALSA card(s) (AppleJack, AppleJ773g, HDMI, USBC), 4 PCM(s)
+  PASS  audio.speakerguardd_v2  speakerguardd-v2 active (graph=pass, amps=0)
+  PASS  audio.headphones        headphone jack endpoint present (AppleJack)
+  SKIP  audio.mics              no built-in microphone hardware (desktop Mac)
+  SKIP  audio.playback          read-only mode; no playback (pass --audible --owner-allow-audible to opt in)
+[radio] Wi-Fi & Bluetooth: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.03s)
+  PASS  radio.rfkill     2 rfkill device(s), all unblocked (bluetooth, wlan)
+  PASS  radio.wifi       wld0 linked (brcmfmac, 5220.0 MHz, -59 dBm)
+  PASS  radio.bluetooth  hci0 bound (hci_bcm4377) and powered
+[usb] USB-C & Thunderbolt: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  usb.controllers  4 USB root hub(s), 14 authorized device(s)
+  PASS  usb.typec        3 Type-C port(s), 2 partner(s) (port0:sink/host, port1:source/device, port2:sink/device)
+  PASS  usb.pd           3/3 port(s) report PD roles, PD rev 2.0
+  PASS  usb.thunderbolt  3 Thunderbolt/USB4 domain(s), 7 device(s)
+[storage] Storage & NVMe: WARN (3 pass, 1 warn, 0 skip, 0 fail, 0.05s)
+  PASS  storage.nvme.controller  2 controller(s) live (APPLE SSD AP0512Z fw 241.40.4, 4 namespace(s))
+  PASS  storage.nvme.namespaces  nvme0n1 (465.92 GiB), nvme0n2 (0.0 GiB), nvme0n3 (0.12 GiB), nvme1n1 (476.94 GiB)
+  PASS  storage.nvme.health      SMART passed (0% used, spare 100%, media_errors=0, 35.9 C)
+  WARN  storage.filesystems      low space: / 10890 MiB free (97% used)
+[sensors] Sensors, Battery & AC: PASS (3 pass, 0 warn, 2 skip, 0 fail, 0.13s)
+  PASS  sensors.hwmon    11 hwmon device(s), 145 temp channels (25.8-85.4 C), 41 power rail(s)
+  PASS  sensors.fans     1 fan(s): Fan=1000 rpm
+  PASS  sensors.ac       3 AC/USB supply(s) (tps6598x-source-psy-1-08=online, tps6598x-source-psy-1-0a=offline, tps6598x-source-psy-1-0c=offline)
+  SKIP  sensors.battery  no battery hardware (desktop Mac)
+  SKIP  sensors.iio      no AOP IIO sensors on this Mac
+[camera] Camera: SKIP (0 pass, 0 warn, 2 skip, 0 fail, 0.00s)
+  SKIP  camera.isp   no camera/ISP node in DT (desktop Mac)
+  SKIP  camera.v4l2  no camera hardware
+[touchid] Touch ID & SEP: PASS (1 pass, 0 warn, 2 skip, 0 fail, 0.27s)
+  PASS  touchid.sep      SEP bound (apple_sep), 5 host state file(s)
+  SKIP  touchid.sensor   no built-in Touch ID sensor (desktop Mac)
+  SKIP  touchid.fprintd  no built-in Touch ID sensor
+[sleep] Sleep capability: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  PASS  sleep.wake_rtc    PMU wake RTC rtc1 (apple-pmu-rtc 388714000.spmi:pmic@0:rtc) present with wakealarm
+  PASS  sleep.stats       suspend_stats: 3 success, 0 fail
+  SKIP  sleep.transition  read-only mode; actual sleep disabled (pass --sleep to test suspend/resume)
+
+Hardware-validation cells (j773g)
+  cell              status  hv_state  suite       summary
+  boot              WARN    partial   boot        0 failed units, taint=262148, oops=0
+  display           NA      na        display     no internal panel hardware
+  ext-display       PASS    working   display     DP-3 3840x2160@120.0 Hz active; DP-6 3840x2160@120.0 Hz active
+  gpu               FAIL    broken    gpu         drm_aurora (/dev/dri/renderD128)
+  speakers          PASS    partial   audio       speakerguardd-v2 active (graph=pass; read-only, no playback)
+  headphones        PASS    partial   audio       jack endpoint present (read-only)
+  mics              NA      na        audio       no built-in microphone hardware
+  wifi              PASS    working   radio       wld0 linked (brcmfmac, 5220.0 MHz, -59 dBm)
+  bluetooth         PASS    working   radio       hci0 (hci_bcm4377) powered
+  usb-pd            PASS    partial   usb         3 port(s) PD roles (port0:sink/host, port1:source/device, port2:sink/device, PD rev 2.0; read-only)
+  usb               PASS    working   usb         4 root hubs, 3 Type-C ports, 3 TB domains
+  nvme              WARN    partial   storage     APPLE SSD AP0512Z fw 241.40.4 (4 ns, state=live)
+  battery           NA      na        sensors     no battery hardware
+  sensors-aop       NA      na        sensors     no AOP sensor hardware
+  smc               PASS    working   sensors     145 temp channels (peak 85.41 C), 1 fans
+  camera            NA      na        camera      no camera hardware in DT
+  sep               PASS    working   touchid     apple_sep bound (5 state file(s))
+  touchid-internal  NA      na        touchid     no built-in Touch ID hardware
+  s2idle            PASS    partial   sleep       s2idle advertised; wake RTC rtc1 (read-only, no sleep)
+  deep-sleep        PASS    partial   sleep       deep advertised; wake RTC rtc1 (read-only, no sleep)
+
+RESULT: FAIL (28 pass, 3 warn, 13 skip, 2 fail, 1.05s)
