@@ -8,7 +8,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 
 | Board | Mac | Chip | GPU | Display | Validation |
 |---|---|---|---|---|---|
-| [`j316s`](j316s.md) | MacBook Pro 16" M1 Pro | [M1 Pro](../Chips.md#m1-pro) | [G13X](../GPUs.md#g13x) AGX2, 14/16 cores | 16.2" 3456x2234 120 Hz | [0/61 on pin (47 stale)](../Series/M1.md) |
+| [`j316s`](j316s.md) | MacBook Pro 16" M1 Pro | [M1 Pro](../Chips.md#m1-pro) | [G13X](../GPUs.md#g13x) AGX2, 14/16 cores | 16.2" 3456x2234 120 Hz | [0/61 on pin (46 stale)](../Series/M1.md) |
 | [`j313`](j313.md) | MacBook Air M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 13.3" 2560x1600 60 Hz | [0/56 on pin (35 stale)](../Series/M1.md) |
 | [`j293`](j293.md) | MacBook Pro 13" M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 13.3" 2560x1600 60 Hz | [0/57 on pin (2 stale)](../Series/M1.md) |
 | [`j314s`](j314s.md) | MacBook Pro 14" M1 Pro | [M1 Pro](../Chips.md#m1-pro) | [G13X](../GPUs.md#g13x) AGX2, 14/16 cores | 14.2" 3024x1964 120 Hz | [0/67 on pin (2 stale)](../Series/M1.md) |
@@ -19,7 +19,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j375d`](j375d.md) | Mac Studio M1 Ultra | [M1 Ultra](../Chips.md#m1-ultra) | [G13X](../GPUs.md#g13x) AGX2, 48/64 cores |  | [0/52 working](../Series/M1.md) |
 | [`j456`](j456.md) | iMac 24", 4× USB-C M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 23.5" 4480x2520 60 Hz | [0/52 working](../Series/M1.md) |
 | [`j457`](j457.md) | iMac 24", 2× USB-C M1 | [M1](../Chips.md#m1) | [G13G](../GPUs.md#g13g) AGX2, 7/8 cores | 23.5" 4480x2520 60 Hz | [0/52 working](../Series/M1.md) |
-| [`j413`](j413.md) | MacBook Air 13" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/60 on pin (45 stale)](../Series/M2.md) |
+| [`j413`](j413.md) | MacBook Air 13" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/60 on pin (44 stale)](../Series/M2.md) |
 | [`j473`](j473.md) | Mac mini M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores |  | [0/50 on pin (42 stale)](../Series/M2.md) |
 | [`j415`](j415.md) | MacBook Air 15" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/60 working](../Series/M2.md) |
 | [`j493`](j493.md) | MacBook Pro 13" M2 | [M2](../Chips.md#m2) | [G14G](../GPUs.md#g14g) AGX2, 8/10 cores | 13.3" 2560x1600 60 Hz | [0/59 working](../Series/M2.md) |
@@ -37,14 +37,14 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j433`](j433.md) | iMac 24" M3 (2 ports) | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 23.5" 4480x2520 60 Hz | [0/57 working](../Series/M3.md) |
 | [`j434`](j434.md) | iMac 24" M3 (4 ports) | [M3](../Chips.md#m3) | [G15G](../GPUs.md#g15g) AGX3B, 8/10 cores | 23.5" 4480x2520 60 Hz | [0/57 working](../Series/M3.md) |
 | [`j514s`](j514s.md) | MacBook Pro 14" M3 Pro | [M3 Pro](../Chips.md#m3-pro) | [G15S](../GPUs.md#g15s) AGX3B, 14/18 cores | 14.2" 3024x1964 120 Hz | [0/71 on pin (19 stale)](../Series/M3.md) |
-| [`j516s`](j516s.md) | MacBook Pro 16" M3 Pro | [M3 Pro](../Chips.md#m3-pro) | [G15S](../GPUs.md#g15s) AGX3B, 14/18 cores | 16.2" 3456x2234 120 Hz | [0/71 on pin (52 stale)](../Series/M3.md) |
+| [`j516s`](j516s.md) | MacBook Pro 16" M3 Pro | [M3 Pro](../Chips.md#m3-pro) | [G15S](../GPUs.md#g15s) AGX3B, 14/18 cores | 16.2" 3456x2234 120 Hz | [0/71 on pin (53 stale)](../Series/M3.md) |
 | [`j514c`](j514c.md) | MacBook Pro 14" M3 Max (16-core) | [M3 Max (16-core CPU)](../Chips.md#m3-max-16-core-cpu) | [G15C](../GPUs.md#g15c) AGX3B, 40 cores | 14.2" 3024x1964 120 Hz | [0/71 working](../Series/M3.md) |
 | [`j516c`](j516c.md) | MacBook Pro 16" M3 Max (16-core) | [M3 Max (16-core CPU)](../Chips.md#m3-max-16-core-cpu) | [G15C](../GPUs.md#g15c) AGX3B, 40 cores | 16.2" 3456x2234 120 Hz | [0/71 on pin (32 stale)](../Series/M3.md) |
 | [`j514m`](j514m.md) | MacBook Pro 14" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 14.2" 3024x1964 120 Hz | [0/71 working](../Series/M3.md) |
 | [`j516m`](j516m.md) | MacBook Pro 16" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 16.2" 3456x2234 120 Hz | [0/71 working](../Series/M3.md) |
 | [`j575d`](j575d.md) | Mac Studio M3 Ultra | [M3 Ultra](../Chips.md#m3-ultra) |  |  | [0/57 working](../Series/M3.md) |
-| [`j616s`](j616s.md) | MacBook Pro 16" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 16.2" 3456x2234 120 Hz | [0/74 on pin (61 stale)](../Series/M4.md) |
-| [`j713`](j713.md) | MacBook Air 13" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/65 on pin (52 stale)](../Series/M4.md) |
+| [`j616s`](j616s.md) | MacBook Pro 16" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 16.2" 3456x2234 120 Hz | [0/74 on pin (60 stale)](../Series/M4.md) |
+| [`j713`](j713.md) | MacBook Air 13" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/65 on pin (51 stale)](../Series/M4.md) |
 | [`j604`](j604.md) | MacBook Pro 14" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 14.2" 3024x1964 120 Hz | [0/73 working](../Series/M4.md) |
 | [`j715`](j715.md) | MacBook Air 15" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/65 working](../Series/M4.md) |
 | [`j773g`](j773g.md) | Mac mini M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores |  | [0/54 on pin (43 stale)](../Series/M4.md) |
@@ -72,5 +72,5 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j804`](j804.md) | MacBook Pro 14" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 14.2" 3024x1964 120 Hz | [0/77 on pin (1 stale)](../Series/M6.md) |
 | [`j873g`](j873g.md) | Mac mini M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores |  | [0/59 on pin (39 stale)](../Series/M6.md) |
 | [`j833ct`](j833ct.md) | iMac 24" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 24" 4480x2520 60 Hz | [0/63 working](../Series/M6.md) |
-| [`j700`](j700.md) | MacBook Neo | [A18 Pro](../Chips.md#a18-pro) | [G17P](../GPUs.md#g17p) AGX3B, 5 cores | 13.0" 2408x1506 60 Hz | [0/56 on pin (49 stale)](../Series/A18-Pro.md) |
+| [`j700`](j700.md) | MacBook Neo | [A18 Pro](../Chips.md#a18-pro) | [G17P](../GPUs.md#g17p) AGX3B, 5 cores | 13.0" 2408x1506 60 Hz | [0/56 on pin (48 stale)](../Series/A18-Pro.md) |
 | [`j273a`](j273a.md) | Developer Transition Kit (A12Z, 2020) | T8027 |  |  | [❓](../Series/DTK.md) |

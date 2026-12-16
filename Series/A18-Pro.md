@@ -16,7 +16,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-hdcp-msi-735485e6.md) |
 | GPU full clocks + GL/Vulkan | [✅⏳](evidence/j700/20261216-stable-9259190d.md) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [⚠️](https://github.com/aurora-silicon/linux/issues/5996) |
-| Speakers (speakerguardd v2) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md) |
+| Speakers (speakerguardd v2) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/416) |
 | Headphone jack | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md) |
 | Microphones (HQ default, LP hidden) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log) |
 | Mic hardware disconnect on lid close (capture recovers on open) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md) |
@@ -65,11 +65,12 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Bootloader keyboard: internal (U-Boot and GRUB) | [⚠️](https://github.com/aurora-silicon/u-boot/pull/119) |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 
-0 of 56 applicable cells working on target pin (49 stale working, 0 not applicable).
+0 of 56 applicable cells working on target pin (48 stale working, 0 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 trial passed 44,560/44,560 RT and mesh cases and the CPU scene check with zero GPU recoveries. Linux baae10a0b4a1 and Mesa 08c5d093d630 merged the tested changes. Saved EDGE 735485e6 with Mesa e186063e44 still lacks RT. (https://github.com/aurora-silicon/linux/issues/5996)
+- ⚠️ **j700** Speakers (speakerguardd v2): 27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30 dBFS, recorded THD 0.067/0.200%, 0 full-scale samples. (https://github.com/aurora-silicon/speakerguardd/issues/416)
 - ❌ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed. DMA audit 44dd5c05 passed default only. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 - ⚠️ **j700** Arm SME matrix unit (M4 / A18 Pro and later): Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf, arm64.nosme stopgap for SME-without-SVE userspace SIGILL; tracked in linux#5960): SYS_ID_AA64SMFR0_EL1 forced to 0, no sme in /proc/cpuinfo, sme_default_vector_length absent, prctl(PR_SME_GET_VL)=-1/EINVAL. Hardware SME/SME2 previously verified on 735485e6 (opt-in via id_aa64pfr1.sme=2). (https://github.com/aurora-silicon/linux/issues/5960)
 - ⚠️ **j700** Bootloader keyboard: internal (U-Boot and GRUB): Exact-head u-boot#119 8607a47c4384 Stage 2 trial 4cc5ca4f reached bootstage 2: mtpkbd ready in DART v2.3 bypass, Linux rtkit-helper adopted session & dockchannel-hid keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check still pending. (https://github.com/aurora-silicon/u-boot/pull/119)

@@ -2129,14 +2129,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 47,
-    "partial": 3,
+    "working": 46,
+    "partial": 4,
     "broken": 1,
     "untested": 10,
     "na": 6,
     "applicable": 61,
     "working_on_pin": 0,
-    "stale_working": 47
+    "stale_working": 46
    },
    "features": {
     "boot": {
@@ -2260,14 +2260,15 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#speakers",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md",
-     "kernel": "7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge",
-     "aura": "dev-b93a92cf49ae",
-     "note": "Stub 27.2 silent check: speakerguardd-v2 0.75 active, sgv2.speakers.j316 sink + AppleJ316 Primary/Secondary/Speaker Sense ALSA devices bound (no audible playback during night hours; retains prior greeter/audible receipts 20261212-speakers-login-screen.log and 20261209-speakers-volume-mute-load.log). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j316s.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j316s",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/415",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j316s",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, SGV2 0.75. The Speaker Sense follower resynced at delay 2079 during the first sweep. Headless, no acoustic capture.",
      "matches_pin": false
     },
     "headphones": {
@@ -5039,14 +5040,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 45,
-    "partial": 9,
+    "working": 44,
+    "partial": 10,
     "broken": 1,
     "untested": 5,
     "na": 0,
     "applicable": 60,
     "working_on_pin": 0,
-    "stale_working": 45
+    "stale_working": 44
    },
    "features": {
     "boot": {
@@ -5141,13 +5142,15 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#speakers",
-     "date": "2026-12-12",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-speakers-login-screen.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-speakers-login-screen.log",
-     "kernel": "5ad369613e0a",
-     "note": "Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720, live on Fedora 45 Testing): speakers work at the login screen, after login and after logout; quiet chime heard by the Mac's own microphones each time after a reboot (kernel 876e1144deec, CI build of the same packages), signed packages checked silently on 5ad369613e0a; 0 protection trips. Earlier playback row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j413 sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j413.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j413",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/415",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j413",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, SGV2 0.75. The Speaker Sense follower resynced at delay 2031 during the muted digital-zero check, 2.529 s after grant. No audible test.",
      "matches_pin": false
     },
     "headphones": {
@@ -5839,12 +5842,12 @@
     "speakers": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#speakers",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-speakers-mute-fix-375.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-speakers-mute-fix-375.log",
-     "kernel": "669c36d9743b",
-     "aura": "1.0.0b19",
-     "note": "speakerguardd-v2 0.69 protected playback working (12-05 row). Mute fix speakerguardd#375 (merged e86879fb): exact-head package with PipeWire filter-graph soft-mute (fedora-aurora#706) mute/unmute 1.0x of steady (stock 4-45x mute, 4-152x unmute); on a PipeWire without it the head package cuts like stock (15-45x). Ships with the co-pin requiring pipewire-speaker-graph >= 3 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j473 sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j473.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j473",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j473",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, SGV2 0.75. Protected mono playback passed for both input trials at 50%, with 16 clean control transitions. Neighbour mic, noise-limited THD, low bands unverified and 4/5 long-idle matches. Sweep -48.96/-48.67 dBFS, recorded THD 0.997/1.690%, 0 full-scale samples.",
      "matches_pin": false
     },
     "headphones": {
@@ -7940,12 +7943,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#speakers",
      "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j615",
      "issue": "https://github.com/aurora-silicon/speakerguardd/issues/415",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j615",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, SGV2 0.75. Verification refused after 1 speaker xrun across five silent starts. No audible test.",
+     "note": "27.2, SGV2 0.75. The verifier recorded one speaker xrun in five silent starts.",
      "matches_pin": false
     },
     "headphones": {
@@ -9391,14 +9394,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 52,
-    "partial": 8,
+    "working": 53,
+    "partial": 9,
     "broken": 0,
-    "untested": 11,
+    "untested": 9,
     "na": 0,
     "applicable": 71,
     "working_on_pin": 0,
-    "stale_working": 52
+    "stale_working": 53
    },
    "features": {
     "boot": {
@@ -9470,12 +9473,12 @@
     "notch": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#notch",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "kernel": "ebee6bbe29a2+s3stack9",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g10f2289c",
-     "note": "apple-dcp detects 74 px notch (shown), DT notch property present, eDP-1 native 3456x2234@120 Hz active.",
+     "note": "27.2 stub, linux@main 8537edfad77b: aurora,show-notch DT property present, eDP-1 native 3456x2234@120 Hz active with notch region preserved.",
      "matches_pin": false
     },
     "ext-display": {
@@ -9600,12 +9603,23 @@
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#camera",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "kernel": "ebee6bbe29a2+s3stack9",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g10f2289c",
-     "note": "apple-isp (/dev/video0) 1920x1080 NV12 capture PASS: 30 frames pre-sleep + 15 frames post-3 s2idle + 2 deep sleeps, 0 ISP errors.",
+     "note": "27.2 stub, linux@main 8537edfad77b: apple-isp (/dev/video0) 1920x1080 NV12 capture PASS (30-45 frame streams at 29.98 fps, v4l2_rc=0, integrates with capture_privacy), 0 ISP errors.",
+     "matches_pin": false
+    },
+    "capture-privacy-overlay": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#capture-privacy-overlay",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-g10f2289c",
+     "note": "27.2 stub, linux@main 8537edfad77b: kernel capture_privacy (mode=1 strict, camera=on, style=auto, panel_off=revoke) live on card1-eDP-1/video0/pcmC0D{0,1}c (=kernel); verified off -> camera (1921 30 14 14 dot) -> mic (pcmC0D0c=1) -> both -> idle off (uncovered=0), security ratchets refuse lowering mode/camera (EPERM), 0 faults.",
      "matches_pin": false
     },
     "wifi": {
@@ -9622,11 +9636,12 @@
     "wifi-6ghz": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#wifi-6ghz",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log",
-     "kernel": "9305301a4961",
-     "note": "BCM4388 (wld0): regdomain CA allows 5925-7125 MHz (the phy is self-managed, country 99), and its 6 GHz channels are enabled (only 5935 MHz is disabled). A full scan and a 6 GHz PSC scan find no 6 GHz BSS; the lab AP is 2.4/5 GHz only. Neighbours' RNR announces 6 GHz BSSes on channel 101 (6455 MHz), but their 5 GHz signal is already -87 dBm, out of range. needs: a Wi-Fi 6E/7 access point with a 6 GHz radio near m3 that it may join.",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-g10f2289c",
+     "note": "27.2 stub, linux@main 8537edfad77b: BCM4388 (wld0) advertises 59 enabled 6 GHz Band 4 channels (5955-7115 MHz @ 30.0 dBm, HE160; only 5935 MHz disabled, regdomain CA / phy self-managed 99). Full flush + 59-channel 6 GHz active/passive scans find 0 6 GHz BSSes at m3's desk (lab AP Welcome 89 is 2.4/5 GHz only; neighbour Bluehome RNR operating class 134 is -82 dBm on 5 GHz). needs: a nearby Wi-Fi 6E/7 AP with a 6 GHz radio in range of m3 to associate.",
      "matches_pin": false
     },
     "bluetooth": {
@@ -9681,6 +9696,17 @@
      "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g10f2289c",
      "note": "apple_sep bound with /dev/sep-{bio,bio-rearm,key,pnon} present across 3/3 deep sleeps, 0 SEP errors.",
+     "matches_pin": false
+    },
+    "secure-boot": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#secure-boot",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-g10f2289c",
+     "note": "27.2 stub, linux@main 8537edfad77b + Aura 1.0.0b20-g10f2289c: 5 DT measurements (measurement@0..4: stage1 next-stage, stage2 dtb/kernel, u-boot efi-image) present in /proc/device-tree/chosen/aurora,boot-security (sha2-384, apple,secure-boot=1); flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none]. needs: enforcing Stage 1/2 + UEFI Secure Boot + lockdown trial.",
      "matches_pin": false
     },
     "smc": {
@@ -9752,23 +9778,23 @@
     "cpuidle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#cpuidle",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "kernel": "ebee6bbe29a2+s3stack9",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g10f2289c",
-     "note": "CPU PD active on 12/12 cores (22,076.5 ms over 2 s idle, ~92% residency) and WFI active on 11/12 cores.",
+     "note": "27.2 stub, linux@main 8537edfad77b: CPU PD state1 active on 12/12 cores (11,044.2 ms over 1 s idle, ~92% residency).",
      "matches_pin": false
     },
     "perf-pmu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#perf-pmu",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log",
-     "kernel": "ebee6bbe29a2+s3stack9",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g10f2289c",
-     "note": "apple_t6030_pmu type=10 verified via perf_event_open (hw cycles=8823936, instructions=34455988).",
+     "note": "27.2 stub, linux@main 8537edfad77b: apple_t6030_pmu registered at /sys/bus/event_source/devices/apple_t6030_pmu (type=10).",
      "matches_pin": false
     },
     "s2idle": {
@@ -9939,12 +9965,12 @@
     "hdmi-cec": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#hdmi-cec",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log",
-     "issue": "https://github.com/aurora-silicon/linux/issues/4117",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log",
-     "kernel": "9305301a4961",
-     "note": "/dev/cec0 (apple-dcp, classic 0x29 DCPDPCECInterface, linux#5190) on HDMI-A-1, PA 1.0.0.0. It claims LA 4 (Playback 1); the claim polls LA 4 and needs a NACK, so TX, arbitration and NACK detection work with no responder. Broadcast TX and s2idle/deep-sleep recovery were verified earlier (22/22 CEC KUnit). No message has been ACKed or received yet: the Dell S2725QC has no CEC. needs: a CEC-capable HDMI sink (a TV or AV receiver with CEC on), or a Pulse-Eight USB-CEC adapter on the HDMI chain as a responder.",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-g10f2289c",
+     "note": "27.2 stub, linux@main 8537edfad77b: /dev/cec0 (apple-dcp 2d2c00000.dcp, CEC 2.0, card 1 connector 82, PA 1.0.0.0) claims LA 4 (Playback Device 1, OSD 'Playback'), topology 1.0.0.0: Playback Device 1, TX to LA 0 (GIVE_DEVICE_VENDOR_ID/OSD_NAME/POWER_STATUS) cleanly transmits and reports NACK (Dell S2725QC has no CEC), --clear releases cleanly. needs: a CEC-capable TV/AVR or Pulse-Eight responder on HDMI.",
      "matches_pin": false
     },
     "sdcard": {
@@ -11203,14 +11229,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 61,
-    "partial": 7,
+    "working": 60,
+    "partial": 8,
     "broken": 3,
     "untested": 3,
     "na": 0,
     "applicable": 74,
     "working_on_pin": 0,
-    "stale_working": 61
+    "stale_working": 60
    },
    "features": {
     "boot": {
@@ -11374,14 +11400,15 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#speakers",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-speakers-735485e6.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-speakers-735485e6.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): speakerguardd-v2 0.75 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5; SGv2-guarded playback via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR). 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 active, sgv2.voicing.j616 sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j616s.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j616s",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/380",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j616s",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, SGV2 0.75. The Speaker Sense follower reported delay 4384 and resynced 85 ms after a silent pause request. Sweep -29.08/-39.17 dBFS, recorded THD 0.524/0.272%, 0 full-scale samples.",
      "matches_pin": false
     },
     "headphones": {
@@ -12084,14 +12111,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 52,
-    "partial": 8,
+    "working": 51,
+    "partial": 9,
     "broken": 1,
     "untested": 4,
     "na": 0,
     "applicable": 65,
     "working_on_pin": 0,
-    "stale_working": 52
+    "stale_working": 51
    },
    "features": {
     "boot": {
@@ -12195,14 +12222,15 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#speakers",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j713",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/334",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j713",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab (silent check, no playback): speakerguardd-v2 0.75 active, sgv2.voicing.j713.out linked 4ch to RawSpeakers, 0 trips, 0 AVC. Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j713.",
+     "note": "27.2, SGV2 0.75. The kernel lease expired in a muted gap following the third long-idle pair. Sweep -24.74/-24.72 dBFS, recorded THD 0.651/0.198%, 0 full-scale samples.",
      "matches_pin": false
     },
     "headphones": {
@@ -15908,12 +15936,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#speakers",
      "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#k114s",
      "issue": "https://github.com/aurora-silicon/speakerguardd/issues/380",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#k114s",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, SGV2 0.75. Verification refused after 8 sense and 2 speaker xruns, stale 79 ms heartbeat and one refused start across five silent starts. No audible test. Earlier qualification tracked in speakerguardd#188.",
+     "note": "27.2, SGV2 0.75. The verifier recorded eight sense and two speaker xruns. Stale heartbeat at 79 ms, no audible test.",
      "matches_pin": false
     },
     "headphones": {
@@ -20931,14 +20959,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 49,
-    "partial": 3,
+    "working": 48,
+    "partial": 4,
     "broken": 1,
     "untested": 3,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 49
+    "stale_working": 48
    },
    "features": {
     "boot": {
@@ -21032,14 +21060,15 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#speakers",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 Silent SGV2 routing only. Snapshots across boot and both sleep modes showed default sink sgv2.voicing.j700, both output links and zero service restarts. No sound played. Prior login check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j700.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j700",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/416",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j700",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30 dBFS, recorded THD 0.067/0.200%, 0 full-scale samples.",
      "matches_pin": false
     },
     "headphones": {
