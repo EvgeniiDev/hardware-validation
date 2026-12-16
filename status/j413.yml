@@ -298,12 +298,12 @@ features:
     state: working
   mics:
     aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
+    by: RyanTheTide
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j413
     kernel: 07adaadd88ab
-    note: Active-seat PipeWire capture on effect_output.j413-mic, RMS -40.4 dBFS (WAV
-      deleted), saved 07adaadd.
+    note: 27.2, effect_output.j413-mic default built-in input. 336000 mono samples
+      at 48 kHz, ambient RMS -40.37 dBFS, peak -27.41 dBFS, 0 full-scale samples.
     state: working
   nfc:
     aura: dev-8785b07e4bf4
@@ -445,7 +445,9 @@ features:
       checked silently on 5ad369613e0a; 0 protection trips. Earlier playback row:
       https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log
       12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j413
-      sink present; audible re-row is daytime only (night rules).'
+      sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab
+      (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation
+      still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j413.'
     state: working
   stub-272:
     aura: dev-8785b07e4bf4

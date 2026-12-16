@@ -394,11 +394,11 @@ features:
   mics:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j616s
     kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: sgv2.mic.j616 ambient capture 151,552 samples
-      at -49.2 dBFS RMS (user session).'
+    note: 27.2, sgv2.mic.j616 default built-in input. 336000 mono samples at 48 kHz,
+      ambient RMS -49.56 dBFS, peak -36.06 dBFS, 0 full-scale samples.
     state: working
   nfc:
     aura: dev-8785b07e4bf4
@@ -588,7 +588,9 @@ features:
       via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified
       via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR). 12-15
       BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 active, sgv2.voicing.j616
-      sink present; audible re-row is daytime only (night rules).'
+      sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab
+      (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation
+      still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j616s.'
     state: working
   stub-272:
     aura: dev-8785b07e4bf4

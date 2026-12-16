@@ -420,14 +420,13 @@ features:
       in speakerguardd#381 (fixed by asahi-audio#63 / fedora-aurora#715).'
     state: working
   mics:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: hw:0,0 (hpai) silent 3ch 48
-      kHz FLOAT_LE capture PASS (144000 samples, RMS -72.1 dBFS, WAV deleted); speakerguardd-v2
-      0.75 active; apple,hpai/lpai-indicator 0 errors.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s
+    kernel: 07adaadd88ab
+    note: 27.2, alsa_input.platform-sound.RawMics default built-in input. 336000 mono
+      samples at 48 kHz, ambient RMS -77.81 dBFS, peak -64.29 dBFS, 0 full-scale samples.
     state: working
   mte:
     aura: dev-048369eb64c8
@@ -609,19 +608,15 @@ features:
       CPU flags expose sme, sme2, sme2p1 and full SME2 matrix extensions.'
     state: working
   speakers:
-    aura: 1.0.0b20-102-g2f575c73
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-speakers-sgv2-075-audible.log
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/188
-    kernel: 565bb6607ea1
-    note: 'Released signed F44 speakerguardd-v2 0.75 + aurora-audio 4.1-26 (AID49
-      v2), day rules: audible Noise.wav at 30 % to sgv2.voicing.k114 from the greeter
-      seat: protection granted on demand, amps=1 play=1 and speaker PCM RUNNING on
-      12/12 samples, 0 frames over capacity, 0 trips, 0 AVC; amp I/V sense carries
-      signal during playback (coil driven). Not yet: by-ear/acoustic confirmation
-      (greeter raw mic stays at floor) and the logged-in user audible leg. Earlier
-      silent greeter->user->greeter handover PASS (20261212-speakers-login-screen.log).'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/380
+    kernel: 07adaadd88ab
+    note: 27.2, SGV2 0.75. Verification refused after 8 sense and 2 speaker xruns,
+      stale 79 ms heartbeat and one refused start across five silent starts. No audible
+      test. Earlier qualification tracked in speakerguardd#188.
     state: partial
   stub-272:
     aura: dev-048369eb64c8
