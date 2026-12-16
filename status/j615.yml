@@ -459,13 +459,14 @@ features:
   tb-display-tunnel:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-dp-controller.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/79
     kernel: 07adaadd88ab
-    note: '27.2 stub. Thunderbolt showed a Linux peer, both DP connectors disconnected.
-      Need EG02 + MSI on the saved default. The 5 Dec #4319 trial passed 2560x1440
-      at 280 Hz with VRR and DP audio (evidence/j615/20261205-pr4319-exact-head-rows.log).'
+    note: 27.2 stub. Only root routers in the authorized inventory. Both apple-drm
+      DP connectors disconnected. The 5 Dec trial passed 2560x1440 at 280 Hz with
+      VRR and audio. Retest EG02 + MSI on the saved boot, checking the Apple output
+      because two cards saw the MSI.
     state: untested
   tb-p2p:
     aura: dev-8785b07e4bf4
