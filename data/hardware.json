@@ -3374,7 +3374,7 @@
    "chip_name": "A18 Pro",
    "gpu_gen": "G17P",
    "validation": {
-    "working": 49,
+    "working": 48,
     "applicable": 56,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md"
    }
