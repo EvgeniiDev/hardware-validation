@@ -64,16 +64,16 @@ features:
       + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
-    aura: b9966642eb63 + chosen fix (c03427b02562 trial)
+    aura: 3bf178fd3640 (8ec8e9ee8d43 trial)
     by: RyanTheTide
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: fbdfe8e19eb1 + logging (trial)
-    note: 27.2 stub, diagnostic boot. Looking up /chosen again restored the existing
-      Touch ID enrolment. Both 16-byte and 32-byte challenges passed 4/4 signature
+    note: '27.2 stub, diagnostic Linux. Aura #897 handled all 11 xART requests and
+      restored enrolment. Both 16-byte and 32-byte challenges passed 4/4 signature
       checks, log match and tamper rejection. Apple certificate chain unchecked. Saved
-      boot restored. Default attestation pending.
+      boot restored. Default attestation pending.'
     state: partial
   boot-kbd-internal:
     aura: dev-048369eb64c8
