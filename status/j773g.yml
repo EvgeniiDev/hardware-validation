@@ -1,23 +1,23 @@
 # Status for j773g. Edit with tools/hv set; history: git log -p status/j773g.yml
 features:
   ane:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'ane_t6021 (H16): cold-boot preload accepted, startup acks 4/0/3/22, /dev/accel/accel0
-      ABI 3 ready, stage 5 program window + CLPC input attached, clean runtime PM
-      idle power-down'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: ane_t6021 (H16) bound with /dev/accel/accel0
+      ready'
     state: working
   av1:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'VA-API libva-v4l2-request-avd on /dev/video14 (avd): AV1 60/60 frames BIT-EXACT
-      vs software reference, 0 AVD/DART errors'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: aurora-diag gate VA-API AV1 decode
+      on /dev/video10 (avd, 8 VAEntrypointVLD profiles) downloaded 5/5 frames cleanly,
+      0 video dmesg errors'
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -39,22 +39,24 @@ features:
       log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
     state: working
   bluetooth:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'BCM4388c2 (brcmbt4388c2-apple,sakhalin via vendorfw): controller powered,
-      8 s scan sees 7 devices; pairing not exercised'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'BCM4388c2 (Controller D0:11:E5:93:91:A2) on linux@main 8537edfad77b: Powered:
+      yes, PowerState: on pre-sleep and post-3x-deep-sleep (bluetooth.service active/running)'
     state: working
   boot:
-    aura: 1.0.0b19-g06c581d1
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
-    kernel: 5afe919c8cc7
-    note: 27.2 stub (mBoot-20457.41.3); linux@main 5afe919c8cc7 boots cleanly with
-      matching 1.5 MiB initramfs, DP-3 connected/enabled, 60s HW watchdog armed
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 27.2 stub (mBoot-20457.41.3, Aura Stage 2 1.0.0b20-g12c923bf); unmodified
+      linux@main 8537edfad77b boots cleanly (663ms kernel, 16.555s to graphical.target,
+      0 failed units, 0 Oops/WARN/BUG), dual 4K@120Hz displays active, reserved_regions
+      x10 (30 IOMMU groups) PASS pre- and post-sleep, 60s HW watchdog armed
     state: working
   cpu-info:
     aura: 1.0.0b19
@@ -94,21 +96,23 @@ features:
       BIT-EXACT vs CPU aes-ce, decrypt roundtrip OK; ecb/cbc/ctr selftests passed'
     state: working
   deep-sleep:
-    aura: 1.0.0b18-g0745e
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/pull/5551#issuecomment-7600118354
-    issue: https://github.com/aurora-silicon/linux/pull/5563
-    kernel: b18c5478
-    note: 'deep 1/1 on 7.3.0-j773g-m4r5551 (b18c5478, linux#5551 merged) with the
-      system level cache on 2 planes and DCS power gating on 4 channels, dock display
-      dark, eGPU attached: boot object 0->1, eGPU back at 16 GT/s x4, wake source
-      SMC.OutboxNotEmpty, aer=0 edac=0 warn=0. Works with known issues: dcpext1 (48ae00000.dcp)
-      crashes on a deep wake in about 1 of 2 boots on main (fix candidate linux#5563);
-      with the dock display lit, the eGPU fbdev''s damage blit can hit the still-down
-      USB4 tunnel early in the resume (fix linux#5558); an early-resume hang that
-      no watchdog resets is being root-caused (https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7599533851).'
-    state: partial
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b (7.3.0-j773g-8537edfa+, FW 27.2, Aura
+      Stage 2 1.0.0b20-g12c923bf, 60s HW watchdog armed): 3/3 settled physical deep
+      sleeps passed on the same boot (boot object resumes 0 -> 1 -> 2 -> 3, suspend_stats
+      success=3, 0 Oops/WARN/BUG) with dual 4K@120Hz displays lit (card1-DP-3 DELL
+      S2725QC behind TREBLEET TB5 dock + card1-DP-6 Odyssey G81SF) and external TB4
+      NVMe attached. Post-wake: both 3840x2160@120 displays back up, drm/asahi aurora-g16
+      8/8 Vulkan smoke + gpubench-vk render.deferred 2,394 FPS (CRC 2cfe9a54 valid),
+      end0 1000Mb/s, wld0, hci0, 14 USB devices, TB4 domains 0-2, and reserved_regions
+      x10 (30 IOMMU groups) PASS. Two rapid (<25s) attempts while TB5 dock 419f00000.nhi
+      settled cleanly aborted in prepare via apple_nhi_prepare() -> -16 (-EBUSY) with
+      zero hang or Oops.'
+    state: working
   display-audio:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
@@ -133,48 +137,37 @@ features:
       0 Xid/AER/DART faults'
     state: working
   ethernet:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'BCM57762 end0: 1000 Mb/s Full duplex, Link detected, 3/3 pings 0.272 ms
-      avg, carries lab traffic'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'BCM57762 end0 (tg3) on linux@main 8537edfad77b: 1000Mb/s Full duplex, Link
+      detected, Wake-on: g, 10.55.0.5/24 UP pre-sleep and post-3x-deep-sleep'
     state: working
   ext-display:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: DP-3 Samsung Odyssey G81SF 3840x2160 connected/enabled across 3x deep-sleep
-      and s2idle
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b (apple-dcp FW 27.2): dual 3840x2160@120.0
+      Hz active VRR HDR (card1-DP-3 DELL S2725QC + card1-DP-6 Samsung Odyssey G81SF)
+      connected/enabled pre-sleep and across 3/3 settled deep sleeps, 0 display dmesg
+      errors'
     state: working
   gpu:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass10-mesa-df060d82.log
-    kernel: 5afe919c8cc7
-    note: 'Mesa aurora-wip df060d829b5 (Apple M4 G16G B0, incl. merged #1960/#1928):
-      20,000+ Vulkan CTS PASS (indexed_draw 203/203 x3, dynamic indexed_draw 160/160,
-      sparse_resources.buffer 70/70 incl. aliased 6/6, ray_query 84/84, ssbo 303/303,
-      sync/sync2 127/127, statistics_query 18775/18775, 0 faults). Separate Mesa #2341
-      ce21ad97 forced-spill CTS on J773g, kernel 7.3.0-j773g-main3: five #2338 cases
-      failed 5/15 on head versus 7/15 on f805dfd3. Two sampled compute cases went
-      from pass to fail. Both arms had 0 GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2341#issuecomment-7587837109
-      Follow-up diagnostic libraries on the same J773g boot: full async serialization
-      plus a control-flow drain passed 100/100 case runs. A control-flow drain alone
-      still failed 18/20 and 19/20 in the per-class run, while retiring outstanding
-      operations before a local store gave 0/20 failures in both cases. https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7587916341
-      https://github.com/aurora-silicon/mesa/issues/2338#issuecomment-7588108687 Mesa
-      #2351 at exact 592b9814 on the J773g: 15/15 targeted forced-spill passes (8/15
-      base), 40/40 passes in each of the two loaded cases, unchanged sampled plain
-      mode, and zero GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589125607
-      At exact replacement 76c5b5a89d5b1bcc9bf7fe7ca3b3a57999cf6626 on kernel 7.3.0-j773g-main3,
-      each loaded forced-spill case passed 20/20 and the five-case set passed 15/15.
-      Plain-mode samples of compute (4,223 cases) and subgroups (3,039 cases) matched
-      base per case. Zero GPU faults or recoveries. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7589930450'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b shipping drm/asahi (aurora-g16, Apple
+      M4 G16G B0) + Borealis Mesa 27.0.0-devel (17e007aeb1, Vulkan 1.4.370 / GL 4.6
+      / GLES 3.2): aurora-diag gate GPU checks PASS (discovery, gles-compute workload,
+      pstate 0..10, scaling, 0 dmesg errors), dEQP-VK.api.smoke.* 8/8 PASS pre-sleep
+      & post-wake, gpubench-vk render.deferred 2,404 FPS pre-sleep / 2,394 FPS post-3x-deep-sleep
+      (CRC 2cfe9a54 valid), 0 GPU faults'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b19-g06c581d1
@@ -243,14 +236,14 @@ features:
       0 RF interfaces; parked off'
     state: working
   nvme:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'APPLE SSD AP0512Z: 256 MiB fsync write 1959 MB/s, cold read 1348 MB/s,
-      sha256 MATCH, fstrim / trimmed 25.4 GiB, 8 MiB flush+readback MATCH across 3x
-      deep-sleep + s2idle, 0 NVMe errors'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: internal APPLE SSD AP0512Z (nvme0n1/n2/n3)
+      and external TB4 NVMe (nvme1n1 512GB) present and healthy across boot and 3/3
+      settled deep sleeps'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -294,13 +287,13 @@ features:
       errors
     state: working
   reboot:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: clean reboots across multiple trial/stock cycles; Apple SoC hardware watchdog
-      armed and verified (1 min timeout); power-off not exercised
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: clean boot/reboot cycle with Apple
+      SoC hardware watchdog (/dev/watchdog0, 60s timeout) armed and 0 Oops/WARN/BUG'
     state: working
   s2idle:
     aura: 1.0.0b18-g0745e
@@ -324,25 +317,23 @@ features:
       552,960 B, 41.07 dB PSNR vs ffmpeg Lanczos, 0 errors
     state: working
   sep:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'apple_sep T8132 profile: xART APFS-resolved .gl live, /dev/hwrng (apple-sep)
-      256/256 distinct byte values in 4 KiB, keyctl add trusted sealed 226-byte blob
-      backed by SEP ref-key'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: apple_sep active (aurora-sep.service
+      active/exited, aurora-sep.timer active/running), /dev/hwrng read 32 bytes cleanly'
     state: working
   smc:
-    aura: 1.0.0b19-g06c581d1
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log
-    kernel: feebf517706c
-    note: 'linux@main feebf517706c (incl. #5113): macsmc_hwmon 229 inputs (28 current
-      rails, 29 voltage rails, 36 power rails, 135 temp sensors, Fan 1000 RPM), apple_pmp
-      6 inputs, apple_pmp_power 4 inputs, SMC power/lid input, apple-pmu-rtc rtc1
-      wakealarm (desktop: no battery/lid)'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: macsmc hwmon live (41 power channels,
+      PSTR median 4.84 W, 149 temperature channels, Fan 999 rpm, tps6598x-source-psy-1-08
+      online, RTC wakealarm drove 3/3 deep sleeps; desktop: no battery/lid)'
     state: working
   sme:
     aura: 1.0.0b19
@@ -366,24 +357,23 @@ features:
       active across s2idle and deep sleep (boot object resumes 0 -> 1)'
     state: working
   stub-272:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3, stage2=1.0.0b19-g06c581d1
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3, stage2=1.0.0b20-g12c923bf
     state: working
   tb-display-tunnel:
-    aura: 1.0.0b18-g0745e
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7599533851
-    kernel: 168263e9f741
-    note: 'linux#3273 (merged b60eced5): the 4K display behind the TREBLEET TBT5 dock
-      on Back Right comes up on DCP as card1-DP-3, and modetest sets 3840x2160@60
-      alongside KWin, with 0 DCP swap timeouts and 0 WARN/Oops; s2idle 3/3 with it
-      lit. Row kernel 7.3.0-j773g-as2 = main 7a5c46f5 + #3273 head 168263e9 + PRs
-      then in review, firmware 27.2. Deep sleep with the dock lit: see deep-sleep.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b (FW 27.2): 4K@120Hz VRR HDR display
+      (DELL S2725QC, card1-DP-3) behind TREBLEET TB5 dock on 419f00000.nhi runs alongside
+      card1-DP-6 (Odyssey G81SF 4K@120Hz) pre-sleep and across 3/3 settled physical
+      deep sleeps (boot object resumes 0 -> 1 -> 2 -> 3, 0 DCP errors / 0 Oops)'
     state: working
   tb-p2p:
     aura: 1.0.0b13-g5dcf62d0
@@ -397,16 +387,15 @@ features:
       with 0 RX/TX errors or drops'
     state: working
   usb:
-    aura: 1.0.0b19-g06c581d1
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-main-53df7981-100pct.log
-    kernel: 53df79816e91
-    note: 'linux@main 53df79816e91 (#2683): rear USB-C/USB4 ports (10 Gb/s SS) and
-      front USB-C on-board hub both USB2 (05ac:800b, 480M, USB 2.10) and USB3 Gen2
-      SuperSpeed Plus (05ac:800c, 10000M, USB 3.20) enumerate cleanly on cold boot
-      and re-enumerate across s2idle and deep sleep (boot object resumes 0 -> 1, 0
-      failed units)'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: front USB-C hubs (05ac:800b 480M USB2
+      + 05ac:800c 10000M USB3 Gen2) and rear USB/TB4 hubs (14 USB devices total, TB4
+      domains 0-2) enumerate cleanly on cold boot and recover across 3/3 settled deep
+      sleeps'
     state: working
   usb-pd:
     aura: 1.0.0b19
@@ -429,24 +418,24 @@ features:
       DMA 3201.6 MB/s 0 mismatches, 0 AER/DART faults on 27.2 stub'
     state: working
   video:
-    aura: 1.0.0b19-g06c581d1
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log
-    kernel: 5afe919c8cc7
-    note: 'VA-API libva-v4l2-request-avd (/dev/video12 avd): H.264, HEVC, and VP9
-      60/60 frames (20,736,000 B NV12) BIT-EXACT vs FFmpeg sw ref; 0 AVD/DART errors'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: aurora-diag gate V4L2/VA-API decode
+      (/dev/video10 avd) passed H.264 5/5, H.265 5/5, VP9 5/5, and AV1 5/5 frames,
+      0 video dmesg errors'
     state: working
   video-enc:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-video-enc-mctf-26b123.log
-    kernel: 9deaf9378692
-    note: 'apple-ave 26B123 (CRC 99fc929a, linux#4954 merged at 9deaf9378692): H.264/HEVC
-      1080p 60f encode/decode OK + MCTF filter at /dev/video19 (75.8 fps, +6.88 dB
-      PSNR-Y, 0.44x diff sd, byte-identical repeat & post-deep-sleep, l31 passthrough
-      79.59 dB, 0 AVE/DART faults)'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'unmodified linux@main 8537edfad77b: aurora-diag gate V4L2 M2M encode (/dev/video11
+      apple-ave) passed h264_v4l2m2m 5/5 and hevc_v4l2m2m 5/5 frames, 0 video dmesg
+      errors (MCTF pre-filter also verified at 9deaf9378692)'
     state: working
   wake-on-lan:
     aura: 1.0.0b19
@@ -458,14 +447,13 @@ features:
       same boot (45 s before 60 s RTC fallback); DP-3 + GPU + NVMe healthy'
     state: working
   wifi:
-    aura: 1.0.0b19
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log
-    kernel: 6bd9159642f6
-    note: 'BCM4388c2 (apple,sakhalin via vendorfw): wld0 associates at 5785 MHz 80
-      MHz VHT-MCS 9 (866.7 Mbit/s, -51 dBm), DHCP IPv4, 3/3 gateway pings 8.53 ms
-      avg'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
+    kernel: 8537edfad77b
+    note: 'BCM4388c2 wld0 (brcmfmac) on linux@main 8537edfad77b: IPv4 (10.0.0.219/24)
+      + IPv6 UP pre-sleep and post-3x-deep-sleep, carries lab SSH traffic cleanly'
     state: working
   wifi-6ghz:
     aura: 1.0.0b19-g06c581d1
