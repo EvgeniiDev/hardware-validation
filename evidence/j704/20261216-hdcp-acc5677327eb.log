@@ -1,0 +1,94 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) hdcp live validation — 2026-12-16
+# Hostname and username redacted.
+
+RESULT hdcp partial
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+mesa_package: mesa-aurora 1:27.0.0_devel.202612130948.53d0ae50e04-1
+stub_firmware: 27.2
+
+=== kernel config ===
+CONFIG_DRM_APPLE_HDCP=y
+CONFIG_APPLE_SEP_HDCP_INTERFACE=y
+
+=== kernel HDCP & SEP endpoint log ===
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: HDCP: transmitter on SEP channel 9
+Dec 16 01:44:50 archlinux kernel: apple-dcp 506e00000.dcp: HDCP: transmitter on SEP channel 7
+Dec 16 01:44:50 archlinux kernel: apple-dcp 506e00000.dcp: HDCP: started the DP device endpoint 0x27
+Dec 16 01:44:50 archlinux kernel: apple-dcp 506e00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: HDCP: started the DP device endpoint 0x27
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: HDCP: started the HDCP interface endpoint 0x2b
+Dec 16 01:45:05 <host> kernel: apple_sep 30a600000.sep: ready in 1453 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP1Controller on channel 5
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: AFK[ep:2b]: new service AppleDCPDPTXHDCP2Controller on channel 7
+
+=== DRM external connector HDCP properties (modetest -M apple -c) ===
+id	encoder	status		name		size (mm)	modes	encoders
+55	54	connected	eDP-1          	302x196		26	54
+		value:
+		value: 0
+		value: 0
+		value: 0
+		value:
+		value: 1
+		value: 9
+		value:
+		value: 100
+		value: 3
+		value: 1
+88	87	connected	HDMI-A-1       	1420x800		47	87
+		value:
+		value: 0
+		value: 0
+		value: 0
+		value:
+		value: 0
+		value: 0
+		value:
+		value: 0
+		value: 0
+		value: 8
+		value: 0
+		value: 0
+		value: 0
+		value: 0
+	98 Content Protection:
+		value: 0
+	99 HDCP Content Type:
+		enums: HDCP Type0=0 HDCP Type1=1
+		value: 0
+100	0	disconnected	DP-1           	0x0		0	107
+		value:
+		value: 0
+		value: 0
+		value: 0
+		value:
+		value: 0
+		value: 0
+		value:
+		value: 0
+		value: 0
+		value: 12
+		value: 0
+		value: 0
+		value: 0
+		value: 0
+	98 Content Protection:
+		value: 0
+	99 HDCP Content Type:
+		enums: HDCP Type0=0 HDCP Type1=1
+		value: 0
+108	0	disconnected	DP-2           	0x0		0	115
+		value:
+		value: 0
+		value: 0
+		value: 0

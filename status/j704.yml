@@ -186,6 +186,21 @@ features:
       compute shader hits a test triangle, and a VK_EXT_mesh_shader pipeline renders
       a 64x64 triangle. No CTS, validation-layer or real-workload qualification.
     state: working
+  hdcp:
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-hdcp-acc5677327eb.log
+    issue: https://github.com/aurora-silicon/linux/issues/4990
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2: CONFIG_DRM_APPLE_HDCP=y
+      + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, SEP hdcp endpoint ready, both external
+      DCPs bind SEP transmitters (3aae00000.dcp ch 9, 506e00000.dcp ch 7) and start
+      ep 0x27/0x2b, 3aae00000.dcp binds AppleDCPDPTXHDCP1Controller (ch 5) + AppleDCPDPTXHDCP2Controller
+      (ch 7) on connected HDMI-A-1, and all 4 external connectors expose Content Protection
+      + HDCP Content Type (Type0/Type1); active Enabled handshake not yet requested
+      by a DRM master client.'
+    state: partial
   hdmi-cec:
     aura: 1.0.0b19
     by: wyr1028
