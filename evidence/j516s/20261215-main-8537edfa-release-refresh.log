@@ -1,0 +1,87 @@
+# J516s (MacBook Pro 16" M3 Pro, T6030 / G15S B1) — Release Candidate 8537edfad77b Verification & Refresh
+# Date: 2026-12-15 (UTC 2026-12-16T01:12-02:12Z)
+# Kernel: linux@main 8537edfad77b4630dee9668293cc67d10619ee74 (7.3.0-j516s-8537edfa+, shipping drm/asahi aurora-g16)
+# Aura Stage 1: 1.0.0b17-gf52d8324 | Aura Stage 2: 1.0.0b20-g10f2289c
+# Firmware: os-fw-version=27.2, system-fw-version=27.2, iBoot=mBoot-20457.41.3
+# Boot ID: 68302104-f6a7-463e-acee-d43d45a655fa
+# Audio mute policy: Volume: 0.00 [MUTED] throughout (no audible playback run)
+
+$ uname -a
+Linux alarm 7.3.0-j516s-8537edfa+ #11 SMP PREEMPT_DYNAMIC Tue Dec 15 20:11:16 EST 2026 aarch64 GNU/Linux
+
+$ dmesg oops/bug/warn/trace/gpu-fault count
+0
+
+$ for i in $(seq 1 10); do cat /sys/kernel/iommu_groups/*/reserved_regions >/dev/null; done
+reserved_regions_reads=10/10 groups=29
+
+$ aurora-diag gate shipping (bd8bbb0, no audible playback)
+gate shipping: WARN (31 pass, 1 warn, 0 skip, 0 fail, 12.85s)
+  PASS  boot.identity              boot fingerprint available
+  PASS  display.active             2 independent active pipes for 2 connected outputs
+  PASS  display.dcp                dcp:HDMI:3840x2160@60, dcp:eDP:3456x2234@120
+  PASS  display.bind               first DCP bind 1.611026 s
+  PASS  mtp.keyboard               event endpoint present
+  PASS  mtp.trackpad               event endpoint present
+  PASS  wifi.link                  Wi-Fi linked
+  WARN  bluetooth.power            no confirmed powered HCI (hci_bcm4377 bound, Powered: no)
+  PASS  thermal.readings           34 hwmon channels, peak 59.694 C
+  PASS  thermal.bounds             all 34 active channels < 110 C (min 31.0 C, peak 59.7 C)
+  PASS  pmp                        bound
+  PASS  fans                       2 fan(s) readable (Fan 1 0 rpm, Fan 2 0 rpm)
+  PASS  usb.inventory              0 authorized devices
+  PASS  gpu.discovery              1 render device(s): aurora-g16
+  PASS  gpu.opp_table              13 OPP states (338-1380 MHz)
+  PASS  gpu.workload               gles-compute completed cleanly
+  PASS  gpu.pstate                 GPU pstate 2 to 8
+  PASS  gpu.scaling                activity rose under load (busy_delta=510217000 ns, engine_delta=0 ns) and returned to idle
+  PASS  gpu.dmesg                  0 new matching kernel errors (0 total new dmesg err lines)
+  PASS  video.v4l2                 decoder=/dev/video14, encoder=/dev/video17
+  PASS  video.vaapi                8 VAEntrypointVLD profile(s)
+  PASS  video.decode.h264          VA-API downloaded 5/5 frames
+  PASS  video.decode.h265          VA-API downloaded 5/5 frames
+  PASS  video.decode.vp9           VA-API downloaded 5/5 frames
+  PASS  video.decode.av1           VA-API downloaded 5/5 frames
+  PASS  video.encode.h264_v4l2m2m  h264_v4l2m2m encoded 5 frames to null
+  PASS  video.encode.hevc_v4l2m2m  hevc_v4l2m2m encoded 5 frames to null
+  PASS  video.dmesg                0 new matching kernel errors (0 total new dmesg err lines)
+  PASS  power.rails                PSTR median 16.93 W (min 16.59, max 28.81, n=10)
+  PASS  display.internal           card1-eDP-1 connected (3456x2234@120.0 Hz active ProMotion)
+  PASS  display.external.HDMI-A-1  card1-HDMI-A-1 DEL (3840x2160@60.0 Hz active VRR HDR)
+  PASS  display.dmesg              0 new matching kernel errors (0 total new dmesg err lines)
+
+$ aurora-diag mic-standard (bd8bbb0)
+mic-standard: PASS (14/14: AppleJ516Mic, aop_audio, hqai:3ch@48000, lpmic:3ch@16000, sgv2.mic.j516 default source)
+
+$ GPU pre-sleep (aurora-g16 / Borealis)
+dEQP-VK.synchronization.smoke.*: Passed 12/12 (100.0%), Failed 0/12
+gpubench-vk --test render.deferred --depths 2: median 3364 fps, 297.27 us/submit, crc=2cfe9a54 valid=true
+
+$ Deep sleep x3 (mem_sleep=s2idle [deep], RuntimeWatchdogUSec=1min, rtcwake -d /dev/rtc0 -m mem -s 10)
+Cycle 1/3: WAKE_OK, boot_id=68302104-f6a7-463e-acee-d43d45a655fa, back from sleep, boot object resumes 0 -> 1 (1.27 s), Volume: 0.00 [MUTED]
+Cycle 2/3: WAKE_OK, boot_id=68302104-f6a7-463e-acee-d43d45a655fa, back from sleep, boot object resumes 1 -> 2 (1.21 s), Volume: 0.00 [MUTED]
+Cycle 3/3: WAKE_OK, boot_id=68302104-f6a7-463e-acee-d43d45a655fa, back from sleep, boot object resumes 2 -> 3 (1.21 s), Volume: 0.00 [MUTED]
+/sys/power/suspend_stats/success=3 fail=0
+
+$ Post-3x-deep-sleep verification
+card1-eDP-1: connected (enabled=enabled top=3456x2234, apple-panel-bl 425/500)
+card1-HDMI-A-1: connected (enabled=enabled top=3840x2160)
+wld0: Connected to Welcome 89 (5220 MHz, -51/-52 dBm)
+typec partners: port0-partner (MagSafe PD online=1), port1-partner, port2-partner (PD online=1)
+thunderbolt0: <BROADCAST,MULTICAST,UP,LOWER_UP> state UP (20 Gb/s USB4/TB link to J773g; 10/10 ICMP ping 0.234 ms avg + 1 GiB TCP bulk 741.5 MB/s = 5.93 Gb/s, 0 errors/drops in evidence/j773g/20261215-main-7f78bd20-tb-p2p.log)
+dEQP-VK.synchronization.smoke.*: Passed 12/12 (100.0%), Failed 0/12
+gpubench-vk --test render.deferred --depths 2: median 3376 fps, 296.21 us/submit, crc=2cfe9a54 valid=true
+dmesg oops/bug/warn/trace/gpu-fault count: 0
+
+$ Subsystems & partials probe on 8537edfad77b
+CPUs: 12 online; policy0 (6P) 696-4056 MHz, policy1 (6E) 744-2748 MHz (schedutil)
+NVMe: /dev/nvme0n1 APPLE SSD AP0512Z 465.9G
+ANE: /dev/accel/accel0 bound (ane_t6021)
+SEP: /dev/sep-{bio,bio-rearm,key,pnon} bound (apple_sep)
+ISP: FaceTime HD Camera (2c8000000.isp, /dev/video0, /dev/media1) bound
+AES: ctr/cbc/ecb-aes-apple-sio registered in /proc/crypto
+Battery/AC: macsmc-ac online=1, macsmc-battery 100%
+Power profiles: platform-profile-0 (low-power balanced) active=balanced
+Keyboard backlight: kbd_backlight 126/255
+Input (partial): Apple MTP keyboard (event3), Apple MTP multi-touch Force Click (event2), Apple MTP multi-touch (event4, FF), Apple SMC power/lid (event5) bound via dockchannel_hid + hid_apple_mtp_haptic; no physical key/touch recording yet
+SDXC (partial): sdhci-pci 0000:02:00.0 (GL9755) bound and recovered L1.2 across 3/3 deep sleeps; /sys/bus/mmc/devices empty (no card inserted)

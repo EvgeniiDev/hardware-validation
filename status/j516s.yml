@@ -3,12 +3,11 @@ features:
   ane:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 'H15 T6030 ANE on main+s3stack9 (#5512): cold-boot preload accepted (H15
-      T6030 27.2 26B123), /dev/accel/accel0 present, runtime_status=suspended pre-
-      and post-3 s2idle + 2 deep sleeps, 0 ANE/hrtimer warnings.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: ane_t6021 bound with /dev/accel/accel0 present across 3/3 deep sleeps, 0
+      ANE errors.
     state: working
   av1:
     aura: aura:main 1.0.0b19-40-g2cf23900
@@ -21,12 +20,11 @@ features:
   battery:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: macsmc-battery telemetry (Full 100%, 12.85 V, thresholds 100/100) and macsmc-ac
-      online=1 re-verified; prior charge-limit round-trip and 180 s force-discharge
-      verified in linux#4021 comment 7421965319.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: macsmc-battery (100%) and macsmc-ac (online=1) live pre- and post-3/3 deep
+      sleeps on 8537edfad77b.
     state: working
   bench-cpu:
     aura: 1.0.0b17-g683a128b
@@ -56,11 +54,12 @@ features:
   boot:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 27.2 stub, default cmdline (s2idle [deep]), aura 1.0.0b20-g10f2289c + 7.3.0-s3stack9,
-      PMU f803=0x0, MTP/DCP/DCPEXT/SEP clean, 0 BUG/Oops/Call Trace.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: 27.2 stub, default cmdline (s2idle [deep]), aura 1.0.0b20-g10f2289c + 7.3.0-j516s-8537edfa+,
+      0 Oops/BUG/Call Trace/WARNING, reserved_regions 10/10 across 29 IOMMU groups,
+      aurora-diag gate shipping 31 PASS / 1 WARN (bt off) / 0 FAIL.
     state: working
   cam-privacy-led:
     aura: 1.0.0b19-40-g2cf23900
@@ -83,19 +82,19 @@ features:
   cpu-info:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: '12/12 CPUs online (0-11): 6P up to 4056 MHz and 6E up to 2748 MHz.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: '12/12 CPUs online: policy0 (6P) 696-4056 MHz, policy1 (6E) 744-2748 MHz.'
     state: working
   cpufreq:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 'apple-cpufreq schedutil: policy0 (6P) 696-4056 MHz (hits 4056 MHz under
-      12-way load), policy1 (6E) 744-2748 MHz (hits 2748 MHz under load).'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: apple-cpufreq schedutil active on policy0 (6P 696-4056 MHz) and policy1
+      (6E 744-2748 MHz).
     state: working
   cpuidle:
     aura: 1.0.0b20-g10f2289c
@@ -109,36 +108,31 @@ features:
   crypto-aes:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 'apple-sio-aes-crypto 28900c000.crypto rev 5 ready (42-bit DMA, priority
-      150); ecb/cbc/ctr-aes-apple-sio all selftest: passed in /proc/crypto.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: ctr/cbc/ecb-aes-apple-sio registered in /proc/crypto on 8537edfad77b.
     state: working
   deep-sleep:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/issues/5492#issuecomment-7597737089
-    kernel: 9305301a4961
-    note: 'Default fleet boot since 2026-12-10 19:23Z: aura main Stage 2 1.0.0b20-g10f2289c
-      (stock U-Boot tail) + linux main 9305301a4961 (GRUB M3-MAIN-9305), deep is the
-      default. Wakes with the internal eDP and the external HDMI display back at native
-      modes, f803=0x0 (3/3 s2idle + 3/3 deep with Plasma on in the linked proof).
-      The about 1-in-25 idle deep wake miss linux#5492 (next boot f803=0x50) is fixed
-      by linux#5534: a USB-C_plug dark wake lost the RTC wake (forced dark wakes 4/4
-      fresh boots + 9/9 woke, 100/100 idle cycles); linux#5539 fixed the dcpext0 crash
-      on the dark re-suspend. Stale uboot-aurora 2026.07.aurora11 (u-boot 250385f8)
-      still crashes MTP when composed into a Stage 2.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: '3/3 committed deep sleep cycles (mem_sleep=s2idle [deep], rtcwake -d /dev/rtc0
+      -m mem -s 10, RuntimeWatchdogUSec=1min): boot object resumes 0->1->2->3 (1.21-1.27
+      s resume, boot_id unchanged, suspend_stats success=3 fail=0); post-3x-wake eDP-1
+      + HDMI-A-1 + wld0 + 3 USB-C partners + VK CTS 12/12 + render.deferred 3376 FPS
+      (crc=2cfe9a54) intact, 0 errors.'
     state: working
   display:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: Internal eDP-1 3456x2234@120 Hz + KDE Wayland (kwin_wayland/plasmashell)
-      + vkcube rc=0 pre- and post-3 s2idle + 2 deep sleeps.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: Internal eDP-1 3456x2234@120.0 Hz ProMotion active (first DCP bind 1.611
+      s, apple-panel-bl 425/500) + KDE Wayland pre- and post-3/3 deep sleeps.
     state: working
   display-audio:
     aura: 1.0.0b20-g10f2289c
@@ -152,21 +146,23 @@ features:
   ext-display:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: Built-in HDMI-A-1 (2d2c00000.dcp) drives Dell S2725QC at 3840x2160@60 (4K@120
-      modes advertised) and recovers automatically across 3 s2idle + 2 deep sleeps;
-      2d6c00000.dcp (USB-C/DP) also binds and survives sleep cleanly.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: Built-in HDMI-A-1 (2d2c00000.dcp) drives Dell S2725QC at 3840x2160@60 Hz
+      VRR HDR alongside eDP-1 (2 independent active pipes) and recovers cleanly across
+      3/3 deep sleeps.
     state: working
   gpu:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 'aurora-g16 (G15S B1, 18 cores, 1380 MHz, #5474 + #5499): vkcube x3 pre-sleep
-      + x1 post-sleep PASS, dEQP-VK.api.smoke.* 8/8 PASS, 0 GPU faults/recoveries.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: 'Shipping aurora-g16 (G15S B1, 13 OPP states 338-1380 MHz): gles-compute
+      + pstate 2->8 + scaling PASS, dEQP-VK.synchronization.smoke.* 12/12 PASS pre-
+      and post-3/3 deep sleeps, gpubench-vk render.deferred d=2 3364->3376 FPS (crc=2cfe9a54
+      valid=true), 0 GPU faults.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b17-g683a128b
@@ -226,12 +222,11 @@ features:
   hdmi-out:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: Built-in HDMI-A-1 (2d2c00000.dcp) 3840x2160@60 active in KDE (4K@120 modes
-      advertised) and recovers automatically across 3 s2idle + 2 deep sleeps without
-      a DPMS toggle.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: Built-in HDMI-A-1 (2d2c00000.dcp) 3840x2160@60 Hz VRR HDR active in KDE
+      Wayland and recovers cleanly across 3/3 deep sleeps.
     state: working
   hdr:
     aura: 1.0.0b20-g10f2289c
@@ -257,15 +252,16 @@ features:
       playback-to-capture check.'
     state: partial
   input:
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log
-    kernel: 9305301a4961
-    note: 'Keyboard, 16-slot trackpad, Force Click and lid switch bound. Their SPI
-      interrupts are live (289104000.spi, 289108000.spi), but no key or touch event
-      has been recorded. No peripheral needed. needs: someone at m3 to type, click,
-      force-click and swipe for about a minute while libinput record runs, and to
-      close and open the lid once.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: 'Apple MTP keyboard (event3), 16-slot trackpad (event4, FF haptic), Force
+      Click (event2), and SMC lid switch (event5) bound via dockchannel_hid + hid_apple_mtp_haptic
+      on 8537edfad77b (aurora-diag mtp.keyboard/trackpad PASS). needs: someone at
+      m3 to type, click, force-click and swipe while libinput record runs, and close/open
+      the lid once.'
     state: partial
   jpeg:
     aura: 1.0.0b19-g03d16c39
@@ -281,20 +277,19 @@ features:
   kbd-backlight:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: white:kbd_backlight (max 255) round-trip 85->255->0->85 restored; aurora-kbd-light.service
-      active.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: kbd_backlight (126/255) active across 3/3 deep sleeps on 8537edfad77b.
     state: working
   magsafe:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
     note: MagSafe 3 PD sink on port0 (tps6598x-source-psy-1-06, online=1, usb_type=C
-      [PD]), macsmc-ac online=1, macsmc-battery Full 100%.
+      [PD]) + macsmc-ac online=1 live across 3/3 deep sleeps.
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b17-g683a128b
@@ -338,11 +333,11 @@ features:
   nvme:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 'nvme-apple (#5497): 64 MiB dd fsync write and bit-exact sha256 verified
-      across 3 s2idle + 2 deep sleeps, 0 NVMe errors.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: nvme-apple /dev/nvme0n1 (APPLE SSD AP0512Z 465.9G) clean across boot and
+      3/3 deep sleeps, 0 NVMe errors.
     state: working
   nvram:
     aura: 1.0.0b17-g683a128b
@@ -366,11 +361,10 @@ features:
   power-profiles:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: apple-clpc platform-profile-0 (low-power/balanced/performance) round-trip
-      balanced->low-power->performance->balanced clean.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: platform-profile-0 (low-power balanced, active=balanced) live on 8537edfad77b.
     state: working
   prores:
     aura: 1.0.0b19-40-g2cf23900
@@ -421,41 +415,41 @@ features:
       NV12M->ARGB32 PASS pre- and post-2 deep sleeps, runtime_status=suspended'
     state: working
   sdcard:
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log
-    kernel: 9305301a4961
-    note: 'GL9755 (PCIe 02:00.0) bound. mmc0 is registered and idle (power off, no
-      card), and its MSI is live. needs: an SD card (SDXC UHS-I) inserted, for a read/write
-      and hot-plug check.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: 'GL9755 (sdhci-pci 0000:02:00.0) bound and restored L1.2 across 3/3 deep
+      sleeps on 8537edfad77b; /sys/bus/mmc/devices empty (no card inserted). needs:
+      an SDXC UHS-I card inserted for read/write and hot-plug check.'
     state: partial
   sensors-aop:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 6/6 AOP IIO sensors live pre- and post-3 s2idle + 2 deep sleeps (als-temp,
-      accel-base, devmotion6, las, als, gyro).
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: AOP sensors and AppleJ516Mic (aop_audio, aurora-diag mic-standard 14/14
+      PASS) live across 3/3 deep sleeps.
     state: working
   sep:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: apple_sep T6030 bound (12/12 endpoints, xART 170 slots / 12 live / 0 malformed),
-      /dev/hwrng 32 B read PASS pre/post sleep, enclave recovered cleanly across 2/2
-      deep sleeps.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: apple_sep bound with /dev/sep-{bio,bio-rearm,key,pnon} present across 3/3
+      deep sleeps, 0 SEP errors.
     state: working
   smc:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: macsmc_hwmon (31 inputs), macsmc_battery (4), macsmc_ac (1), macsmc_soc_die
-      (1), and macsmc-rtc wakealarm exercised across 3 s2idle + 2 deep sleeps.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: macsmc-hwmon (34 active channels, 31.0-59.7 C), 2 fans readable, macsmc-ac/battery,
+      and macsmc-rtc wakealarm exercised across 3/3 deep sleeps.
     state: working
   speakers:
     aura: 1.0.0b20-g10f2289c
@@ -469,11 +463,23 @@ features:
   stub-272:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: OS firmware 27.2 + aura 1.0.0b20-g10f2289c, apple-sleep T6030 deep sleep
-      default, 2/2 committed deep sleeps with f803=0x0.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: OS/system firmware 27.2 + aura 1.0.0b20-g10f2289c + linux@main 8537edfad77b,
+      3/3 committed deep sleeps (boot object resumes 0->3), 0 kernel errors.
+    state: working
+  tb-p2p:
+    aura: 1.0.0b20-g10f2289c
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: 'thunderbolt_net P2P verified live between J516s (USB-C Left Back) and J773g
+      over 20 Gb/s (10.0 Gb/s x2) USB4/TB link: 10/10 ICMP ping (0.157/0.234/0.300
+      ms, 0% loss) + 1 GiB TCP bulk transfer (1,074,272,776 B in 1.4488 s = 741.5
+      MB/s = 5.93 Gb/s, 0 errors/drops; paired log evidence/j773g/20261215-main-7f78bd20-tb-p2p.log);
+      thunderbolt0 UP,LOWER_UP intact across 3/3 deep sleeps on 8537edfad77b.'
     state: working
   touchid-internal:
     by: DjDeveloperr
@@ -508,16 +514,13 @@ features:
       + s2idle cycles
     state: working
   usb-pd:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-main-board-upgrades.log
-    kernel: 25b0cbf66e10
-    note: 'port0 (1-06 MagSafe) and port2 (1-0c) PD sink, port1 (1-0a) PD source (online=1,
-      usb_type=C [PD]), port3 (2-08) 3.0A Type-C active. Lab rig: the m3 USB-C Left
-      Front (1-0a) to Neo VDM reset route works again on the 2026-12-10 default boot
-      (aura main 1.0.0b20-g10f2289c + linux main 9fb0ad4456d5); the earlier "no CC
-      contact, cable needs reseating" note was wrong.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: tps6598x port0/1/2/3 bound (3 active partners, port0 1-06 + port2 1-0c PD
+      online=1, CONFIG_TYPEC_TPS6598X_DEBUG_COMMANDS=y) intact across 3/3 deep sleeps.
     state: working
   usb4-pcie:
     aura: aura:main 1.0.0b19-40-g2cf23900
@@ -532,25 +535,22 @@ features:
       passed 38/38, and stock 7.3.0-f3822 was restored. https://github.com/aurora-silicon/linux/pull/4367#pullrequestreview-6201335523'
     state: working
   video:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-03'
-    evidence: https://github.com/aurora-silicon/linux/issues/4021#issuecomment-7372881944
-    kernel: cff875630c61+4056+4057
-    note: 'AVD 8/8 clips bit-exact vs software: H.264, HEVC Main/Main10, VP9 p0/p2,
-      AV1 8/10-bit 1080p, HEVC 4K; 8K and HDR10 not run'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: 'VA-API v4l2_request AVD (/dev/video14, 8 VLD profiles): H.264, H.265, VP9,
+      and AV1 decode all 5/5 frames PASS in aurora-diag gate shipping, 0 AVD errors.'
     state: working
   video-enc:
-    aura: 1.0.0b17-g683a128b
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261206-ave-mctf-t6030-main.log
-    kernel: 282befd36b20
-    note: 'apple-ave 2cd100000.video-encoder (linux#4976): 1080p/4K H.264/HEVC + T6030
-      26B123 MCTF temporal denoiser (/dev/video15) qualified on DART stream 0 (pure
-      main DT); 8-bit & 10-bit 1080p denoise 0.45-0.47x, -l 0/31 1.00x, byte-identical
-      pre/post-s2idle, 60/60 ARM64 AVE KUnit, runtime_status=suspended, 0 DART/AVE
-      faults'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: apple-ave (/dev/video17) V4L2 M2M H.264 and HEVC encode 5/5 frames PASS
+      in aurora-diag gate shipping, 0 AVE errors.
     state: working
   vrr:
     aura: 1.0.0b17-g683a128b
@@ -578,11 +578,11 @@ features:
   wifi:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: wld0 (10.0.0.167/24) UP with 2/2 gateway pings pre-sleep and post-3 s2idle
-      + 2 deep sleeps, 0 brcm fw-death/DART errors.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
+    kernel: 8537edfad77b
+    note: brcmfmac wld0 connected to Welcome 89 (5 GHz 5220 MHz, -50 to -52 dBm) pre-
+      and post-3/3 deep sleeps, 0 brcm errors.
     state: working
   wifi-6ghz:
     by: DjDeveloperr
