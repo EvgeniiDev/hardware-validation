@@ -12583,12 +12583,12 @@
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#camera",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-wowl-privacy-aop.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-wowl-privacy-aop.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab (boot 5872d247, fw 27.2): 3-resume stable gate PASS (20/20 real frames after s2idle #1, s2idle #2, deep #1; 0 ENODEV/errors, camera_gate.py clean).",
+     "note": "27.2 stub, saved EDGE. 20/20 frames each at 3040×2880, Desk View 1920×1440 and main 1920×1080. Earlier three-resume gate linked.",
      "matches_pin": false
     },
     "capture-privacy-overlay": {
@@ -12605,13 +12605,13 @@
     "center-stage": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#center-stage",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4398",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: of_node/apple,center-stage, aurora-camera-denoise/framing 0.1.0-16, PipeWire MacBook Air Camera + Desk View Camera nodes, 10/10 1080p discarded PASS; moving-face eyes row still pending hands.",
+     "note": "27.2 stub, saved EDGE. 4032×3024 request negotiated 3040×2880. Main to Desk View and back passed 60/60 frames. Moving-face tracking still needs an uncovered camera.",
      "matches_pin": false
     },
     "wifi": {
@@ -12814,12 +12814,12 @@
     "perf-pmu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#perf-pmu",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: apple_t8132_pmu live perf stat PASS on E-core (499,622 cycles / 1,396,431 insns) and P-core (631,193 cycles / 1,447,018 insns).",
+     "note": "27.2 stub, saved EDGE. CPU 0 counted 498,936 cycles and 1,403,294 instructions. CPU 9 counted 476,818 cycles and 1,376,576 instructions.",
      "matches_pin": false
     },
     "sme": {
@@ -12925,34 +12925,34 @@
     "video-enc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#video-enc",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: apple-ave v4l2h264enc 15-frame 640x360 HW encode PASS (206145 B), 0 faults.",
+     "note": "27.2 stub, saved EDGE. FFprobe counted all 15 H.264 frames from v4l2h264enc at 640×360.",
      "matches_pin": false
     },
     "jpeg": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#jpeg",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: apple-jpeg v4l2jpegenc 5-frame HW encode PASS (89214 B), 0 faults.",
+     "note": "27.2 stub, saved EDGE. FFprobe counted all 15 MJPEG frames from v4l2jpegenc at 640×360.",
      "matches_pin": false
     },
     "prores": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#prores",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: apple-prores v4l2proresdec HW decode PASS (483062 B), 0 faults.",
+     "note": "27.2 stub, saved EDGE. V4L2 ProRes decode produced 5,529,600 bytes from a half-second 640×360 clip at 24 fps.",
      "matches_pin": false
     },
     "scaler": {
@@ -12969,12 +12969,12 @@
     "usb": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#usb",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: dwc3-apple 402280000.usb/40a280000.usb bound, port1/port2 data-role swap returns -EOPNOTSUPP cleanly (0.12 ms) without wedging CMD1; retains full J413 peer host/device cdc_ncm/cdc_acm/usbhid receipt evidence/j713/20261214-edge-735485e6-usb-host-device.md.",
+     "note": "27.2 stub, saved EDGE. Both controllers bound to dwc3-apple. Prior host/device transfer evidence linked. No role change or preboot keyboard test in this run.",
      "matches_pin": false
     },
     "tb-p2p": {
@@ -13052,23 +13052,23 @@
     "cam-privacy-led": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#cam-privacy-led",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-wowl-privacy-aop.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-wowl-privacy-aop.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab (boot 5872d247, fw 27.2, merged #5295): apple,camera-indicator live in DT, capture_privacy strict/auto (panel_off=revoke, camera=auto), card1-eDP-1=kernel, video0/1=none, 10/10 discarded frames PASS; combined with prior visual LED+dot confirmation.",
+     "note": "27.2 stub, saved EDGE. Strict/auto policy, indicator DT flag and 60 discarded frames. Visual LED proof from the earlier linked run only.",
      "matches_pin": false
     },
     "crypto-aes": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#crypto-aes",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: ctr/cbc/ecb-aes-apple-sio + rfc4106-gcm-aes-ce + gcm-aes-ce + essiv-cbc-aes-sha256-neon selftest passed; 32 MiB SHA-256 21.9 ms.",
+     "note": "27.2 stub, saved EDGE. Kernel self-tests passed for Apple SIO CTR, CBC and ECB, all at priority 150.",
      "matches_pin": false
     },
     "nfc": {
