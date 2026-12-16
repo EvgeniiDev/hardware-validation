@@ -11,22 +11,21 @@ features:
       errors).'
     state: working
   bluetooth:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261210-wifi-bluetooth.log
-    kernel: 5e681293b7fb
-    note: hci_bcm4377 (01:00.1, BCM4378, hci0) powered (SSP, BR/EDR, LE, secure-conn,
-      ll-privacy); 6 s btmgmt find discovered 15 devices with 0 HCI errors.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: hci_bcm4377 hci0 bound and powered after 3x deep sleep.'
     state: working
   boot:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
-    kernel: 7.3.0-j274-sleep+
-    note: Clean boot on aura 1.0.0b20 / 1.0.0b19-ga45692f2; 8/8 CPUs online, 0 failed
-      systemd units, >25 h uptime
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5 (runtime-identical to c7eccabb): 0 failed systemd units,
+      taint=4, 0 oops/WARN; aurora-diag@9814ad3 suite 32 pass / 0 warn / 0 fail.'
     state: working
   cpu-info:
     aura: 1.0.0b20
@@ -64,14 +63,14 @@ features:
       selftests passed
     state: working
   deep-sleep:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log
-    kernel: 9259190d828f
-    note: 3/3 consecutive rtcwake -d /dev/rtc1 -m mem -s 8 cycles PASS (boot object
-      resumes 0->1->2->3, ~0.63 s resume; end0/wld0/hci0/thunderbolt0/GPU all recover)
-      on 9259190d.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: 3/3 physical mem deep sleeps (rtcwake -d rtc1 -m mem
+      -s 8, suspend_stats 3/0, boot object resumes 0->1->2->3); aurora GPU back in
+      5.7-6.3 ms, tg3 + brcmfmac + apple_sep all recovered cleanly.'
     state: working
   display-audio:
     aura: 1.0.0b20
@@ -111,17 +110,14 @@ features:
       (1920x1080, crtc-0 active=1) + USB-C DP-1 (1920x1080, crtc-1 active=1).'
     state: working
   gpu:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave7.log
-    kernel: 7.3.0-j274-sleep+
-    note: 'Apple M1 (G13G B1, /dev/dri/renderD128): EGL 1.5 / OpenGL ES 3.2 Mesa 26.3.0~devel
-      FBO shader render verified exact pixels (bg=00 00 ff ff, fg=00 ff 00 ff) and
-      Vulkan 1.4.363 vkCmdFillBuffer 64x 0xcafebabe PASS. Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9
-      on 7.3.0-j274-sleep+: the 4x MSAA two-tile split direct-resolve probe passed
-      7/7. All 2,048 pixels matched in each case, including the diagonal edge against
-      the unsplit resolve. https://github.com/aurora-silicon/mesa/pull/2362'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: aurora (/dev/dri/renderD128, G13 FW 27.2, 6 OPP states
+      396-1278 MHz); Borealis VK 1.4.363 + GL 4.6 / GLES 3.2 + gles-compute smoke
+      PASS after 3x deep sleep.'
     state: working
   hdmi-out:
     aura: 1.0.0b20
@@ -160,13 +156,13 @@ features:
       ba0102b2, 5 RF interfaces; parked off cleanly.'
     state: working
   nvme:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
-    kernel: 7.3.0-j274-sleep+
-    note: 'APPLE SSD AP0256Q: 64 MiB write+fsync 1456.1 MiB/s, read+sha256 MATCH,
-      discard_max_bytes=2199023255040'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: APPLE SSD AP0256Q fw 591.40.3 live (3 namespaces, 27.9
+      C).'
     state: working
   nvram:
     aura: 1.0.0b20-gfaaeed17
@@ -188,13 +184,13 @@ features:
       (type=11, cpu4: 4.02M cycles, 28.58M instr) verified via perf_event_open'
     state: working
   reboot:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log
-    kernel: 9259190d828f
-    note: Clean systemctl reboot transitions verified across stock 7.3.0-10-aurora
-      and 9259190d.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: clean one-shot grub-reboot into RTB-1 and clean reboot
+      back to stock.'
     state: working
   s2idle:
     aura: 1.0.0b20
@@ -214,21 +210,22 @@ features:
     note: scaler@263000000 bound to apple-scaler cleanly on 9259190d.
     state: working
   sep:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261215-9259190d-release-val.log
-    kernel: 9259190d828f
-    note: sep@242400000 bound to apple_sep cleanly on 9259190d.
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: apple_sep ready (12 endpoints, key store open, 4 state
+      files) and resumed cleanly across 3x deep sleep.'
     state: working
   smc:
-    aura: 1.0.0b20
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log
-    kernel: 7.3.0-j274-sleep+
-    note: macsmc_hwmon 8 channels (4.14 W total power, 1696 RPM fan, 28.3 C NAND,
-      31.3 C WiFi/BT) + macsmc-rtc and apple-pmu-rtc (wakeup=enabled)
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: macsmc bound, 6 hwmon devices, 12 temp channels (27.9-38.4
+      C), fan 1696 rpm.'
     state: working
   speakers:
     aura: 1.0.0b21-g500e5111
@@ -262,11 +259,10 @@ features:
     aura: 1.0.0b21-g500e5111
     by: sithglan
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-aurora-diag-9814ad3-suite.log
-    kernel: 7.3.0-10-aurora
-    note: FW 27.2; xhci_hcd USB 2.0/3.0 + xhci-hcd.1.auto USB 3.1 Enhanced SuperSpeed
-      root hubs, 2 Type-C ports, 1 TB domain; aurora-diag@9814ad3 11-suite PASS (32
-      pass, 0 fail).
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: 2 dwc3 root hubs, 2 Type-C ports (PD rev 2.0), 2 Thunderbolt/USB4
+      domains (4 devices).'
     state: working
   usb-a:
     aura: 1.0.0b20
@@ -317,12 +313,11 @@ features:
       0 failed units / 0 Oops.'
     state: working
   wifi:
-    aura: 1.0.0b20-gfaaeed17
+    aura: 1.0.0b21-g500e5111
     by: sithglan
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261214-wifi-assoc.md
-    kernel: 7.3.0-10-aurora
-    note: 'Stub 27.2: brcmfmac (BCM4378/3, fw 18.20.511.0.7.8.207 FWID 01-2606388a,
-      TxCap + cal blobs, regulatory.db-upstream) associated wld0 to WPA2 AP via NetworkManager,
-      obtained IPv4/IPv6 leases, and passed 5/5 gateway pings (0% loss, avg 8.65 ms).'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: brcmfmac wld0 linked (2462 MHz, -58 dBm) after 3x deep
+      sleep.'
     state: working
