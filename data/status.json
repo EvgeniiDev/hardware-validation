@@ -2896,14 +2896,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 35,
+    "working": 36,
     "partial": 0,
     "broken": 0,
-    "untested": 21,
+    "untested": 20,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 35
+    "stale_working": 36
    },
    "features": {
     "boot": {
@@ -3231,6 +3231,17 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-usb-usbc-data.md",
      "kernel": "7.3.0-10-aurora",
      "note": "Stub 27.2.1: Realtek USB-C Ethernet (r8152) enumerates over xHCI and sustains DHCP/SSH/build traffic on stock 7.3.0-10-aurora; USB4 peer link (thunderbolt-apple-acio 381ac0000.cio Gen2/3 CL0, thunderbolt 0-1) verified in evidence/j313/20261209-board-rows.log.",
+     "matches_pin": false
+    },
+    "tb-p2p": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#tb-p2p",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-tb-p2p.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-tb-p2p.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; bidirectional thunderbolt0 (thunderbolt_net) P2P link to J873g: 5/5 ICMP echo 0% loss (0.277 ms avg J313->J873g, 0.233 ms reverse); 0 kernel errors.",
      "matches_pin": false
     },
     "sensors-aop": {
@@ -4530,14 +4541,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 29,
-    "partial": 1,
+    "working": 32,
+    "partial": 3,
     "broken": 0,
-    "untested": 19,
+    "untested": 14,
     "na": 0,
     "applicable": 49,
     "working_on_pin": 0,
-    "stale_working": 29
+    "stale_working": 32
    },
    "features": {
     "boot": {
@@ -4615,6 +4626,28 @@
      "kernel": "7.3.0-j274-sleep+",
      "aura": "1.0.0b20",
      "note": "Apple M1 (G13G B1, /dev/dri/renderD128): EGL 1.5 / OpenGL ES 3.2 Mesa 26.3.0~devel FBO shader render verified exact pixels (bg=00 00 ff ff, fg=00 ff 00 ff) and Vulkan 1.4.363 vkCmdFillBuffer 64x 0xcafebabe PASS. Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9 on 7.3.0-j274-sleep+: the 4x MSAA two-tile split direct-resolve probe passed 7/7. All 2,048 pixels matched in each case, including the diagonal edge against the unsplit resolve. https://github.com/aurora-silicon/mesa/pull/2362",
+     "matches_pin": false
+    },
+    "speakers": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#speakers",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; ALSA card 0 AppleJ274 + cs42l83 2-0048 Rev B0 bound; aurora-diag@9814ad3 read-only PASS (no protected speaker amps on J274; audible playback not yet exercised).",
+     "matches_pin": false
+    },
+    "headphones": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#headphones",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; cs42l83 2-0048 Rev B0 + Mac mini J274 Headphone Jack endpoint present; aurora-diag@9814ad3 read-only PASS (physical headset playback/mic test pending).",
      "matches_pin": false
     },
     "wifi": {
@@ -4815,6 +4848,17 @@
      "note": "scaler@263000000 bound to apple-scaler cleanly on 9259190d.",
      "matches_pin": false
     },
+    "usb": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#usb",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-aurora-diag-9814ad3-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-aurora-diag-9814ad3-suite.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; xhci_hcd USB 2.0/3.0 + xhci-hcd.1.auto USB 3.1 Enhanced SuperSpeed root hubs, 2 Type-C ports, 1 TB domain; aurora-diag@9814ad3 11-suite PASS (32 pass, 0 fail).",
+     "matches_pin": false
+    },
     "tb-p2p": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#tb-p2p",
@@ -4848,6 +4892,17 @@
      "note": "Broadcom BCM57762 (tg3, end0) 1000Mb/s full duplex, carrier=1, gateway ping 3/3 0.189/0.299/0.460 ms",
      "matches_pin": false
     },
+    "wake-on-lan": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#wake-on-lan",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; tg3 BCM57762 Ethernet (end0) magic-packet wake from s2idle via PCIe PME IRQ 162 (0000:00:02.0): resumed in 8.47 s (31 s before 45 s rtc1 fallback), 0 failed units / 0 Oops.",
+     "matches_pin": false
+    },
     "crypto-aes": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#crypto-aes",
@@ -4857,6 +4912,17 @@
      "kernel": "7.3.0-j274-sleep+",
      "aura": "1.0.0b20",
      "note": "apple_aes ctr/cbc/ecb-aes-apple-sio registered (priority 150) with kernel selftests passed",
+     "matches_pin": false
+    },
+    "nfc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#nfc",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; apple-stockholm 1-0c: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off cleanly.",
      "matches_pin": false
     },
     "cpu-info": {
@@ -16931,14 +16997,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 41,
+    "working": 43,
     "partial": 1,
-    "broken": 0,
-    "untested": 27,
+    "broken": 2,
+    "untested": 23,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 41
+    "stale_working": 43
    },
    "features": {
     "boot": {
@@ -17082,6 +17148,18 @@
      "note": "Stub 27.2; apple_centauri (wlp1s0f0) boots and associates automatically on 5 GHz 80 MHz (channel 44, 866.7 MBit/s VHT-MCS 9 NSS 2), gateway ping 3/3 (0% loss, avg 2.831 ms).",
      "matches_pin": false
     },
+    "wifi7": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#wifi7",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-wave2-gaps.log",
+     "issue": "https://github.com/aurora-silicon/linux/issues/4730",
+     "url": "https://github.com/aurora-silicon/linux/issues/4730",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; apple_centauri on Apple N1 advertises HE on Bands 1/2/4 (including 6 GHz) but no EHT / 320 MHz / MLO capabilities; tracked in linux#4730.",
+     "matches_pin": false
+    },
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#bluetooth",
@@ -17091,6 +17169,18 @@
      "kernel": "e89765077333",
      "aura": "1.0.0b18-100-g99488019",
      "note": "Stub 27.2; btcentauri (hci0, PCI) powered automatically on boot (SSP, BR/EDR, LE, secure-conn), 6 s btmgmt scan discovered 13 devices with 0 HCI errors.",
+     "matches_pin": false
+    },
+    "thread": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#thread",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-wave2-gaps.log",
+     "issue": "https://github.com/aurora-silicon/linux/issues/2390",
+     "url": "https://github.com/aurora-silicon/linux/issues/2390",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; no 802.15.4/wpan interface exposed on Apple N1; tracked in linux#2390.",
      "matches_pin": false
     },
     "input": {
@@ -17201,6 +17291,17 @@
      "kernel": "e89765077333",
      "aura": "1.0.0b18-100-g99488019",
      "note": "apple_t8142_pmu counts cycles (501,444) and instructions (908,405) via perf stat.",
+     "matches_pin": false
+    },
+    "sme": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#sme",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-wave2-gaps.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; AT_HWCAP2 SME=1 SME2=1 (sme/sme2/sme2p1); userspace SMSTART/RDSVL/SMSTOP verified with streaming vector length 64 bytes (512-bit), 0 faults; aurora-diag@9814ad3 11-suite PASS (41 pass, 0 fail).",
      "matches_pin": false
     },
     "s2idle": {
@@ -17379,6 +17480,17 @@
      "kernel": "e89765077333",
      "aura": "1.0.0b18-100-g99488019",
      "note": "ctr/cbc/ecb-aes-apple-sio hardware AES drivers selftest passed in /proc/crypto.",
+     "matches_pin": false
+    },
+    "nfc": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#nfc",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-wave2-gaps.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; apple-stockholm 0-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off cleanly.",
      "matches_pin": false
     },
     "cpu-info": {
@@ -20738,14 +20850,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 39,
+    "working": 41,
     "partial": 1,
-    "broken": 0,
-    "untested": 19,
+    "broken": 2,
+    "untested": 15,
     "na": 0,
     "applicable": 59,
     "working_on_pin": 0,
-    "stale_working": 39
+    "stale_working": 41
    },
    "features": {
     "boot": {
@@ -20835,6 +20947,17 @@
      "note": "Borealis M5-format AS + software BVH traversal (mesa#2614, 17e007aeb19c) on Apple M6 G18G B1: Vulkan CTS 1.4.7.2 passed 45/45 targeted RT subgroups (incl. 2,607/2,607 executed PASS in 18-subgroup regression sweep), 0 failures, 0 GPU faults.",
      "matches_pin": false
     },
+    "gpu-neural": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#gpu-neural",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log",
+     "kernel": "5f9bcf08b350",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; Borealis aurora-wip 76276c815f on Apple M6 (G18G B1, Vulkan 1.4.370, drm_aurora linux#6539 5f9bcf08b350): VK_KHR_cooperative_matrix exposes 21 modes; float16_float32 16x16x16 (256/256) and float32_float32 8x8x8 (64/64) PASS bit-exact, 0 GPU faults (INT8 gemm16 currently gated to AGX3C in hk_physical_device.c).",
+     "matches_pin": false
+    },
     "speakers": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#speakers",
@@ -20868,6 +20991,18 @@
      "note": "Apple N1 (apple_centauri) auto-boots on probe (j873-ftab.bin) and associates on 5 GHz 80 MHz channel 44.",
      "matches_pin": false
     },
+    "wifi7": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#wifi7",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log",
+     "issue": "https://github.com/aurora-silicon/linux/issues/4730",
+     "url": "https://github.com/aurora-silicon/linux/issues/4730",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; apple_centauri on Apple N1 advertises HE on Bands 1/2/4 (including 6 GHz) but no EHT / 320 MHz / MLO capabilities; tracked in linux#4730.",
+     "matches_pin": false
+    },
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#bluetooth",
@@ -20877,6 +21012,18 @@
      "kernel": "63108936100b",
      "aura": "1.0.0b19-g4d795572",
      "note": "btcentauri PCI HCI hci0 UP RUNNING.",
+     "matches_pin": false
+    },
+    "thread": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#thread",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log",
+     "issue": "https://github.com/aurora-silicon/linux/issues/2390",
+     "url": "https://github.com/aurora-silicon/linux/issues/2390",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; no 802.15.4/wpan interface exposed on Apple N1; tracked in linux#2390.",
      "matches_pin": false
     },
     "sep": {
@@ -21115,6 +21262,17 @@
      "kernel": "63108936100b",
      "aura": "1.0.0b19-g4d795572",
      "note": "8 USB 2.0/3.0 root hubs enumerated; Apple USB2.0/3.1 hubs and HID keyboard/mouse active.",
+     "matches_pin": false
+    },
+    "tb-p2p": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#tb-p2p",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; bidirectional thunderbolt0 (thunderbolt_net) P2P link to J313: 5/5 ICMP echo 0% loss (0.233 ms avg J873g->J313, 0.277 ms reverse); 0 kernel errors.",
      "matches_pin": false
     },
     "hdmi-cec": {
