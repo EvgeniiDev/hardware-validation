@@ -24,6 +24,9 @@ SOURCES = ("apple-spec:", "dt:", "adt:", "mesa:", "kernel:", "site:", "measured:
 NO_SRC = {"id", "name", "soc", "group", "tester", "family", "tier", "src", "note", "easter_egg", "spec_url",
           "discussion", "chip", "boards", "chips", "variant", "mesa_chip"}
 TIERS = ("base", "pro", "max", "ultra", "a-series", "dtk")
+PIN_KEYS = ("label", "kernel", "aura", "firmware", "note")
+_HEX_SHA_RE = re.compile(r"^[0-9a-f]{7,64}$")
+_TBD_RE = re.compile(r"^(?:tbd|pending|unassigned|none)(?:\b|[\s(:-].*)?$", re.IGNORECASE)
 
 
 def _load(name, key):
@@ -52,6 +55,133 @@ def feature_reports():
         return {}
     with open(p) as f:
         return (yaml.safe_load(f) or {}).get("reports") or {}
+
+
+def target_pin():
+    """Return active release validation target pin from pin.yml, or {} if absent/unset."""
+    p = os.path.join(ROOT, "pin.yml")
+    if not os.path.exists(p):
+        return {}
+    with open(p) as f:
+        doc = yaml.safe_load(f) or {}
+    pin = doc.get("pin") if isinstance(doc, dict) else None
+    if not isinstance(pin, dict):
+        return {}
+    out = {}
+    for k in PIN_KEYS:
+        v = pin.get(k)
+        if v is not None and str(v).strip():
+            out[k] = str(v).strip()
+    if not out.get("kernel") and not out.get("aura"):
+        return {}
+    return out
+
+
+def _validate_pin(errs):
+    p = os.path.join(ROOT, "pin.yml")
+    if not os.path.exists(p):
+        return
+    with open(p) as f:
+        doc = yaml.safe_load(f)
+    if doc is None:
+        return
+    if not isinstance(doc, dict) or not isinstance(doc.get("pin"), dict):
+        errs.append("pin.yml: top-level must contain a 'pin' mapping")
+        return
+    pin = doc["pin"]
+    for k, v in pin.items():
+        if k not in PIN_KEYS:
+            errs.append(f"pin.yml: unknown key {k} (allowed: {', '.join(PIN_KEYS)})")
+        elif v is not None and not isinstance(v, (str, int, float)):
+            errs.append(f"pin.yml: pin.{k} must be a scalar string")
+
+
+def _is_placeholder(val):
+    return not val or bool(_TBD_RE.match(str(val).strip()))
+
+
+def _norm_tag(val):
+    s = str(val).strip().lower()
+    if re.fullmatch(r"v\d.*", s):
+        s = s[1:]
+    return s
+
+
+def kernel_matches(row_kernel, pin_kernel):
+    """True when row_kernel matches pin_kernel (exact or bare hex SHA prefix)."""
+    if not pin_kernel:
+        return True
+    if _is_placeholder(pin_kernel):
+        return False
+    if row_kernel is None:
+        return False
+    rk = str(row_kernel).strip().lower()
+    pk = str(pin_kernel).strip().lower()
+    if not rk:
+        return False
+    if rk == pk:
+        return True
+    if _HEX_SHA_RE.fullmatch(rk) and _HEX_SHA_RE.fullmatch(pk):
+        return rk.startswith(pk) or pk.startswith(rk)
+    return False
+
+
+def aura_matches(row_aura, pin_aura):
+    """True when row_aura matches pin_aura (exact tag with optional leading v, or bare hex prefix)."""
+    if not pin_aura:
+        return True
+    if _is_placeholder(pin_aura):
+        return False
+    if row_aura is None:
+        return False
+    ra = _norm_tag(row_aura)
+    pa = _norm_tag(pin_aura)
+    if not ra:
+        return False
+    if ra == pa:
+        return True
+    if _HEX_SHA_RE.fullmatch(ra) and _HEX_SHA_RE.fullmatch(pa):
+        return ra.startswith(pa) or pa.startswith(ra)
+    return False
+
+
+def matches_pin(entry, pin):
+    """True when entry satisfies pin, False when it does not, or None if no pin is active."""
+    if not pin or (not pin.get("kernel") and not pin.get("aura")):
+        return None
+    if not isinstance(entry, dict):
+        return False
+    return kernel_matches(entry.get("kernel"), pin.get("kernel")) and aura_matches(entry.get("aura"), pin.get("aura"))
+
+
+def is_stale_working(entry, pin):
+    """True when entry is 'working' but was proven on a different/missing kernel or Aura."""
+    if not isinstance(entry, dict) or entry.get("state") != "working":
+        return False
+    return matches_pin(entry, pin) is False
+
+
+def format_pin_banner(pin, rel=""):
+    """One-line Markdown banner naming the active target pin, or empty string if unset."""
+    if not pin:
+        return ""
+    parts = []
+    if pin.get("kernel"):
+        k = pin["kernel"]
+        if _HEX_SHA_RE.fullmatch(k.lower()):
+            parts.append(f"kernel [`{k[:12]}`]({ORG_URL}/linux/commit/{k})")
+        else:
+            parts.append(f"kernel `{k}`")
+    if pin.get("aura"):
+        a = pin["aura"]
+        if re.fullmatch(r"v\d[\w.+-]*", a):
+            parts.append(f"Aura [`{a}`]({ORG_URL}/aura/releases/tag/{a})")
+        else:
+            parts.append(f"Aura `{a}`")
+    if pin.get("firmware"):
+        parts.append(f"firmware `{pin['firmware']}`")
+    lbl = f" ({pin['label']})" if pin.get("label") else ""
+    return f"Target pin{lbl}: " + " · ".join(parts) + f" ([`pin.yml`]({rel}pin.yml))"
 
 
 def _validate_feature_reports(bids, errs):
@@ -164,6 +294,7 @@ def validate():
         _check_src(w, b, errs)
     bids = {b.get("id") for b in bl if b.get("id")}
     _validate_feature_reports(bids, errs)
+    _validate_pin(errs)
     return errs
 
 
@@ -183,15 +314,47 @@ def _fmt(v):
     return str(v)
 
 
-def _kernel_label(value):
+def _cell_label(value):
     """Abbreviate bare Git IDs only. Release and trial suffixes identify the build."""
-    label = str(value)
+    if value is None:
+        return ""
+    label = str(value).strip()
+    if not label:
+        return ""
     if re.fullmatch(r"[0-9a-fA-F]{13,64}", label):
         return label[:12]
     # Accept an existing Markdown pipe escape. Encode in one pass so a
     # backslash or code span cannot turn a pipe entity into visible markup.
     text = " ".join(label.splitlines()).replace(r"\|", "|")
     return text.translate(str.maketrans({"|": "&#124;", "\\": "&#92;", "&": "&amp;", "`": "&#96;"}))
+
+
+def _kernel_label(value):
+    """Abbreviate bare Git IDs only. Release and trial suffixes identify the build."""
+    return _cell_label(value)
+
+
+def _aura_label(value):
+    """Format Aura tag/version for board tables with the same safe escaping as Kernel."""
+    return _cell_label(value)
+
+
+def _working_pin_summary(app_feats, st, limit=6):
+    counts = {}
+    for f in app_feats:
+        e = st.get(f["id"]) or {}
+        if e.get("state") != "working":
+            continue
+        k = _kernel_label(e.get("kernel", "")) or "unspecified"
+        a = _aura_label(e.get("aura", "")) or "unspecified"
+        counts[(k, a)] = counts.get((k, a), 0) + 1
+    if not counts:
+        return ""
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))
+    shown = [f"{k} / {a} ({n})" for (k, a), n in ranked[:limit]]
+    if len(ranked) > limit:
+        shown.append(f"+{len(ranked) - limit} more")
+    return "Recorded working kernel / Aura pins on this board: " + " · ".join(shown)
 
 
 def _src_link(s):
@@ -260,12 +423,16 @@ def _gpu(c, rel=""):
     return f"{link} {gp.get('isa', '')}" + (f", {cores} cores" if cores else "")
 
 
-def _bcount(bid, st_reader, feats):
+def _bcount(bid, st_reader, feats, pin=None):
     st = st_reader(bid)
     app = [f for f in feats if not f.get("boards") or bid in f["boards"]]
     w = sum(1 for f in app if (st.get(f["id"]) or {}).get("state") == "working")
     na = sum(1 for f in app if (st.get(f["id"]) or {}).get("state") == "na")
-    return w, len(app) - na
+    if pin is None:
+        return w, len(app) - na
+    on_pin = sum(1 for f in app if (st.get(f["id"]) or {}).get("state") == "working"
+                 and matches_pin(st.get(f["id"]), pin) is True)
+    return w, len(app) - na, on_pin, w - on_pin
 
 
 def render_chips(cl, bl):
@@ -328,12 +495,15 @@ def render_gpus(gl, cl):
 
 def render_boards(bl, cl, gl, feats, st_reader, states, cell):
     cid = {c["id"]: c for c in cl}
+    pin = target_pin()
     os.makedirs(os.path.join(ROOT, "Boards"), exist_ok=True)
     wanted = {"README.md"}
     idx = ["# Boards", "", "[Back to the board](../README.md) · [Chips](../Chips.md) · [GPUs](../GPUs.md)", "",
            "Every Mac model (J/K code), its chip and GPU, and how far its validation is. Generated by `tools/hv render` "
-           "from `boards.yml`, `chips.yml`, `gpus.yml` and `status/`.", "",
-           "| Board | Mac | Chip | GPU | Display | Validation |", "|---|---|---|---|---|---|"]
+           "from `boards.yml`, `chips.yml`, `gpus.yml` and `status/`.", ""]
+    if pin:
+        idx += [format_pin_banner(pin, "../"), ""]
+    idx += ["| Board | Mac | Chip | GPU | Display | Validation |", "|---|---|---|---|---|---|"]
     for b in bl:
         c = cid.get(b.get("chip"), {})
         d = b.get("display") or {}
@@ -341,6 +511,14 @@ def render_boards(bl, cl, gl, feats, st_reader, states, cell):
                                     f"{d['refresh_max_hz']} Hz" if d.get("refresh_max_hz") else ""] if x)
         if b.get("easter_egg"):
             val = "❓"
+        elif pin:
+            w, app, on_pin, stale = _bcount(b["id"], st_reader, feats, pin)
+            if w == 0:
+                val = f"0/{app} working"
+            elif stale == 0:
+                val = f"{on_pin}/{app} on pin"
+            else:
+                val = f"{on_pin}/{app} on pin ({stale} stale)"
         else:
             w, app = _bcount(b["id"], st_reader, feats)
             val = f"{w}/{app} working"
@@ -364,13 +542,51 @@ def render_boards(bl, cl, gl, feats, st_reader, states, cell):
         page += [" · ".join(line), "", "## Hardware", ""] + _facts(b, "../") + [""]
         if not b.get("easter_egg"):
             st = st_reader(b["id"])
-            page += ["## Validation", "", "| Feature | State | Kernel | Date | Note |", "|---|---|---|---|---|"]
-            for f in feats:
-                if f.get("boards") and b["id"] not in f["boards"]:
-                    continue
+            app_feats = [f for f in feats if not f.get("boards") or b["id"] in f["boards"]]
+            page += ["## Validation", ""]
+            if pin:
+                counts = {k: 0 for k in VALID_STATES}
+                on_pin = stale = 0
+                for f in app_feats:
+                    e = st.get(f["id"]) or {}
+                    s = e.get("state", "untested")
+                    if s not in counts:
+                        s = "untested"
+                    counts[s] += 1
+                    if s == "working":
+                        if matches_pin(e, pin):
+                            on_pin += 1
+                        else:
+                            stale += 1
+                app_n = len(app_feats) - counts["na"]
+                page.append(f"- {format_pin_banner(pin, '../')}")
+                page.append(
+                    f"- On target pin: **{on_pin}/{app_n}** working · **{stale}** stale working "
+                    f"(older/other kernel or Aura) · **{counts['partial']}** partial · "
+                    f"**{counts['broken']}** broken · **{counts['untested']}** untested ({counts['na']} N/A)"
+                )
+            pin_summary = _working_pin_summary(app_feats, st)
+            if pin_summary:
+                page.append(f"- {pin_summary}")
+            if pin:
+                page += [
+                    "",
+                    "✅ working on target pin · ✅ ⏳ stale working (older/other kernel or Aura) · "
+                    "⚠️ partial · ❌ not working · ⬜ untested · ➖ not applicable.",
+                ]
+            if pin or pin_summary:
+                page.append("")
+            page += ["| Feature | State | Kernel | Aura | Date | Note |", "|---|---|---|---|---|---|"]
+            for f in app_feats:
                 e = st.get(f["id"]) or {}
-                page.append(f"| <a id=\"{f['id']}\"></a>{f['name']} | {cell(e)} | {_kernel_label(e.get('kernel', ''))} | {e.get('date', '')} | "
-                            f"{str(e.get('note', '')).replace('|', '/')} |")
+                state_txt = cell(e)
+                if pin and is_stale_working(e, pin):
+                    state_txt = f"{state_txt} ⏳ stale"
+                page.append(
+                    f"| <a id=\"{f['id']}\"></a>{f['name']} | {state_txt} | {_kernel_label(e.get('kernel', ''))} | "
+                    f"{_aura_label(e.get('aura', ''))} | {e.get('date', '')} | "
+                    f"{str(e.get('note', '')).replace('|', '/')} |"
+                )
             page.append("")
             if b["id"] in ("k114s", "j413"):
                 with open(os.path.join(ROOT, "evidence", "egpu-drivers.md")) as matrix:
@@ -477,6 +693,7 @@ def export_feature_reports():
 
 def export_status(bl, feats, st_reader):
     """data/status.json: per-board feature validation rows, deterministic and ready for live consumers."""
+    pin = target_pin()
     feat_catalog = []
     for f in feats:
         item = {"id": f["id"], "name": f["name"]}
@@ -492,6 +709,8 @@ def export_status(bl, feats, st_reader):
         st = st_reader(bid) or {}
         app_feats = [f for f in feats if not f.get("boards") or bid in f["boards"]]
         counts = {k: 0 for k in VALID_STATES}
+        working_on_pin = 0
+        stale_working = 0
         feat_rows = {}
         for f in app_feats:
             fid = f["id"]
@@ -524,8 +743,19 @@ def export_status(bl, feats, st_reader):
                 val = raw.get(key)
                 if val is not None and str(val).strip():
                     row[key] = str(val).strip()
+            if pin:
+                matched = bool(matches_pin(raw, pin))
+                row["matches_pin"] = matched
+                if state == "working":
+                    if matched:
+                        working_on_pin += 1
+                    else:
+                        stale_working += 1
             feat_rows[fid] = row
         counts["applicable"] = len(app_feats) - counts["na"]
+        if pin:
+            counts["working_on_pin"] = working_on_pin
+            counts["stale_working"] = stale_working
         boards_out[bid] = {
             "name": b["name"],
             "group": b["group"],
@@ -538,10 +768,14 @@ def export_status(bl, feats, st_reader):
     out = {
         "schema_version": 1,
         "source": f"{REPO_URL} (generated by tools/hv render)",
+    }
+    if pin:
+        out["pin"] = pin
+    out.update({
         "features": feat_catalog,
         "boards": boards_out,
         "feature_reports": _resolved_feature_reports(),
-    }
+    })
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     with open(os.path.join(ROOT, "data", "status.json"), "w") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False, sort_keys=False)

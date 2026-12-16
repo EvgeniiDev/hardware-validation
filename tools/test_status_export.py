@@ -178,6 +178,37 @@ class StatusExportTest(unittest.TestCase):
             self.assertTrue(any("unknown board j999" in e for e in errs))
             self.assertTrue(any("stale GitHub discussion URL" in e for e in errs))
 
+    def test_export_status_includes_pin_and_matches_pin(self):
+        boards = [{"id": "j700", "name": "MacBook Neo", "group": "A18 Pro", "soc": "T8140"}]
+        features = [
+            {"id": "boot", "name": "Boot"},
+            {"id": "gpu", "name": "GPU"},
+            {"id": "wifi", "name": "Wi-Fi"},
+        ]
+        statuses = {
+            "j700": {
+                "boot": {"state": "working", "evidence": "evidence/j700/b.log", "kernel": "9259190d828f", "aura": "v1.0.0b21.1"},
+                "gpu": {"state": "working", "evidence": "evidence/j700/g.log", "kernel": "07adaadd88ab", "aura": "dev-8785b07e4bf4"},
+                "wifi": {"state": "partial", "evidence": "evidence/j700/w.log", "kernel": "9259190d828f", "aura": "v1.0.0b21.1"},
+            }
+        }
+        with tempfile.TemporaryDirectory() as root, patch.object(infobase, "ROOT", root):
+            (Path(root) / "pin.yml").write_text(
+                "pin:\n  label: stable\n  kernel: 9259190d828f8f123868fff6f5842888ac0b2f99\n  aura: v1.0.0b21.1\n  firmware: '27.2'\n"
+            )
+            infobase.export_status(boards, features, lambda bid: statuses.get(bid, {}))
+            data = json.loads((Path(root) / "data/status.json").read_text())
+
+        self.assertEqual(data["schema_version"], 1)
+        self.assertEqual(data["pin"]["aura"], "v1.0.0b21.1")
+        b = data["boards"]["j700"]
+        self.assertEqual(b["counts"]["working"], 2)
+        self.assertEqual(b["counts"]["working_on_pin"], 1)
+        self.assertEqual(b["counts"]["stale_working"], 1)
+        self.assertIs(b["features"]["boot"]["matches_pin"], True)
+        self.assertIs(b["features"]["gpu"]["matches_pin"], False)
+        self.assertIs(b["features"]["wifi"]["matches_pin"], True)
+
 
 if __name__ == "__main__":
     unittest.main()

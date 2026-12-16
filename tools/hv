@@ -102,18 +102,23 @@ def validate():
     return errs + infobase.validate()
 
 
-def cell(e):
+def cell(e, pin=None):
     if not e or e.get("state", "untested") == "untested":
         return STATES["untested"]
     if e["state"] == "na":
         return STATES["na"]
     icon = STATES[e["state"]]
+    if pin and infobase.is_stale_working(e, pin):
+        icon = f"{icon}⏳"
     link = e.get("issue") if e["state"] in ("broken", "partial") and e.get("issue") else e.get("evidence")
     return f"[{icon}]({link})" if link else icon
 
 
 LEGEND = ("✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · "
           "➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.")
+LEGEND_PIN = ("✅ working on target pin · ✅⏳ stale working (older/other kernel or Aura) · "
+              "⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · "
+              "➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.")
 
 
 PLATFORMS = ["MacBook Air", "MacBook Pro", "MacBook Neo", "iMac", "Mac mini", "Mac Studio", "Mac Pro"]
@@ -163,16 +168,27 @@ def series_counts(g, by="group"):
 
 def render_series(g, by="group"):
     fl = features()
+    pin = infobase.target_pin()
     gb, st, cells, done, na = series_counts(g, by)
     title = f"# {g} series" if by == "group" else f"# {g}"
-    out = [title, "", f"[Back to the board](../README.md) · [All features](../Features.md)", "", LEGEND, ""]
+    out = [title, "", f"[Back to the board](../README.md) · [All features](../Features.md)", ""]
+    if pin:
+        out += [infobase.format_pin_banner(pin, "../"), ""]
+    out += [LEGEND_PIN if pin else LEGEND, ""]
     out.append("| Feature | " + " | ".join(f"{b['name']}<br>`{b['id']}` {b['soc']}" for b in gb) + " |")
     out.append("|---|" + "---|" * len(gb))
     for f in fl:
         if not any(applies(f, b["id"]) for b in gb):
             continue
-        out.append(f"| {f['name']} | " + " | ".join(EGG if egg(b) else cell(st[b["id"]].get(f["id"])) if applies(f, b["id"]) else STATES["na"] for b in gb) + " |")
-    out += ["", f"{done} of {len(cells) - na} applicable cells working ({na} not applicable).", ""]
+        out.append(f"| {f['name']} | " + " | ".join(EGG if egg(b) else cell(st[b["id"]].get(f["id"]), pin) if applies(f, b["id"]) else STATES["na"] for b in gb) + " |")
+    if pin:
+        on_pin = sum(1 for b, f in cells
+                     if (st[b["id"]].get(f["id"]) or {}).get("state") == "working"
+                     and infobase.matches_pin(st[b["id"]].get(f["id"]), pin))
+        stale = done - on_pin
+        out += ["", f"{on_pin} of {len(cells) - na} applicable cells working on target pin ({stale} stale working, {na} not applicable).", ""]
+    else:
+        out += ["", f"{done} of {len(cells) - na} applicable cells working ({na} not applicable).", ""]
     for b in gb:
         if egg(b):
             out += [f"{EGG} **{b['name']}** (`{b['id']}`): {EGG_NOTE}", ""]
@@ -219,56 +235,88 @@ def render():
     os.makedirs(os.path.join(ROOT, "Series"), exist_ok=True)
     wanted = set()
     sl = series_list()
+    pin = infobase.target_pin()
     out = ["# Aurora hardware validation board", "",
-           "Live status of every feature on every Mac, written by the team's agents and people as rows run.", "",
-           "## Quick links", "",
+           "Live status of every feature on every Mac, written by the team's agents and people as rows run.", ""]
+    if pin:
+        out += [infobase.format_pin_banner(pin), ""]
+    out += ["## Quick links", "",
            "Series: " + " · ".join(f"[{g}]({series_file(g)})" for g in sl), "",
            "Platform: " + " · ".join(f"[{p}]({platform_file(p)})" for p in platform_list()), "",
            "Hardware: [Chips](Chips.md) · [GPUs](GPUs.md) · [Boards](Boards/README.md) (every Mac: chip, GPU, display, ports, "
            "validation)", "",
            "[All features](Features.md) · [How to update](CONTRIBUTING.md)", "",
-           "## Series tracker", "",
-           "| Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
-           "|---|---|---|---|---|---|---|---|"]
+           "## Series tracker", ""]
+    if pin:
+        out += ["| Series | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
+                "|---|---|---|---|---|---|---|---|---|"]
+    else:
+        out += ["| Series | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
+                "|---|---|---|---|---|---|---|---|"]
     tot = {"working": 0, "partial": 0, "broken": 0, "untested": 0, "na": 0}
+    tot_on_pin = 0
     for g in sl:
         gb, st, cells, done, na = series_counts(g)
         c = {"working": 0, "partial": 0, "broken": 0, "untested": 0, "na": 0}
+        on_pin = 0
         for b, f in cells:
-            c[(st[b["id"]].get(f["id"]) or {}).get("state", "untested")] += 1
+            e = st[b["id"]].get(f["id"]) or {}
+            s = e.get("state", "untested")
+            c[s] += 1
+            if pin and s == "working" and infobase.matches_pin(e, pin):
+                on_pin += 1
         for k in c:
             tot[k] += c[k]
+        tot_on_pin += on_pin
         app = len(cells) - c["na"]
         pct = c["working"] / app if app else 0
         fn = series_file(g)
         wanted.add(fn)
         with open(os.path.join(ROOT, fn), "w") as fh:
             fh.write(render_series(g) + "\n")
-        out.append(f"| [{g}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
+        if pin:
+            out.append(f"| [{g}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {on_pin}/{app} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
+        else:
+            out.append(f"| [{g}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
     app = sum(tot.values()) - tot["na"]
     pct = tot["working"] / app if app else 0
-    out.append(f"| **All** | {len(boards())} | `{bar(pct)}` {pct:.0%} | {tot['working']} | {tot['partial']} | {tot['broken']} | {tot['untested']} | {tot['na']} |")
-    out += ["", "## Platform tracker", "",
-            "| Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
-            "|---|---|---|---|---|---|---|---|"]
+    if pin:
+        out.append(f"| **All** | {len(boards())} | `{bar(pct)}` {pct:.0%} | {tot_on_pin}/{app} | {tot['working']} | {tot['partial']} | {tot['broken']} | {tot['untested']} | {tot['na']} |")
+        out += ["", "## Platform tracker", "",
+                "| Platform | Macs | Progress | On pin | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
+                "|---|---|---|---|---|---|---|---|---|"]
+    else:
+        out.append(f"| **All** | {len(boards())} | `{bar(pct)}` {pct:.0%} | {tot['working']} | {tot['partial']} | {tot['broken']} | {tot['untested']} | {tot['na']} |")
+        out += ["", "## Platform tracker", "",
+                "| Platform | Macs | Progress | ✅ | ⚠️ | ❌ | ⬜ | ➖ |",
+                "|---|---|---|---|---|---|---|---|"]
     os.makedirs(os.path.join(ROOT, "Platform"), exist_ok=True)
     pwanted = set()
     for p in platform_list():
         gb, st, cells, done, na = series_counts(p, "platform")
         c = {"working": 0, "partial": 0, "broken": 0, "untested": 0, "na": 0}
+        on_pin = 0
         for b, f in cells:
-            c[(st[b["id"]].get(f["id"]) or {}).get("state", "untested")] += 1
+            e = st[b["id"]].get(f["id"]) or {}
+            s = e.get("state", "untested")
+            c[s] += 1
+            if pin and s == "working" and infobase.matches_pin(e, pin):
+                on_pin += 1
         app = len(cells) - c["na"]
         pct = c["working"] / app if app else 0
         fn = platform_file(p)
         pwanted.add(fn)
         with open(os.path.join(ROOT, fn), "w") as fh:
             fh.write(render_series(p, "platform") + "\n")
-        out.append(f"| [{p}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
+        if pin:
+            out.append(f"| [{p}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {on_pin}/{app} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
+        else:
+            out.append(f"| [{p}]({fn}) | {len(gb)} | `{bar(pct)}` {pct:.0%} | {c['working']} | {c['partial']} | {c['broken']} | {c['untested']} | {c['na']} |")
     for name in os.listdir(os.path.join(ROOT, "Platform")):
         if name.endswith(".md") and "Platform/" + name not in pwanted:
             os.remove(os.path.join(ROOT, "Platform", name))
-    out += ["", "Progress = working cells / applicable cells. " + LEGEND, "",
+    extra = " On pin = working cells matching the target kernel + Aura pin in `pin.yml`." if pin else ""
+    out += ["", "Progress = working cells / applicable cells." + extra + " " + (LEGEND_PIN if pin else LEGEND), "",
             "Update with `tools/hv set <board> <feature> <state> --evidence URL` (see [CONTRIBUTING.md](CONTRIBUTING.md)). "
             "Every change is a commit, so `git log -p status/<board>.yml` shows the history.", ""]
     for name in os.listdir(os.path.join(ROOT, "Series")):
@@ -304,6 +352,7 @@ def main():
     if a.cmd == "render":
         render(); return
     if a.cmd == "show":
+        pin = infobase.target_pin()
         for b in boards():
             if a.board and b["id"] != a.board:
                 continue
@@ -313,7 +362,13 @@ def main():
                 if not applies(f, b["id"]):
                     continue
                 e = st.get(f["id"]) or {}
-                print(f"  {STATES[e.get('state', 'untested')]} {f['id']:12} {e.get('evidence') or e.get('issue') or ''}")
+                k = infobase._kernel_label(e.get("kernel", ""))
+                au = infobase._aura_label(e.get("aura", ""))
+                pin_txt = f"{k}/{au}" if (k or au) else ""
+                stale = " [STALE]" if pin and infobase.is_stale_working(e, pin) else ""
+                link = e.get("evidence") or e.get("issue") or ""
+                extra = "  ".join(x for x in (pin_txt + stale, link) if x)
+                print(f"  {STATES[e.get('state', 'untested')]} {f['id']:22} {extra}".rstrip())
         return
     if a.board not in {b["id"] for b in boards()}:
         die(f"unknown board {a.board} (see boards.yml)")

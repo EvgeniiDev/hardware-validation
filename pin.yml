@@ -1,0 +1,9 @@
+# Target release validation pin (kernel + Aura tag).
+# Update this file when the target kernel pin or Aura tag changes; CI runs
+# `tools/hv render` on main to refresh every board page, tracker and data/status.json.
+# A placeholder value such as "TBD" means no row is treated as current on the pin yet.
+pin:
+  label: "27.2 stable gate — pending kernel pin lock"
+  kernel: "TBD"
+  aura: "v1.0.0b21.1"
+  firmware: "27.2"
