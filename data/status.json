@@ -8178,7 +8178,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-signed-alarm.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 saved F45. Signed ALARM 20261216.7 drivers loaded per process. All 128 GL outcomes matched. Vulkan 458/496 passed, 38 unsupported, 80 new passes vs installed. Both readbacks verified. Zero faults. No ALARM install.",
+     "note": "27.2 saved F45. All 624 outcomes match between PR 861 Fedora 45 CI and signed ALARM 20261216.7. GL 127 pass, 1 warning. Vulkan 458 pass, 38 unsupported, 80 gains vs installed. Readbacks passed, zero faults. Process only.",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
