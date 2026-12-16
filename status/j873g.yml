@@ -1,3 +1,4 @@
+# Status for j873g. Edit with tools/hv set; history: git log -p status/j873g.yml
 features:
   ane:
     aura: 1.0.0b19-g4d795572
@@ -73,13 +74,12 @@ features:
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/linux/pull/6281
     kernel: 599ff4008dd2
-    note: 'Default-enabled T8152 S2R (linux#6255 + linux#6281, Stage 2 Aura with
-      aura#752): default mem_sleep is s2idle [deep] with no kernel cmdline
-      opt-in. 3/3 consecutive default-cmdline rtcwake cycles (resumes 0 -> 3,
-      suspend_stats fail=0) plus 21/21 cycles across #6255 restore 10GbE end0
-      (10000Mbps), M6 Vulkan (G18G B1) warm restart, iBoot DCP + HDMI, audio,
-      USB, and NVMe with zero warnings/Oops; pci@0,0 N1 has a known intermittent
-      detect miss on repeated cycles.'
+    note: 'Default-enabled T8152 S2R (linux#6255 + linux#6281, Stage 2 Aura with aura#752):
+      default mem_sleep is s2idle [deep] with no kernel cmdline opt-in. 3/3 consecutive
+      default-cmdline rtcwake cycles (resumes 0 -> 3, suspend_stats fail=0) plus 21/21
+      cycles across #6255 restore 10GbE end0 (10000Mbps), M6 Vulkan (G18G B1) warm
+      restart, iBoot DCP + HDMI, audio, USB, and NVMe with zero warnings/Oops; pci@0,0
+      N1 has a known intermittent detect miss on repeated cycles.'
     state: working
   display-audio:
     aura: 1.0.0b21-g8785b07e
@@ -87,10 +87,10 @@ features:
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md
     kernel: 599ff4008dd2
-    note: 'Apple HDMI (card 8) and Apple USB-C DisplayPort (card 9) bound; HDMI/DP
+    note: Apple HDMI (card 8) and Apple USB-C DisplayPort (card 9) bound; HDMI/DP
       Jack=on, ELD populated (EIZO EV2780, LPCM 2ch), PipeWire HDMI1 sink exposed,
       and 48 kHz S16_LE stereo silent playback rc=0 pre- and post-deep-sleep with
-      0 DCP audio errors.'
+      0 DCP audio errors.
     state: working
   ethernet:
     aura: 1.0.0b19-g4d795572
@@ -117,101 +117,92 @@ features:
     note: 'G18G B1 Vulkan 1.4.363 (Borealis) on /dev/dri/renderD128: mesa#1554 (+123
       Fail->Pass, 0 regressions), mesa#611 (bit 52 compute + 64/64 private-scratch
       compute PASS), mesa#1334 (2,651 robustness/SSBO CTS cases 0 diffs, 382 folded
-      shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults.
-      Contributor row mesa#2352 exact 8e461ea7a06484ad0354eb83c1a3dfda84e9a3bf
-      on G18G B1, 7.3.0-aurora-j873-ave+, shader cache disabled: vulkaninfo
-      exposed 1x/2x/4x storage-image samples, 0/200 bad imageLoad iterations,
-      and three multisample CTS runs each had 78 passes, zero failures and 174
-      unsupported cases. Zero GPU faults or admission rejections.
-      https://github.com/aurora-silicon/mesa/pull/2352
-      Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-aurora-j873-ave+:
-      D32/S8 renderpass2 dedicated and suballocation each passed 129/129, versus a
-      device-lost abort on the baseline. D32 and D16 each passed 45/45, and dynamic
-      stencil passed 72/72. Zero GPU faults or admission rejections.
-      https://github.com/aurora-silicon/mesa/pull/2347
-      Contributor row mesa#2349 exact 37b7916444b1 on 7.3.0-aurora-j873-ave+:
-      renderpass2 suballocation and dedicated groups each passed 219/219, and
-      dynamic-rendering basics passed 240/240. Five depth/stencil workloads at
-      600,000 triangles had zero GPU faults or bad pixels. Deliberately exceeding
-      the parameter-buffer limit triggered kernel recovery.
-      https://github.com/aurora-silicon/mesa/pull/2349
-      Contributor row mesa#2353 exact 533f1fac170c on 7.3.0-aurora-j873-ave+:
-      multisample load/store CTS had 78 passes, zero failures and 174 unsupported
-      cases, with zero GPU faults. Shader cache disabled.
-      https://github.com/aurora-silicon/mesa/pull/2353
-      Contributor row mesa#2354 exact 33f6fff6e9a2 on 7.3.0-aurora-j873-ave+:
-      quad subgroup CTS had 1,680 passes and 1,735 unsupported cases. GLSL
-      derivative CTS had 1,656 passes and 18 unsupported cases. Neither group
-      recorded failures or GPU faults. Shader cache disabled.
-      https://github.com/aurora-silicon/mesa/pull/2354
-      Contributor row mesa#2355 exact c44bd229d047 on 7.3.0-aurora-j873-ave+:
-      robustness probes passed 4/4, bfloat16 CTS 16/16, cooperative matrix CTS
-      1,009/9,437 with zero failures, and Vulkan smoke 8/8. No GPU faults.
-      https://github.com/aurora-silicon/mesa/pull/2355
-      Contributor row mesa#2356 exact 86e1300ff79a on 7.3.0-aurora-j873-ave+:
-      Vulkan robustness oob_access passed 61/121 with zero failures, fixing
-      six base failures. Compute storage-image robustness passed 162/198 and
-      robustness2 72/72, with zero failures and zero GPU faults.
-      https://github.com/aurora-silicon/mesa/pull/2356
-      Mesa #2357 exact b3c428ec673c on the same kernel: 3,628/4,420 Vulkan
-      CTS pass with zero failures or GPU faults. The run covered fragment
-      side effects, atomics, subgroups, rasterization and derivatives.
-      https://github.com/aurora-silicon/mesa/pull/2357
-      Mesa #2359 exact a3f87a2382f5 on the same kernel: 36/36 texel-fetch bounds
-      cases and 1,319/3,005 Vulkan CTS cases passed, with zero failures or GPU
-      faults. https://github.com/aurora-silicon/mesa/pull/2359
-      Mesa #2360 exact b4358bfc637e on the same kernel: 602/734 push-descriptor
-      CTS and smoke cases passed with zero failures. The broader robustness2
-      sample passed 2,174/2,970 with zero command-buffer end or data failures.
-      There were 256 pre-existing pipeline creation refusals.
-      Zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2360
-      Mesa #2361 exact 2eb1338dc8c9: 1,727/2,404 Vulkan CTS passed, with 677
-      unsupported cases and zero failures or GPU faults. The focused 2D vertex
-      robustness group gained 36 passes by eliminating all baseline packer
-      refusals. https://github.com/aurora-silicon/mesa/pull/2361
-      Mesa #2363 exact 10ea7f452c97c68acf945ad88da36b3ad476cd82: 2D fragment
-      image-robustness CTS rose from 684 to 720 passes out of 880. All 36 baseline
-      failures cleared, 160 cases were unsupported, and no GPU faults or timeouts occurred.
-      https://github.com/aurora-silicon/mesa/pull/2363
-      Mesa #2364 exact 8a12761a630cd117bb96d7217975d973fb2802f5: sampled-image
-      compute robustness CTS rose from 180 to 284 passes out of 396. Failures
-      fell from 144 to 40, with 72 unsupported cases and zero GPU faults or timeouts.
-      The remaining image-write staging failures are tracked in Mesa #2365.
-      https://github.com/aurora-silicon/mesa/pull/2364
-      https://github.com/aurora-silicon/mesa/issues/2365
-      Mesa #2366 exact 4686a62c0561c7d42d3a96bcb0500e293ef29d86: sampled-image
-      compute robustness CTS rose from 284 to 312 passes out of 396 against
-      base 340d2736036a. Failures fell from 40 to 12, with 72 unsupported cases.
-      Texture-function CTS passed 267/604 with zero failures and 337 unsupported
-      cases. The contributor recorded zero GPU faults or timeouts. Mesa #2365
-      tracks the 12 failures.
-      https://github.com/aurora-silicon/mesa/pull/2366
-      Mesa #2366 update bdf679b9e7edb67e09ccb7e4c05316d3fab246f1: the
-      contributor repeated the sampled-image compute run with the corrected
-      regression test revision and again recorded 312/396 passes, 12 failures,
-      72 unsupported cases and zero GPU faults or timeouts.
-      https://github.com/aurora-silicon/mesa/pull/2366
-      Mesa #2367 exact 166134d53f0336db7d29871114bbfd0cefa48cb5: storage-image
-      compute robustness CTS rose from 1272 to 1296 passes out of 1584 against
-      base 340d2736036a. All 24 baseline failures cleared, with 288 unsupported.
-      Texture-function CTS passed 267/604 with zero failures and 337 unsupported.
-      The contributor recorded zero GPU faults or timeouts.
-      https://github.com/aurora-silicon/mesa/pull/2367
-      Mesa #2367 update e27bd88a6a7e7232e3c1ad84db94f24087760b26: the
-      contributor reported 1296/1584 storage-image robustness passes and
-      267/604 texture-function passes, with zero failures, GPU faults or timeouts.
-      https://github.com/aurora-silicon/mesa/pull/2367
-      Mesa #2368 exact 619e185fd07c48ee6d603fa80ba32d45b3216a41: sampled-image
-      compute robustness CTS rose from 312 to 324 passes out of 396 against
-      base f63d79480ae1. All 12 remaining failures cleared, with 72 unsupported
-      cases and zero GPU faults or timeouts.
-      https://github.com/aurora-silicon/mesa/pull/2368
-      Mesa #2369 exact 0bb368ee3f4753b73957be28eed7a75c7620cea7 cleared one
-      failure in each transform-feedback list against e27bd88a6a7e. The simple
-      list passed 5005/7899 with 2894 unsupported. The fuzz list passed
-      2012/2168 with 156 unsupported. The report records zero GPU faults or timeouts.
-      Gallium OpenGL colour-free spilling remains outside this test.
-      https://github.com/aurora-silicon/mesa/pull/2369'
+      shaders under nosoft, 6,800/6,800 word-fields PASS), 0 GPU faults. Contributor
+      row mesa#2352 exact 8e461ea7a06484ad0354eb83c1a3dfda84e9a3bf on G18G B1, 7.3.0-aurora-j873-ave+,
+      shader cache disabled: vulkaninfo exposed 1x/2x/4x storage-image samples, 0/200
+      bad imageLoad iterations, and three multisample CTS runs each had 78 passes,
+      zero failures and 174 unsupported cases. Zero GPU faults or admission rejections.
+      https://github.com/aurora-silicon/mesa/pull/2352 Contributor row mesa#2347 exact
+      0febcd49fd4f on 7.3.0-aurora-j873-ave+: D32/S8 renderpass2 dedicated and suballocation
+      each passed 129/129, versus a device-lost abort on the baseline. D32 and D16
+      each passed 45/45, and dynamic stencil passed 72/72. Zero GPU faults or admission
+      rejections. https://github.com/aurora-silicon/mesa/pull/2347 Contributor row
+      mesa#2349 exact 37b7916444b1 on 7.3.0-aurora-j873-ave+: renderpass2 suballocation
+      and dedicated groups each passed 219/219, and dynamic-rendering basics passed
+      240/240. Five depth/stencil workloads at 600,000 triangles had zero GPU faults
+      or bad pixels. Deliberately exceeding the parameter-buffer limit triggered kernel
+      recovery. https://github.com/aurora-silicon/mesa/pull/2349 Contributor row mesa#2353
+      exact 533f1fac170c on 7.3.0-aurora-j873-ave+: multisample load/store CTS had
+      78 passes, zero failures and 174 unsupported cases, with zero GPU faults. Shader
+      cache disabled. https://github.com/aurora-silicon/mesa/pull/2353 Contributor
+      row mesa#2354 exact 33f6fff6e9a2 on 7.3.0-aurora-j873-ave+: quad subgroup CTS
+      had 1,680 passes and 1,735 unsupported cases. GLSL derivative CTS had 1,656
+      passes and 18 unsupported cases. Neither group recorded failures or GPU faults.
+      Shader cache disabled. https://github.com/aurora-silicon/mesa/pull/2354 Contributor
+      row mesa#2355 exact c44bd229d047 on 7.3.0-aurora-j873-ave+: robustness probes
+      passed 4/4, bfloat16 CTS 16/16, cooperative matrix CTS 1,009/9,437 with zero
+      failures, and Vulkan smoke 8/8. No GPU faults. https://github.com/aurora-silicon/mesa/pull/2355
+      Contributor row mesa#2356 exact 86e1300ff79a on 7.3.0-aurora-j873-ave+: Vulkan
+      robustness oob_access passed 61/121 with zero failures, fixing six base failures.
+      Compute storage-image robustness passed 162/198 and robustness2 72/72, with
+      zero failures and zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2356
+      Mesa #2357 exact b3c428ec673c on the same kernel: 3,628/4,420 Vulkan CTS pass
+      with zero failures or GPU faults. The run covered fragment side effects, atomics,
+      subgroups, rasterization and derivatives. https://github.com/aurora-silicon/mesa/pull/2357
+      Mesa #2359 exact a3f87a2382f5 on the same kernel: 36/36 texel-fetch bounds cases
+      and 1,319/3,005 Vulkan CTS cases passed, with zero failures or GPU faults. https://github.com/aurora-silicon/mesa/pull/2359
+      Mesa #2360 exact b4358bfc637e on the same kernel: 602/734 push-descriptor CTS
+      and smoke cases passed with zero failures. The broader robustness2 sample passed
+      2,174/2,970 with zero command-buffer end or data failures. There were 256 pre-existing
+      pipeline creation refusals. Zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2360
+      Mesa #2361 exact 2eb1338dc8c9: 1,727/2,404 Vulkan CTS passed, with 677 unsupported
+      cases and zero failures or GPU faults. The focused 2D vertex robustness group
+      gained 36 passes by eliminating all baseline packer refusals. https://github.com/aurora-silicon/mesa/pull/2361
+      Mesa #2363 exact 10ea7f452c97c68acf945ad88da36b3ad476cd82: 2D fragment image-robustness
+      CTS rose from 684 to 720 passes out of 880. All 36 baseline failures cleared,
+      160 cases were unsupported, and no GPU faults or timeouts occurred. https://github.com/aurora-silicon/mesa/pull/2363
+      Mesa #2364 exact 8a12761a630cd117bb96d7217975d973fb2802f5: sampled-image compute
+      robustness CTS rose from 180 to 284 passes out of 396. Failures fell from 144
+      to 40, with 72 unsupported cases and zero GPU faults or timeouts. The remaining
+      image-write staging failures are tracked in Mesa #2365. https://github.com/aurora-silicon/mesa/pull/2364
+      https://github.com/aurora-silicon/mesa/issues/2365 Mesa #2366 exact 4686a62c0561c7d42d3a96bcb0500e293ef29d86:
+      sampled-image compute robustness CTS rose from 284 to 312 passes out of 396
+      against base 340d2736036a. Failures fell from 40 to 12, with 72 unsupported
+      cases. Texture-function CTS passed 267/604 with zero failures and 337 unsupported
+      cases. The contributor recorded zero GPU faults or timeouts. Mesa #2365 tracks
+      the 12 failures. https://github.com/aurora-silicon/mesa/pull/2366 Mesa #2366
+      update bdf679b9e7edb67e09ccb7e4c05316d3fab246f1: the contributor repeated the
+      sampled-image compute run with the corrected regression test revision and again
+      recorded 312/396 passes, 12 failures, 72 unsupported cases and zero GPU faults
+      or timeouts. https://github.com/aurora-silicon/mesa/pull/2366 Mesa #2367 exact
+      166134d53f0336db7d29871114bbfd0cefa48cb5: storage-image compute robustness CTS
+      rose from 1272 to 1296 passes out of 1584 against base 340d2736036a. All 24
+      baseline failures cleared, with 288 unsupported. Texture-function CTS passed
+      267/604 with zero failures and 337 unsupported. The contributor recorded zero
+      GPU faults or timeouts. https://github.com/aurora-silicon/mesa/pull/2367 Mesa
+      #2367 update e27bd88a6a7e7232e3c1ad84db94f24087760b26: the contributor reported
+      1296/1584 storage-image robustness passes and 267/604 texture-function passes,
+      with zero failures, GPU faults or timeouts. https://github.com/aurora-silicon/mesa/pull/2367
+      Mesa #2368 exact 619e185fd07c48ee6d603fa80ba32d45b3216a41: sampled-image compute
+      robustness CTS rose from 312 to 324 passes out of 396 against base f63d79480ae1.
+      All 12 remaining failures cleared, with 72 unsupported cases and zero GPU faults
+      or timeouts. https://github.com/aurora-silicon/mesa/pull/2368 Mesa #2369 exact
+      0bb368ee3f4753b73957be28eed7a75c7620cea7 cleared one failure in each transform-feedback
+      list against e27bd88a6a7e. The simple list passed 5005/7899 with 2894 unsupported.
+      The fuzz list passed 2012/2168 with 156 unsupported. The report records zero
+      GPU faults or timeouts. Gallium OpenGL colour-free spilling remains outside
+      this test. https://github.com/aurora-silicon/mesa/pull/2369'
+    state: working
+  gpu-neural:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log
+    kernel: 5f9bcf08b350
+    note: 'FW 27.2; Borealis aurora-wip 76276c815f on Apple M6 (G18G B1, Vulkan 1.4.370,
+      drm_aurora linux#6539 5f9bcf08b350): VK_KHR_cooperative_matrix exposes 21 modes;
+      float16_float32 16x16x16 (256/256) and float32_float32 8x8x8 (64/64) PASS bit-exact,
+      0 GPU faults (INT8 gemm16 currently gated to AGX3C in hk_physical_device.c).'
     state: working
   gpu-rt-mesh:
     by: sithglan
@@ -240,10 +231,10 @@ features:
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md
     kernel: 599ff4008dd2
-    note: 'T8152 iBoot dcpav-cec-interface-ep registers /dev/cec0 on 32ae00000.display
+    note: T8152 iBoot dcpav-cec-interface-ep registers /dev/cec0 on 32ae00000.display
       and reads phys_addr 1.0.0.0 via GetEdidAttrs; LA polling fails (tx_status=0x00a0)
       on attached desktop monitor without a live CEC responder, so live bus TX/RX
-      still needs a CEC-capable TV/AVR sink.'
+      still needs a CEC-capable TV/AVR sink.
     state: partial
   hdmi-out:
     aura: 1.0.0b20-g3e3cc568
@@ -262,10 +253,10 @@ features:
     kernel: 7.3.0-10-aurora
     note: 'Hands-on 3.5 mm TRRS headset test on CS42L84 rev 36 (AppleJ873 card 0,
       Sony MDR-EX15AP): Headphone Jack and Headset Mic Jack detect on plug-in with
-      WirePlumber auto-routing to External Headphones and External Microphone;
-      ear-verified stereo L/R playback (440 Hz L / 660 Hz R), live 5 s 48 kHz
-      headset-mic voice loopback (-15.7 dBFS peak, voice heard cleanly in earbuds),
-      and unplug/replug hotplug IRQ + sink re-routing, 0 kernel audio errors.'
+      WirePlumber auto-routing to External Headphones and External Microphone; ear-verified
+      stereo L/R playback (440 Hz L / 660 Hz R), live 5 s 48 kHz headset-mic voice
+      loopback (-15.7 dBFS peak, voice heard cleanly in earbuds), and unplug/replug
+      hotplug IRQ + sink re-routing, 0 kernel audio errors.'
     state: working
   jpeg:
     aura: 1.0.0b21-g8785b07e
@@ -275,10 +266,10 @@ features:
     kernel: 870eba5abecd
     note: Both T8152 apple-jpeg engines (3a5000000/3a5060000.jpeg, HWREV 0x120008)
       encode and decode cleanly (16/16 decode matrix bit-identical across both engines,
-      Y/U/V max_diff <= 1, PSNR 65.36-68.59 dB, 4:2:0/4:2:2/4:4:4/greyscale +
-      cross-format + odd sizes up to 4K; GStreamer v4l2jpegenc -> v4l2jpegdec
-      30-frame 1080p NV12 round-trip and 6-frame dynamic resolution change PASS;
-      all 3 negative controls cleanly rejected with 0 DART faults).
+      Y/U/V max_diff <= 1, PSNR 65.36-68.59 dB, 4:2:0/4:2:2/4:4:4/greyscale + cross-format
+      + odd sizes up to 4K; GStreamer v4l2jpegenc -> v4l2jpegdec 30-frame 1080p NV12
+      round-trip and 6-frame dynamic resolution change PASS; all 3 negative controls
+      cleanly rejected with 0 DART faults).
     state: working
   mte:
     aura: 1.0.0b19-g4d795572
@@ -353,10 +344,10 @@ features:
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md
     kernel: 599ff4008dd2
-    note: 'Clean warm reboots verified across trial and saved boots; /dev/watchdog0
+    note: Clean warm reboots verified across trial and saved boots; /dev/watchdog0
       (Apple SoC Watchdog) ioctls (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic
       close) and live 5 s hardware expiry self-reset verified cleanly back to saved
-      kernel. Power-off not exercised remotely.'
+      kernel. Power-off not exercised remotely.
     state: working
   s2idle:
     aura: 1.0.0b19-g4d795572
@@ -421,6 +412,25 @@ features:
     kernel: 63108936100b
     note: OS stub and system firmware both 27.2 (mBoot-20457.41.3).
     state: working
+  tb-p2p:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; bidirectional thunderbolt0 (thunderbolt_net) P2P link to J313:
+      5/5 ICMP echo 0% loss (0.233 ms avg J873g->J313, 0.277 ms reverse); 0 kernel
+      errors.'
+    state: working
+  thread:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log
+    issue: https://github.com/aurora-silicon/linux/issues/2390
+    kernel: 7.3.0-10-aurora
+    note: FW 27.2; no 802.15.4/wpan interface exposed on Apple N1; tracked in linux#2390.
+    state: broken
   usb:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -475,3 +485,13 @@ features:
     note: Apple N1 (apple_centauri) auto-boots on probe (j873-ftab.bin) and associates
       on 5 GHz 80 MHz channel 44.
     state: working
+  wifi7:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-wave2-gaps.log
+    issue: https://github.com/aurora-silicon/linux/issues/4730
+    kernel: 7.3.0-10-aurora
+    note: FW 27.2; apple_centauri on Apple N1 advertises HE on Bands 1/2/4 (including
+      6 GHz) but no EHT / 320 MHz / MLO capabilities; tracked in linux#4730.
+    state: broken

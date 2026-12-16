@@ -218,10 +218,10 @@ features:
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md
     kernel: 7.3.0-10-aurora
-    note: 'Clean warm reboots verified; /dev/watchdog0 (Apple SoC Watchdog) ioctls
+    note: Clean warm reboots verified; /dev/watchdog0 (Apple SoC Watchdog) ioctls
       (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic close) and live 5 s hardware
       expiry self-reset verified cleanly back to saved kernel. Power-off not exercised
-      remotely.'
+      remotely.
     state: working
   s2idle:
     aura: 1.0.0b19-gb226aae1
@@ -289,6 +289,16 @@ features:
     kernel: 9177b2d474f8796f237c7429a0770ff55ca6e1cd
     note: 'Debian test boot passed on the 27.2 (26B123) stub. The same tester recorded
       updating this J313 to macOS 27.2.1 in installer PR #204.'
+    state: working
+  tb-p2p:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-tb-p2p.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; bidirectional thunderbolt0 (thunderbolt_net) P2P link to J873g:
+      5/5 ICMP echo 0% loss (0.277 ms avg J313->J873g, 0.233 ms reverse); 0 kernel
+      errors.'
     state: working
   touchid-internal:
     aura: 1.0.0b20-gfaaeed17

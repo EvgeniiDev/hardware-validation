@@ -1,0 +1,35 @@
+# J274 (Apple Mac mini M1, apple,j274 / apple,t8103) — Wave-2 Gap Validation
+# Date: 2026-12-16 (UTC)
+# Kernel: 7.3.0-10-aurora
+# Firmware / Aura: os-fw=27.2, iboot=mBoot-20457.41.3, aura-stage1=1.0.0b20-gfaaeed17, aura-stage2=1.0.0b21-g500e5111, u-boot=2026.07
+
+=== 1. WAKE-ON-LAN (tg3 BCM57762 Ethernet magic packet from s2idle) ===
+$ dmesg (PCIe PME / tg3)
+pcieport 0000:00:02.0: PME: Signaling with IRQ 162
+tg3 0000:03:00.0 eth0: Tigon3 [partno(BCM57762) rev 57766000] (PCI Express) MAC address <REDACTED_MAC>
+tg3 0000:03:00.0 eth0: attached PHY is 57765 (10/100/1000Base-T Ethernet)
+
+$ sudo ethtool -s end0 wol g
+$ sudo rtcwake -d rtc1 -m freeze -s 45
+# Magic packet sent over Ethernet ~5 s after entering s2idle:
+# Host resumed in 8.47 s (31 s before 45 s rtc1 fallback) via PCIe PME IRQ 162 (0000:00:02.0).
+# Ethernet link, SSH, and all subsystems recovered cleanly; 0 failed units, 0 Oops/WARN/BUG.
+
+=== 2. NFC (Stockholm on SPMI) ===
+$ dmesg | grep -i stockholm
+[    2.400349] apple-stockholm 1-0c: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off
+
+=== 3. USB (xHCI + Type-C + TB) ===
+$ dmesg | grep -i xhci
+xhci_hcd 0000:02:00.0: xHCI Host Controller (USB 2.0 + USB 3.0 SuperSpeed root hubs)
+xhci-hcd xhci-hcd.1.auto: xHCI Host Controller (USB 3.1 Enhanced SuperSpeed)
+# aurora-diag@9814ad3 suite: usb PASS (2 root hubs, 2 Type-C ports, 1 TB domain; tb-p2p active).
+
+=== 4. AUDIO READ-ONLY (speakers / headphones) ===
+$ dmesg | grep -i cs42l83
+[    2.264237] cs42l83 2-0048: Cirrus Logic CS42L83, Revision: B0
+$ aplay -l
+card 0: AppleJ274 [Mac mini J274], device 0: Primary / device 1: Secondary
+card 8: HDMI [Apple HDMI], device 0
+card 9: USBC [Apple USB-C DisplayPort], device 0
+# aurora-diag@9814ad3 suite: speakers PASS (partial, read-only), headphones PASS (partial, read-only).

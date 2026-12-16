@@ -1,0 +1,31 @@
+# J873g (Apple Mac mini M6, apple,j873g / apple,t8152, G18G B1) — Wave-2 Gap Validation
+# Date: 2026-12-16 (UTC)
+# Firmware / Aura: os-fw=27.2, iboot=mBoot-20457.41.3, aura-stage1=1.0.0b21, aura-stage2=1.0.0b21-g500e5111, u-boot=2026.07-gc34d0d8c0a92-dirty
+
+=== 1. TB-P2P (thunderbolt-net peer-to-peer link with J313) ===
+# Direct Thunderbolt cable between J873g (M6 Mac mini) and J313 (M1 Air)
+# J873g -> J313: 5 packets transmitted, 5 received, 0% packet loss, rtt avg 0.233 ms
+# J313 -> J873g: 5 packets transmitted, 5 received, 0% packet loss, rtt avg 0.277 ms
+
+=== 2. GPU-NEURAL (VK_KHR_cooperative_matrix on G18G B1) ===
+# Kernel: 7.3.0-aur6539v4 (aurora-silicon/linux#6539 exact head 5f9bcf08b350, drm_aurora)
+# Userspace Vulkan ICD: Borealis aurora-wip 76276c815f (Mesa 27.0.0-devel, Vulkan 1.4.370)
+GPU: Apple M6 (G18G B1) (api=1.4.370)
+Cooperative matrix modes supported: 21
+float16_float32 16x16x16: 256/256 PASS (0 GPU faults)
+float32_float32  8x8x8:    64/64  PASS (0 GPU faults)
+# Note: 21 modes advertised on G18G B1 vs 29 on M5 G17G C0 because hk_physical_device.c
+# currently gates INT8 gemm16 modes to AGX_ISA_ENCODING_AGX3C (excluding AGX3D).
+
+=== 3. WIFI7 & THREAD (Apple N1) ===
+$ iw phy0 info | grep -E "Band [0-9]|HE Iftypes|EHT|320 MHz"
+	Band 1:
+		HE Iftypes: managed
+	Band 2:
+		HE Iftypes: managed
+	Band 4:
+		HE Iftypes: managed
+# No EHT / 320 MHz / MLO capabilities advertised (tracked in aurora-silicon/linux#4730).
+$ ip -o link | grep -i wpan
+NO_WPAN
+# No 802.15.4 / Thread interface exposed on Apple N1 (tracked in aurora-silicon/linux#2390).
