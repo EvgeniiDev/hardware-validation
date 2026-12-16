@@ -26,6 +26,28 @@ features:
     kernel: 9017509234a5
     note: 'RTB-1 9017509234a5: macsmc-battery 100% (Full, 7 cycles), macsmc-ac online.'
     state: working
+  bench-cpu:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://browser.geekbench.com/v6/cpu/19606614
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora (7.3.0-10). Geekbench
+      6.7.1 Preview Linux/AArch64 CPU PASS on AC (100% Full, performance profile,
+      after 90 s quiet idle at load 0.02): 10 cores, 32/32 workloads completed, 0
+      new dmesg lines, 0 failed units (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-bench-cpu-gpu.md).'
+    state: working
+  bench-gpu:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://browser.geekbench.com/v6/compute/7018898
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora + mesa-vulkan-drivers
+      26.3.0~devel.202612070125.73256d5c5e0-3 (Borealis). Geekbench 6.7.1 Preview
+      GPU Vulkan PASS on Apple M5 (G17G C0): 8/8 workloads completed, 0 new dmesg
+      lines, 0 GPU/MMU faults; OpenCL (Rusticl) not installed (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-bench-cpu-gpu.md).'
+    state: working
   bluetooth:
     aura: 1.0.0b21-g500e5111
     by: sithglan

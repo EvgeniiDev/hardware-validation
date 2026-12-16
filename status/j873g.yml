@@ -15,6 +15,17 @@ features:
     note: avd (/dev/video10, Kopsia 0x40030) via ffmpeg -hwaccel v4l2request decodes
       15/15 640x480 AV1 (AV1F -> NV12, 44.06 dB PSNR).
     state: working
+  bench-cpu:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://browser.geekbench.com/v6/cpu/19606580
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora (7.3.0-10). Geekbench
+      6.7.1 Preview Linux/AArch64 CPU PASS on AC (balanced desktop profile, after
+      90 s quiet idle): 12 cores, 32/32 workloads completed, 0 kernel warnings, 0
+      failed units (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-bench-cpu.md).'
+    state: working
   bluetooth:
     aura: 1.0.0b19-g4d795572
     by: sithglan
