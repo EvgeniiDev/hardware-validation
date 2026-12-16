@@ -8375,12 +8375,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#device-security",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-f45-settings.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-settings.md",
      "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/866",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-f45-settings.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-settings.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. Stock Fedora 45 fwupd reports code 10. Temporary fwupd aurora4 and Settings aurora8 displayed all 19 checks. Signed Testing index 1796994048 lacks fwupd and lists Settings aurora2. Signed default retest pending.",
+     "note": "27.2 stub. F45 installed Settings reports no physical hardware. Settings aurora8 alone has no data. With fwupd aurora4 alone the API and CLI return 19 checks but Settings reports failure. Only the temporary pair displayed all 19. Awaiting signed install.",
      "matches_pin": false
     },
     "boot-attestation": {
@@ -13003,10 +13003,11 @@
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#egpu",
      "date": "2026-12-06",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261201-egpu-summary.txt",
+     "issue": "https://github.com/aurora-silicon/hardware-validation/issues/120",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261201-egpu-summary.txt",
      "kernel": "fleet85",
      "aura": "1.0.0b19",
-     "note": "RX 7900 XTX over TB4 on the default kernel 12-01: bind, KMS, 4 h soak, s2idle PASS; GNOME heads fixed by 51.1 row; replug after MODE1 cycles reset the Mac once",
+     "note": "Fleet85 RX 7900 XTX bind, KMS, four-hour soak and s2idle passed. Fleet91 software reconnect passed. The reset was isolated to a separate internal PCI rescan (linux #3755, fixed). Physical reconnect and rendering on the current default remain open.",
      "matches_pin": false
     },
     "tb-display-tunnel": {
