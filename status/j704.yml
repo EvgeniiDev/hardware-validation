@@ -228,14 +228,17 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   nvme:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-11'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/11-storage/nvme-read-direct.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: NVMe root over btrfs+dm-crypt; direct 256 MiB read 4491 MiB/s (4.39 GiB/s);
-      writes, TRIM and sustained load untested; fstrim unsupported without allow_discards
-    state: partial
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-nvme-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (APPLE SSD AP1024Z,
+      fw 241.40.4): 256 MiB direct write+fsync 2.0 GB/s & read 5.0 GB/s (SHA-256 MATCH),
+      1 GiB sustained direct write+fsync 4.2 GB/s & read 6.4 GB/s (SHA-256 MATCH),
+      discard_max_bytes=2199023255040, live fstrim /boot (nvme0n1p5 ext4) trimmed
+      897 MiB, 0 NVMe errors.'
+    state: working
   perf-pmu:
     aura: 1.0.0b19
     by: wyr1028
