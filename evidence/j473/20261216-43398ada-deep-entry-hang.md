@@ -107,7 +107,7 @@ linux#6610 keeps the asynchronous probe. Before touching the controller or regis
 
 | Row | Result |
 |---|---|
-| sfix1 | **Booted** (down 26 s). Both tipd devices bound. DCPs bound at 1.67 s. initrd udevd 1.72 s CPU over 5.6 s, 46 MB peak. |
+| sfix1 | **Booted** (down 42 s). Both tipd devices bound. DCPs bound at 1.67 s. initrd udevd 1.72 s CPU over 5.6 s, 46 MB peak. |
 | sfix2 | **Booted**. DCPs bound at 1.65 s. initrd udevd 1.68 s CPU over 5.7 s. |
 | sfix3 | **Booted** (down 26 s). DCPs bound at 1.55 s. initrd udevd 1.67 s CPU over 5.7 s, 51 MB peak. |
 
