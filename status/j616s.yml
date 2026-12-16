@@ -67,7 +67,9 @@ features:
       16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643,
       compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285,
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite
-      boot WARN taint only), saved d0eef60c restored.'
+      boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before
+      -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function
+      unconfirmed).'
     state: working
   boot-attestation:
     aura: dev-8785b07e4bf4
@@ -180,7 +182,9 @@ features:
       16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643,
       compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285,
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite
-      boot WARN taint only), saved d0eef60c restored.'
+      boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before
+      -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function
+      unconfirmed).'
     state: working
   device-security:
     aura: dev-048369eb64c8
@@ -201,7 +205,9 @@ features:
       16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643,
       compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285,
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite
-      boot WARN taint only), saved d0eef60c restored.'
+      boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before
+      -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function
+      unconfirmed).'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -249,7 +255,9 @@ features:
       16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643,
       compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285,
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite
-      boot WARN taint only), saved d0eef60c restored.'
+      boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before
+      -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function
+      unconfirmed).'
     state: working
   gpu-rt-mesh:
     aura: dev-8785b07e4bf4
@@ -492,7 +500,9 @@ features:
       16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643,
       compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285,
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite
-      boot WARN taint only), saved d0eef60c restored.'
+      boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before
+      -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function
+      unconfirmed).'
     state: working
   scaler:
     aura: dev-8785b07e4bf4
