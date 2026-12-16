@@ -16,6 +16,8 @@ Date: 2026-12-16 (AEDT). Board: j473. Firmware 27.2. Stage 2: aura dev-8785b07e4
 | 3700f0768836 | saved DTB | 1 x 60 s, no netconsole, default log level, `pm_async=0` for that boot only (read back) | no completed sleep: sleep written 20:15:32.3 UTC, next kernel boot stamped 20:16:46.8 UTC (74.6 s) |
 | a3fa2580af75 (bisect first-parent #116) | saved DTB | 1 x 60 s, uninstrumented, default log level; config = 3700f076 control with only `KUNIT_ALL_TESTS`, `DRM_APPLE_DISPLAY_KUNIT_TEST` (and promptless `IWLWIFI_KUNIT_TESTS`) off, needed to link this midpoint | no completed sleep: sleep written 21:10:16 UTC, next kernel boot stamped 21:11:30.8 UTC (about 74 s) |
 | f47ec91ae4f8 (bisect first-parent #58) | saved DTB | same as #116 (same config delta) | **completed sleep**: `PM: suspend entry (deep)` 21:49:18 UTC, `back from sleep` and `PM: suspend exit` 21:50:20 UTC on the same boot, success 0 to 1, fail 0, entry to exit 62.05 s. The Bluetooth keyboard was not connected at the first post-wake read and its event node came back about 24 s later; recorded only |
+| c6fde246dcb2 (bisect first-parent #87) | saved DTB | same as #116 | no completed sleep: sleep written 23:28:47.8 UTC, next kernel boot stamped 23:30:01.8 UTC (74.0 s) |
+| bc551eeef646 (bisect first-parent #73) | saved DTB | same as #116 | no completed sleep: sleep written 00:08:25.0 UTC, next kernel boot stamped 00:09:39.8 UTC (74.8 s) |
 
 The reset comes ~73 s after the write to `/sys/power/state` with both a 15 s and a 60 s RTC alarm. So the kernel stops while entering deep sleep, not on resume. Even with `journalctl --flush` and `sync` right before the sleep, the trial boot's journal never shows `PM: suspend entry (deep)`. pstore is empty.
 
@@ -51,6 +53,6 @@ A debug-only build of 3700f076 gave each Apple sleep stage its own watchdog time
 
 - The `deep-sleep` cell stays working for the saved default 07adaadd (re-verified 2026-12-16 02:29).
 - The main candidate stays held until J473 deep sleep passes on it.
-- Bisect: a3fa2580 (first-parent #116 of 232) is bad, so the change is in first-parent #1..#115 (#116 itself only adds the disabled drm/aurora driver and a clpc probe-defer tweak). f47ec91a (#58) is good, so it is in #59..#115. Tracked in linux#6455.
+- Bisect: a3fa2580 (first-parent #116 of 232) is bad, so the change is in first-parent #1..#115 (#116 itself only adds the disabled drm/aurora driver and a clpc probe-defer tweak). f47ec91a (#58) is good; c6fde246 (#87) and bc551eee (#73) are bad, so it is in #59..#73. #71 to #73 change only device trees and every row boots the saved device tree, so in code terms it is in #59..#70. Tracked in linux#6455.
 
-Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512`, `j473-wdst-12160626`, `j473-masy-12160706`, `j473-b116-12160753` and `j473-b58-12160841` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
+Traces (lab store): `traces/boot/20261216-j473-43398ada/` (runs `j473-c43398v2-12160208`, `j473-ab43398-12160251`, `j473-m3700-12160334`, `j473-m3700x-12160422`, `j473-m3700c-12160512`, `j473-wdst-12160626`, `j473-masy-12160706`, `j473-b116-12160753`, `j473-b58-12160841`, `j473-b87b-12161017` and `j473-b73-12161100` with `netconsole.log`, `saved-deep-baseline-0230` with the saved kernel's peer lines).
