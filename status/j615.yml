@@ -166,12 +166,12 @@ features:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-f45-settings.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
     kernel: 07adaadd88ab
-    note: 27.2 stub. Installed F45 fwupd 2.1.10-1.fc45 returns HSI disabled over D-Bus
-      and FwupdError 10 in the CLI. The 14 Dec temporary build returned 19 checks.
-      Signed package install and Settings verification pending.
+    note: 27.2 stub. Installed Fedora 45 fwupd returns HSI disabled and code 10. On
+      the same boot the temporary main 7e9b3fd0d2aa pair returned and displayed all
+      19 checks in Settings. Signed default retest pending.
     state: partial
   display:
     aura: dev-8785b07e4bf4
