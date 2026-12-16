@@ -8149,13 +8149,13 @@
     "display-audio": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#display-audio",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-dp-audio.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-jack-routing.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4301",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-dp-audio.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-jack-routing.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. DCP and SIO TX 0x66 bound, ALSA card 8 PCM 0 present. Both DP ports disconnected. Jack off, ELD all zero, PipeWire one device and no sink. Need a connected monitor for routing, playback and replug.",
+     "note": "27.2. Stock UCM 10-12 and temporary 10-15 both expose HDMI1 on USB-C card 8 PCM 0 with priority 500. The candidate removed the route when the PCM match was absent. Both DP connectors disconnected. Connected ELD, sink selection, playback and replug remain open.",
      "matches_pin": false
     },
     "hdcp": {
@@ -8218,12 +8218,12 @@
     "headphones-hiz": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#headphones-hiz",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-jack-routing.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-jack-routing.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. ALSA card 1 Headphone Jack off, Jack Impedance 0 with socket empty. The impedance control is present. A greater than 150 ohm load and output measurement are still required.",
+     "note": "27.2. Ten samples showed an empty jack at 0 ohms. UCM 10-12 and test 10-15 both expose playback and capture on Primary PCM 0. The earlier 63 ohm headset cannot verify the automatic voltage change. Need a load above 150 ohms and output measurement.",
      "matches_pin": false
     },
     "mics": {
@@ -16112,12 +16112,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4 + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21.3",
+     "note": "tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit row, HANDSON witnessed",
      "matches_pin": false
     },
     "stub-272": {
@@ -16256,12 +16256,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#gpu",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4 + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21.3",
+     "note": "tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit row, HANDSON witnessed",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
@@ -16629,12 +16629,12 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#s2idle",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261216-rtb1-90175092-smoke.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261216-rtb1-90175092-smoke.md",
-     "kernel": "9017509234a5224a66671c390d3674a35312389c",
-     "aura": "dev-8785b07e4bf4",
-     "note": "RTB-1 pre-cut smoke on linux main 90175092 (one-shot, matched K114s DTB e0b9f7cf, saved aura dev-8785b07e): one rtc1 s2idle PASS, 0 DCP crashes/warm-restart failures, eDP + DP-2 dock monitor back with modes. Warning, cause unconfirmed: '392e00000.dcp: scanout stop was not confirmed' at suspend (DP-2 recovered).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21.3",
+     "note": "tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit row, HANDSON witnessed",
      "matches_pin": false
     },
     "deep-sleep": {
