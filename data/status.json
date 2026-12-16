@@ -8184,12 +8184,12 @@
     "gpu-rt-mesh": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#gpu-rt-mesh",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-mesa-rt.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-mesa-rt.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent sweep PASS (Enforcing, 0 failed, 0 oops)",
+     "note": "27.2 stub. Installed Mesa e186063e44 passed 28/28 acceleration structure updates, 24/24 ray queries and 61/67 mesh cases with 6 unsupported. Offscreen comparison on the same boot found 0/28 updates on Fedora 27.0.0-6 and 28/28 on 27.0.0-7. No faults.",
      "matches_pin": false
     },
     "speakers": {
