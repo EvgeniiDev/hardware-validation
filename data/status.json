@@ -18344,12 +18344,12 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#boot",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21, linux 8537edfad77b (7.3.0-m5-8537edfa+): clean boot to Hyprland Wayland desktop, 18/18 CPUs online, aurora-diag 39 works / 1 partial (PMP) / 0 broken (40 works pre-s2idle), 0 WARN/BUG/Oops.",
+     "note": "RTB-1 9017509234a5 (7.3.0-m5-rtb1+, OS FW 27.2, Aura 1.0.0b21): aurora-diag@9814ad3 11-suite PASS (41 pass / 0 warn / 0 fail / 4 skip), execmem-confine 1768 mappings 0 violations, 0 failed units, 0 Oops/WARN/BUG, 0 DCP probe crashes.",
      "matches_pin": false
     },
     "stub-272": {
@@ -18364,12 +18364,12 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#display",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: internal eDP-1 (apple-dcp 48ae00000.dcp, fw 27.2.0) 3024x1964@120Hz (26 modes), apple-panel-bl backlight live (6/600).",
+     "note": "RTB-1 9017509234a5: 5/5 apple-dcp (fw 27.2.0) bound with 0 DCP crashes; card2-eDP-1 3024x1964@120.0 Hz [ProMotion] active (backlight 10/600), survives 3/3 physical mem deep sleep.",
      "matches_pin": false
     },
     "refresh": {
@@ -18441,12 +18441,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#gpu",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: Apple M5 Pro (G17S B1) aurora 1.0.0 fw 27.2.0, Vulkan 1.4.370 (Borealis) / GL 4.6 / GLES 3.2; vkcube PASS, gpubench-vk 5/5 ok (267.95 Gpix/s, 8200.70 GFLOP/s, 235.72 GB/s), 1,113/1,113 deqp-vk texture CTS PASS, 0 faults.",
+     "note": "RTB-1 9017509234a5: drm_aurora (Apple G17S B1, tier=3, hal=300, fw 27.2.0, Vulkan 1.4.370) dEQP-VK.api.smoke.* 8/8 PASS + gpubench-vk ok pre- and post-3x deep sleep (render.light 130.21 us, compute.light 118.04 us, render.heavy 127.40 Gpix/s, compute.heavy 5549.10 GFLOP/s, sync.signal 83.32 us), 0 GPU faults.",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
@@ -18518,12 +18518,12 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#wifi",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: apple_centauri_t6050 (0000:01:00.0, fw Rev 92.4.3 PrxB1, wlp1s0f0) connected (-36 dBm), scans 2.4/5/6 GHz (19/3/1 APs), survives 3/3 s2idle cycles.",
+     "note": "RTB-1 9017509234a5: apple_centauri_t6050 wlp1s0f0 linked (-32 dBm), aurora-diag PASS, survives 3/3 physical mem deep sleep.",
      "matches_pin": false
     },
     "wifi-6ghz": {
@@ -18552,12 +18552,12 @@
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#bluetooth",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: btcentauri_t6050 (hci0, powered) live 5 s bluetoothctl discovery found 10+ LE/BR devices with 0 HCI errors; survives 3/3 s2idle cycles.",
+     "note": "RTB-1 9017509234a5: btcentauri_t6050 hci0 bound and powered, aurora-diag PASS, survives 3/3 physical mem deep sleep.",
      "matches_pin": false
     },
     "thread": {
@@ -18597,12 +18597,12 @@
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#sep",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: apple_sep bound (1/1), /dev/hwrng active (rng_current=apple-sep), 64-byte hardware TRNG read PASS.",
+     "note": "RTB-1 9017509234a5: apple_sep bound (6 state files), aurora-diag PASS.",
      "matches_pin": false
     },
     "secure-boot": {
@@ -18620,23 +18620,23 @@
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#smc",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: macsmc 6/6 bound, 277 hwmon temp channels (SoC die 43.6 C), 7 power channels, Fan 1 & Fan 2 readable, lid/power events, macsmc-rtc rtc0 + rtc1 wake verified across 3/3 s2idle cycles.",
+     "note": "RTB-1 9017509234a5: macsmc 266 temp channels (peak 44.1 C), 2 fans, aurora-diag PASS.",
      "matches_pin": false
     },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#battery",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: macsmc-battery 100% Full, 83 cycles, 94.0% health, 13.044 V, charge_control_end_threshold=100.",
+     "note": "RTB-1 9017509234a5: macsmc-battery 100% (Full, 83 cycles), aurora-diag PASS.",
      "matches_pin": false
     },
     "usb-pd": {
@@ -18730,12 +18730,12 @@
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#deep-sleep",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/deep-sleep-8537edfa.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/deep-sleep-8537edfa.txt",
-     "kernel": "8537edfad77b",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: 3/3 real physical mem deep-sleep cycles (rtcwake -d /dev/rtc1 -m mem -s 8): suspend_stats success=3 fail=0, boot object resumes 0->1->2->3 (14 coprocessors stopped, AUSS 0x3ff->0x300, 0 timeouts, suspend ~0.38s / resume ~0.30s); post-wake reserved_regions 10x, eDP-1 3024x1964@120Hz, Wi-Fi, vkcube PASS, 0 faults.",
+     "note": "RTB-1 9017509234a5: 3/3 real physical mem deep-sleep cycles (rtcwake -d /dev/rtc1 -m mem -s 10) PASS (suspend_stats 3/0, boot object resumes 0->3, AUSS off-0 / entry 0x300->0x300, drm_aurora Stage A warm restart gen=1..3, quarantined=0 leaked_as=0, post-S2R api.smoke 8/8 + gpubench-vk ok, 0 faults).",
      "matches_pin": false
     },
     "reboot": {
@@ -18763,12 +18763,12 @@
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#nvme",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: APPLE SSD AP2048Z (1.8T, fw 241.60.3, nvme-apple, 32 C) 10.6 GB/s direct read (256 MiB in 0.0254 s), 4K TRIM supported, clean across 3/3 s2idle cycles.",
+     "note": "RTB-1 9017509234a5: APPLE SSD AP2048Z (fw 241.60.3, 3 ns, state=live), aurora-diag PASS, survives 3/3 physical mem deep sleep.",
      "matches_pin": false
     },
     "ane": {
@@ -18851,12 +18851,12 @@
     "usb": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#usb",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: USB-C / USB4 / Thunderbolt ports active (r8152 1 Gbps USB-C Ethernet enu1 + TREBLEET TB5 dock), clean across 3/3 s2idle cycles.",
+     "note": "RTB-1 9017509234a5: 4 root hubs, 3 Type-C ports, 2 TB domains active (AUSS off-0 when idle), aurora-diag PASS.",
      "matches_pin": false
     },
     "usb4-pcie": {
@@ -18928,12 +18928,12 @@
     "sensors-aop": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#sensors-aop",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/rtb1-90175092.txt",
+     "kernel": "9017509234a5224a66671c390d3674a35312389c",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: all 6 AOP IIO sensors live (lid angle 106.0 deg, ALS 0.208 lux / 12506 K, ALS temp 25 C, 3-axis accel, 3-axis gyro, devmotion6).",
+     "note": "RTB-1 9017509234a5: all 6 AOP IIO sensors live (las, als, devmotion6, accel, als-temp, gyro), aurora-diag PASS.",
      "matches_pin": false
     },
     "kbd-backlight": {
