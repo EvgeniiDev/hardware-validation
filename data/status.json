@@ -8217,8 +8217,12 @@
     "headphones-hiz": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#headphones-hiz",
-     "date": "2026-12-08",
-     "note": "CS42L84 measurement-only DCID impedance detection merged (linux#4929 fb973d77, in aurora-edge-20261207-1400 84734bd09c79); needs hands: high-impedance headphone (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 stub. ALSA card 1 Headphone Jack off, Jack Impedance 0 with socket empty. The impedance control is present. A greater than 150 ohm load and output measurement are still required.",
      "matches_pin": false
     },
     "mics": {
@@ -8323,8 +8327,13 @@
     "touchid-external": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#touchid-external",
-     "date": "2026-12-14",
-     "note": "Hands-blocked: requires Magic Keyboard with Touch ID (tracked in MORNING.md + aurora-silicon/linux#6038)",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "issue": "https://github.com/aurora-silicon/linux/issues/6038",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 stub. USB showed only root hubs and Linux input listed only the built-in keyboard. External authentication needs a Magic Keyboard with Touch ID and a physical finger.",
      "matches_pin": false
     },
     "touchid-lid-disable": {
@@ -8652,10 +8661,13 @@
     "tb-display-tunnel": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#tb-display-tunnel",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4319-exact-head-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4319-exact-head-rows.log",
-     "note": "linux#4319 merged (aaeac09c8927) and is in the saved default 735485e60c8c; the 12-05 exact-head row passed (EG02 TB5 dock DP passthrough -> MSI 2560x1440@280 + VRR, DP audio -48.7 dBFS, evidence link). Was partial only because the old default predated the merge. 12-15 BOARD-SYNC: no TB dock or TB display on any port (sweep on the current saved default shows only the built-in root routers and an XDomain link to the M1 Pro); re-row on the current default needs the EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "issue": "https://github.com/aurora-silicon/hardware-validation/issues/79",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 stub. Thunderbolt showed a Linux peer, both DP connectors disconnected. Need EG02 + MSI on the saved default. The 5 Dec #4319 trial passed 2560x1440 at 280 Hz with VRR and DP audio (evidence/j615/20261205-pr4319-exact-head-rows.log).",
      "matches_pin": false
     },
     "wake-on-lan": {
