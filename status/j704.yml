@@ -95,17 +95,17 @@ features:
       idle is exposed
     state: partial
   crypto-aes:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/13-crypto/crypto-aes-and-boot.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4107
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: the release DTB declares crypto@3a500c000 (compatible apple,t8142-aes, apple,aes)
-      with status = disabled, and the device tree this boot runs has no AES node at
-      all; apple-aes.ko loads but binds nothing, /proc/crypto has no apple-aes and
-      block crypto runs on xts-aes-ce (aes-xts-256 4695/4684 MiB/s)
-    state: broken
+    aura: 1.0.0b20
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-crypto-aes-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stub 27.2, stock Wave 7 linux-aurora 7.3.0.aurora1-61 / aura 1.0.0b20.r20261213-1
+      (stage2 1.0.0b20-179-gb8c198bd): soc/crypto@3a500c000 (apple,t8142-aes) is okay,
+      apple-sio-aes-crypto AES engine rev 5 ready (42-bit DMA, priority 150), ctr/cbc/ecb-aes-apple-sio
+      selftests passed; dm-crypt 8 MiB cbc(aes)+ctr(aes) 128/256-bit ciphertext BIT-EXACT
+      vs aes-ce with HW decrypt roundtrip OK and mapped_refcnt=2 (0 kernel errors)'
+    state: working
   deep-sleep:
     aura: 1.0.0b19
     by: wyr1028
