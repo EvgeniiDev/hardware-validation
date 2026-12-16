@@ -1,0 +1,67 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) hdmi-out live validation — 2026-12-16
+# Hostname and username redacted.
+
+RESULT hdmi-out working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+mesa_package: mesa-aurora 1:27.0.0_devel.202612130948.53d0ae50e04-1
+stub_firmware: 27.2
+
+=== active monitors (Hyprland) ===
+eDP-1 3024x1964@120.0 scale=2 Apple Computer Inc Apple Panel e5021275
+HDMI-A-1 3840x2160@60.0 scale=1 Samsung Electric Company SAMSUNG 0x01000600
+
+=== DRM sysfs HDMI-A-1 ===
+connector=card1-HDMI-A-1 status=connected enabled=enabled modes=47
+3840x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+3840x2160
+3840x2160
+3840x2160
+3840x2160
+3840x2160
+3840x2160
+3840x2160
+
+=== kernel apple-dcp 3aae00000.dcp log ===
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: PMP acknowledged the display request
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: DPTX0 caps: width=6144 total=1438000000 active=1275293859
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: DPTX1 caps: width=6144 total=1438000000 active=1275293859
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10105: HPD not present, skipping mode export
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 2 -> 1
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 1 -> 0
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 16 01:44:50 archlinux kernel: apple-dcp 3aae00000.dcp: dcp_fixed_hdmi_reconnect: DP2HDMI HPD connected:0
+Dec 16 02:03:17 <host> kernel: apple-dcp 3aae00000.dcp: DP2HDMI HPD irq, connected:1
+Dec 16 02:03:18 <host> kernel: apple-dcp 3aae00000.dcp: DP2HDMI HPD irq, 500ms debounce: connected:1
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: HDMI: forwarding converter service requests (HBR3 link)
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:47
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:47
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:22860: pcc_mode 1
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: mode 3840x2160@60: 594000 kHz against one engine's 1438000000 Hz: one engine
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: mode 3840x2160@60: 594000 kHz against one engine's 1438000000 Hz: one engine
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: mode 3840x2160@60: 594000 kHz against one engine's 1438000000 Hz: one engine
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: dcp_poweron: DP2HDMI HPD connected:1
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 0 -> 1
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 1 -> 2
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: set_digital_out_mode(color:116 timing:74) "3840x2160": 60 594000 3840 4016 4104 4400 2160 2168 2178 2250 0x48 0x0
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: set_digital_out_mode() color mode depth:8 format:1 colorimetry:1 eotf:0 range:1 vrr:0
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11609: set_digital_out_mode: Modeset requested for colorID: 116, timingID: 74
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 2 -> 1
+Dec 16 02:03:19 <host> kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13782: set_run_mode_safe: no need to defer: 1 -> 0
