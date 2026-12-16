@@ -12715,7 +12715,7 @@
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#device-security",
      "date": "2026-12-15",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md",
-     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/724",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/866",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
