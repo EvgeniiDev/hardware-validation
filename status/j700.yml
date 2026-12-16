@@ -4,10 +4,10 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: ane_t6021 (H17) 4/4 bound with /dev/accel/accel0
-      ready pre- and post-S2R'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: ane_t6021 (400000000.ane, H17) bound with /dev/accel/accel0
+      ready (ABI 3); 0 faults across 3x deep sleep.'
     state: working
   av1:
     aura: dev-8785b07e4bf4
@@ -22,10 +22,10 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: 79% Charging, 40 cycles, health 101.3%;
-      external power online (macsmc-ac, tps6598x-source-psy-1-0c)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: macsmc-battery 86% Charging (40 cycles) via aurora-diag@9814ad3
+      sensors suite (5/5 pass).'
     state: working
   bench-cpu:
     aura: dev-048369eb64c8
@@ -49,10 +49,11 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: mt7932_bt_pcie hci0 UP RUNNING PSCAN,
-      0 HCI errors pre- and post-S2R (s2idle x3 + deep x3)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5 (post-#6578): mt7932_bt_pcie hci0 Powered: yes with
+      0 HCI/socket errors pre- and post-3x deep sleep (aurora-diag@9814ad3 radio 3/3
+      pass).'
     state: working
   boot:
     aura: dev-8785b07e4bf4
@@ -66,7 +67,9 @@ features:
       saved 54533192 restored. Also verified on FW 26.6.2 + unmodified linux@main
       8537edfad77b (7.3.0-neo-8537edfa+ #43): 211 ms kernel / 20.16 s total, 0 dmesg
       errors, SELinux Enforcing (0 AVCs), 0 failed units, reserved_regions x10 PASS,
-      aurora-diag status 32 works / 0 broken (evidence/j700/20261216-main-8537edfa-validation.log).'
+      aurora-diag status 32 works / 0 broken (evidence/j700/20261216-main-8537edfa-validation.log).
+      Also verified on FW 26.6.2 + RTB-1 9017509234a5: 0 failed units, SELinux Enforcing,
+      0 Oops/WARN, aurora-diag@9814ad3 39 pass / 9 of 11 suites pure pass (evidence/j700/rtb1-90175092.txt).'
     state: working
   boot-attestation:
     aura: dev-8785b07e4bf4
@@ -174,7 +177,10 @@ features:
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
       saved 54533192 restored. Also verified on FW 26.6.2 + unmodified linux@main
       8537edfad77b: deep x3 PASS (640.0 / 634.9 / 626.9 ms, 0 errors, full post-wake
-      health; evidence/j700/20261216-main-8537edfa-validation.log).'
+      health; evidence/j700/20261216-main-8537edfa-validation.log). Also verified
+      on FW 26.6.2 + RTB-1 9017509234a5: 3/3 rtcwake -m mem -s 3 PASS (suspend_stats
+      3/0, boot object resumes 0->3, drm_aurora warm restart gen=1..3, mt7932 BT hci0
+      clean; evidence/j700/rtb1-90175092.txt).'
     state: working
   device-security:
     aura: 1.0.0b20-gfaaeed17
@@ -199,7 +205,9 @@ features:
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
       saved 54533192 restored. Also verified on FW 26.6.2 + unmodified linux@main
       8537edfad77b: eDP-1 2408x1506@59.98Hz connected/enabled/On, apple-panel-bl 263/525
-      pre- and post-S2R (evidence/j700/20261216-main-8537edfa-validation.log).'
+      pre- and post-S2R (evidence/j700/20261216-main-8537edfa-validation.log). Also
+      verified on FW 26.6.2 + RTB-1 9017509234a5: 2 DCP bound, card1-eDP-1 2408x1506@59.98
+      Hz active, backlight 263/525 (evidence/j700/rtb1-90175092.txt).'
     state: working
   display-audio:
     aura: dev-048369eb64c8
@@ -234,7 +242,11 @@ features:
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
       saved 54533192 restored. Also verified on FW 26.6.2 + unmodified linux@main
       8537edfad77b (shipping drm/asahi): Vulkan 1.4.370 Borealis + OpenGL 4.6, gpubench-vk
-      ok pre- and post-wake, 0 GPU faults (evidence/j700/20261216-main-8537edfa-validation.log).'
+      ok pre- and post-wake, 0 GPU faults (evidence/j700/20261216-main-8537edfa-validation.log).
+      Also verified on FW 26.6.2 + RTB-1 9017509234a5: drm_aurora G17P B1 (VK 1.4.370)
+      post-3x-deep-sleep dEQP-VK.api.smoke.* 8/8 PASS, gpubench-vk (submit.empty 0.589
+      us, compute.light 38.92/27.24 us, render.light 58.92/40.35 us) ok, 0 faults
+      (evidence/j700/rtb1-90175092.txt).'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b20-gfaaeed17
@@ -304,11 +316,10 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: aurora-diag mic-standard 14/14 PASS
-      (AppleJ700Mic, aop_audio, hqai:2ch@48000, lpmic:2ch@16000, sgv2.mic.j700 default
-      input, no LP PipeWire node)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: hq-mic (hpai) and lp-mic (lpai) endpoints present via
+      aurora-diag@9814ad3 audio suite (read-only, Volume: 0.00 [MUTED]).'
     state: working
   nfc:
     aura: dev-8785b07e4bf4
@@ -323,10 +334,10 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: nvme-apple /dev/nvme0n1 (APPLE SSD
-      AP0256Z fw 2973.120, 31 C) active pre- and post-S2R'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: APPLE SSD AP0256Z fw 2973.120 (4 ns, state=live) healthy
+      across 3x deep sleep (aurora-diag@9814ad3 storage).'
     state: working
   nvram:
     aura: dev-8785b07e4bf4
@@ -370,10 +381,10 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: clean reboot into 7.3.0-neo-8537edfa+
-      #43 and clean restore; /dev/watchdog0 present'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: clean reboot into 7.3.0-neo-rtb1-90175092+ (22 s to
+      SSH) and clean return to saved 7.3.0-58.'
     state: working
   s2idle:
     aura: dev-8785b07e4bf4
@@ -386,7 +397,9 @@ features:
       Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (suite boot WARN taint only),
       saved 54533192 restored. Also verified on FW 26.6.2 + unmodified linux@main
       8537edfad77b: s2idle x3 PASS (516.0 / 508.5 / 517.9 ms, 0 errors, full post-wake
-      health; evidence/j700/20261216-main-8537edfa-validation.log).'
+      health; evidence/j700/20261216-main-8537edfa-validation.log). Also verified
+      s2idle advertised alongside active deep on FW 26.6.2 + RTB-1 9017509234a5 (aurora-diag@9814ad3
+      sleep 3/3 pass; evidence/j700/rtb1-90175092.txt).'
     state: working
   scaler:
     aura: dev-8785b07e4bf4
@@ -417,29 +430,28 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: aop-sensors-als live (2.209336 lux),
-      AOP 4/4 bound, lid switch via SMC (no accel/gyro/lid-angle on J700 hardware)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: aop-sensors-als IIO sensor active via aurora-diag@9814ad3
+      sensors suite (5/5 pass).'
     state: working
   sep:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: apple_sep bound (/dev/sep-bio-rearm,
-      /dev/sep-key, /dev/sep-pnon) pre- and post-S2R; aurora-sep.service and aurora-sep.timer
-      active'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: apple_sep bound with 5 state files via aurora-diag@9814ad3
+      touchid/sep check (pass).'
     state: working
   smc:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: macsmc 5/5 bound + apple_pmp 6/6 bound;
-      100 hwmon temperature channels and 47 power channels active'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: 94 SMC temp channels and power/hwmon/reboot/input drivers
+      active via aurora-diag@9814ad3 sensors suite (5/5 pass).'
     state: working
   sme:
     aura: dev-8785b07e4bf4
@@ -515,10 +527,10 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: tps6598x_core + sn201202x active across
-      2 Type-C ports (port0 + port1 with port1-partner) pre- and post-S2R'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: 2 Type-C ports PD rev 2.0 roles verified via aurora-diag@9814ad3
+      usb suite (3/3 pass).'
     state: working
   video:
     aura: dev-8785b07e4bf4
@@ -554,10 +566,10 @@ features:
     aura: 1.0.0b20-gfaaeed17
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b: mt7932_fullmac wld0 UP LOWER_UP (5
-      GHz -59 dBm) pre- and post-S2R (s2idle x3 + deep x3)'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
+    kernel: 9017509234a5
+    note: 'RTB-1 9017509234a5: wld0 (mt7932-fullmac, 5220.0 MHz, -59 dBm) linked pre-
+      and post-3x deep sleep (aurora-diag@9814ad3 radio 3/3 pass).'
     state: working
   wifi-6ghz:
     aura: dev-b8c198bdd3c1

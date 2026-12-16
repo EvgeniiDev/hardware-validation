@@ -1,0 +1,57 @@
+# J700 (MacBook Neo, T8140 / A18 Pro G17P B1) — RTB-1 90175092 Validation Log
+Date: 2026-12-16 UTC
+Host: <host> (Apple MacBook Neo / J700, Fedora 44 KDE)
+Kernel: 7.3.0-neo-rtb1-90175092+ #45 SMP PREEMPT_DYNAMIC (clean unmodified aurora-silicon/linux@main 9017509234a5224a66671c390d3674a35312389c)
+Aura: Stage 1 1.0.0b8 / Stage 2 1.0.0b20-gfaaeed17 (U-Boot 2026.07)
+Firmware: iBoot mBoot-18000.161.10, os-fw/system-fw 26.6.2
+Config highlights: CONFIG_DRM_AURORA=m, CONFIG_USB_HID=m, CONFIG_HID_APPLE=m, CONFIG_BT_MTK7932_PCIE=m, CONFIG_TYPEC_TPS6598X_DEBUG_COMMANDS=y
+Audio policy: Volume: 0.00 [MUTED] enforced on boot and after every wake (no speaker playback)
+
+## 1. Boot & System Health
+- uname -a: Linux aurora 7.3.0-neo-rtb1-90175092+ #45 SMP PREEMPT_DYNAMIC Wed Dec 16 00:58:32 EST 2026 aarch64 GNU/Linux
+- SELinux: Enforcing
+- /lib symlink: /lib -> usr/lib (intact)
+- systemctl --failed: 0 loaded units listed
+- Kernel Oops/BUG/WARNING/GPU fault/DART fault scan: 0 hits
+- Loaded modules: drm_aurora, appledrm, apple_sep, mt7932_fullmac, mt7932_bt_pcie, hid_apple, macsmc_power, macsmc_hwmon, macsmc_input, macsmc_reboot, ane_t6021 (400000000.ane)
+- drm_aurora probe:
+  drm_aurora 482600000.gpu: UAT PublishedRoots adopted: root[0..2]=0x101fff3c403 0x4200101fff484cb 0x200101fff344cb (fw_l2=0x101fff34000)
+  [drm] Initialized aurora-agx 3.3.0 for 482600000.gpu on minor 0
+  drm_aurora 482600000.gpu: Aurora GPU probe [5/5]: Apple G17P (A18 Pro) ready (tier=2, hal=200, asids=5..=62, firmware profile 26.6.2, DT apple,firmware-version absent)
+
+## 2. 3/3 Real Physical Deep-Sleep (mem) Cycles
+- /sys/power/mem_sleep: s2idle [deep]
+- Command: 3x `sudo rtcwake -m mem -s 3` (re-enforcing Volume: 0.00 [MUTED] after each wake)
+- /sys/power/suspend_stats: success=3, fail=0
+- dmesg highlights:
+  apple-sleep 300700000.sleep-controller: back from sleep, boot object resumes 0 -> 1 (wake source: NUB.SPMI0.SW3)
+  drm_aurora 482600000.gpu: Stage A S2R warm restart gen=1 complete (resumes=1)
+  apple-sleep 300700000.sleep-controller: back from sleep, boot object resumes 1 -> 2 (wake source: NUB.SPMI0.SW3)
+  drm_aurora 482600000.gpu: Stage A S2R warm restart gen=2 complete (resumes=2)
+  apple-sleep 300700000.sleep-controller: back from sleep, boot object resumes 2 -> 3 (wake source: NUB.SPMI0.SW3)
+  drm_aurora 482600000.gpu: Stage A S2R warm restart gen=3 complete (resumes=3)
+- Bluetooth post-sleep (post-#6578): hci0 (mt7932_bt_pcie) Powered: yes, 0 HCI/socket errors
+
+## 3. Post-Sleep GPU Verification (drm_aurora G17P B1, Mesa 27.0.0-devel Borealis, Vulkan 1.4.370)
+- Environment: PULSE_SERVER=/dev/null SDL_AUDIODRIVER=dummy, Volume: 0.00 [MUTED]
+- dEQP-VK.api.smoke.*: Passed 8/8 (100.0%), Failed 0/8, Warnings 0/8, Waived 0/8
+- gpubench-vk (--depths 1,2 --warmup-ms 200 --runs 2 --run-ms 500):
+  - submit.empty:  depth=1 median 0.5888 us/submit (1,699,041 submits, status=ok); depth=2 median 0.5887 us/submit (1,698,678 submits, status=ok)
+  - compute.light: depth=1 median 38.915 us/submit (gpu_us=1.792, status=ok); depth=2 median 27.2413 us/submit (gpu_us=1.792, status=ok)
+  - render.light:  depth=1 median 58.9207 us/submit (gpu_us=6.959, status=ok); depth=2 median 40.347 us/submit (gpu_us=7.500, status=ok)
+- Post-workload GPU/DART fault count: 0
+
+## 4. aurora-diag@9814ad3 11-Suite Read-Only Capture
+- Command: sudo python3 -B bin/aurora-diag suite --json -o /tmp/diag-rtb1 (zero sound, zero sleep, elapsed 1.968 s)
+- Totals: pass=39, warn=1, skip=4, fail=1
+  - boot:    pass (4 pass: 0 failed units, taint=4 hetero SMP, 0 oops/WARN, SELinux Enforcing)
+  - display: pass (4 pass, 1 skip ext-display: 2 DCP bound, card1-eDP-1 2408x1506@59.98 Hz active, backlight 263/525)
+  - gpu:     pass (6 pass: drm_aurora /dev/dri/renderD128, VK 1.4.370, gles-compute smoke pass)
+  - audio:   pass (4 pass, 1 skip: speakerguardd-v2 active graph=pass, jack & hq/lp mics present; read-only)
+  - radio:   pass (3 pass: wld0 mt7932-fullmac 5220.0 MHz -59 dBm; hci0 mt7932_bt_pcie powered)
+  - usb:     pass (3 pass, 1 skip: 2 root hubs, 2 Type-C ports, PD rev 2.0)
+  - storage: warn (3 pass, 1 warn: APPLE SSD AP0256Z fw 2973.120 4 ns live; warn was /boot 93 MiB free while temporary trial kernel was staged)
+  - sensors: pass (5 pass: macsmc-battery 86% Charging 40 cycles, aop-sensors-als, 94 temp channels)
+  - camera:  pass (2 pass: apple-isp, 1 V4L2 node enumerated; read-only)
+  - touchid: fail (2 pass, 1 fail: apple_sep bound with 5 state files PASS; touchid.sensor /dev/sep-bio missing expected on base J700 without internal Touch ID)
+  - sleep:   pass (3 pass, 1 skip: state=mem deep active, PMU rtc0 wakealarm, suspend_stats 3 success / 0 fail)
