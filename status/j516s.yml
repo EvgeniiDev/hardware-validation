@@ -73,11 +73,24 @@ features:
   camera:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: 'apple-isp (/dev/video0) 1920x1080 NV12 capture PASS: 30 frames pre-sleep
-      + 15 frames post-3 s2idle + 2 deep sleeps, 0 ISP errors.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b: apple-isp (/dev/video0) 1920x1080 NV12
+      capture PASS (30-45 frame streams at 29.98 fps, v4l2_rc=0, integrates with capture_privacy),
+      0 ISP errors.'
+    state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b20-g10f2289c
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b: kernel capture_privacy (mode=1 strict,
+      camera=on, style=auto, panel_off=revoke) live on card1-eDP-1/video0/pcmC0D{0,1}c
+      (=kernel); verified off -> camera (1921 30 14 14 dot) -> mic (pcmC0D0c=1) ->
+      both -> idle off (uncovered=0), security ratchets refuse lowering mode/camera
+      (EPERM), 0 faults.'
     state: working
   cpu-info:
     aura: 1.0.0b20-g10f2289c
@@ -99,11 +112,11 @@ features:
   cpuidle:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: CPU PD active on 12/12 cores (22,076.5 ms over 2 s idle, ~92% residency)
-      and WFI active on 11/12 cores.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b: CPU PD state1 active on 12/12 cores
+      (11,044.2 ms over 1 s idle, ~92% residency).'
     state: working
   crypto-aes:
     aura: 1.0.0b20-g10f2289c
@@ -193,18 +206,16 @@ features:
       an HDMI HDCP 2.2 sink that completes authentication with the PS190.'
     state: partial
   hdmi-cec:
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log
-    issue: linux#4117
-    kernel: 9305301a4961
-    note: '/dev/cec0 (apple-dcp, classic 0x29 DCPDPCECInterface, linux#5190) on HDMI-A-1,
-      PA 1.0.0.0. It claims LA 4 (Playback 1); the claim polls LA 4 and needs a NACK,
-      so TX, arbitration and NACK detection work with no responder. Broadcast TX and
-      s2idle/deep-sleep recovery were verified earlier (22/22 CEC KUnit). No message
-      has been ACKed or received yet: the Dell S2725QC has no CEC. needs: a CEC-capable
-      HDMI sink (a TV or AV receiver with CEC on), or a Pulse-Eight USB-CEC adapter
-      on the HDMI chain as a responder.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b: /dev/cec0 (apple-dcp 2d2c00000.dcp,
+      CEC 2.0, card 1 connector 82, PA 1.0.0.0) claims LA 4 (Playback Device 1, OSD
+      ''Playback''), topology 1.0.0.0: Playback Device 1, TX to LA 0 (GIVE_DEVICE_VENDOR_ID/OSD_NAME/POWER_STATUS)
+      cleanly transmits and reports NACK (Dell S2725QC has no CEC), --clear releases
+      cleanly. needs: a CEC-capable TV/AVR or Pulse-Eight responder on HDMI.'
     state: partial
   hdmi-hfr:
     by: DjDeveloperr
@@ -324,11 +335,11 @@ features:
   notch:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: apple-dcp detects 74 px notch (shown), DT notch property present, eDP-1
-      native 3456x2234@120 Hz active.
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b: aurora,show-notch DT property present,
+      eDP-1 native 3456x2234@120 Hz active with notch region preserved.'
     state: working
   nvme:
     aura: 1.0.0b20-g10f2289c
@@ -352,11 +363,11 @@ features:
   perf-pmu:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261210-s3stack9-hv-refresh.log
-    kernel: ebee6bbe29a2+s3stack9
-    note: apple_t6030_pmu type=10 verified via perf_event_open (hw cycles=8823936,
-      instructions=34455988).
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b: apple_t6030_pmu registered at /sys/bus/event_source/devices/apple_t6030_pmu
+      (type=10).'
     state: working
   power-profiles:
     aura: 1.0.0b20-g10f2289c
@@ -423,6 +434,18 @@ features:
     note: 'GL9755 (sdhci-pci 0000:02:00.0) bound and restored L1.2 across 3/3 deep
       sleeps on 8537edfad77b; /sys/bus/mmc/devices empty (no card inserted). needs:
       an SDXC UHS-I card inserted for read/write and hot-plug check.'
+    state: partial
+  secure-boot:
+    aura: 1.0.0b20-g10f2289c
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b + Aura 1.0.0b20-g10f2289c: 5 DT measurements
+      (measurement@0..4: stage1 next-stage, stage2 dtb/kernel, u-boot efi-image) present
+      in /proc/device-tree/chosen/aurora,boot-security (sha2-384, apple,secure-boot=1);
+      flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none]. needs: enforcing
+      Stage 1/2 + UEFI Secure Boot + lockdown trial.'
     state: partial
   sensors-aop:
     aura: 1.0.0b20-g10f2289c
@@ -585,14 +608,15 @@ features:
       and post-3/3 deep sleeps, 0 brcm errors.
     state: working
   wifi-6ghz:
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log
-    kernel: 9305301a4961
-    note: 'BCM4388 (wld0): regdomain CA allows 5925-7125 MHz (the phy is self-managed,
-      country 99), and its 6 GHz channels are enabled (only 5935 MHz is disabled).
-      A full scan and a 6 GHz PSC scan find no 6 GHz BSS; the lab AP is 2.4/5 GHz
-      only. Neighbours'' RNR announces 6 GHz BSSes on channel 101 (6455 MHz), but
-      their 5 GHz signal is already -87 dBm, out of range. needs: a Wi-Fi 6E/7 access
-      point with a 6 GHz radio near m3 that it may join.'
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    kernel: 8537edfad77b
+    note: '27.2 stub, linux@main 8537edfad77b: BCM4388 (wld0) advertises 59 enabled
+      6 GHz Band 4 channels (5955-7115 MHz @ 30.0 dBm, HE160; only 5935 MHz disabled,
+      regdomain CA / phy self-managed 99). Full flush + 59-channel 6 GHz active/passive
+      scans find 0 6 GHz BSSes at m3''s desk (lab AP Welcome 89 is 2.4/5 GHz only;
+      neighbour Bluehome RNR operating class 134 is -82 dBm on 5 GHz). needs: a nearby
+      Wi-Fi 6E/7 AP with a 6 GHz radio in range of m3 to associate.'
     state: partial
