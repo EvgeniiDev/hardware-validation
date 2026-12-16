@@ -8785,13 +8785,13 @@
     "boot-kbd-usb": {
      "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-kbd-usb",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-boot-usb.md",
      "issue": "https://github.com/aurora-silicon/hardware-validation/issues/116",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-boot-usb.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. Only USB root hubs were present. Physical navigation in U-Boot and GRUB needs a USB keyboard connected directly and through a dock.",
+     "note": "27.2 stub. Both USB-C controller and PHY pairs match the saved and Fedora candidate U-Boot driver tables offline. Only root hubs attached at last check. Direct and docked keyboard navigation in both U-Boot and GRUB remains untested.",
      "matches_pin": false
     }
    }
