@@ -132,6 +132,15 @@ features:
     note: 'Native HDMI-A-1 (apple-dcp 231c00000.dcp): hot-plug connected 0->1 and
       set_digital_out_mode 1920x1080@60 active on crtc-0 (dpms=On).'
     state: working
+  headphones:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log
+    kernel: 7.3.0-10-aurora
+    note: FW 27.2; cs42l83 2-0048 Rev B0 + Mac mini J274 Headphone Jack endpoint present;
+      aurora-diag@9814ad3 read-only PASS (physical headset playback/mic test pending).
+    state: partial
   jpeg:
     aura: 1.0.0b20
     by: sithglan
@@ -140,6 +149,15 @@ features:
     kernel: 7.3.0-j274-sleep+
     note: 'apple-jpeg (/dev/video11-14, HWREV 0xd2013): GStreamer v4l2jpegenc (5x
       640x480 NV12 -> 108601 B) and v4l2jpegdec hardware round-trip passed'
+    state: working
+  nfc:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; apple-stockholm 1-0c: NCI 1.0 controller, manufacturer 0x04, firmware
+      ba0102b2, 5 RF interfaces; parked off cleanly.'
     state: working
   nvme:
     aura: 1.0.0b20
@@ -212,6 +230,16 @@ features:
     note: macsmc_hwmon 8 channels (4.14 W total power, 1696 RPM fan, 28.3 C NAND,
       31.3 C WiFi/BT) + macsmc-rtc and apple-pmu-rtc (wakeup=enabled)
     state: working
+  speakers:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log
+    kernel: 7.3.0-10-aurora
+    note: FW 27.2; ALSA card 0 AppleJ274 + cs42l83 2-0048 Rev B0 bound; aurora-diag@9814ad3
+      read-only PASS (no protected speaker amps on J274; audible playback not yet
+      exercised).
+    state: partial
   stub-272:
     aura: 1.0.0b19-ga45692f2
     by: sithglan
@@ -229,6 +257,16 @@ features:
     kernel: 9259190d828f
     note: 'thunderbolt0 P2P to J813: 12.51 Gbps 512 MiB TCP + 0.222 ms ping on stock
       7.3.0-10-aurora; 0.230 ms ping after 3x deep sleep on 9259190d.'
+    state: working
+  usb:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-aurora-diag-9814ad3-suite.log
+    kernel: 7.3.0-10-aurora
+    note: FW 27.2; xhci_hcd USB 2.0/3.0 + xhci-hcd.1.auto USB 3.1 Enhanced SuperSpeed
+      root hubs, 2 Type-C ports, 1 TB domain; aurora-diag@9814ad3 11-suite PASS (32
+      pass, 0 fail).
     state: working
   usb-a:
     aura: 1.0.0b20
@@ -267,6 +305,16 @@ features:
     note: 'apple-ave (/dev/video10): ffmpeg V4L2 M2M encodes 30/30 640x480@30 (2 Mbps):
       H.264 h264_v4l2m2m (259812 B, 48.47 dB avg PSNR) and HEVC hevc_v4l2m2m (260376
       B, raw YUV PSNR Y=52.05 / U=49.34 / V=49.48 dB).'
+    state: working
+  wake-on-lan:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log
+    kernel: 7.3.0-10-aurora
+    note: 'FW 27.2; tg3 BCM57762 Ethernet (end0) magic-packet wake from s2idle via
+      PCIe PME IRQ 162 (0000:00:02.0): resumed in 8.47 s (31 s before 45 s rtc1 fallback),
+      0 failed units / 0 Oops.'
     state: working
   wifi:
     aura: 1.0.0b20-gfaaeed17

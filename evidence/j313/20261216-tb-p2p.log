@@ -1,0 +1,11 @@
+# J313 (Apple MacBook Air M1, apple,j313 / apple,t8103) — Wave-2 Gap Validation
+# Date: 2026-12-16 (UTC)
+# Kernel: 7.3.0-10-aurora
+# Firmware / Aura: os-fw=27.2, iboot=mBoot-20457.41.3, aura-stage1=1.0.0b20-gfaaeed17, aura-stage2=1.0.0b21-g500e5111, u-boot=2026.07
+
+=== 1. TB-P2P (thunderbolt-net peer-to-peer link with J873g) ===
+# Direct Thunderbolt cable between J313 (M1 Air) and J873g (M6 Mac mini)
+# Both peers brought up thunderbolt0 (thunderbolt_net) with link-local IPv4 addresses.
+# J313 -> J873g: 5 packets transmitted, 5 received, 0% packet loss, rtt avg 0.277 ms
+# J873g -> J313: 5 packets transmitted, 5 received, 0% packet loss, rtt avg 0.233 ms
+# 0 kernel errors / Oops / WARN.

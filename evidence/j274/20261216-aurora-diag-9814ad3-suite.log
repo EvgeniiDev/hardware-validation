@@ -1,0 +1,84 @@
+aurora-diag suite  board=j274  (Apple Mac mini (M1, 2020), apple,t8103)
+kernel: 7.3.0-10-aurora  mode: read-only  generated: 2026-12-16T03:12:46Z
+
+[boot] Boot health: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.03s)
+  PASS  boot.failed_units  0 failed systemd units
+  PASS  boot.taint         tainted 4 (S:out-of-spec SMP, expected on Apple silicon heterogeneous cores)
+  PASS  boot.oops          0 kernel oops/BUG/panic or WARNING traces
+  SKIP  boot.selinux       SELinux not active on this distribution
+[display] Display: PASS (2 pass, 0 warn, 3 skip, 0 fail, 0.01s)
+  PASS  display.dcp         2 DCP device(s) bound (apple-dcp, fw 27.2.0)
+  PASS  display.connectors  3 connector(s), 0 connected (none connected)
+  SKIP  display.internal    no internal panel hardware (desktop/headless)
+  SKIP  display.backlight   no internal panel backlight
+  SKIP  display.external    no external display connected
+[gpu] GPU: PASS (6 pass, 0 warn, 0 skip, 0 fail, 0.84s)
+  PASS  gpu.driver  1 render device(s): aurora (/dev/dri/renderD128)
+  PASS  gpu.opp     6 OPP states (396-1278 MHz)
+  PASS  gpu.vulkan  Apple M1 (G13G B1) (Borealis, API 1.4.363)
+  PASS  gpu.gl      GL 4.6 (Core Profile) Mesa 26.3.0~devel.202612070125.73256d5c5e0-3 (git-73256d5c5e) (Apple M1 (G13G B1), native); GLES OpenGL ES 3.2 Mesa 26.3.0~devel.202612070125.73256d5c5e0-3 (git-73256d5c5e) (Apple M1 (G13G B1), native)
+  PASS  gpu.smoke   gles-compute smoke verified cleanly
+  PASS  gpu.dmesg   0 new matching kernel errors (0 total new dmesg err lines)
+[audio] Audio: PASS (3 pass, 0 warn, 2 skip, 0 fail, 0.27s)
+  PASS  audio.cards             3 ALSA card(s) (AppleJ274, HDMI, USBC), 5 PCM(s)
+  PASS  audio.speakerguardd_v2  speakerguardd-v2 skipped by ExecCondition (no protected speaker amps)
+  PASS  audio.headphones        headphone jack endpoint present (Mac <host> J274 Headphone Jack)
+  SKIP  audio.mics              no built-in microphone hardware (desktop Mac)
+  SKIP  audio.playback          read-only mode; no playback (pass --audible --owner-allow-audible to opt in)
+[radio] Wi-Fi & Bluetooth: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  radio.rfkill     2 rfkill device(s), all unblocked (bluetooth, wlan)
+  PASS  radio.wifi       wld0 linked (brcmfmac)
+  PASS  radio.bluetooth  hci0 bound (hci_bcm4377) and powered
+[usb] USB-C & Thunderbolt: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.01s)
+  PASS  usb.controllers  2 USB root hub(s), 0 authorized device(s)
+  PASS  usb.typec        2 Type-C port(s), 1 partner(s) (port0:sink/device, port1:source/device)
+  PASS  usb.pd           2/2 port(s) report PD roles, PD rev 2.0
+  PASS  usb.thunderbolt  1 Thunderbolt/USB4 domain(s), 3 device(s)
+[storage] Storage & NVMe: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  storage.nvme.controller  1 controller(s) live (APPLE SSD AP0256Q fw 591.40.3, 3 namespace(s))
+  PASS  storage.nvme.namespaces  nvme0n1 (233.76 GiB), nvme0n2 (0.0 GiB), nvme0n3 (0.12 GiB)
+  PASS  storage.nvme.health      NVMe hwmon 27.9 C (SMART command not found: smartctl)
+  PASS  storage.filesystems      / 6% used (123166 MiB free), /boot 14% used (833 MiB free), /boot/efi 42% used (299 MiB free)
+[sensors] Sensors, Battery & AC: PASS (3 pass, 0 warn, 2 skip, 0 fail, 0.01s)
+  PASS  sensors.hwmon    6 hwmon device(s), 12 temp channels (27.9-38.8 C), 3 power rail(s)
+  PASS  sensors.fans     1 fan(s): Fan=1698 rpm
+  PASS  sensors.ac       2 AC/USB supply(s) (tps6598x-source-psy-0-0038=offline, tps6598x-source-psy-0-003f=offline)
+  SKIP  sensors.battery  no battery hardware (desktop Mac)
+  SKIP  sensors.iio      no AOP IIO sensors on this Mac
+[camera] Camera: SKIP (0 pass, 0 warn, 2 skip, 0 fail, 0.00s)
+  SKIP  camera.isp   no camera/ISP node in DT (desktop Mac)
+  SKIP  camera.v4l2  no camera hardware
+[touchid] Touch ID & SEP: PASS (1 pass, 0 warn, 2 skip, 0 fail, 0.26s)
+  PASS  touchid.sep      SEP bound (apple_sep), 4 host state file(s)
+  SKIP  touchid.sensor   no built-in Touch ID sensor (desktop Mac)
+  SKIP  touchid.fprintd  no built-in Touch ID sensor
+[sleep] Sleep capability: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  PASS  sleep.wake_rtc    PMU wake RTC rtc1 (apple-pmu-rtc 23d0d9300.spmi:pmic@f:rtc) present with wakealarm
+  PASS  sleep.stats       suspend_stats: 1 success, 0 fail
+  SKIP  sleep.transition  read-only mode; actual sleep disabled (pass --sleep to test suspend/resume)
+
+Hardware-validation cells (j274)
+  cell              status  hv_state  suite       summary
+  boot              PASS    working   boot        0 failed units, taint=4, oops=0
+  display           NA      na        display     no internal panel hardware
+  ext-display       SKIP    untested  display     no external display connected
+  gpu               PASS    working   gpu         aurora (/dev/dri/renderD128); VK 1.4.363; gles-compute smoke pass
+  speakers          PASS    partial   audio       no protected speaker amps (ExecCondition)
+  headphones        PASS    partial   audio       jack endpoint present (read-only)
+  mics              NA      na        audio       no built-in microphone hardware
+  wifi              PASS    working   radio       wld0 linked (brcmfmac)
+  bluetooth         PASS    working   radio       hci0 (hci_bcm4377) powered
+  usb-pd            PASS    partial   usb         2 port(s) PD roles (port0:sink/device, port1:source/device, PD rev 2.0; read-only)
+  usb               PASS    working   usb         2 root hubs, 2 Type-C ports, 1 TB domains
+  nvme              PASS    working   storage     APPLE SSD AP0256Q fw 591.40.3 (3 ns, state=live)
+  battery           NA      na        sensors     no battery hardware
+  sensors-aop       NA      na        sensors     no AOP sensor hardware
+  smc               PASS    working   sensors     12 temp channels (peak 38.79 C), 1 fans
+  camera            NA      na        camera      no camera hardware in DT
+  sep               PASS    working   touchid     apple_sep bound (4 state file(s))
+  touchid-internal  NA      na        touchid     no built-in Touch ID hardware
+  s2idle            PASS    partial   sleep       s2idle advertised; wake RTC rtc1 (read-only, no sleep)
+  deep-sleep        PASS    partial   sleep       deep advertised; wake RTC rtc1 (read-only, no sleep)
+
+RESULT: PASS (32 pass, 0 warn, 13 skip, 0 fail, 1.45s)

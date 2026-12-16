@@ -1,0 +1,28 @@
+# J813 (Apple MacBook Air 13" M5, apple,j813 / apple,t8142) — Wave-2 Gap Validation
+# Date: 2026-12-16 (UTC)
+# Kernel: 7.3.0-10-aurora
+# Firmware / Aura: os-fw=27.2, iboot=mBoot-20457.41.3, aura-stage1=1.0.0b20-gfaaeed17, aura-stage2=1.0.0b21-g500e5111, u-boot=2026.07
+
+=== 1. SME / SME2 ===
+$ grep -m1 Features /proc/cpuinfo
+Features : ... sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16 cssc sme2 sme2p1 smei16i32 smebi32i32 smeb16b16 smef16f16 ...
+$ AT_HWCAP2 check: SME=1 SME2=1
+$ userspace SMSTART/RDSVL/SMSTOP test (-march=armv9-a+sme):
+PASS: streaming vector length (SVL) = 64 bytes (512-bit), 0 signals/faults.
+
+=== 2. NFC (Stockholm on SPMI) ===
+$ dmesg | grep -i stockholm
+[    4.164497] apple-stockholm 0-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+
+=== 3. WIFI7 & THREAD (Apple N1) ===
+$ iw phy0 info | grep -E "Band [0-9]|HE Iftypes|EHT|320 MHz"
+	Band 1:
+		HE Iftypes: managed
+	Band 2:
+		HE Iftypes: managed
+	Band 4:
+		HE Iftypes: managed
+# No EHT / 320 MHz / MLO capabilities advertised (tracked in aurora-silicon/linux#4730).
+$ ip -o link | grep -i wpan
+NO_WPAN
+# No 802.15.4 / Thread interface exposed on Apple N1 (tracked in aurora-silicon/linux#2390).
