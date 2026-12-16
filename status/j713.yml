@@ -224,11 +224,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-06'
-    evidence: evidence/j713/20261201-egpu-summary.txt
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261201-egpu-summary.txt
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/120
     kernel: fleet85
-    note: 'RX 7900 XTX over TB4 on the default kernel 12-01: bind, KMS, 4 h soak,
-      s2idle PASS; GNOME heads fixed by 51.1 row; replug after MODE1 cycles reset
-      the Mac once'
+    note: 'Fleet85 RX 7900 XTX bind, KMS, four-hour soak and s2idle passed. Fleet91
+      software reconnect passed. The reset was isolated to a separate internal PCI
+      rescan (linux #3755, fixed). Physical reconnect and rendering on the current
+      default remain open.'
     state: partial
   ext-display:
     by: HDR-TYPEC
