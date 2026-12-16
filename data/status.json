@@ -17971,14 +17971,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 43,
-    "partial": 6,
-    "broken": 0,
-    "untested": 29,
+    "working": 47,
+    "partial": 9,
+    "broken": 3,
+    "untested": 19,
     "na": 0,
     "applicable": 78,
     "working_on_pin": 0,
-    "stale_working": 43
+    "stale_working": 47
    },
    "features": {
     "boot": {
@@ -18067,6 +18067,17 @@
      "note": "OS FW 27.2 / Aura 1.0.0b21: external 3840x2160@240Hz VRR display (HDMI-A-1) live simultaneously with internal eDP-1 (3024x1964@120Hz) via TB5 RTX 5070 eGPU dock.",
      "matches_pin": false
     },
+    "display-audio": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#display-audio",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: dcpaud_comp_ops bound (ALSA cards 8-10 Apple USB-C DisplayPort) + TB5 eGPU HDA NVidia card 2 (HDMI 0..3); output sinks kept strictly Volume 0.00 MUTED with zero audible playback per lab mute policy.",
+     "matches_pin": false
+    },
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#gpu",
@@ -18122,6 +18133,28 @@
      "note": "OS FW 27.2 / Aura 1.0.0b21: MacBook Pro Camera (580000000.isp, fw 27.2.0, /dev/video0) live 3-frame v4l2-ctl --stream-mmap capture PASS, 0 ISP errors.",
      "matches_pin": false
     },
+    "capture-privacy-overlay": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#capture-privacy-overlay",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: kernel capture_privacy active (mode 1 strict, style auto, panel off: revoke, camera: auto); Hyprland desktop on ALARM (GNOME visual overlay not exercised).",
+     "matches_pin": false
+    },
+    "center-stage": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#center-stage",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: apple-isp (/dev/video0, fw 27.2.0) exposes 1920x1080, 1760x1328, 1328x1760, 1552x1552, 1080x1920; live 3-frame NV12 captures PASS at 1920x1080 and 1760x1328 (0 ISP errors); Center Stage auto-framing/Desk View not exercised.",
+     "matches_pin": false
+    },
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#wifi",
@@ -18144,6 +18177,18 @@
      "note": "OS FW 27.2 / Aura 1.0.0b21: apple_centauri_t6050 enables 59 6 GHz channels and live-discovers 6 GHz AP in iw scan (2.4GHz=19, 5GHz=3, 6GHz=1).",
      "matches_pin": false
     },
+    "wifi7": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#wifi7",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "issue": "https://github.com/aurora-silicon/linux/issues/4730",
+     "url": "https://github.com/aurora-silicon/linux/issues/4730",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: apple_centauri_t6050 (fw Rev 92.4.3 PrxB1) registers HE on 2.4/5/6 GHz (59 6 GHz channels) with no EHT / 320 MHz / MLO capabilities in iw phy phy0 info.",
+     "matches_pin": false
+    },
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#bluetooth",
@@ -18153,6 +18198,18 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: btcentauri_t6050 (hci0, powered) live 5 s bluetoothctl discovery found 10+ LE/BR devices with 0 HCI errors; survives 3/3 s2idle cycles.",
+     "matches_pin": false
+    },
+    "thread": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#thread",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "issue": "https://github.com/aurora-silicon/linux/issues/2390",
+     "url": "https://github.com/aurora-silicon/linux/issues/2390",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: no 802.15.4 / wpan interface exposed on Apple N1; 0000:01:00.1 [106b:1902] is claimed internally by apple_centauri_t6050.",
      "matches_pin": false
     },
     "input": {
@@ -18186,6 +18243,18 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: apple_sep bound (1/1), /dev/hwrng active (rng_current=apple-sep), 64-byte hardware TRNG read PASS.",
+     "matches_pin": false
+    },
+    "secure-boot": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#secure-boot",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: /sys/kernel/security/lockdown is [none], no /dev/tpm*, trial boot without enforcing UEFI Secure Boot or signed UKI.",
      "matches_pin": false
     },
     "smc": {
@@ -18244,14 +18313,14 @@
      "matches_pin": false
     },
     "cpuidle": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#cpuidle",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: cpuidle (menu) exposes two WFI states (state0/state1) with active residency (state1 usage +59 in 0.5 s); deeper cluster idle is not exposed.",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: cpuidle (menu) WFI idle states active (cpu0 state0 usage=514, state1 usage=775567, +59 in 0.5 s).",
      "matches_pin": false
     },
     "perf-pmu": {
@@ -18263,6 +18332,17 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: apple_t6050_pmu verified with perf stat -e cycles,instructions on all 3 clusters (cpu0, cpu6, cpu12).",
+     "matches_pin": false
+    },
+    "sme": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#sme",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: linux#6008 (32e972a891cf) keeps Arm SME off by default on Apple SoCs without SVE (AT_HWCAP2 SME bit unset, prctl(PR_SME_GET_VL)=-1 on default cmdline).",
      "matches_pin": false
     },
     "mte": {
@@ -18296,6 +18376,17 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: clean reboot into 7.3.0-m5-8537edfa+ via one-shot /boot/aura-try; Apple SoC Watchdog (/dev/watchdog0) active with 60 s timeout.",
+     "matches_pin": false
+    },
+    "nvram": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#nvram",
+     "date": "2026-12-15",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: spi_apple_qspi loads cleanly, but t6050-j714s.dts leaves qspi@505118000 disabled (unlike t6050-k114-k116.dtsi and t6050-j775d.dts), so no /dev/mtd/by-name/nvram partition is exposed yet.",
      "matches_pin": false
     },
     "nvme": {
@@ -18365,14 +18456,14 @@
      "matches_pin": false
     },
     "prores": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#prores",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: apple-prores (48d000000.prores, /dev/video14..15) bound and enumerates PRES; end-to-end ProRes clip encode/decode not yet run on 8537edfa.",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: apple-prores (48d000000.prores, id 0x40018) live 5-frame 640x480 NV16 -> PRES hardware encode (/dev/video14, valid icpf magic 36044-36104 B) + hardware decode (/dev/video15, 5/5 non-zero 614400 B NV16 frames), 0 errors.",
      "matches_pin": false
     },
     "scaler": {
@@ -18516,6 +18607,28 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: 18/18 cores online across 3 clusters (lscpu + cpufreq: policy0 6x 4380 MHz, policy6 6x 4380 MHz, policy12 6x 4608 MHz; cpu-x not packaged on ALARM).",
+     "matches_pin": false
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#bench-cpu",
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19603258",
+     "url": "https://browser.geekbench.com/v6/cpu/19603258",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (balanced, 18 cores, 60.4 GB, all 32 SC+MC workloads); log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log.",
+     "matches_pin": false
+    },
+    "bench-gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#bench-gpu",
+     "date": "2026-12-15",
+     "evidence": "https://browser.geekbench.com/v6/compute/7017911",
+     "url": "https://browser.geekbench.com/v6/compute/7017911",
+     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "aura": "1.0.0b21",
+     "note": "OS FW 27.2 / Aura 1.0.0b21: Geekbench 6.7.1 Preview Linux/AArch64 GPU Vulkan PASS on Apple M5 Pro (G17S B1, Borealis Mesa 27.0.0-devel, 8/8 workloads, 0 faults; OpenCL/rusticl not installed on ALARM); log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log.",
      "matches_pin": false
     }
    }
