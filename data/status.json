@@ -8195,12 +8195,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#display",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/d62fd39d14f37eaf881b006b738eb4ef0fbe806c/evidence/j615/20261217-pr6570-cdf881cb.md",
+     "evidence": "https://github.com/aurora-silicon/linux/issues/6627#issuecomment-7783547248",
      "issue": "https://github.com/aurora-silicon/linux/issues/6627",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/d62fd39d14f37eaf881b006b738eb4ef0fbe806c/evidence/j615/20261217-pr6570-cdf881cb.md",
+     "url": "https://github.com/aurora-silicon/linux/issues/6627#issuecomment-7783547248",
      "kernel": "6c7b5e31918a",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2. Saved 07adaadd88ab display sweep passed. On the #6570 trial actual_brightness went from 0 to 32 after 3/3 deep wakes with DPMS Off. Both CRTCs inactive at final check. Physical light unverified. Saved return read 0. Retest from a clean blank and check intentional unblank.",
+     "note": "27.2. Saved 07adaadd88ab display sweep passed. Trial journal confirms one early DCP stop, wake and last-frame replay per deep sleep (3/3). DPMS Off, actual_brightness 0 before and 32 after each wake. Both CRTCs inactive at final check. Physical light unverified. Saved return read 0.",
      "matches_pin": false
     },
     "notch": {
