@@ -8178,7 +8178,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-signed-alarm.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 saved F45. All 624 outcomes match between PR 861 Fedora 45 CI and signed ALARM 20261216.7. GL 127 pass, 1 warning. Vulkan 458 pass, 38 unsupported, 80 gains vs installed. Readbacks passed, zero faults. Process only. Mesa 182a0d4e passed both headless Vulkan CRC checks on the same saved kernel.",
+     "note": "27.2 saved F45. All 624 outcomes match between PR 861 Fedora 45 CI and signed ALARM 20261216.7. GL 127 pass, 1 warning. Vulkan 458 pass, 38 unsupported, 80 gains vs installed. Readbacks passed, zero faults. Process only. Mesa 182a0d4e and b7768fc1 each passed both headless Vulkan CRC checks on the same saved kernel.",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
