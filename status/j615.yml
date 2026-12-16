@@ -261,12 +261,13 @@ features:
   headphones-hiz:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-jack-routing.md
     kernel: 07adaadd88ab
-    note: 27.2 stub. ALSA card 1 Headphone Jack off, Jack Impedance 0 with socket
-      empty. The impedance control is present. A greater than 150 ohm load and output
-      measurement are still required.
+    note: 27.2. Ten samples showed an empty jack at 0 ohms. UCM 10-12 and test 10-15
+      both expose playback and capture on Primary PCM 0. The earlier 63 ohm headset
+      cannot verify the automatic voltage change. Need a load above 150 ohms and output
+      measurement.
     state: untested
   input:
     aura: dev-8785b07e4bf4
