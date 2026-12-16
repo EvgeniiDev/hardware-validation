@@ -1,0 +1,58 @@
+# J773g (Apple M4 Mac mini, Mac16,10, apple,t8132 / G16G B1) — RTB-1 linux@main 9017509234a5 Validation
+
+Date: 2026-12-16
+Kernel: 7.3.0-j773g-rtb1+ (unmodified aurora-silicon/linux@main 9017509234a5224a66671c390d3674a35312389c)
+Firmware: OS/System FW 27.2 (mBoot-20457.41.3), Stage 1 1.0.0b13-g5dcf62d0, Stage 2 1.0.0b20-g12c923bf
+Audio: All 3 sinks verified [vol: 0.00 MUTED] (88 Built-in Audio Stereo, 105 HDMI/DP, 113 Apple USB-C DP)
+Usrmerge: /lib -> usr/lib verified intact
+
+## 1. Boot Health & KUnit
+- OOPS_WARN_BUG=0
+- FAILED_UNITS=0
+- GPU_FAULTS=0
+- drm_aurora 3.3.0: Aurora GPU probe [5/5]: Apple G16G (M4) ready (tier=1, hal=200, asids=1..=63, firmware profile 27.2.0)
+- KUnit:
+  - aurora_gpu: pass:321 fail:0 skip:0 total:321
+  - aurora_kick_outputs: pass:4 fail:0 skip:0 total:4
+  - aurora_render_overlap: pass:2 fail:0 skip:0 total:2
+  - aurora_sleep: pass:3 fail:0 skip:0 total:3
+
+## 2. DCP Crash Check (journalctl -b -k | grep -E "co-processor has crashed|warm restart failed|unable to match service DCP")
+- co-processor has crashed: 0 (boot and post-S2R)
+- warm restart failed: 0 (boot and post-S2R)
+- unable to match service DCP: 2 at boot (channel 1 on 48ae00000.dcp and 286e00000.dcp) + 2 per S2R resume (channel 5 after C1, channel 9 after C2; 6 total across boot + 2 wakes). Zero crashes; both 4K@120Hz displays remained active and passed aurora-diag display (4/4 PASS).
+
+## 3. aurora-diag 11-Suite Read-Only (aurora-diag@57d68dd, with Borealis ICD)
+- RESULT: WARN (42 pass, 3 warn, 25 skip, 0 fail, 2.57s)
+  - [boot] WARN (2 pass, 1 warn, 1 skip, 0 fail) — 0 failed units, 0 oops; taint=262148 (S+N KUnit)
+  - [display] PASS (4 pass, 0 warn, 2 skip, 0 fail) — 2 DCP devices bound (fw 27.2.0); card2-DP-3 & card2-DP-6 both 3840x2160@120Hz active
+  - [gpu] PASS (5 pass, 0 warn, 1 skip, 0 fail) — drm_aurora (/dev/dri/renderD128)
+  - [audio] PASS (3/3), [radio] PASS (3/3), [usb] PASS (4/4), [sensors] PASS (3/3), [touchid] PASS (1/1), [cpu] PASS (4/4), [media] PASS (6/6), [security] PASS (2/2)
+  - [storage] WARN (3 pass, 1 warn, 0 fail) — APPLE SSD AP0512Z live; low space warning on / (97% used, reclaimed journal + old trial modules to ~12G free)
+  - [sleep] WARN (2 pass, 1 warn, 0 fail) — suspend_stats: 2 success, 1 fail
+
+## 4. Vulkan Smoke & gpubench-vk (Apple M4 G16G B1, MESA_SHADER_CACHE_DISABLE=true)
+- Pre-S2R:
+  - dEQP-VK.api.smoke.*: 8/8 (100.0%) PASS (0 fail)
+  - gpubench-vk render.deferred (d=2): 2,440 FPS (409.8 us/submit, CRC 2cfe9a54 valid)
+  - gpubench-vk compute.light: 51.1 us/submit (d=2) -> 39.2 us/submit (d=8)
+- Post-2x-S2R:
+  - dEQP-VK.api.smoke.*: 8/8 (100.0%) PASS (0 fail)
+  - gpubench-vk render.deferred (d=2): 2,452-2,462 FPS (406.2-407.8 us/submit, CRC 2cfe9a54 valid)
+  - gpubench-vk compute.light: 53.0 us/submit (d=2) -> 34.9 us/submit (d=8)
+  - GPU_FAULTS=0
+
+## 5. Physical mem Deep Sleep (rtcwake -d rtc1 -m mem -s 8)
+- Setup: unbound TB5 RTX 5070 (0002:03:00.0/.1) soft-removed + rmmod thunderbolt_net; thunderbolt_apple + TB5 INNOGRIT NVMe (0001:06:00.0) + dual 4K@120Hz + drm_aurora live; cable partner m3 steady on M3-MAIN-9305.
+- Cycle 1 & Cycle 2: PASS (suspend_stats: success=2)
+  - drm_aurora 302600000.gpu: Stage A S2R warm restart gen=1 complete (resumes=1)
+  - drm_aurora 302600000.gpu: Stage A S2R warm restart gen=2 complete (resumes=2)
+  - Dual 4K@120Hz displays and TB5 NVMe (0001:06:00.0) resumed cleanly; 0 Oops/WARN/BUG, 0 GPU faults.
+- Cycle 3 (and 100s retry): cleanly aborted in prepare (last_failed_errno=-5 / -EIO, no hang/panic):
+  - phy phy-40aa90000.phy.6: phy poweroff failed --> -5
+  - dwc3-apple 40a280000.usb: USB host recovery failed: -5
+- Root-cause port mapping: 40a280000.usb + 40aa90000.phy (phy.6) + 409ac0000.cio map to typec:port1 (USB-C Back Left, spmi-1/1-0a) — the M3 Pro <-> M4 mini proxy/Thunderbolt tether port (partner=none after 2 S2R cycles). Port 0 (Back Right) and Port 2 (Back Middle, TB5 dock + NVMe) had zero errors.
+
+## 6. RTB-2 SEP CSR Measured Boot Exact-Head Re-Verification (same day)
+- End-to-end one-shot RAM chainload on J773g (saved Stage 2 untouched): aura#883 (9d950cd4, PACK_LOGS=1) -> linux#6536 (fbdfe8e19eb1, 53/53 apple_sep* KUnit, handoff_active=1, csr_slot_flags=0x00000006, AURMBL01 472 B) -> aurora-platform#99 (105ef1510436) = 6/6 gates ACCEPT (4/4 ECDSA, dcrt.der -> pinned baa_user_root_ca, TBPM == DT == LocalPolicy, meta[11] sealedHashes[0] == replayed AURMBL01 digest bit-for-bit).
+- Clean saved-Stage-2 return boot: handoff_active=0, csr_*/measured_boot_log absent, ATTEST_OSKA_DAK_CMD 1370 B with sealedHashes=None, xART unchanged (max revision 2267).
