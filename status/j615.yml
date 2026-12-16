@@ -219,11 +219,13 @@ features:
     state: partial
   gpu:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
+    by: RyanTheTide
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-saved-gpu.md
     kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
-      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
+    note: 27.2 stub, installed Mesa e186063e44. GPU DT okay and renderD128 bound to
+      aurora-g16. GL and Borealis both Apple M3 (G15G C0). Offscreen glmark2 10873,
+      Vulkan render and compute 4/4, zero GPU faults or oopses.
     state: working
   gpu-rt-mesh:
     aura: dev-8785b07e4bf4
