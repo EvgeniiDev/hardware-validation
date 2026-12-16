@@ -12974,7 +12974,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub, saved EDGE. Both controllers bound to dwc3-apple. Prior host/device transfer evidence linked. No role change or preboot keyboard test in this run.",
+     "note": "27.2 stub, saved EDGE. Both dwc3-apple ports have a host-default role switch and share each reset with its USB2 PHY. Earlier transfers linked. No role swap or preboot input tested here.",
      "matches_pin": false
     },
     "tb-p2p": {
