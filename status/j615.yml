@@ -448,16 +448,15 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   tb-display-tunnel:
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-pr4319-exact-head-rows.log
-    note: 'linux#4319 merged (aaeac09c8927) and is in the saved default 735485e60c8c;
-      the 12-05 exact-head row passed (EG02 TB5 dock DP passthrough -> MSI 2560x1440@280
-      + VRR, DP audio -48.7 dBFS, evidence link). Was partial only because the old
-      default predated the merge. 12-15 BOARD-SYNC: no TB dock or TB display on any
-      port (sweep on the current saved default shows only the built-in root routers
-      and an XDomain link to the M1 Pro); re-row on the current default needs the
-      EG02 TB5 dock + MSI re-attached (hands, lanes/MORNING.md).'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/79
+    kernel: 07adaadd88ab
+    note: '27.2 stub. Thunderbolt showed a Linux peer, both DP connectors disconnected.
+      Need EG02 + MSI on the saved default. The 5 Dec #4319 trial passed 2560x1440
+      at 280 Hz with VRR and DP audio (evidence/j615/20261205-pr4319-exact-head-rows.log).'
     state: untested
   tb-p2p:
     aura: dev-8785b07e4bf4
