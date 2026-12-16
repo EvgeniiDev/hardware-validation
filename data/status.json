@@ -8173,12 +8173,12 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#gpu",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-saved-gpu.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-saved-gpu.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-fleet-mesa.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-fleet-mesa.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub, installed Mesa e186063e44. GPU DT okay and renderD128 bound to aurora-g16. GL and Borealis both Apple M3 (G15G C0). Offscreen glmark2 10873, Vulkan render and compute 4/4, zero GPU faults or oopses.",
+     "note": "Saved 27.2 system, Apple M3 G15G C0. Process-only Mesa 4b5e037d776d Vulkan overlay passed both render and compute CRC checks with zero GPU faults. Installed driver results linked separately. No EDGE boot.",
      "matches_pin": false
     },
     "gpu-rt-mesh": {
