@@ -1,5 +1,63 @@
 # Status for j293. Edit with tools/hv set; history: git log -p status/j293.yml
 features:
+  battery:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. macsmc-battery: 270
+      cycles, 47.7 of 58.2 Wh, 5.2 W average idle draw over 30 s, with Bluetooth,
+      avahi and Touch Bar services masked. Charge limit set to 80% and 100%, SMC read
+      back each, then restored; Omarchy keeps the saved limit for the next boot. Charging
+      on AC not observed (on battery during the run).'
+    state: partial
+  cpu-info:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. CPU-X not installed,
+      so lscpu + cpufreq: 4 Icestorm-M1 (600-2064 MHz) + 4 Firestorm-M1 (600-3204
+      MHz), CPUs 0-7 online, both clusters reached their max clock (see cpufreq).'
+    state: working
+  cpufreq:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. apple-cpufreq with
+      schedutil. time_in_state since boot: policy0 (Icestorm) 932 s at its 2064 MHz
+      max and 2843 s at 600 MHz; policy4 (Firestorm) 388 s at its 3204 MHz max and
+      3324 s at 600 MHz.'
+    state: working
+  cpuidle:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. apple_idle with the
+      menu governor: WFI and CPU PD states have usage and residency on all 8 cores
+      (cpu0 CPU PD 1.36M entries / 3782 s, cpu4 421k / 3837 s).'
+    state: working
+  crypto-aes:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. apple_aes ctr, cbc
+      and ecb-aes-apple-sio registered at priority 150 with kernel self-tests passed
+      (/proc/crypto).
+    state: working
   deep-sleep:
     aura: 1.0.0b18-g16648d69
     by: show0tim0e
@@ -12,6 +70,115 @@ features:
       panel backlight recovered, the 16 MiB NVMe hash matched, and there were no failed
       units or new kernel errors. Touch Bar display resume remains a separate follow-up.
     state: working
+  display:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. eDP-1 at 2560x1600@60.
+      apple-panel-bl stepped 140, 216, 292, 369 of 509, each value read back, then
+      restored. Pointer visible over the whole panel. The brightness change was not
+      checked by eye.
+    state: partial
+  ext-display:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. DP-1 on USB-C at 3440x1440:
+      picture sharp and steady at full resolution, pointer moves onto it (checked
+      by eye). The DCP logged 464 ''AFK[ep:27]: expected announce'' errors, 3 ''unable
+      to match service DCPDPDevice'' lines and 3 EPIC 0xe0000001 retcodes during the
+      run, starting before any lid event. Hotplug and HDMI not tested.'
+    state: partial
+  gpu:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. Apple M1 (G13G B1)
+      on the aurora DRM driver, Mesa 27.0.0-devel b55088aa4e: OpenGL 4.6, ES 3.2 and
+      Vulkan 1.4.370 (spec spot check, 0 missing). glmark2 off-screen 1080p 1213,
+      vkmark headless 6997. Max GPU clock not checked.'
+    state: partial
+  nvme:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. APPLE SSD AP0256Q fw
+      591.40.3, 0 media errors. fio, 1 GiB direct I/O on btrfs over dm-crypt: sequential
+      write 2246 MB/s, read 2753 MB/s, 4K random read 12669 IOPS at QD1 and 156708
+      at QD32. The dm-crypt root shows discard granularity 0, so TRIM does not reach
+      the SSD from root. Flush across sleep not tested.'
+    state: partial
+  perf-pmu:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. apple_icestorm_pmu
+      (type 10) and apple_firestorm_pmu (type 11) count user-mode cycles and instructions
+      through perf_event_open at perf_event_paranoid=2: the same loop gave 1.0998e9
+      instructions on cpu0 (337M cycles) and cpu4 (166M cycles).'
+    state: working
+  sensors-aop:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. aop-sensors-als reads
+      4.2 lux and 2321 K over IIO. The device tree's aop-las (lid angle) node has
+      no driver, and there is no lid-angle or motion IIO device.
+    state: partial
+  sep:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. apple_sep ready in
+      3535 ms with 12 endpoints and the key store open. apple-sep is the current hwrng:
+      a 64 KiB read gave 256 distinct bytes, 7.9973 bits/byte, zlib ratio 1.0004.
+      Secure storage writes not exercised (xART writes disabled).'
+    state: partial
+  smc:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. 19 temperature channels
+      on 8 hwmon devices, 12 of them on macsmc_hwmon (SoC die 34-40 C, NAND, battery
+      hotspot, Wi-Fi/BT module, charge regulator), fan reads 0 rpm (target 0, range
+      1199-7199), macsmc-ac present (online=0, AC not plugged in). Lid, power button
+      and RTC wake not tested.
+    state: partial
+  speakers:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. 2 s 440 Hz tone at
+      30% through the j293 convolver sink, heard without crackle or pop. Protection
+      here is speakersafetyd 3.0.0 (active, amps unlocked), not speakerguardd v2.
+    state: partial
   tb-p2p:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
@@ -24,4 +191,29 @@ features:
       single-stream reached 22.6 Gb/s from J293 and 22.1 Gb/s from J713, 4 streams
       14.3 and 16.9 Gb/s, all with retransmissions. Each Mac logged a GRO warning
       once. Replug, module reload and sleep not tested.
+    state: working
+  video:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. AVD through VA-API
+      (vaapi-copy): H.264 and HEVC test cards full screen on eDP-1, all 6 colour bars
+      correct. 1080p decode to null: H.264 497 fps, HEVC 495 fps, both slower than
+      software decode (1191 and 1269 fps). VP9 not tested.'
+    state: partial
+  wifi:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    kernel: 508e6329d3ba
+    note: Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
+      stub 13.5, Touch Bar modules blacklisted on the cmdline. BCM4378 (brcmfmac,
+      fw 18.20.383.15.7.8.150) via NetworkManager + iwd on 5 GHz channel 100 at 80
+      MHz. After a driver reload it re-associated in 2.70 s and passed traffic at
+      2.90 s. Bluetooth is masked on this Mac, so no BT coexistence load. Wi-Fi after
+      sleep not tested.
     state: working
