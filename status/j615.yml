@@ -176,12 +176,16 @@ features:
     state: partial
   display:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
-    state: working
+    by: RyanTheTide
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/d62fd39d14f37eaf881b006b738eb4ef0fbe806c/evidence/j615/20261217-pr6570-cdf881cb.md
+    issue: https://github.com/aurora-silicon/linux/issues/6627
+    kernel: 6c7b5e31918a
+    note: '27.2. Saved 07adaadd88ab display sweep passed. On the #6570 trial actual_brightness
+      went from 0 to 32 after 3/3 deep wakes with DPMS Off. Both CRTCs inactive at
+      final check. Physical light unverified. Saved return read 0. Retest from a clean
+      blank and check intentional unblank.'
+    state: partial
   display-audio:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
