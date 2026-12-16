@@ -133,6 +133,17 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: apple_aes (ctr/cbc/ecb-aes-apple-sio) bound
       and all 3 kernel crypto selftests passed.'
     state: working
+  deep-sleep:
+    aura: 1.0.0b21
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/deep-sleep-8537edfa.txt
+    kernel: 8537edfad77b
+    note: 'OS FW 27.2 / Aura 1.0.0b21: 3/3 real physical mem deep-sleep cycles (rtcwake
+      -d /dev/rtc1 -m mem -s 8): suspend_stats success=3 fail=0, boot object resumes
+      0->1->2->3 (14 coprocessors stopped, AUSS 0x3ff->0x300, 0 timeouts, suspend
+      ~0.38s / resume ~0.30s); post-wake reserved_regions 10x, eDP-1 3024x1964@120Hz,
+      Wi-Fi, vkcube PASS, 0 faults.'
+    state: working
   display:
     aura: 1.0.0b21
     by: DjDeveloperr

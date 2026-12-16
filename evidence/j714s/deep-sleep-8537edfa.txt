@@ -1,0 +1,90 @@
+=== PRE-SLEEP 2026-12-16T03:59:55Z ===
+Linux aurora-j714s 7.3.0-m5-8537edfa+ #1 SMP PREEMPT_DYNAMIC Tue Dec 15 20:28:22 EST 2026 aarch64 GNU/Linux
+s2idle [deep]
+Volume: 0.00 [MUTED]
+RESERVED_REGIONS_10X=OK
+Monitor eDP-1 (ID 0):
+	3024x1964@120.00000 at 596x1440
+Selected GPU 0: Apple M5 Pro (G17S B1), type: IntegratedGpu, apiVersion: 4211058 (1.4.370), driverVersion: 109457507 (26.99.99) 
+VKCUBE=PASS
+PRE_SUSPEND_STATS: success=0 fail=0
+=== CYCLE 1 START 2026-12-16T03:59:55Z ===
+Volume: 0.00 [MUTED]
+rtcwake: wakeup from "mem" using /dev/rtc1 at Wed Dec 16 04:00:04 2026
+Volume: 0.00 [MUTED]
+CYCLE 1 WAKE 2026-12-16T04:00:09Z elapsed_ms=10266 success=1 fail=0
+RESERVED_REGIONS_10X=OK
+Monitor eDP-1 (ID 0):
+	3024x1964@120.00000 at 596x1440
+Selected GPU 0: Apple M5 Pro (G17S B1), type: IntegratedGpu, apiVersion: 4211058 (1.4.370), driverVersion: 109457507 (26.99.99) 
+VKCUBE=PASS
+    inet 10.0.0.55/24 brd 10.0.0.255 scope global noprefixroute wlp1s0f0
+=== CYCLE 2 START 2026-12-16T04:00:09Z ===
+Volume: 0.00 [MUTED]
+rtcwake: wakeup from "mem" using /dev/rtc1 at Wed Dec 16 04:00:18 2026
+Volume: 0.00 [MUTED]
+CYCLE 2 WAKE 2026-12-16T04:00:23Z elapsed_ms=9863 success=2 fail=0
+RESERVED_REGIONS_10X=OK
+Monitor eDP-1 (ID 0):
+	3024x1964@120.00000 at 596x1440
+Selected GPU 0: Apple M5 Pro (G17S B1), type: IntegratedGpu, apiVersion: 4211058 (1.4.370), driverVersion: 109457507 (26.99.99) 
+VKCUBE=PASS
+    inet 10.0.0.55/24 brd 10.0.0.255 scope global noprefixroute wlp1s0f0
+=== CYCLE 3 START 2026-12-16T04:00:23Z ===
+Volume: 0.00 [MUTED]
+rtcwake: wakeup from "mem" using /dev/rtc1 at Wed Dec 16 04:00:32 2026
+Volume: 0.00 [MUTED]
+CYCLE 3 WAKE 2026-12-16T04:00:37Z elapsed_ms=9863 success=3 fail=0
+RESERVED_REGIONS_10X=OK
+Monitor eDP-1 (ID 0):
+	3024x1964@120.00000 at 596x1440
+Selected GPU 0: Apple M5 Pro (G17S B1), type: IntegratedGpu, apiVersion: 4211058 (1.4.370), driverVersion: 109457507 (26.99.99) 
+VKCUBE=PASS
+    inet 10.0.0.55/24 brd 10.0.0.255 scope global noprefixroute wlp1s0f0
+=== POST-3X SUMMARY 2026-12-16T04:00:38Z ===
+POST_SUSPEND_STATS: success=3 fail=0
+
+0
+
+--- SLEEP/WAKE DMESG ---
+[    1.558062] systemd[1]: No hostname configured, using default hostname.
+[    1.587648] systemd[1]: Queued start job for default target Initrd Default Target.
+[    2.343977] apple-dcp 48ae00000.dcp: RTKit: syslog message: ableCompensator.cpp:173: IOMFB setup_table: Could not find table 'display-backlight-compensation-v1' in registry. Using default table.
+[    2.440976] apple-dcp 48ae00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:3293: IOMFB:create_default_fb_surface: Creating default FB surface failed - width = 3024, height = 1964
+[   42.106754] PM: suspend entry (deep)
+[   42.560507] PM: suspend devices took 0.406 seconds
+[   42.699073] apple-sleep 280600000.sleep-controller: 14 coprocessors up and stopped
+[   42.699073] apple-sleep 280600000.sleep-controller: entry: idle words lowered 0x14f (0 timed out), capped at 4 0x0
+[   42.699073] apple-sleep 280600000.sleep-controller: entry: AUSS 0x3ff -> 0x300, lowered 0x10 (0 timed out)
+[   42.699073] apple-sleep 280600000.sleep-controller: 187 of 216 AP pins changed by the sleep, all put back
+[   42.715207] apple-sleep 280600000.sleep-controller: wake status set: AP 76 NUB.SPMI0Sw3IRQ
+[   42.715772] macsmc 28c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[   42.717229] apple-sleep 280600000.sleep-controller: wake events: NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc
+[   42.717405] apple-sleep 280600000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[   43.273488] PM: resume devices took 0.304 seconds
+[   43.326188] PM: suspend exit
+[   47.487649] PM: suspend entry (deep)
+[   47.888420] PM: suspend devices took 0.377 seconds
+[   48.010053] apple-sleep 280600000.sleep-controller: 14 coprocessors up and stopped
+[   48.010053] apple-sleep 280600000.sleep-controller: entry: idle words lowered 0xf (0 timed out), capped at 4 0x0
+[   48.010053] apple-sleep 280600000.sleep-controller: entry: AUSS 0x3ff -> 0x300, lowered 0x10 (0 timed out)
+[   48.010053] apple-sleep 280600000.sleep-controller: 187 of 216 AP pins changed by the sleep, all put back
+[   48.026355] apple-sleep 280600000.sleep-controller: wake status set: AP 76 NUB.SPMI0Sw3IRQ
+[   48.027185] macsmc 28c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[   48.028519] apple-sleep 280600000.sleep-controller: wake events: NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc
+[   48.028701] apple-sleep 280600000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+[   48.574426] PM: resume devices took 0.303 seconds
+[   48.627069] PM: suspend exit
+[   52.799696] PM: suspend entry (deep)
+[   53.195393] PM: suspend devices took 0.374 seconds
+[   53.317800] apple-sleep 280600000.sleep-controller: 14 coprocessors up and stopped
+[   53.317800] apple-sleep 280600000.sleep-controller: entry: idle words lowered 0xf (0 timed out), capped at 4 0x0
+[   53.317800] apple-sleep 280600000.sleep-controller: entry: AUSS 0x3ff -> 0x300, lowered 0x10 (0 timed out)
+[   53.317800] apple-sleep 280600000.sleep-controller: 187 of 216 AP pins changed by the sleep, all put back
+[   53.334088] apple-sleep 280600000.sleep-controller: wake status set: AP 76 NUB.SPMI0Sw3IRQ
+[   53.334748] macsmc 28c600000.smc: wake record: MBSE 0x10650, MBSW 00 00 00 00 00 00 00 00
+[   53.336175] apple-sleep 280600000.sleep-controller: wake events: NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc
+[   53.336353] apple-sleep 280600000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+[   53.885187] PM: resume devices took 0.301 seconds
+[   53.941764] PM: suspend exit
+ALL_3_CYCLES_DONE
