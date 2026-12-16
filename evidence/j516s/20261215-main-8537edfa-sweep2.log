@@ -1,0 +1,85 @@
+=== J516S HARDWARE-VALIDATION SWEEP ON 8537edfad77b ===
+Wed Dec 16 02:30:41 UTC 2026
+Linux alarm 7.3.0-j516s-8537edfa+ #11 SMP PREEMPT_DYNAMIC Tue Dec 15 20:11:16 EST 2026 aarch64 GNU/Linux
+aura_stage1=1.0.0b17-gf52d8324
+aura_stage2=1.0.0b20-g10f2289c
+os_fw=27.2
+uboot=2026.07-g91409c2870a5
+audio=Volume: 0.00 [MUTED]
+
+=== 1. CAPTURE-PRIVACY-OVERLAY (WORKING) ===
+param.mode=1
+param.camera=on
+param.style=auto
+param.panel_off=revoke
+param.position=0,0
+param.uncovered=0
+card1-eDP-1.capture_privacy_indicator=kernel
+video0.capture_privacy_indicator=kernel
+pcmC0D0c.capture_privacy_indicator=kernel
+pcmC0D1c.capture_privacy_indicator=kernel
+idle=off 0 0 0 0 none uncovered=0
+camera_only=camera 1921 30 14 14 dot uncovered=0
+v4l2_rc=0
+post_camera=off 0 0 0 0 none
+
+=== 2. SECURE-BOOT (PARTIAL - DT MEASUREMENTS) ===
+lockdown=[none] integrity confidentiality
+boot-security.flavour=dev
+boot-security.stage1-flavour=dev
+boot-security.stage=stage2
+boot-security.policy=off
+boot-security.uefi-secure-boot=off
+boot-security.state=unverified
+boot-security.apple,crypto-hash-method=sha2-384
+measurement@0: stage=stage1 component=next-stage verdict=unsigned policy=off sha256=0b2553fd3999d385effcc5b729dd74be03203605604a04ddaa5379fd690f6502
+measurement@1: stage=stage2 component=dtb verdict=measured policy=off sha256=fb337a8836b249511d9d058c1d708951381116e1b466a8ece8f0b857020e9892
+measurement@2: stage=stage2 component=kernel verdict=measured policy=off sha256=dcf3904d65b8fde1e2d504535dcf2a54ca4f42cd55e8f941874f5248626f6f1c
+measurement@3: stage=u-boot component=efi-image verdict=measured policy=off sha256=c8d7e9b5b18af3ef2131273e90174761e5487377bba56b21f4c1c9da4979e4bb
+measurement@4: stage=u-boot component=efi-image verdict=measured policy=off sha256=7b3507a2b80d9d93fc5a2ac3c560eecf38e9f942176e1aa3084fc9ac3c2c6131
+
+=== 3. WIFI-6GHZ (PARTIAL) ===
+band4_enabled_channels=59
+band4_disabled_channels=1
+Connected to 10:5a:95:34:77:b3 (on wld0)
+	SSID: Welcome 89
+	freq: 5220.0
+	RX: 126573874 bytes (117703 packets)
+	TX: 3186148 bytes (21240 packets)
+	signal: -55 dBm
+	rx bitrate: 866.6 MBit/s
+	tx bitrate: 866.7 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 2
+
+=== 4. HDMI-CEC (PARTIAL) ===
+	Driver Name                : apple-dcp
+	Adapter Name               : 2d2c00000.dcp
+		Logical Addresses
+	Available Logical Addresses: 4
+	Physical Address           : 1.0.0.0
+	Logical Address Mask       : 0x0010
+	OSD Name                   : 'Playback'
+	Logical Addresses          : 1 (Allow RC Passthrough)
+	  Logical Address          : 4 (Playback Device 1)
+	    Logical Address Type   : Playback
+	    1.0.0.0: Playback Device 1
+
+=== 5. ZERO-REBOOT REFRESHES (notch, cpuidle, perf-pmu, nfc) ===
+notch_dt=490
+cpuidle_state1_1s: active_cpus=12/12 total_ms=11044.2
+pmu_type=10
+audio_end=Volume: 0.00 [MUTED]
+
+=== SUPPLEMENTAL VERBATIM CAPTURE-PRIVACY TRANSITIONS (SAME BOOT 8537edfad77b) ===
+[ 4576.244612] capture_privacy: mode raised from 0 to 1
+[ 4619.061844] capture_privacy: cameras with an in-use light are gated too from their next stream
+MIC_ONLY: ind=mic 1921 30 14 14 dot pcmC0D0c=1 pcmC0D1c=0 uncovered=0
+CAM_ONLY: ind=camera 1921 30 14 14 dot uncovered=0 -> POST_CAM: ind=off 0 0 0 0 none
+CAM+MIC:  ind=both 1921 30 14 14 dot uncovered=0
+RETURN_IDLE_AT_6s: ind=off 0 0 0 0 none pcmC0D0c=0 uncovered=0
+ratchet_check: echo 0 > mode -> Operation not permitted; echo auto > camera -> Operation not permitted
+
+=== SUPPLEMENTAL WIFI-6GHZ & HDMI-CEC CHECKS ===
+iw dev wld0 scan flush + 59-channel 6GHz active/passive scan: 0 6GHz BSSes at m3 desk (Welcome 89 is 2.4/5 GHz only; neighbour Bluehome advertises RNR operating class 134 at -82 dBm on 5 GHz, out of 6 GHz range).
+cec-ctl -d /dev/cec0 --playback -t 0 --give-device-vendor-id --give-osd-name --give-device-power-status:
+  Tx (4 -> 0) GIVE_DEVICE_VENDOR_ID / GIVE_OSD_NAME / GIVE_DEVICE_POWER_STATUS: Tx, Not Acknowledged (1), Max Retries (Dell S2725QC has no CEC).
+  --clear: Logical Addresses: 0, Logical Address Mask: 0x0000.
