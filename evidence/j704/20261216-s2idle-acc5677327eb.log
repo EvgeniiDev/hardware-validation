@@ -1,0 +1,56 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) s2idle live validation — 2026-12-16
+# Hostname, username, home paths, BD_ADDR, and partition UUIDs redacted.
+
+RESULT s2idle working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+os_fw_version: 27.2
+system_fw_version: 27.2
+cmdline: BOOT_IMAGE=/vmlinuz-linux-aurora root=UUID=<redacted> rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0
+boot_mode: default unmodified stock kernel and DTB (Wave 7, carries soc/sep@30a600000 with apple_sep bound)
+
+=== rtcwake s2idle test (8 s alarm on /dev/rtc0 apple-pmu-rtc, apple_sep bound) ===
+pre_suspend_stats: success=3 fail=0
+pre_mem_sleep: s2idle [deep]
+$ sudo rtcwake -d /dev/rtc0 -m freeze -s 8
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "freeze" using /dev/rtc0 at Wed Dec 16 01:30:58 2026
+post_suspend_stats: success=4 fail=0
+post_mem_sleep: s2idle [deep]
+
+=== kernel s2idle log ===
+Dec 16 01:30:50 <host> kernel: PM: suspend entry (s2idle)
+Dec 16 01:30:50 <host> kernel: Filesystems sync: 0.000 seconds
+Dec 16 01:31:00 <host> kernel: Freezing user space processes
+Dec 16 01:31:00 <host> kernel: Freezing user space processes completed (elapsed 0.001 seconds)
+Dec 16 01:31:00 <host> kernel: OOM killer disabled.
+Dec 16 01:31:00 <host> kernel: Freezing remaining freezable tasks
+Dec 16 01:31:00 <host> kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+Dec 16 01:31:00 <host> kernel: sn201202x 2-0c: system power state S3 in 11 ms
+Dec 16 01:31:00 <host> kernel: sn201202x 1-0c: system power state S3 in 11 ms
+Dec 16 01:31:00 <host> kernel: sn201202x 1-0a: system power state S3 in 11 ms
+Dec 16 01:31:00 <host> kernel: apple-dcp 506e00000.dcp: RTKit: Initializing (protocol version 12)
+Dec 16 01:31:00 <host> kernel: apple-dcp 286e00000.dcp: RTKit: Initializing (protocol version 12)
+Dec 16 01:31:00 <host> kernel: apple-dcp 286e00000.dcp: set_digital_out_mode(color:1 timing:2) "3024x1964": 120 804560 3024 3032 3064 3104 1964 2066 2074 2160 0x48 0x5
+Dec 16 01:31:00 <host> kernel: apple-dcp 286e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:12
+Dec 16 01:31:00 <host> kernel: rtkit-helper 394600000.mtp: RTKit: syslog message: actuator_cr.c:133: Intercepted 0x21 click handoff: 01
+Dec 16 01:31:00 <host> kernel: sn201202x 1-0a: system power state S0 in 11 ms
+Dec 16 01:31:00 <host> kernel: sn201202x 1-0c: system power state S0 in 11 ms
+Dec 16 01:31:00 <host> kernel: sn201202x 2-0c: system power state S0 in 10 ms
+Dec 16 01:31:00 <host> kernel: Restarting tasks: Done
+Dec 16 01:31:00 <host> kernel: PM: suspend exit
+
+=== post-resume verification ===
+apple_pmp RTKit crash: none (0 crashes; resolves prior #3791 partial note)
+trackpad haptic click handoff: active (01)
+systemctl --failed: 0 loaded units listed
+Also verified an earlier 115 s lid-close s2idle cycle in the same boot (00:48:56 -> 00:50:51, lid open wakeup, suspend_stats success 0 -> 1, fail=0, 0 crashes).

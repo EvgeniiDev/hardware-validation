@@ -280,17 +280,17 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   s2idle:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-06'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/findings/13-sleep-and-sep-experiments.md
-    issue: https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440991876
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 's2idle completes on the release device tree. With a tree that carries soc/sep@30a600000
-      the suspend crashes apple_pmp (RTKit: co-processor has crashed) and the trackpad
-      loses its haptic click until reboot; reported in #3791. mem_sleep offers s2idle
-      only.'
-    state: partial
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-s2idle-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (with soc/sep@30a600000
+      in DTB and apple_sep bound): rtcwake -d /dev/rtc0 -m freeze -s 8 entered s2idle
+      and woke cleanly on apple-pmu-rtc alarm (suspend_stats success 3 -> 4, fail=0,
+      0 apple_pmp crashes, trackpad click handoff 01 intact, 0 failed units); also
+      completed a 115 s lid-close s2idle cycle earlier in the same boot.'
+    state: working
   scaler:
     aura: 1.0.0b19
     by: wyr1028
