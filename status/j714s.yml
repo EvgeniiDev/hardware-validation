@@ -27,6 +27,25 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: macsmc-battery 100% Full, 83 cycles, 94.0%
       health, 13.044 V, charge_control_end_threshold=100.'
     state: working
+  bench-cpu:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://browser.geekbench.com/v6/cpu/19603258
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS
+      on AC (balanced, 18 cores, 60.4 GB, all 32 SC+MC workloads); log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log.'
+    state: working
+  bench-gpu:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://browser.geekbench.com/v6/compute/7017911
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: Geekbench 6.7.1 Preview Linux/AArch64 GPU Vulkan
+      PASS on Apple M5 Pro (G17S B1, Borealis Mesa 27.0.0-devel, 8/8 workloads, 0
+      faults; OpenCL/rusticl not installed on ALARM); log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log.'
+    state: working
   bluetooth:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -55,6 +74,27 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: MacBook Pro Camera (580000000.isp, fw 27.2.0,
       /dev/video0) live 3-frame v4l2-ctl --stream-mmap capture PASS, 0 ISP errors.'
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: kernel capture_privacy active (mode 1 strict,
+      style auto, panel off: revoke, camera: auto); Hyprland desktop on ALARM (GNOME
+      visual overlay not exercised).'
+    state: partial
+  center-stage:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: apple-isp (/dev/video0, fw 27.2.0) exposes
+      1920x1080, 1760x1328, 1328x1760, 1552x1552, 1080x1920; live 3-frame NV12 captures
+      PASS at 1920x1080 and 1760x1328 (0 ISP errors); Center Stage auto-framing/Desk
+      View not exercised.'
+    state: partial
   cpu-info:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -79,12 +119,11 @@ features:
     aura: 1.0.0b21
     by: DjDeveloperr
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
     kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: cpuidle (menu) exposes two WFI states (state0/state1)
-      with active residency (state1 usage +59 in 0.5 s); deeper cluster idle is not
-      exposed.'
-    state: partial
+    note: 'OS FW 27.2 / Aura 1.0.0b21: cpuidle (menu) WFI idle states active (cpu0
+      state0 usage=514, state1 usage=775567, +59 in 0.5 s).'
+    state: working
   crypto-aes:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -103,6 +142,16 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: internal eDP-1 (apple-dcp 48ae00000.dcp, fw
       27.2.0) 3024x1964@120Hz (26 modes), apple-panel-bl backlight live (6/600).'
     state: working
+  display-audio:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: dcpaud_comp_ops bound (ALSA cards 8-10 Apple
+      USB-C DisplayPort) + TB5 eGPU HDA NVidia card 2 (HDMI 0..3); output sinks kept
+      strictly Volume 0.00 MUTED with zero audible playback per lab mute policy.'
+    state: partial
   egpu:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -241,6 +290,16 @@ features:
       32 C) 10.6 GB/s direct read (256 MiB in 0.0254 s), 4K TRIM supported, clean
       across 3/3 s2idle cycles.'
     state: working
+  nvram:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: spi_apple_qspi loads cleanly, but t6050-j714s.dts
+      leaves qspi@505118000 disabled (unlike t6050-k114-k116.dtsi and t6050-j775d.dts),
+      so no /dev/mtd/by-name/nvram partition is exposed yet.'
+    state: partial
   perf-pmu:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -263,12 +322,13 @@ features:
     aura: 1.0.0b21
     by: DjDeveloperr
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
     kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: apple-prores (48d000000.prores, /dev/video14..15)
-      bound and enumerates PRES; end-to-end ProRes clip encode/decode not yet run
-      on 8537edfa.'
-    state: partial
+    note: 'OS FW 27.2 / Aura 1.0.0b21: apple-prores (48d000000.prores, id 0x40018)
+      live 5-frame 640x480 NV16 -> PRES hardware encode (/dev/video14, valid icpf
+      magic 36044-36104 B) + hardware decode (/dev/video15, 5/5 non-zero 614400 B
+      NV16 frames), 0 errors.'
+    state: working
   reboot:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -317,6 +377,16 @@ features:
       [17a0:9755] rev 2, mmc0, ADMA 64-bit) bound cleanly; no SDXC card inserted for
       read/write test.'
     state: partial
+  secure-boot:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: /sys/kernel/security/lockdown is [none], no
+      /dev/tpm*, trial boot without enforcing UEFI Secure Boot or signed UKI.'
+    state: broken
   sensors-aop:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -345,6 +415,16 @@ features:
       die 43.6 C), 7 power channels, Fan 1 & Fan 2 readable, lid/power events, macsmc-rtc
       rtc0 + rtc1 wake verified across 3/3 s2idle cycles.'
     state: working
+  sme:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: linux#6008 (32e972a891cf) keeps Arm SME off
+      by default on Apple SoCs without SVE (AT_HWCAP2 SME bit unset, prctl(PR_SME_GET_VL)=-1
+      on default cmdline).'
+    state: partial
   stub-272:
     by: moritzvonhase
     date: '2026-12-05'
@@ -371,6 +451,16 @@ features:
       USB4 Gen4 (gen=4, rs_fec=1, l0_en=1, l1_en=1, TxFFE RX Gen4 Line 0+1, 2x40 Gb/s
       = 80 Gb/s) to TREBLEET TBT5 eGPU (Intel JHL9480 Barlow Ridge 80G).'
     state: working
+  thread:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    issue: https://github.com/aurora-silicon/linux/issues/2390
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: no 802.15.4 / wpan interface exposed on Apple
+      N1; 0000:01:00.1 [106b:1902] is claimed internally by apple_centauri_t6050.'
+    state: broken
   touchid-internal:
     aura: 1.0.0b21
     by: DjDeveloperr
@@ -467,3 +557,14 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: apple_centauri_t6050 enables 59 6 GHz channels
       and live-discovers 6 GHz AP in iw scan (2.4GHz=19, 5GHz=3, 6GHz=1).'
     state: working
+  wifi7:
+    aura: 1.0.0b21
+    by: DjDeveloperr
+    date: '2026-12-15'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    issue: https://github.com/aurora-silicon/linux/issues/4730
+    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
+    note: 'OS FW 27.2 / Aura 1.0.0b21: apple_centauri_t6050 (fw Rev 92.4.3 PrxB1)
+      registers HE on 2.4/5/6 GHz (59 6 GHz channels) with no EHT / 320 MHz / MLO
+      capabilities in iw phy phy0 info.'
+    state: broken
