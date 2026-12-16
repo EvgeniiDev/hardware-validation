@@ -4632,14 +4632,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 34,
-    "partial": 2,
+    "working": 35,
+    "partial": 1,
     "broken": 0,
     "untested": 13,
     "na": 0,
     "applicable": 49,
     "working_on_pin": 0,
-    "stale_working": 34
+    "stale_working": 35
    },
    "features": {
     "boot": {
@@ -4720,14 +4720,14 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#speakers",
      "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-aid6-speakers-ladder.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-aid6-speakers-ladder.log",
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21-g500e5111",
-     "note": "FW 27.2; ALSA card 0 AppleJ274 + cs42l83 2-0048 Rev B0 bound; aurora-diag@9814ad3 read-only PASS (no protected speaker amps on J274; audible playback not yet exercised).",
+     "note": "FW 27.2 (26B123); speakerguardd-v2 1.0.0~alpha.2-14 (4975d8e1) + aurora-speaker-upgrade 0.1-17 (AID6 atsp, tas2770 1-0031, V/I sense proven): 420 s 0.3/0.6/1.0 pink-noise ladder (-8.18 dBFS RMS) passed (39,736 records, lost=0, health_or=0x0, coil max 146.12 C, mag max 100.12 C, Pmod max 3.517 W, limiter held -3.652 dB); kill -9 at 270 s withdrew protection immediately, carried thermal state (141.22 -> 140.51 C), and re-granted in 1.362 s (1 start refused); clean idle release to Speaker Protection=0, 0 errors.",
      "matches_pin": false
     },
     "headphones": {
