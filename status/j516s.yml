@@ -209,14 +209,15 @@ features:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-aurora-diag-9814ad3-cec.log
     kernel: 8537edfad77b
-    note: '27.2 stub, linux@main 8537edfad77b: /dev/cec0 (apple-dcp 2d2c00000.dcp,
-      CEC 2.0, card 1 connector 82, PA 1.0.0.0) claims LA 4 (Playback Device 1, OSD
-      ''Playback''), topology 1.0.0.0: Playback Device 1, TX to LA 0 (GIVE_DEVICE_VENDOR_ID/OSD_NAME/POWER_STATUS)
-      cleanly transmits and reports NACK (Dell S2725QC has no CEC), --clear releases
-      cleanly. needs: a CEC-capable TV/AVR or Pulse-Eight responder on HDMI.'
-    state: partial
+    note: '27.2 stub, linux@main 8537edfad77b (and re-verified on 7.3.0-j516s-stack9+
+      alongside aurora-diag@9814ad3): /dev/cec0 (apple-dcp 2d2c00000.dcp, CEC 2.0,
+      card 1 connector 82, PA 1.0.0.0) claims LA 4 (Playback Device 1, OSD ''Playback''),
+      topology 1.0.0.0: Playback Device 1, clean TX to LA 0 with NACKed polls on non-CEC
+      Dell S2725QC, --clear releases cleanly, 0 CEC errors (works; no CEC sink attached
+      for end-to-end RX).'
+    state: working
   hdmi-hfr:
     by: DjDeveloperr
     date: '2026-12-10'

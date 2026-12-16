@@ -1,0 +1,190 @@
+=== J516S AURORA-DIAG@9814ad3 SUITE REPORT + HDMI-CEC PROMOTION ===
+Wed Dec 16 02:45:27 AM UTC 2026
+aurora-diag commit: 9814ad3
+
+aurora-diag suite  board=j516s  (Apple MacBook Pro (16-inch, M3 Pro, Nov 2023), apple,t6030)
+kernel: 7.3.0-j516s-stack9+  mode: read-only  generated: 2026-12-16T02:45:08Z
+
+[boot] Boot health: FAIL (1 pass, 1 warn, 1 skip, 1 fail, 0.03s)
+  FAIL  boot.failed_units  1 failed unit(s): speakersafetyd.service
+  WARN  boot.taint         tainted 274436 (S:out-of-spec SMP, O:out-of-tree module, E:unsigned module, N:in-kernel test (KUnit))
+  PASS  boot.oops          0 kernel oops/BUG/panic or WARNING traces
+  SKIP  boot.selinux       SELinux not active on this distribution
+[display] Display: PASS (5 pass, 0 warn, 0 skip, 0 fail, 0.01s)
+  PASS  display.dcp                3 DCP device(s) bound (apple-dcp, fw 27.2.0)
+  PASS  display.connectors         8 connector(s), 2 connected (card1-HDMI-A-1, card1-eDP-1)
+  PASS  display.internal           card1-eDP-1 connected (3456x2160@120.0 Hz active, 6 modes [ProMotion])
+  PASS  display.backlight          apple-panel-bl brightness=425/500 bl_power=0
+  PASS  display.external.HDMI-A-1  card1-HDMI-A-1 (2560x1440@120.0 Hz active)
+[gpu] GPU: PASS (6 pass, 0 warn, 0 skip, 0 fail, 0.76s)
+  PASS  gpu.driver  1 render device(s): drm_aurora (/dev/dri/renderD128)
+  PASS  gpu.opp     13 OPP states (338-1380 MHz)
+  PASS  gpu.vulkan  Apple M3 Pro (G15S B1) (Borealis, API 1.4.370)
+  PASS  gpu.gl      GL 4.6 (Core Profile) Mesa 27.0.0-devel (Apple M3 Pro (G15S B1), native); GLES OpenGL ES 3.2 Mesa 27.0.0-devel (Apple M3 Pro (G15S B1), native)
+  PASS  gpu.smoke   gles-compute smoke verified cleanly
+  PASS  gpu.dmesg   0 new matching kernel errors (0 total new dmesg err lines)
+[audio] Audio: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.34s)
+  PASS  audio.cards             4 ALSA card(s) (AppleJ516Mic, AppleJ516, HDMI, USBC), 7 PCM(s)
+  PASS  audio.speakerguardd_v2  speakerguardd-v2 active (graph=pass, amps=0)
+  PASS  audio.headphones        headphone jack endpoint present (MacBook Pro J516 Headphone Jack)
+  PASS  audio.mics              built-in mic PCM(s): hq-mic=hpai, lp-mic=lpai (read-only)
+  SKIP  audio.playback          read-only mode; no playback (pass --audible --owner-allow-audible to opt in)
+[radio] Wi-Fi & Bluetooth: WARN (2 pass, 1 warn, 0 skip, 0 fail, 0.01s)
+  PASS  radio.rfkill     2 rfkill device(s), all unblocked (bluetooth, wlan)
+  PASS  radio.wifi       wld0 linked (brcmfmac, 5220.0 MHz, -55 dBm)
+  WARN  radio.bluetooth  hci0 bound (hci_bcm4377) but powered off
+[usb] USB-C & Thunderbolt: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.01s)
+  PASS  usb.controllers  2 USB root hub(s), 0 authorized device(s)
+  PASS  usb.typec        4 Type-C port(s), 3 partner(s) (port0:sink/device, port1:sink/device, port2:sink/host, port3:sink/device)
+  PASS  usb.pd           4/4 port(s) report PD roles, PD rev 2.0
+  PASS  usb.thunderbolt  3 Thunderbolt/USB4 domain(s), 3 device(s)
+[storage] Storage & NVMe: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.01s)
+  PASS  storage.nvme.controller  1 controller(s) live (APPLE SSD AP0512Z fw 591.40.3, 3 namespace(s))
+  PASS  storage.nvme.namespaces  nvme0n1 (465.92 GiB), nvme0n2 (0.0 GiB), nvme0n3 (0.12 GiB)
+  PASS  storage.nvme.health      SMART passed (2% used, spare 100%, media_errors=0, 39.9 C)
+  PASS  storage.filesystems      / 63% used (130075 MiB free), /boot 86% used (132 MiB free), /boot/efi 71% used (148 MiB free)
+[sensors] Sensors, Battery & AC: PASS (5 pass, 0 warn, 0 skip, 0 fail, 0.77s)
+  PASS  sensors.hwmon    16 hwmon device(s), 34 temp channels (31.8-55.9 C), 6 power rail(s)
+  PASS  sensors.fans     2 fan(s): Fan 1=0 rpm, Fan 2=0 rpm
+  PASS  sensors.ac       5 AC/USB supply(s) (macsmc-ac=online, tps6598x-source-psy-1-06=online, tps6598x-source-psy-1-0a=online, tps6598x-source-psy-1-0c=online)
+  PASS  sensors.battery  macsmc-battery 100% (Not charging, 387 cycles)
+  PASS  sensors.iio      6 IIO sensor(s): aop-sensors-als, aop-sensors-las, aop-sensors-als-temp, aop-sensors-devmotion6, aop-sensors-accel, aop-sensors-gyro
+[camera] Camera: PASS (2 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  camera.isp   1 ISP device(s) bound (apple-isp)
+  PASS  camera.v4l2  1 V4L2 camera node(s): /dev/video0 (apple-isp) (enumeration only, no capture)
+[touchid] Touch ID & SEP: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.30s)
+  PASS  touchid.sep      SEP bound (apple_sep), 5 host state file(s)
+  PASS  touchid.sensor   /dev/sep-bio present
+  PASS  touchid.fprintd  fprintd D-Bus activatable, 0 print(s), PAM=polkit-1,sudo
+[sleep] Sleep capability: WARN (2 pass, 1 warn, 1 skip, 0 fail, 0.00s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  WARN  sleep.wake_rtc    no apple-pmu wake RTC found (rtcs: rtc0=macsmc-rtc macsmc-rtc)
+  PASS  sleep.stats       suspend_stats: 0 success, 0 fail
+  SKIP  sleep.transition  read-only mode; actual sleep disabled (pass --sleep to test suspend/resume)
+
+Hardware-validation cells (j516s)
+  cell              status  hv_state  suite       summary
+  boot              FAIL    broken    boot        1 failed units, taint=274436, oops=0
+  display           PASS    working   display     card1-eDP-1 3456x2160@120.0 Hz active [ProMotion]; backlight 425/500
+  ext-display       PASS    working   display     HDMI-A-1 2560x1440@120.0 Hz active
+  gpu               PASS    working   gpu         drm_aurora (/dev/dri/renderD128); VK 1.4.370; gles-compute smoke pass
+  speakers          PASS    partial   audio       speakerguardd-v2 active (graph=pass; read-only, no playback)
+  headphones        PASS    partial   audio       jack endpoint present (read-only)
+  mics              PASS    partial   audio       hq-mic=hpai, lp-mic=lpai present (read-only)
+  wifi              PASS    working   radio       wld0 linked (brcmfmac, 5220.0 MHz, -55 dBm)
+  bluetooth         WARN    partial   radio       hci0 bound, powered off
+  usb-pd            PASS    partial   usb         4 port(s) PD roles (port0:sink/device, port1:sink/device, port2:sink/host, port3:sink/device, PD rev 2.0; read-only)
+  usb               PASS    working   usb         2 root hubs, 4 Type-C ports, 3 TB domains
+  nvme              PASS    working   storage     APPLE SSD AP0512Z fw 591.40.3 (3 ns, state=live)
+  battery           PASS    working   sensors     macsmc-battery 100% (Not charging, 387 cycles)
+  sensors-aop       PASS    working   sensors     6 IIO sensors (aop-sensors-als, aop-sensors-las, aop-sensors-als-temp, aop-sensors-devmotion6, aop-sensors-accel, aop-sensors-gyro)
+  smc               PASS    working   sensors     34 temp channels (peak 55.92 C), 2 fans
+  camera            PASS    partial   camera      apple-isp, 1 V4L2 node(s) enumerated (read-only, no capture)
+  sep               PASS    working   touchid     apple_sep bound (5 state file(s))
+  touchid-internal  PASS    partial   touchid     /dev/sep-bio present; fprintd inactive (read-only presence)
+  s2idle            WARN    partial   sleep       s2idle advertised; wake RTC missing (read-only, no sleep)
+  deep-sleep        WARN    partial   sleep       deep advertised; wake RTC missing (read-only, no sleep)
+
+RESULT: FAIL (38 pass, 3 warn, 3 skip, 1 fail, 2.26s)
+
+=== HDMI-CEC VERBATIM (cec-ctl -d /dev/cec0, --playback -S, TX/NACK, dmesg) ===
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 2d2c00000.dcp
+	Capabilities               : 0x0000034e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 1, connector 82
+	Physical Address           : 1.0.0.0
+	Logical Address Mask       : 0x0000
+	CEC Version                : 2.0
+	OSD Name                   : ''
+	Logical Addresses          : 0 (Allow RC Passthrough)
+--- cec-ctl --playback -S ---
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 2d2c00000.dcp
+	Capabilities               : 0x0000034e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 1, connector 82
+	Physical Address           : 1.0.0.0
+	Logical Address Mask       : 0x0010
+	CEC Version                : 2.0
+	Vendor ID                  : 0x000c03 (HDMI)
+	OSD Name                   : 'Playback'
+	Logical Addresses          : 1 (Allow RC Passthrough)
+
+	  Logical Address          : 4 (Playback Device 1)
+	    Primary Device Type    : Playback
+	    Logical Address Type   : Playback
+	    All Device Types       : Playback
+	    RC TV Profile          : None
+	    Device Features        :
+		None
+
+
+	Topology:
+
+	    1.0.0.0: Playback Device 1
+--- cec-ctl TX to TV LA 0 (non-CEC Dell S2725QC) ---
+Driver Info:
+	Driver Name                : apple-dcp
+	Adapter Name               : 2d2c00000.dcp
+	Capabilities               : 0x0000034e
+		Logical Addresses
+		Transmit
+		Passthrough
+		Needs HPD
+		Connector Info
+		Reply Vendor ID
+	Driver version             : 7.3.0
+	Available Logical Addresses: 4
+	DRM Connector Info         : card 1, connector 82
+	Physical Address           : 1.0.0.0
+	Logical Address Mask       : 0x0010
+	CEC Version                : 2.0
+	Vendor ID                  : 0x000c03 (HDMI)
+	OSD Name                   : 'Playback'
+	Logical Addresses          : 1 (Allow RC Passthrough)
+
+	  Logical Address          : 4 (Playback Device 1)
+	    Primary Device Type    : Playback
+	    Logical Address Type   : Playback
+	    All Device Types       : Playback
+	    RC TV Profile          : None
+	    Device Features        :
+		None
+
+
+Transmit from Playback Device 1 to TV (4 to 0):
+GIVE_DEVICE_VENDOR_ID (0x8c)
+	Sequence: 39 Tx Timestamp: 301.729886s
+	Tx, Not Acknowledged (1), Max Retries
+
+Transmit from Playback Device 1 to TV (4 to 0):
+GIVE_OSD_NAME (0x46)
+	Sequence: 40 Tx Timestamp: 301.873156s
+	Tx, Not Acknowledged (1), Max Retries
+
+Transmit from Playback Device 1 to TV (4 to 0):
+GIVE_DEVICE_POWER_STATUS (0x8f)
+	Sequence: 41 Tx Timestamp: 302.016592s
+	Tx, Not Acknowledged (1), Max Retries
+--- dmesg | grep -i cec ---
+[    9.050781] apple-dcp 2d2c00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10346: get_sink_max_dsc_slices: sampled sink DSC caps: maxSlicesPerLine=8 version=0x12 sliceCapabilityMask=0x17
+[   69.867900] apple-dcp 2d2c00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10346: get_sink_max_dsc_slices: sampled sink DSC caps: maxSlicesPerLine=8 version=0x12 sliceCapabilityMask=0x17
+[  263.525101] apple-dcp 2d2c00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:10346: get_sink_max_dsc_slices: sampled sink DSC caps: maxSlicesPerLine=8 version=0x12 sliceCapabilityMask=0x17
+--- cleanup m3 /tmp/diag-out and /tmp/aurora-diag ---
