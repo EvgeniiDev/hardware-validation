@@ -422,15 +422,18 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   touchid-internal:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-sudo-lockscreen.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'right-index-finger enrolled; the owner unlocked sudo and the lock screen
-      with it. pam_fprintd is in /etc/pam.d/{sudo,polkit-1,login,su}; there is no
-      /etc/pam.d/kde, so the lock screen resolves through one of those. Requires the
-      SEP node in the device tree (the release DTB has none, PR #3791)'
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-sep-touchid-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (default release
+      DTB, aurora-sep 1-32, fprintd-aurora 1.94.5-6, libfprint-aurora 1.94.100-11):
+      sealed mesacal-j704.bin (132130 B) and msrk-j704.bin (12551 B) verified byte-for-byte
+      (0600), apple-mesa bound at 8 MHz (data-ready IRQ 184), full fprintd-enroll
+      -> fprintd-verify (TemplatesUpdated + SAVE_LOCKOUT) -> sudo Touch ID -> cold
+      reboot -> fprintd-list restore -> post-reboot fprintd-verify + sudo Touch ID
+      passed with diag/xart_guard: 1 and 0 guard refusals.'
     state: working
   usb:
     aura: 1.0.0b19
