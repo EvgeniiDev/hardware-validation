@@ -1,0 +1,69 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) gpu-neural live validation — 2026-12-16
+# Hostname and username redacted.
+
+RESULT gpu-neural working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+mesa_package: mesa-aurora 1:27.0.0_devel.202612130948.53d0ae50e04-1
+stub_firmware: 27.2
+
+=== vulkaninfo cooperative matrix extensions & features ===
+deviceName        = Apple M5 (G17G C0)
+VkPhysicalDeviceCooperativeMatrixPropertiesKHR:
+	driverInfo                                           = Mesa 27.0.0-devel (git-53d0ae50e0), Borealis, derived from Honeykrisp
+	VK_KHR_cooperative_matrix                     : extension revision 2
+	VK_NV_cooperative_matrix2                     : extension revision 1
+VkPhysicalDeviceCooperativeMatrixFeaturesKHR:
+	shaderBFloat16CooperativeMatrix = true
+	shaderFloat8CooperativeMatrix = true
+
+=== VK_KHR_cooperative_matrix live compute verification (glslangValidator + spirv-val) ===
+GPU: Apple M5 (G17G C0) (api=1.4.370)
+Cooperative matrix modes supported: 30
+  8x8x8: FLOAT32 * FLOAT32 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: SINT8 * SINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=0)
+  16x16x16: SINT8 * SINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=1)
+  16x16x16: UINT8 * UINT8 + UINT32 -> UINT32 (scope=SUBGROUP, sat=0)
+  16x16x16: UINT8 * UINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=0)
+  16x16x16: UINT8 * UINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=1)
+  16x16x16: SINT8 * UINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=0)
+  16x16x16: SINT8 * UINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=1)
+  16x16x16: UINT8 * SINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=0)
+  16x16x16: UINT8 * SINT8 + SINT32 -> SINT32 (scope=SUBGROUP, sat=1)
+  16x16x16: FLOAT8_E4M3 * FLOAT8_E4M3 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: FLOAT8_E4M3 * FLOAT8_E5M2 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: FLOAT8_E5M2 * FLOAT8_E4M3 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: FLOAT8_E5M2 * FLOAT8_E5M2 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: FLOAT8_E4M3 * FLOAT8_E4M3 + FLOAT8_E4M3 -> FLOAT8_E4M3 (scope=SUBGROUP, sat=0)
+  8x8x8: FLOAT8_E4M3 * FLOAT8_E4M3 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  8x8x8: FLOAT8_E4M3 * FLOAT8_E5M2 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  8x8x8: FLOAT8_E5M2 * FLOAT8_E4M3 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  8x8x8: FLOAT8_E5M2 * FLOAT8_E5M2 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  8x8x8: FLOAT8_E4M3 * FLOAT8_E4M3 + FLOAT8_E4M3 -> FLOAT8_E4M3 (scope=SUBGROUP, sat=0)
+  16x16x16: FLOAT16 * FLOAT16 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: FLOAT16 * FLOAT16 + FLOAT16 -> FLOAT16 (scope=SUBGROUP, sat=0)
+  16x16x16: BFLOAT16 * BFLOAT16 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: BFLOAT16 * BFLOAT16 + BFLOAT16 -> BFLOAT16 (scope=SUBGROUP, sat=0)
+  16x16x16: BFLOAT16 * FLOAT16 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  16x16x16: FLOAT16 * BFLOAT16 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  8x8x8: FLOAT16 * FLOAT16 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  8x8x8: FLOAT16 * FLOAT16 + FLOAT16 -> FLOAT16 (scope=SUBGROUP, sat=0)
+  8x8x8: BFLOAT16 * BFLOAT16 + FLOAT32 -> FLOAT32 (scope=SUBGROUP, sat=0)
+  8x8x8: BFLOAT16 * BFLOAT16 + BFLOAT16 -> BFLOAT16 (scope=SUBGROUP, sat=0)
+PASS float16_float32 (16x16x16): 256/256 exact
+PASS sint8_sint32 (16x16x16): 256/256 exact
+PASS uint8_uint32 (16x16x16): 256/256 exact
+PASS float32_float32 (8x8x8): 64/64 exact
+ALL 4 GPU NEURAL ACCELERATOR COOPERATIVE MATRIX WORKLOADS PASSED (0 MISMATCHES)
+
+=== kernel GPU faults (last 5 min) ===
+none

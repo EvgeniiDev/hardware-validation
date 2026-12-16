@@ -151,6 +151,19 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     note: Vulkan 1.4.363 Borealis, GL 4.6 core/compat, GLES 3.2; vkmark 16640
     state: working
+  gpu-neural:
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-gpu-neural-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Mesa 27.0.0-devel (git-53d0ae50e0,
+      Borealis, Apple M5 G17G C0): VK_KHR_cooperative_matrix (rev 2) + VK_NV_cooperative_matrix2
+      (rev 1) advertise 30 subgroup-scope modes (FP16/BF16/FP8/FP32/SINT8/UINT8);
+      live SPIR-V OpCooperativeMatrixMulAddKHR compute shaders passed bit-exact on
+      float16_float32 16x16x16 (256/256), sint8_sint32 16x16x16 (256/256), uint8_uint32
+      16x16x16 (256/256), and float32_float32 8x8x8 (64/64) with 0 GPU faults.'
+    state: working
   gpu-rt-mesh:
     aura: 1.0.0b19
     by: wyr1028
