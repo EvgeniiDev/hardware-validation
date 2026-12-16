@@ -59,18 +59,16 @@ features:
       + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b22
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-paired-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: fbdfe8e19eb1
-    note: 'Exact-head linux#6536 fbdfe8e19eb1 (7.3.0-aurora-6536v5) one-shot kernel-only
-      PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON
-      + DAK CSR checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT + tamper reject
-      (aurora-platform#99/#102), 0 oops/warn, clean saved return 93961642. x509_dcrt_chain
-      NOT RUN (no Apple BAA root/dcrt on Linux); paired Aura v1.0.0b22 Stage 2 handoff_active=1
-      and PR merge pending.'
+    note: 27.2 paired one-shot with b22 d0524bb20816 and 7.3.0-aurora-6536v5. Both
+      challenges, 4/4 signatures and five-event log passed. Apple certificate chain
+      unchecked. Signed reference requires a command-line event absent at Stage 2.
+      Saved 07adaadd88ab / dev-8785b07e4bf4 restored, default boot attestation pending.
     state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
