@@ -64,17 +64,17 @@ features:
       + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
-    aura: 1.0.0b22 (trial)
+    aura: b9966642eb63 + chosen fix (c03427b02562 trial)
     by: RyanTheTide
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/67d6c5b13d5cc3ab658f1a18eb1c0fee520e0d1a/evidence/j713/20261216-rtb2-paired-b22-6536.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1 (linux#6536 trial)
-    note: 'RTB-2 paired trial (Aura b22 Stage 2 SEP attach + linux#6536 handoff):
-      booted Enforcing with 3 measurements, but the SEP refused the stored Touch ID
-      enrolment (master LOAD_CATACOMB 0x6); saved boots before and after restore Touch
-      ID. Probe not run; pair held until the root cause is fixed.'
-    state: broken
+    kernel: fbdfe8e19eb1 + logging (trial)
+    note: 27.2 stub, diagnostic boot. Looking up /chosen again restored the existing
+      Touch ID enrolment. Both 16-byte and 32-byte challenges passed 4/4 signature
+      checks, log match and tamper rejection. Apple certificate chain unchecked. Saved
+      boot restored. Default attestation pending.
+    state: partial
   boot-kbd-internal:
     aura: dev-048369eb64c8
     by: RyanTheTide
