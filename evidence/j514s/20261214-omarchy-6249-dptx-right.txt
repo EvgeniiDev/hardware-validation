@@ -1,0 +1,282 @@
+Dec 14 21:49:34 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=84
+Dec 14 21:49:34 j514s kernel: thunderbolt-apple-acio f01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=84
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: allocated Type-C DPTX PHY 2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:35 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:49:37 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:49:37 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:38 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:39 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:49:40 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:49:40 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:41 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:42 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:49:43 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:49:43 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:44 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:45 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:49:46 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:49:46 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:49:47 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:47 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:47 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:47 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:47 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:47 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:47 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:49:48 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:49:49 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:49:49 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:49:49 j514s kernel: apple-dcp 2d6c00000.dcp: Type-C DPTX reconnect failed after 5 retries: -110
+Dec 14 21:49:57 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:49:57 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 14 21:50:06 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 14 21:50:06 j514s kernel: apple-dcp 2d6c00000.dcp: allocated Type-C DPTX PHY 2
+Dec 14 21:50:06 j514s kernel: apple-dcp 2d6c00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+Dec 14 21:50:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:06 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:07 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:08 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:50:08 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:50:08 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:50:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:10 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:50:11 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:50:14 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:50:15 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:16 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:17 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:50:18 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:50:18 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:19 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:2
+Dec 14 21:50:20 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:50:21 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:50:21 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:50:21 j514s kernel: apple-dcp 2d6c00000.dcp: Type-C DPTX reconnect failed after 5 retries: -110
