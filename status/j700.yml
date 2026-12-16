@@ -249,19 +249,17 @@ features:
       (evidence/j700/rtb1-90175092.txt).'
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log
-    kernel: 8537edfad77b
-    note: 'Promoted to working on linux@main 8537edfad77b (shipping drm/asahi + Borealis
-      Mesa 27.0.0-devel, Vulkan 1.4.370): VK_EXT_mesh_shader, VK_KHR_acceleration_structure,
-      VK_KHR_ray_query and VK_KHR_ray_tracing_pipeline advertised out of the box;
-      dEQP-VK.ray_query.misc.* 49/49 and dEQP-VK.mesh_shader.ext.smoke.* 61/61 supported
-      PASS on shipping drm/asahi, plus extended mesh_shader.ext.query.* 24,680/24,680
-      and mesh_shader.ext.synchronization.* 81/81 PASS on drm/aurora, 0 FAIL, 0 GPU
-      faults. Builds on prior 27.2 44,560/44,560 RT+mesh CTS receipt (evidence/j700/20261214-rt-5996.md).'
-    state: working
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a6be6b12a2e55b1804395278958bcf1631c25b58/evidence/j700/20261217-272-rt.md
+    issue: https://github.com/aurora-silicon/linux/issues/5996
+    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
+    note: 27.2 stub and system. Installed Fedora 45 Mesa e186063e44 passes mesh 2/2
+      but lacks hardware RT. Same kernel with process-only 64e8a270a705 passes mesh
+      2/2, flow 6/6, pipeline updates 28/28 and CPU scene checks. Previous 26.6.2
+      Mesa 27 pass linked in evidence.
+    state: partial
   hdcp:
     aura: dev-048369eb64c8
     date: '2026-12-14'
