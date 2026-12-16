@@ -182,6 +182,17 @@ features:
     note: no /dev/cec* on this board; no /dev/cec* on this board (observation only);
       no J704 tracker yet, so left untested
     state: untested
+  hdmi-out:
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-hdmi-out-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2: native HDMI-A-1
+      (3aae00000.dcp) connected and enabled to Samsung 4K display (EDID parsed, 47
+      modes including 3840x2160@60..23.98 and 4096x2160@60..23.98), active 3840x2160@60
+      Hz desktop scanout with 0 pageflip failures (hot-plug not cycled in this run).'
+    state: working
   hdr:
     aura: 1.0.0b19
     by: wyr1028
