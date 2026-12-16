@@ -120,7 +120,7 @@ class BoardKernelTest(unittest.TestCase):
             self.assertEqual(len(errs), 2)
 
             (Path(root) / "pin.yml").write_text(
-                "pin:\n  kernel: 1234e567\n  aura: 123456\n  label: true\n  firmware: true\n"
+                "pin:\n  kernel: 07123456\n  aura: 1.2e+5\n  label: true\n  firmware: true\n"
             )
             errs = []
             infobase._validate_pin(errs)
