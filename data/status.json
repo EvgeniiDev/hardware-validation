@@ -8317,12 +8317,12 @@
     "touchid-internal": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#touchid-internal",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-saved-reader.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-saved-reader.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent sweep PASS (Enforcing, 0 failed, 0 oops)",
+     "note": "27.2 saved F45. Existing identities restored after the paired diagnostic. fprintd reports one Apple reader, both device nodes present. Diagnostic files removed. No fresh finger test.",
      "matches_pin": false
     },
     "touchid-external": {
@@ -12542,13 +12542,13 @@
     "headphones": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#headphones",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-applejack.md",
      "issue": "https://github.com/aurora-silicon/alsa-ucm-conf-asahi/issues/42",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-applejack.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: snd_soc_cs42l84 + card 1 AppleJack live, alsa-ucm-conf-aurora-10-12 / aurora-audio-4.1-26 clean; awaiting signed F45 Testing publish of merged aurora-audio 4.1-29 (#820) and physical re-plug row. Physical unplug and re-plug done 2026-12-16 by kaczordodgers on Omarchy, stub 26.6.2, kernel 508e6329d3ba, aurora-audio 4.1.aurora5-1 (evidence/j713/20261216-headphones-replug.md): Headphone and Headset Mic jack controls follow the plug both ways, the headphone sink and headset source return as defaults, the owner heard left and right playback, and the headset mic captures speech.",
+     "note": "Stub 27.2, saved EDGE. AppleJack playback and capture on Primary PCM 0, 18 controls unchanged, both switches unplugged. Offline UCM 10-12 and planned 10-15 both resolve the jack. The 16 December physical pass by kaczordodgers used stub 26.6.2 and kernel 508e6329d3ba. Fedora still needs a physical replug, audio and button checks.",
      "matches_pin": false
     },
     "headphones-hiz": {
