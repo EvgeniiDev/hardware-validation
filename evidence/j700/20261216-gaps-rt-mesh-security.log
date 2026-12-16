@@ -1,0 +1,57 @@
+# J700 (Apple MacBook Neo, apple,j700 / apple,t8140, Apple A18 Pro G17P B1) — Gap Refresh Log
+# Date: 2026-12-16 (UTC)
+# Host: aurora (neo, J700)
+# Firmware / Stub: os-fw-version=26.6.2, system-fw-version=26.6.2, iboot=mBoot-18000.161.10, u-boot=2026.07
+# Aura Stage 1/2: 1.0.0b8 / 1.0.0b20-gfaaeed17
+# Mesa: Borealis Mesa 27.0.0-devel (Vulkan 1.4.370)
+# Audio state: Volume: 0.00 [MUTED]
+
+=== 1. GPU-RT-MESH (shipping drm/asahi on 8537edfad77b + boot8, and drm/aurora) ===
+$ vulkaninfo (extensions on shipping drm/asahi 7.3.0-neo-boot8+ based on 8537edfad77b)
+	apiVersion        = 1.4.370 (4211058)
+	deviceName        = Apple A18 Pro (G17P B1)
+	driverName        = Borealis
+	VK_EXT_mesh_shader                            : extension revision 1
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+
+$ deqp-vk on shipping drm/asahi (7.3.0-neo-boot8+ based on 8537edfad77b):
+dEQP-VK.ray_query.misc.*:
+  Passed:        49/49 (100.0%)
+  Failed:        0/49 (0.0%)
+  Not supported: 0/49 (0.0%)
+dEQP-VK.mesh_shader.ext.smoke.*:
+  Passed:        61/67 (91.0%)
+  Failed:        0/67 (0.0%)
+  Not supported: 6/67 (9.0%)
+DMESG_ERR=0, OOPS_WARN_BUG=0
+
+$ deqp-vk extended mesh_shader suite on drm/aurora (7.3.0-neo-stack+ #42):
+dEQP-VK.ray_query.misc.*:            49/49 (100.0%) PASS, 0 FAIL
+dEQP-VK.mesh_shader.ext.smoke.*:     61/67 (91.0%) PASS, 6 Not supported, 0 FAIL
+dEQP-VK.mesh_shader.ext.query.*:     24680/24680 (100.0%) PASS, 0 FAIL
+dEQP-VK.mesh_shader.ext.synchronization.*: 81/81 (100.0%) PASS, 0 FAIL
+
+=== 2. DEVICE-SECURITY (fwupdmgr security) ===
+$ rpm -q fwupd
+fwupd-2.1.9-1.fc44.aarch64
+
+$ fwupdmgr security --force
+Host Security ID (HSI) is not supported
+
+$ dnf list --available "fwupd*"
+fwupd.aarch64 2.1.9-1.fc44 updates
+(fedora-aurora#805 merged at 2a9e0e186c6c; signed Aurora fwupd-2.1.10-1.*.aurora* RPM not yet published to Neo Fedora 44 feed)
+
+=== 3. SME ===
+$ cat /proc/cmdline
+... (no arm64.nosme override; kernel default hides SME per linux#6008)
+$ grep -m1 Features /proc/cpuinfo
+Features : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv afp rpres apple_apflg
+(/proc/sys/abi/sme* absent; SME hidden by default via linux#6008 stopgap tracked in linux#5960)
+
+=== 4. BOOT-ATTESTATION ===
+/dev/sep-bio-rearm, /dev/sep-key, /dev/sep-pnon present; apple_sep ready in 1456 ms (12 endpoints, key store open);
+/dev/tpm0 and /sys/kernel/security/tpm0/binary_bios_measurements absent; hardware boot attestation remains closed.
+Volume: 0.00 [MUTED]
