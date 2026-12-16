@@ -62,3 +62,23 @@ In `/proc/crypto`, `ctr-aes-apple-sio`, `cbc-aes-apple-sio` and `ecb-aes-apple-s
 The driver symlinks under `/sys/bus/platform/devices/` resolved to `dwc3-apple` for both `402280000.usb` (runtime suspended) and `40a280000.usb` (active). Only eDP was connected. DP-1 through DP-4 were disconnected and no Type-C partner exposed an FF01 SVID. No role swap or replug was attempted. The [USB transfer tests](20261214-edge-735485e6-usb-host-device.md) and [boot keyboard failure](20261216-boot-kbd.md) remain separate.
 
 The running image matched the saved default. The kernel and Stage 2 digests matched before and after each run. No trial marker was present on the final check. Boot success was 1, the next entry was empty, SELinux was enforcing and zero units failed. The kernel journal contained zero errors from 13:14:45 UTC on 16 December through the final check.
+
+### Direct USB2 port wiring
+
+On the same saved boot, a second read-only check followed each controller's
+`resets` and `phys` properties under `/proc/device-tree/soc`. Both enabled
+controllers had `dr_mode = "otg"`, `usb-role-switch` and
+`role-switch-default-mode = "host"`. The first PHY specifier selected USB2
+on the same provider as the reset. Neither controller had a fixed hub child
+or a corresponding PHY port 1 endpoint.
+
+| Linux controller | Reset and USB2 provider | DWC3 core bytes | USB2 bytes | PIPE handler bytes |
+| --- | --- | ---: | ---: | ---: |
+| usb@402280000 | phy@402a90000 | 52,480 | 16,384 | 16,384 |
+| usb@40a280000 | phy@40aa90000 | 52,480 | 16,384 | 16,384 |
+
+The named ranges come from `reg` indexed by `reg-names`. Both controllers
+were bound to `dwc3-apple`. Kernel and Stage 2 hashes matched before and
+after. This checks the live Linux device tree only. The
+[U-Boot keyboard failure](https://github.com/aurora-silicon/u-boot/issues/126)
+still needs a separate boot and keyboard test on both ports.
