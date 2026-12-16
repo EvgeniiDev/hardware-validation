@@ -8136,12 +8136,13 @@
     "ext-display": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#ext-display",
-     "date": "2026-12-04",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-ext-display-hotplug.log",
      "issue": "https://github.com/aurora-silicon/linux/issues/4301",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-ext-display-hotplug.log",
-     "kernel": "7.3.0-aurora-edge",
-     "note": "USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301). 12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a monitor attached 12-15 BOARD-SYNC: Needs a USB-C DP monitor attached (hands); linux#4301 open.",
+     "kernel": "933f822675e4",
+     "aura": "1.0.0b18",
+     "note": "27.2 stub. On 4 Dec the saved EDGE build drove 1920x1080 over USB-C DP via Plugable and Acer, including unplug and replug. DP audio failed. Both DP connectors were disconnected on 16 Dec, so a current display retest is pending.",
      "matches_pin": false
     },
     "display-audio": {
@@ -8759,13 +8760,25 @@
     "boot-kbd-internal": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-kbd-internal",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
-     "issue": "https://github.com/aurora-silicon/u-boot/pull/105",
+     "issue": "https://github.com/aurora-silicon/hardware-validation/issues/116",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. U-Boot #105 and M5/0x14 (c63243bc2b8b) Stage 2 one-shots confirmed mtpkbd ready, Linux adopted 4 retained MTP buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification.",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 stub. On 15 Dec the U-Boot #119 trial (8607a47c4384) reached mtpkbd ready. Linux adopted four retained buffers with zero DART faults. Saved boot restored. Physical menu navigation in U-Boot and GRUB remains unverified.",
+     "matches_pin": false
+    },
+    "boot-kbd-usb": {
+     "state": "untested",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-kbd-usb",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "issue": "https://github.com/aurora-silicon/hardware-validation/issues/116",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-default-f45.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 stub. Only USB root hubs were present. Physical navigation in U-Boot and GRUB needs a USB keyboard connected directly and through a dock.",
      "matches_pin": false
     }
    }
