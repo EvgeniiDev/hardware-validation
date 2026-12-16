@@ -1,0 +1,118 @@
+# J773g (Apple M4 Mac mini, Mac16,10, apple,t8132 / G16G B1) — RTB-1 final e5ad5200 full-upgrade receipt
+
+Date: 2026-12-16
+Host: J773g, OS/System FW 27.2 (mBoot-20457.41.3), Aura Stage 1 1.0.0b13-g5dcf62d0 (lab Trace volume), Stage 2 1.0.0b21-10-gf05476d7
+Kernel: 7.3.0-1-71-ARCH (shipped linux-aurora 7.3.0.aurora1-71 = aurora-silicon/linux@rtb-1 e5ad5200035c)
+What was tested: a full `pacman -Su` of the existing J773g Arch install (linux-aurora -40 / aura b13 / asahi-scripts era)
+to the signed alarm-aurora testing-20261216.7 snapshot, then a boot of the installed packages.
+This replaces the pre-revert 9017509234a5 receipt (rtb1-90175092.txt) for boot, ext-display, egpu, usb and deep-sleep.
+
+## Installed packages (pacman -Q after the upgrade)
+- linux-aurora 7.3.0.aurora1-71, linux-aurora-headers 7.3.0.aurora1-71
+- aura 1.0.0b21.r20261216-1 (aura.bin 36ba5dd0c5cbb595, 1.0.0b21-10-gf05476d7)
+- uboot-aurora 2026.07.aurora15-15
+- update-aura 20261023-26 (replaces asahi-scripts 20261023-9)
+- mesa-aurora 1:27.0.0_devel.202612160758.64e8a270a70-1
+- nvidia-open-aurora-dkms 620.85.02-2, nvidia-utils 620.85.02-1, aurora-nvidia-egpu 0.1.14-4, dkms 3.5.1-1
+- aurora-firstboot 0.1.13-15, aurora-boot 20261018-40
+All 293 archlinuxarm packages and all aurorasilicon.org packages passed pacman signature checks.
+
+## Upgrade path (step by step)
+1. Rollback first: read-only btrfs snapshot `root-pre-rtb1-20261216T1545Z` of the root subvolume; tar of /boot
+   (424 files, sha256 2b68b008...) and of the ESP (170 files, sha256 e6174654...) copied to pc.
+2. `pacman -Su` stopped on 15 files that lab tools had installed without a package (see findings F4, F5).
+   Rerun with `--overwrite` on exactly those 15 paths: PACMAN_RC=0 at 16:23:28Z, `/lib -> usr/lib` intact.
+3. Post-transaction hooks:
+   - dkms built nvidia-open-aurora 620.85.02 for 7.3.0-1-71-ARCH (installed in updates/dkms at 16:22:55Z).
+   - mkinitcpio built initramfs-linux-aurora.img (f4e810fb140ecc2f, hooks: systemd, asahi, aurora-usb4,
+     aurora-display, aurora-early-kms, aurora-vendor, sd-encrypt, aurora-root, aurora-lib-guard).
+   - systemd-tmpfiles refused an "unsafe path transition" because 14 /usr directories were owned by uid 1000
+     (left by an earlier hand-installed Mesa; F7). Fixed with chown root:root; `systemd-tmpfiles --create` rc 0.
+   - update-aura refused: "kernel m4gpu1 has no DTB directory". Seven stray lab kernels in /boot had no
+     /usr/lib/modules/<name>/dtbs (F3). After moving them to /boot/lab-kernels-pre-rtb1/, `update-aura` rc 0:
+     "Stage 2 verified at /run/.system-efi/m1n1/boot-ctxr.bin; DTBs from kernel 7.3.0-1-71-ARCH".
+4. ESP after update-aura: m1n1/boot-ctxr.bin = 4050361055a67707 (4667762 B, 1.0.0b21-10-gf05476d7);
+   boot-ctxr.bin.old = previous Stage 2 (362f839e1b1234b6, 1.0.0b13); m1n1/boot.bin unchanged (362f839e1b1234b6).
+   update-aura never wrote Stage 1. supports_trial() is false on this Mac (no Stage 1 version in /chosen),
+   so it wrote Stage 2 directly with a .old backup.
+
+## Boot
+This Mac's Stage 1 is a lab Trace volume that falls back to the USB proxy, so Linux is started from M3 Pro over
+the proxy rather than through U-Boot/GRUB (U-Boot was installed but not exercised):
+VDM reboot (m3 USB-C Left Back, partner 0x74223068) -> Stage 1 b13 proxy -> chainload of the packaged signed
+aura.bin (36ba5dd0c5cbb595, "code matches") -> ANS handed on running (nvme_keep_running_for_linux=1) -> kboot of
+the installed /boot/vmlinuz-linux-aurora (569876c7bd3aafa9), the packaged t8132-j773g.dtb (d9826432fca75afa) and the
+installed initramfs-linux-aurora.img (f4e810fb140ecc2f). All four are byte-identical to the installed files.
+- The first boot (16:30Z) hung silently in the initrd; see finding F1. The proxy kboot had set only bootargs, so
+  /chosen/aurora,efi-system-partition (which Stage 1 normally hands to Stage 2) was missing.
+- With /chosen/aurora,efi-system-partition = 4cec36fc-adb8-4878-a378-849037bef36e set, the box was on the LAN
+  24 s after handoff. aurora-initrd-root: "encryption was declined at install time; leaving the root alone".
+- Boot IDs: b4967342-1113-4f32-96e7-89224ca08edf (first good boot), 25cd3001-c241-4488-b765-7ae854a00d0c
+  (after the F2 reset; display, eGPU, USB, sinks and deep sleep below are from this boot).
+- 0 failed units, `systemctl is-system-running` = running, 0 Oops/BUG/WARNING (boot and post-S2R), /lib -> usr/lib OK.
+- GPU: aurora-g16 302600000.gpu, DRM "aurora" 1.0.0 on minor 0; 0 GPU faults/timeouts.
+- Watchdog: /dev/watchdog0 held by systemd (RuntimeWatchdogUSec=1min, RebootWatchdogUSec=2min).
+
+## External displays (DCP) and the eGPU display
+- card1-DP-6 (Odyssey G81SF) and card1-DP-3 (DELL S2725QC via the TB5 dock): both crtcs active at
+  3840x2160@120 (1188000 kHz) before and after the deep sleep; kscreen current modes 3840x2160@120.00.
+- card2-HDMI-A-2 (RTX 5070, nvidia-drm): 3840x2160@239.99 under kwin_wayland.
+- DCP crash check (journalctl -b -k): co-processor has crashed 0, warm restart failed 0;
+  AFK[ep:27] unable to match service DCPDPDevice 4 (channel 1 on both DCPs at boot, channel 5 on both after the wake),
+  the same benign lines as on 9017509234a5.
+
+## eGPU (RTX 5070 over the TB5 dock, dkms driver from the upgrade)
+- dkms status: nvidia-open-aurora/620.85.02, 7.3.0-1-71-ARCH, aarch64: installed. `nvidia` bound to the GPU
+  (0002:03:00.0 on boot 1, 0001:03:00.0 on boot 2). nvidia_drm, nvidia_modeset and nvidia_uvm loaded.
+- nvidia-smi: NVIDIA GeForce RTX 5070, driver 620.85.02, 12227 MiB, reported PCIe Gen4 x4.
+- CUDA driver-API compute check (PTX JIT vector add, 16,777,216 floats x 20 launches, host-verified):
+  0 mismatches; 537 GB/s before sleep, 456 GB/s after the S2R + rescan.
+
+## USB
+16 non-root USB devices on boot 2: front 05ac:800b (480M) + 05ac:800c (10000M) hubs, Fresco 1d5c:5801 hubs,
+Realtek HID, Xbox controller (xpad), Parade display hubs/HID/billboard (DELL S2725QC), TB5 dock billboard.
+thunderbolt0 (USB4 networking to M3) up before and after sleep.
+
+## Physical mem deep sleep (rtcwake -d rtc1 -m mem -s 8), 1/1
+- Setup (as in the hv#113 recipe, plus a stopped session): plasmalogin stopped, then a check that nothing still had
+  /dev/nvidia* or the RTX card/render node open, then RTX 0001:03:00.1/.0 soft-removed and thunderbolt_net
+  unloaded. Watchdog armed by systemd; M3 VDM route verified (used for 3 resets today).
+- Slept 16:49:26Z, woke 16:49:37Z; rtcwake rc 0; suspend_stats success=1 fail=0.
+- "GPU firmware back in 2368 us"; both DCP displays back at 3840x2160@120; RTX re-attached by PCI rescan and
+  re-bound to nvidia (CUDA check PASS); thunderbolt0 back; 0 Oops/WARN, 0 DCP crashes.
+
+## Audio safety
+Every user-visible sink 0.00 [MUTED] after each boot and after the wake (2x DCP HDMI1, NVIDIA HDMI 0001:03:00.1,
+RawSpeakers, sgv2 voicing, sgv2 hold). The internal protected node sgv2.speaker.j773g (Audio/Sink/Internal) keeps
+volume 1.00 (MUTED on boot 2); RawSpeakers and voicing behind it are muted.
+
+## iSim harness smoke
+games-run godot-c3 (kit c3p-g16g, harness 9adc772c, headless, PULSE_SINK=null SDL_AUDIODRIVER=dummy) on boot 2
+after the deep sleep, started 16:51:16Z: native boot rc=0 in 12 s, first frame after 2.78 s, Home after 11.88 s,
+metalhostd featureProfile refusals at Home 0, aot_miss 0, all sinks 0.00 [MUTED] at launch. The per-title results go
+to the games lane.
+
+## Findings
+- F1 (aurora-firstboot 0.1.13-15, boot robustness): /usr/lib/aurora/aurora-initrd-root exits 1 with
+  "Apple EFI partition handoff is missing" when /chosen/aurora,efi-system-partition (and the legacy asahi, name)
+  is absent. sysroot.mount Requires= that unit, so the initrd drops to emergency.target with a locked root and
+  hangs with no panic, reboot or network. The check runs before omarchy_mac_encrypt_main, whose own fallback
+  ("ESP or Boot partition unusable and this is not a fresh image; leaving the root alone") would have booted this
+  Mac. Normal Stage 1 -> Stage 2 boots set the property; any boot path that misses it (older Stage 1 config, proxy
+  or one-shot kboot) becomes a silent hang on an image install that has /etc/aurora/image-layout.
+- F2 (nvidia-open 620.85.02 eGPU hot-remove): soft-removing the RTX while kwin_wayland drives HDMI-A-2 through
+  nvidia-drm logs "NVRM: Attempting to remove device 0002:03:00.0 with non-zero usage count!". kwin's exit then
+  Oopses in nv_drm_gem_free -> FreeMemory -> nvkms_sema_down ("Unable to handle kernel paging request",
+  "Fixing recursive fault but reboot is needed!") and kwin stays a zombie. The same would follow a physical eGPU
+  unplug during a session. The hv#113 sleep recipe needs the session stopped first (done for the cycle above).
+- F3 (update-aura): refuses the whole run when any /boot/vmlinuz-* has no /usr/lib/modules/<name>/dtbs, and the
+  message names the kernel but not the fix. It fails closed, but with no remediation hint.
+- F4 (lab bootstrap vs packages): aurora-boot -40 now owns /usr/lib/aurora/initrd/aurora-lib-guard.service and
+  /usr/libexec/aurora/aurora-lib-guard, which `orchestration/hosts/bootstrap.sh arch-lib-guard` installs unowned,
+  so `pacman -Su` conflicts on every lab Mac that ran it.
+- F5 (lab only): hand-installed nvidia-utils/egl-wayland/egl-gbm/Mesa files conflict with the packaged ones.
+- F6 (lab tool): the proxy USB product string is capped at 30 characters ("aura uartproxy 1.0.0b21-10-gf0"), so
+  version matching on "1.0.0b21-10-gf05476d7" fails in l01_ans_live.py.
+- F7 (lab only): 14 /usr directories owned by uid 1000 made the systemd-tmpfiles hook fail.
+- F8 (observation): after the post-S2R rescan, nvidia-smi reports PCIe gen 1 (gen 4 at boot). The kernel reports the
+  same 2.5 GT/s x4 tunnel link at boot and after, and the CUDA check passes.
