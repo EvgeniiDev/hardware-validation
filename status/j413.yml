@@ -64,16 +64,16 @@ features:
   boot-attestation:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/3bbacbfedd649cb46b80b64d42d68e9bc59b05a8/evidence/j413/20261217-rtb2-paired-b22-6536-touchid.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: fbdfe8e19eb1
-    note: 'Exact-head linux#6536 fbdfe8e19eb1 (7.3.0-aurora-6536v5) one-shot kernel-only
-      PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON + DAK CSR
-      checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT (aurora-platform#99/#102),
-      0 oops/AVC, clean saved return 03c84184 (separate 2s switchtest timeout auto-cleared).
-      x509_dcrt_chain NOT RUN (no Apple BAA root/dcrt on Linux); paired Aura v1.0.0b22 Stage 2
-      handoff_active=1 and PR merge pending.'
+    note: 'Kernel-only linux#6536 fbdfe8e19eb1 on saved Stage 2 dev-8785b07e4bf4 PASSES
+      (29/29 /dev/sep-attest checks, 4/4 ECDSA ACCEPT, 2026-12-16). Paired Aura v1.0.0b22
+      Stage 2 SEP attach + #6536 handoff (diagnostic, 2026-12-17) reproduces the J713
+      Touch ID failure: master LOAD_CATACOMB 0x6, enrolment refused; saved boots before
+      and after restore Touch ID. Pair held until fixed. x509 dcrt chain not run (no
+      Apple BAA on Linux).'
     state: partial
   boot-kbd-internal:
     aura: dev-048369eb64c8
@@ -405,11 +405,11 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-pr6536-fbdfe8e1-kernel-only.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: fbdfe8e19eb1
-    note: 'Saved default 07adaadd88ab read-only has SecureBoot disabled, lockdown [none],
+    note: Saved default 07adaadd88ab read-only has SecureBoot disabled, lockdown [none],
       SELinux Enforcing. 2026-12-16 linux#6536 fbdfe8e19eb1 one-shot kernel-only PASS
       (29/29 /dev/sep-attest + dual 4/4 ECDSA ACCEPT on saved Stage 2 dev-8785b07e4bf4).
-      Paired Aura v1.0.0b22 Stage 2 handoff_active=1, enforcing Stage 1/2 + UEFI SB +
-      release keys tracked in aurora-platform#57.'
+      Paired Aura v1.0.0b22 Stage 2 handoff_active=1, enforcing Stage 1/2 + UEFI SB
+      + release keys tracked in aurora-platform#57.
     state: partial
   sensors-aop:
     aura: dev-8785b07e4bf4
