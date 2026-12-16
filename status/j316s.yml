@@ -149,9 +149,9 @@ features:
     by: MAC-J316S
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md
-    kernel: 2e0e064b
-    note: 'RTB-1 local 2e0e064b (7.3.0-rtb1; label e5ad5200 corrected): 3/3 rtc1 deep
-      on b21.2 and aura#893/#894 Stage 2; GPU fw back each wake'
+    kernel: e5ad5200
+    note: 'RTB-1 tree 0d57b12e (e5ad5200), local build 7.3.0-rtb1: 3/3 rtc1 deep on
+      b21.2 and aura#893/#894 Stage 2; GPU fw back each wake'
     state: working
   device-security:
     aura: dev-0b0660152462
@@ -206,10 +206,10 @@ features:
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md
     issue: https://github.com/aurora-silicon/aura/pull/894
-    kernel: 2e0e064b
-    note: '27.2 RTB-1 (local 2e0e064b, 7.3.0-rtb1; label e5ad5200 corrected): GPU
-      works with aura#894 (b21.3, merged a50b4a4c) and #893; Aura b21.2 disables the
-      GPU on 27.2 T6000'
+    kernel: e5ad5200
+    note: '27.2 RTB-1 tree 0d57b12e (e5ad5200 = #6602 head 2e0e064b), local build
+      7.3.0-rtb1: GPU works with aura#894 (b21.3, merged a50b4a4c) and #893; Aura
+      b21.2 disables the GPU on 27.2 T6000'
     state: working
   hdcp:
     aura: dev-b93a92cf49ae
