@@ -1,0 +1,51 @@
+# J516s (Apple MacBook Pro 16-inch, M3 Pro, T6030 / G15S B1) — RTB-1 9017509234a5 Receipt
+Date: 2026-12-16
+Host: J516s (apple,j516s / apple,t6030, FW 27.2, Aura Stage 1 1.0.0b17-gf52d8324, Stage 2 1.0.0b20-g10f2289c)
+Kernel: 7.3.0-j516s-rtb1+ (clean unmodified aurora-silicon/linux@main 9017509234a5224a66671c390d3674a35312389c)
+Boot IDs: f4e5f99f-5280-485d-a1c0-241f81783430 (aurora-diag + CTS), c9daa724-7661-4bf7-995c-73464859b458 (3/3 deep S2R + gpubench-vk)
+Config: CONFIG_DRM_AURORA=m, CONFIG_DRM_ASAHI=n, CONFIG_TYPEC_TPS6598X_DEBUG_COMMANDS=y, CONFIG_USB_ACM=m
+System health: /lib -> usr/lib OK, Volume: 0.00 [MUTED], OOPS_WARN_BUG=0, GPU_FAULTS=0
+
+## 3/3 Physical Deep Sleep (mem_sleep=s2idle [deep], rtcwake -m mem -s 10)
+- suspend_stats: success=3 fail=0
+- drm_aurora 292400000.gpu: Stage A S2R warm restart gen=1 complete (resumes=1)
+- drm_aurora 292400000.gpu: Stage A S2R warm restart gen=2 complete (resumes=2)
+- drm_aurora 292400000.gpu: Stage A S2R warm restart gen=3 complete (resumes=3)
+- Post-wake connectors across all 3 cycles:
+  - card1-eDP-1: connected (enabled=enabled) [3456x2234@120.0 Hz ProMotion]
+  - card1-HDMI-A-1: connected (enabled=enabled) [3840x2160@120.0 Hz]
+- Post-wake gpubench-vk render.deferred (depth=2):
+  - Cycle 2: 3404 FPS (median 293.77 us/submit, crc=2cfe9a54 valid=true)
+  - Cycle 3: 3404 FPS (median 293.77 us/submit, crc=2cfe9a54 valid=true)
+
+## DCP Crash-Signature Check (boot + post-3x S2R)
+Command: journalctl -b -k | grep -E "co-processor has crashed|warm restart failed|unable to match service DCP"
+- co-processor has crashed: 0 hits
+- warm restart failed: 0 hits
+- unable to match service DCP: 4 hits (1 at boot + 1 per wake, non-fatal; HDMI-A-1 remained active at 3840x2160@120Hz):
+  - Dec 16 01:26:51 archlinux kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 1
+  - Dec 16 01:28:06 alarm kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 5
+  - Dec 16 01:28:35 alarm kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 9
+  - Dec 16 01:29:04 alarm kernel: apple-dcp 2d2c00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 13
+
+## GPU Benchmarks & Vulkan CTS (Borealis Mesa 27.0.0-devel, G15S B1)
+- gpubench-vk render.light (D=32/64): 31.81 / 33.49 us/submit (status=ok)
+- gpubench-vk compute.light (D=32/64): 17.27 / 17.69 us/submit (status=ok)
+- gpubench-vk render.mdi: 57.54 Mdraws/s (crc=06f8412a valid=true)
+- gpubench-vk sync.signal: 69.20 us latency (added_us=16.96 us, status=ok)
+- dEQP-VK.api.smoke.*: 8/8 PASS (100.0%)
+- dEQP-VK.synchronization.smoke.*: 12/12 PASS (100.0%)
+
+## aurora-diag@9814ad3 (11-suite read-only)
+- display: PASS — card1-eDP-1 3456x2234@120.0 Hz active [ProMotion]; backlight 425/500
+- ext-display: PASS — HDMI-A-1 3840x2160@120.0 Hz active
+- gpu: PASS — drm_aurora (/dev/dri/renderD128); VK 1.4.370; gles-compute smoke pass
+- audio: PASS — speakerguardd-v2 active (graph=pass), jack + hq/lp mics present (Volume: 0.00 [MUTED])
+- radio: PASS — wld0 linked (brcmfmac, 5220.0 MHz, -58 dBm); hci0 bound
+- usb: PASS — 2 root hubs, 4 Type-C ports, 3 TB domains; 4 port PD roles (PD rev 2.0)
+- storage: PASS/WARN — APPLE SSD AP0512Z fw 591.40.3 (3 ns, state=live)
+- sensors: PASS — macsmc-battery 100% (387 cycles), 6 IIO AOP sensors, 34 SMC temp channels (peak 58.95 C), 2 fans
+- camera: PASS — apple-isp, 1 V4L2 node enumerated (read-only)
+- touchid: PASS — apple_sep bound (5 state files), /dev/sep-bio present
+- sleep: mem_sleep=s2idle [deep] (live 3/3 deep sleep verified separately above)
+- Note: legacy speakersafetyd.service is failed while speakerguardd-v2.service owns speaker protection on Aurora (0 unexpected failed units).
