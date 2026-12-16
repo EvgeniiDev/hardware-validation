@@ -201,15 +201,15 @@ features:
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
     state: untested
   gpu:
-    aura: dev-0efe389fa74b
+    aura: v1.0.0b21.3
     by: MAC-J316S
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md
-    issue: https://github.com/aurora-silicon/aura/pull/894
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md
+    issue: https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b21.3
     kernel: e5ad5200
-    note: '27.2 RTB-1 tree 0d57b12e (e5ad5200 = #6602 head 2e0e064b), local build
-      7.3.0-rtb1: GPU works with aura#894 (b21.3, merged a50b4a4c) and #893; Aura
-      b21.2 disables the GPU on 27.2 T6000'
+    note: '27.2 release row: published v1.0.0b21.3 (aura.bin 1545d23f) + hosted RTB-1
+      e5ad5200 (7.3.0-aurora-ci): GPU fw 27.2 up, VK+GL render/compute 6/6 after 3
+      deep wakes; witnessed'
     state: working
   hdcp:
     aura: dev-b93a92cf49ae
