@@ -46,9 +46,9 @@ RESERVED_REGIONS_10X: fail=0 groups=28 lines=4
 /sys/class/backlight/apple-panel-bl/brightness=263
 /sys/class/backlight/apple-panel-bl/actual_brightness=263
 
-wld0             UP             7c:d1:ad:7c:ce:8c <BROADCAST,MULTICAST,UP,LOWER_UP>
+wld0             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP>
 hci0:	Type: Primary  Bus: PCI
-	BD Address: 7C:D1:AD:64:2B:DD  ACL MTU: 1021:6  SCO MTU: 255:1
+	BD Address: XX:XX:XX:XX:XX:XX  ACL MTU: 1021:6  SCO MTU: 255:1
 	UP RUNNING PSCAN
 	RX bytes:983 acl:0 sco:0 events:92 errors:0
 	TX bytes:6629 acl:0 sco:0 commands:0 errors:0
@@ -157,7 +157,7 @@ DEEP_3:   wall_ms=5972 dmesg_err=0  ([298.734893] -> [299.361836] = 626.9 ms)
 /sys/class/drm/card1-eDP-1/dpms=On
 /sys/class/backlight/apple-panel-bl/brightness=263
 /sys/class/backlight/apple-panel-bl/actual_brightness=263
-wld0             UP             7c:d1:ad:7c:ce:8c <BROADCAST,MULTICAST,UP,LOWER_UP>
+wld0             UP             xx:xx:xx:xx:xx:xx <BROADCAST,MULTICAST,UP,LOWER_UP>
 hci0: UP RUNNING PSCAN (RX events:185 errors:0)
 /sys/class/typec/port0 + /sys/class/typec/port1 (port1-partner active)
 /dev/accel/accel0, /dev/nvme0n1, /dev/sep-{bio-rearm,key,pnon} present
