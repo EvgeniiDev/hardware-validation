@@ -1,3 +1,4 @@
+# Status for j293. Edit with tools/hv set; history: git log -p status/j293.yml
 features:
   deep-sleep:
     aura: 1.0.0b18-g16648d69
@@ -5,11 +6,22 @@ features:
     date: '2026-12-08'
     evidence: https://github.com/aurora-silicon/linux/pull/5066
     kernel: ab97be1e509e32378743c6b9c0a9ac1d01c04511
-    note: >-
-      Contributor reported 3/3 consecutive S2R cycles and a 7,186 s battery soak
-      on the default kernel command line. The resume counter rose from 0 to 5
-      with no failed resumes. Average sleep draw was 0.127 W versus 2.40 W
-      awake. GPU and panel backlight recovered, the 16 MiB NVMe hash matched,
-      and there were no failed units or new kernel errors. Touch Bar display
-      resume remains a separate follow-up.
+    note: Contributor reported 3/3 consecutive S2R cycles and a 7,186 s battery soak
+      on the default kernel command line. The resume counter rose from 0 to 5 with
+      no failed resumes. Average sleep draw was 0.127 W versus 2.40 W awake. GPU and
+      panel backlight recovered, the 16 MiB NVMe hash matched, and there were no failed
+      units or new kernel errors. Touch Bar display resume remains a separate follow-up.
+    state: working
+  tb-p2p:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261216-tb-p2p-j293.md
+    kernel: 508e6329d3ba
+    note: Omarchy linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      m1n1 stage1 v1.6.1-dirty. Touch Bar modules blacklisted on the cmdline. Direct
+      20 Gb/s x2 XDomain link to J713. IPv4 and IPv6 ping passed 5/5 each way. iperf3
+      single-stream reached 22.6 Gb/s from J293 and 22.1 Gb/s from J713, 4 streams
+      14.3 and 16.9 Gb/s, all with retransmissions. Each Mac logged a GRO warning
+      once. Replug, module reload and sleep not tested.
     state: working
