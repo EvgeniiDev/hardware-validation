@@ -233,10 +233,10 @@ features:
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-mesa-rt.md
     kernel: 07adaadd88ab
-    note: 27.2 stub. Installed Mesa e186063e44 passed 28/28 acceleration structure
-      updates, 24/24 ray queries and 61/67 mesh cases with 6 unsupported. On this
-      Fedora host, both Fedora and ALARM libraries failed 28/28 updates at 76276c81
-      and passed 28/28 at 64e8a270. Zero GPU faults.
+    note: 27.2 stub. Installed Mesa e186063e44 and F45 overlay 64e8a270 match across
+      119 cases. Updates 28/28, queries 24/24, mesh 61/67 with 6 unsupported. Fedora
+      and ALARM drivers fail all 28 updates at 76276c81 and pass at 64e8a270. Zero
+      GPU faults.
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
