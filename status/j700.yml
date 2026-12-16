@@ -562,13 +562,14 @@ features:
       0, boot object resumes 0->1, suspend_stats 0->1 fail 0).
     state: working
   wifi:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: wld0 (mt7932-fullmac, 5220.0 MHz, -59 dBm) linked pre-
-      and post-3x deep sleep (aurora-diag@9814ad3 radio 3/3 pass).'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md
+    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
+    note: 27.2 saved boot. MT7932 interface up, four of four gateway replies over
+      Wi-Fi with 1.585 ms mean RTT. See the receipt for the separate 26.6.2 sleep
+      control.
     state: working
   wifi-6ghz:
     aura: dev-b8c198bdd3c1
