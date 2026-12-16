@@ -5743,10 +5743,10 @@
    "counts": {
     "working": 42,
     "partial": 3,
-    "broken": 2,
+    "broken": 3,
     "untested": 3,
-    "na": 2,
-    "applicable": 50,
+    "na": 1,
+    "applicable": 51,
     "working_on_pin": 0,
     "stale_working": 42
    },
@@ -6222,14 +6222,14 @@
      "matches_pin": false
     },
     "hdmi-cec": {
-     "state": "na",
+     "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#hdmi-cec",
-     "date": "2026-12-05",
-     "evidence": "https://support.apple.com/en-gb/108928",
-     "url": "https://support.apple.com/en-gb/108928",
-     "kernel": "1675a62307d2",
-     "aura": "1.0.0b19",
-     "note": "Stub 27.2. Apple lists built-in HDMI CEC for M4/M4 Pro minis onward; J473 native HDMI has no CEC device on the saved default. USB-C adapter CEC is a separate path.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261216-0208d410-cec-saved.md",
+     "issue": "https://github.com/aurora-silicon/linux/issues/4117",
+     "url": "https://github.com/aurora-silicon/linux/issues/4117",
+     "kernel": "7.3.0+ (saved, boot 0208d410)",
+     "note": "Saved 7.3.0+: native adapter /dev/cec0 present (apple-dcp 231c00000.dcp), HDMI sink connected, sink EDID VSDB physical address 1.0.0.0, but the adapter physical address stays f.f.f.f: no logical address, empty topology, no TX. The PA is not propagated from EDID to the adapter; this is not a missing adapter or a TX timeout.",
      "matches_pin": false
     },
     "ethernet": {
