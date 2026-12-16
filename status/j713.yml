@@ -194,7 +194,7 @@ features:
     by: RyanTheTide
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
+    issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
     kernel: 735485e60c8c
     note: 27.2 stub, Fedora PR 805 final head 2a9e0e186c6c. Temporary fwupd aurora4
       and Settings aurora8 verified 19 individual checks on saved EDGE. Signed package
