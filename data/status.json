@@ -2252,12 +2252,12 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#gpu",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md",
-     "issue": "https://github.com/aurora-silicon/aura/pull/894",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md",
+     "issue": "https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b21.3",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md",
      "kernel": "e5ad5200",
-     "aura": "dev-0efe389fa74b",
-     "note": "27.2 RTB-1 tree 0d57b12e (e5ad5200 = #6602 head 2e0e064b), local build 7.3.0-rtb1: GPU works with aura#894 (b21.3, merged a50b4a4c) and #893; Aura b21.2 disables the GPU on 27.2 T6000",
+     "aura": "v1.0.0b21.3",
+     "note": "27.2 release row: published v1.0.0b21.3 (aura.bin 1545d23f) + hosted RTB-1 e5ad5200 (7.3.0-aurora-ci): GPU fw 27.2 up, VK+GL render/compute 6/6 after 3 deep wakes; witnessed",
      "matches_pin": false
     },
     "speakers": {
@@ -2546,11 +2546,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#deep-sleep",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md",
      "kernel": "e5ad5200",
-     "aura": "dev-c990d9e908b9",
-     "note": "RTB-1 tree 0d57b12e (e5ad5200), local build 7.3.0-rtb1: 3/3 rtc1 deep on b21.2 and aura#893/#894 Stage 2; GPU fw back each wake",
+     "aura": "v1.0.0b21.3",
+     "note": "27.2 release row: 3/3 rtc1 deep on published v1.0.0b21.3 + hosted RTB-1 e5ad5200; Wi-Fi back after wakes (linux#6606 D3hot lines still logged); witnessed",
      "matches_pin": false
     },
     "reboot": {
