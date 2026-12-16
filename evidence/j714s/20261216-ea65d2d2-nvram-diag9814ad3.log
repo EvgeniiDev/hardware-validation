@@ -1,0 +1,98 @@
+# J714s (MacBook Pro 14-inch, M5 Pro, T6050 / G17S B1) Wave 3 validation — 2026-12-16
+# Boot NOR QSPI/NVRAM (merged linux#6548 @ ea65d2d240e8 / merge 6f0099cc6c34) + aurora-diag@9814ad3 11-suite read-only capture.
+# Hostname, username, MAC addresses, Wi-Fi SSID, and partition UUIDs redacted.
+
+=== identity ===
+board: j714s (apple,j714s apple,t6050 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5 Pro, 2026)
+date: 2026-12-16
+kernel: 7.3.0-m5-8537edfa+ with t6050-j714s.dtb from aurora-silicon/linux#6548 (ea65d2d240e8, merged at 6f0099cc6c34)
+aura_stage1_version: 1.0.0b21
+aura_stage2_version: 1.0.0b21
+os_fw_version: 27.2
+audio_policy: all output sinks held at Volume 0.00 [MUTED], zero audible playback
+
+=== nvram (linux#6548 @ ea65d2d240e8 / t6050-qspi-nvram.dtsi) ===
+Kernel dmesg:
+  spi-nor spi1.0: supply vcc not found, using dummy regulator
+  1 fixed-partitions partitions found on MTD device spi1.0
+  Creating 1 MTD partitions on "spi1.0":
+  0x000000700000-0x0000007c0000 : "nvram"
+
+/proc/mtd:
+  mtd0: 000c0000 00001000 "nvram"
+  mtd1: 00004000 00004000 "aura_stage1.log"
+  mtd2: 00004000 00004000 "aura_stage2.log"
+  mtd3: 000b8000 00004000 "adt"
+/dev/mtd/by-name/nvram -> ../../mtd0
+
+Read-only partition timing & integrity (25 MHz 1-1-2 dual-IO):
+  dd if=/dev/mtd/by-name/nvram bs=64K -> 768 KiB in 0.15 s (~5.1 MB/s)
+  Pre-s2idle  SHA-256: 9287528f71b2390da716a238d41218f5dd7a3f929477b4e04762f75e8b88943f
+  Post-s2idle SHA-256: 9287528f71b2390da716a238d41218f5dd7a3f929477b4e04762f75e8b88943f (rtcwake -d /dev/rtc1 -m freeze -s 5)
+  NVRAM_S2IDLE_BIT_IDENTICAL=PASS
+  asahi-nvram read: 45 variables parsed cleanly both pre- and post-s2idle (0 errors)
+  asahi-bless --list-volumes (read-only): 4 boot volumes listed cleanly (Macintosh HD, macOS-HV, Aura, *Aurora Linux)
+
+=== aurora-diag@9814ad3 11-suite read-only capture ===
+aurora-diag suite  board=j714s  (Apple MacBook Pro (14-inch, M5 Pro, 2026), apple,t6050)
+kernel: 7.3.0-m5-8537edfa+  mode: read-only  generated: 2026-12-16T02:41:11Z
+
+[boot] Boot health: FAIL (2 pass, 0 warn, 1 skip, 1 fail, 0.01s)
+  FAIL  boot.failed_units  1 failed unit(s): m5-egpu-nvidia.service
+  PASS  boot.taint         tainted 4 (S:out-of-spec SMP, expected on Apple silicon heterogeneous cores)
+  PASS  boot.oops          0 kernel oops/BUG/panic or WARNING traces
+  SKIP  boot.selinux       SELinux not active on this distribution
+[display] Display: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.01s)
+  PASS  display.dcp         5 DCP device(s) bound (apple-dcp, fw 27.2.0)
+  PASS  display.connectors  7 connector(s), 1 connected (card1-eDP-1)
+  PASS  display.internal    card1-eDP-1 connected (3024x1964@120.0 Hz active, 26 modes [ProMotion])
+  PASS  display.backlight   apple-panel-bl brightness=6/600 bl_power=0
+  SKIP  display.external    no external display connected
+[gpu] GPU: PASS (6 pass, 0 warn, 0 skip, 0 fail, 0.71s)
+  PASS  gpu.driver  1 render device(s): aurora (/dev/dri/renderD128)
+  PASS  gpu.opp     13 OPP states (338-1620 MHz)
+  PASS  gpu.vulkan  Apple M5 Pro (G17S B1) (Borealis, API 1.4.370)
+  PASS  gpu.gl      GL 4.6 (Core Profile) Mesa 27.0.0-devel (git-b208144634) (Apple M5 Pro (G17S B1), native); GLES OpenGL ES 3.2 Mesa 27.0.0-devel (git-b208144634) (Apple M5 Pro (G17S B1), native)
+  PASS  gpu.smoke   gles-compute smoke verified cleanly
+  PASS  gpu.dmesg   0 new matching kernel errors (0 total new dmesg err lines)
+[audio] Audio: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.60s)
+  PASS  audio.cards             6 ALSA card(s) (AppleJ714Mic, AppleJ714, NVidia, USBC, USBC_1, USBC_2), 12 PCM(s)
+  PASS  audio.speakerguardd_v2  speakerguardd-v2 active (graph=pass, amps=0)
+  PASS  audio.headphones        headphone jack endpoint present (MacBook Pro J714 Headphone Jack)
+  PASS  audio.mics              built-in mic PCM(s): hq-mic=hpai, lp-mic=lpai (read-only)
+  SKIP  audio.playback          read-only mode; no playback (pass --audible --owner-allow-audible to opt in)
+[radio] Wi-Fi & Bluetooth: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  radio.rfkill     2 rfkill device(s), all unblocked (bluetooth, wlan)
+  PASS  radio.wifi       wlp1s0f0 linked (apple_centauri_t6050, 2412.0 MHz, -37 dBm)
+  PASS  radio.bluetooth  hci0 bound (btcentauri_t6050) and powered
+[usb] USB-C & Thunderbolt: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  usb.controllers  4 USB root hub(s), 4 authorized device(s)
+  PASS  usb.typec        3 Type-C port(s), 3 partner(s) (port0:sink/device, port1:sink/host, port2:source/host)
+  PASS  usb.pd           3/3 port(s) report PD roles, PD rev 2.0
+  PASS  usb.thunderbolt  2 Thunderbolt/USB4 domain(s), 3 device(s)
+[storage] Storage & NVMe: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  storage.nvme.controller  1 controller(s) live (APPLE SSD AP2048Z fw 241.60.3, 3 namespace(s))
+  PASS  storage.nvme.namespaces  nvme0n1 (1863.68 GiB), nvme0n2 (0.0 GiB), nvme0n3 (0.12 GiB)
+  PASS  storage.nvme.health      NVMe hwmon 31.9 C (SMART command not found: smartctl)
+  PASS  storage.filesystems      / 95% used (23831 MiB free), /boot 75% used (259 MiB free)
+[sensors] Sensors, Battery & AC: PASS (5 pass, 0 warn, 0 skip, 0 fail, 1.30s)
+  PASS  sensors.hwmon    15 hwmon device(s), 260 temp channels (1.0-49.0 C), 7 power rail(s)
+  PASS  sensors.fans     2 fan(s): Fan 1=0 rpm, Fan 2=0 rpm
+  PASS  sensors.ac       4 AC/USB supply(s) (macsmc-ac=online, tps6598x-source-psy-1-08=online, tps6598x-source-psy-1-0a=online, tps6598x-source-psy-2-0c=offline)
+  PASS  sensors.battery  macsmc-battery 100% (Full, 83 cycles)
+  PASS  sensors.iio      6 IIO sensor(s): aop-sensors-als, aop-sensors-las, aop-sensors-als-temp, aop-sensors-accel, aop-sensors-devmotion6, aop-sensors-gyro
+[camera] Camera: PASS (2 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  camera.isp   1 ISP device(s) bound (apple-isp)
+  PASS  camera.v4l2  1 V4L2 camera node(s): /dev/video0 (apple-isp) (enumeration only, no capture)
+[touchid] Touch ID & SEP: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.68s)
+  PASS  touchid.sep      SEP bound (apple_sep), 6 host state file(s)
+  PASS  touchid.sensor   /dev/sep-bio present
+  PASS  touchid.fprintd  fprintd D-Bus activatable, 2 print(s), PAM=gdm-fingerprint
+[sleep] Sleep capability: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  PASS  sleep.wake_rtc    PMU wake RTC rtc1 (apple-pmu-rtc 28a014000.spmi:pmic@e:rtc) present with wakealarm
+  PASS  sleep.stats       suspend_stats: 1 success, 0 fail
+  SKIP  sleep.transition  read-only mode; actual sleep disabled (pass --sleep to test suspend/resume)
+
+RESULT: 40 pass, 0 warn, 4 skip, 1 fail (m5-egpu-nvidia.service out-of-tree DKMS helper), 3.33s
