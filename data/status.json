@@ -12298,8 +12298,8 @@
    "counts": {
     "working": 51,
     "partial": 9,
-    "broken": 1,
-    "untested": 4,
+    "broken": 2,
+    "untested": 3,
     "na": 0,
     "applicable": 65,
     "working_on_pin": 0,
@@ -12427,7 +12427,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab: snd_soc_cs42l84 + card 1 AppleJack live, alsa-ucm-conf-aurora-10-12 / aurora-audio-4.1-26 clean; awaiting signed F45 Testing publish of merged aurora-audio 4.1-29 (#820) and physical re-plug row.",
+     "note": "Promoted EDGE 07adaadd88ab: snd_soc_cs42l84 + card 1 AppleJack live, alsa-ucm-conf-aurora-10-12 / aurora-audio-4.1-26 clean; awaiting signed F45 Testing publish of merged aurora-audio 4.1-29 (#820) and physical re-plug row. Physical unplug and re-plug done 2026-12-16 by kaczordodgers on Omarchy, stub 26.6.2, kernel 508e6329d3ba, aurora-audio 4.1.aurora5-1 (evidence/j713/20261216-headphones-replug.md): Headphone and Headset Mic jack controls follow the plug both ways, the headphone sink and headset source return as defaults, the owner heard left and right playback, and the headset mic captures speech.",
      "matches_pin": false
     },
     "headphones-hiz": {
@@ -13003,7 +13003,19 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. U-Boot #105 (86f81f143560) and M5/0x14 (c63243bc2b8b) Stage 2 one-shots confirmed mtpkbd ready, DART retained T8132 MTP bypass, Linux adopted 3 retained buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification.",
+     "note": "27.2 stub. U-Boot #105 (86f81f143560) and M5/0x14 (c63243bc2b8b) Stage 2 one-shots confirmed mtpkbd ready, DART retained T8132 MTP bypass, Linux adopted 3 retained buffers and restored cleanly. Physical arrow keys in GRUB still pending hands-on verification. Hands-on 2026-12-16 by kaczordodgers on stub 26.6.2, uboot-aurora 2026.07.aurora12-1 (84382f65f672, before u-boot#105), kernel 508e6329d3ba (evidence/j713/20261216-boot-kbd.md): arrows and Enter on the internal keyboard work in Limine. With a temporary uboot.env (bootdelay=3) Space stopped U-Boot at =>, typing worked, and Linux kept the internal keyboard and trackpad after boot. GRUB still not tested.",
+     "matches_pin": false
+    },
+    "boot-kbd-usb": {
+     "state": "broken",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot-kbd-usb",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261216-boot-kbd.md",
+     "issue": "https://github.com/aurora-silicon/u-boot/issues/126",
+     "url": "https://github.com/aurora-silicon/u-boot/issues/126",
+     "kernel": "508e6329d3ba",
+     "aura": "1.0.0b20-g28a8bc29",
+     "note": "Hands-on, stub 26.6.2, uboot-aurora 2026.07.aurora12-1: Magic Keyboard 05ac:0321 on a direct cable gives no input in U-Boot or Limine in either port. usb start at => prints No USB controllers found: T8132 clears preboot and U-Boot has no apple,t8132-dwc3 or apple,t8132-atcphy match. 05ac:0321 interface 0 is not a boot keyboard and its ID is not in usb_kbd.c, so it would not bind even with USB.",
      "matches_pin": false
     }
    }
