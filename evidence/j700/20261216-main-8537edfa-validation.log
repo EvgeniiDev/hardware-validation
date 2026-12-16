@@ -1,0 +1,169 @@
+# J700 (Apple MacBook Neo, apple,j700 / apple,t8140, Apple A18 Pro G17P B1) — linux@main 8537edfad77b Validation Log
+# Date: 2026-12-16 (UTC)
+# Host: aurora (neo, J700)
+# Kernel: aurora-silicon/linux@main 8537edfad77b4630dee9668293cc67d10619ee74 (7.3.0-neo-8537edfa+ #43, shipping drm/asahi)
+# Firmware / Stub: os-fw-version=26.6.2, system-fw-version=26.6.2, iboot=mBoot-18000.161.10, u-boot=2026.07
+# Aura Stage 1/2: 1.0.0b8 / 1.0.0b20-gfaaeed17
+# Mesa: Borealis Mesa 27.0.0-devel (Vulkan 1.4.370, OpenGL 4.6, GLES 3.2)
+# Audio state: Volume: 0.00 [MUTED] (silent lab policy; speaker acoustic playback preserved at prior receipt)
+
+=== 1. KERNEL, BOOT HEALTH, SELINUX & SYSTEMD ===
+$ uname -a
+Linux aurora 7.3.0-neo-8537edfa+ #43 SMP PREEMPT_DYNAMIC Tue Dec 15 20:11:24 EST 2026 aarch64 GNU/Linux
+
+$ systemd-analyze
+Startup finished in 211ms (kernel) + 5.844s (initrd) + 14.103s (userspace) = 20.159s
+graphical.target reached after 13.769s in userspace.
+
+$ ls -ld /lib
+lrwxrwxrwx. 1 root root 7 Dec 13 20:11 /lib -> usr/lib
+
+$ getenforce
+Enforcing
+
+$ sudo ausearch --input-logs -m avc -ts boot
+<no matches>
+
+$ systemctl --failed --no-pager
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+
+$ sudo dmesg --level=err,crit,alert,emerg | wc -l
+0
+
+$ wpctl get-volume @DEFAULT_AUDIO_SINK@
+Volume: 0.00 [MUTED]
+
+=== 2. IOMMU RESERVED_REGIONS x10 ===
+RESERVED_REGIONS_10X: fail=0 groups=28 lines=4
+
+=== 3. DISPLAY, GPU, NETWORK, USB-C/PD, NVME, SEP, ANE, ISP ===
+/sys/class/drm/card0/device/uevent:DRIVER=aurora
+/sys/class/drm/card1/device/uevent:DRIVER=apple-drm
+/sys/class/drm/card1-eDP-1/status=connected
+/sys/class/drm/card1-eDP-1/enabled=enabled
+/sys/class/drm/card1-eDP-1/dpms=On
+/sys/class/backlight/apple-panel-bl/brightness=263
+/sys/class/backlight/apple-panel-bl/actual_brightness=263
+
+wld0             UP             7c:d1:ad:7c:ce:8c <BROADCAST,MULTICAST,UP,LOWER_UP>
+hci0:	Type: Primary  Bus: PCI
+	BD Address: 7C:D1:AD:64:2B:DD  ACL MTU: 1021:6  SCO MTU: 255:1
+	UP RUNNING PSCAN
+	RX bytes:983 acl:0 sco:0 events:92 errors:0
+	TX bytes:6629 acl:0 sco:0 commands:0 errors:0
+
+/sys/class/typec/port0: data_role=host [device] power_role=source [sink] partner=none
+/sys/class/typec/port1: data_role=host [device] power_role=source [sink] partner=/sys/class/typec/port1/port1-partner
+crw-rw----+ 1 root accel 261,   0 Dec 15 20:13 /dev/accel/accel0
+brw-rw----. 1 root disk  259,   0 Dec 15 20:13 /dev/nvme0n1
+crw-------. 1 root root   10, 261 Dec 15 20:13 /dev/sep-bio-rearm
+crw-------. 1 root root   10, 263 Dec 15 20:13 /dev/sep-key
+crw-------. 1 root root   10, 262 Dec 15 20:13 /dev/sep-pnon
+HWMON_TEMPS=100
+
+$ vulkaninfo --summary (excerpt)
+	apiVersion         = 1.4.370
+	driverVersion      = 26.99.99
+	deviceName         = Apple A18 Pro (G17P B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 27.0.0-devel, Borealis
+
+$ eglinfo -B (excerpt)
+OpenGL core profile renderer: Apple A18 Pro (G17P B1)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 27.0.0-devel
+
+$ gpubench-vk --depths 1 --runs 2 --warmup-ms 50 --run-ms 150 (pre-sleep)
+compute.light: status=ok us_per_submit median=106.8757 us (2807 submits)
+render.light:  status=ok us_per_submit median=126.7132 us (2375 submits)
+mem.buffer:    status=ok cycle_us median=117.487 us (alloc_us 0.083 us, free_us 0.042 us, 17676 ops)
+
+=== 4. AURORA-DIAG STATUS, CHECK & MIC-STANDARD ===
+$ sudo aurora-diag status
+Apple MacBook Neo  (apple,j700, apple,t8140)
+  aurora,aura-stage1-version 1.0.0b8
+  aurora,aura-stage2-version 1.0.0b20-gfaaeed17
+  aurora,iboot1-version  mBoot-18000.161.10
+  aurora,iboot2-version  mBoot-18000.161.10
+  aurora,os-fw-version   26.6.2
+  aurora,system-fw-version 26.6.2
+  u-boot,version         2026.07
+  WORKS    ANE (Neural Engine)            4/4 bound (ane_t6021, apple-dart)
+  WORKS    AVE (video encoder)            1/1 bound (apple-ave)
+  WORKS    AVD (video decoder)            fw 40018, 1/1 bound (avd)
+  WORKS    ISP (camera)                   fw 26.6.2, 1/1 bound (apple-isp)
+  WORKS    SEP (Secure Enclave, Touch ID) 1/1 bound (apple_sep)
+  WORKS    AOP (always-on processor)      4/4 bound (apple-mailbox, apple_aop, iio_aop_als, snd_soc_apple_aop)
+  WORKS    PMP (power manager)            6/6 bound (apple-pmp-report, apple-pmp-report-entry, apple_pmp)
+  WORKS    DCP (display)                  fw 26.6.2, 2/2 bound (apple-dcp)
+  WORKS    GPU (AGX)                      1/1 bound (aurora)
+  WORKS    SMC                            5/5 bound (macsmc, macsmc-gpio, macsmc-hwmon, macsmc-reboot, macsmc-rtc)
+  WORKS    MTP (keyboard, trackpad)       4/4 bound (apple-dockchannel-uart, dockchannel, dockchannel-hid, rtkit-helper)
+  WORKS    SIO (audio DMA)                1/1 bound (apple-sio)
+  WORKS    ANS (NVMe)                     1/1 bound (nvme-apple)
+  WORKS    JPEG                           2/2 bound (apple-jpeg)
+  WORKS    ProRes                         1/1 bound (apple-prores)
+  WORKS    Scaler                         fw 22, 1/1 bound (apple-scaler)
+  WORKS    drm aurora                     kernel driver aurora 1.0.0, nodes /dev/dri/card0 /dev/dri/renderD128
+  WORKS    eDP-1                          Apple Panel, 2408x1506@59.98Hz via dcp
+  WORKS    backlight                      apple-panel-bl 263 / 525 (50%)
+  WORKS    Wi-Fi wld0                     mt7932-fullmac, 5 GHz -59 dBm
+  WORKS    Bluetooth hci0                 mt7932_bt_pcie, powered, 2 paired, 0 connected
+  WORKS    speakerguardd                  speakerguardd v2 active, graph pass
+  WORKS    ALSA cards                     AppleJ700Mic, AppleJ700, USBC
+  WORKS    ambient light                  2.209336 lux (aop-sensors-als)
+  WORKS    lid switch                     Apple SMC power/lid events: open
+  WORKS    power button                   Apple MTP keyboard, Apple SMC power/lid events
+  WORKS    headphone jack                 MacBook Neo J700 Headphone Jack: nothing plugged in
+  WORKS    NVMe nvme0                     APPLE SSD AP0256Z fw 2973.120, 31 C, 4% used
+  WORKS    battery                        79% Charging, 40 cycles, health 101.3%
+  WORKS    external power                 online: macsmc-ac, tps6598x-source-psy-1-0c
+  WORKS    power meters                   47 power channels
+  WORKS    temperature sensors            100 hwmon temperature channels, 3 unreadable
+32 works, 0 partial, 0 broken, 8 off or absent  (1.8 s)
+
+$ sudo aurora-diag check (summary)
+WARN: 127 pass, 2 warn, 0 fail, 17 skip  (aurora, 7.3.0-neo-8537edfa+, 1.7s)
+
+$ sudo python3 -m aurora_diag mic-standard
+PASS  one microphone card  (AppleJ700Mic)
+PASS  card id AppleJ700Mic  (AppleJ700Mic)
+PASS  card driver aop_audio  (aop_audio)
+PASS  card name "MacBook Neo Microphones"  (short 'MacBook Neo Microphones', long 'MacBook Neo Microphones')
+PASS  device 0 = hpai 'HQAI (High Quality Array Interface)'  (('hpai', 'HQAI (High Quality Array Interface)'))
+PASS  device 1 = lpai 'LPMic (Low-Power Microphone)'  (('lpai', 'LPMic (Low-Power Microphone)'))
+PASS  no other capture PCMs  (none)
+PASS  component hqai:<n>ch@<rate>  (hqai:2ch@48000 lpmic:2ch@16000)
+PASS  component lpmic:<n>ch@<rate>  (hqai:2ch@48000 lpmic:2ch@16000)
+PASS  source sgv2.mic.j700 "MacBook Neo Microphone"  ('MacBook Neo Microphone')
+PASS  no other source on the microphone card  (none)
+PASS  no board code in the Mac's device names  (none)
+PASS  no PipeWire node on the low-power microphone  (none)
+PASS  default input is sgv2.mic.j700  (default sgv2.mic.j700)
+mic-standard: PASS
+
+=== 5. SUSPEND / RESUME (s2idle x3 + deep x3) ===
+/dev/watchdog and /dev/watchdog0 present; mem_sleep=s2idle [deep]
+S2IDLE_1: wall_ms=5588 dmesg_err=0  ([285.471634] -> [285.987651] = 516.0 ms)
+S2IDLE_2: wall_ms=5964 dmesg_err=0  ([288.073276] -> [288.581801] = 508.5 ms)
+S2IDLE_3: wall_ms=5974 dmesg_err=0  ([290.660746] -> [291.178662] = 517.9 ms)
+DEEP_1:   wall_ms=5989 dmesg_err=0  ([293.279375] -> [293.919340] = 640.0 ms)
+DEEP_2:   wall_ms=5965 dmesg_err=0  ([296.012991] -> [296.647932] = 634.9 ms)
+DEEP_3:   wall_ms=5972 dmesg_err=0  ([298.734893] -> [299.361836] = 626.9 ms)
+
+=== 6. POST-WAKE HEALTH ===
+/sys/class/drm/card1-eDP-1/status=connected
+/sys/class/drm/card1-eDP-1/enabled=enabled
+/sys/class/drm/card1-eDP-1/dpms=On
+/sys/class/backlight/apple-panel-bl/brightness=263
+/sys/class/backlight/apple-panel-bl/actual_brightness=263
+wld0             UP             7c:d1:ad:7c:ce:8c <BROADCAST,MULTICAST,UP,LOWER_UP>
+hci0: UP RUNNING PSCAN (RX events:185 errors:0)
+/sys/class/typec/port0 + /sys/class/typec/port1 (port1-partner active)
+/dev/accel/accel0, /dev/nvme0n1, /dev/sep-{bio-rearm,key,pnon} present
+gpubench-vk post-wake compute.light: status=ok us_per_submit median=106.9909 us (2804 submits)
+gpubench-vk post-wake render.light:  status=ok us_per_submit median=120.8236 us (2488 submits)
+DMESG_ERR_FINAL=0
+SELinux AVCs: <no matches>
+systemctl --failed: 0 loaded units listed.
+Volume: 0.00 [MUTED]
