@@ -1,5 +1,7 @@
 # Saved speaker checks, 16 December 2026
 
+The [wake analysis](20261216-sgv2-wake.md) found a weak or displaced opening after idle on all four Macs with usable wake captures. This changes J473 from pass to partial on the board. The other three already had separate failures. See [speakerguardd #417](https://github.com/aurora-silicon/speakerguardd/issues/417).
+
 The [silent starts and input checks](20261216-sgv2-silent-starts.md) cover all eight systems. The installed speakerguardd v2 supervisor owned protection throughout. After five clean silent starts, the test opened the normal desktop PipeWire voicing sink, checked a silent grant and used 15%, 30% and at most 50% system volume. No remote audio sink was used. Each system ran separately. Speaker volume and mute were restored and verified after testing.
 
 Each left and right input carried 315 Hz and 5 kHz identifiers, a 1 kHz tone and a four-second logarithmic 100 Hz to 16 kHz sweep. Three seconds of pink noise followed. The low and high bands exercise the normal crossover. The mic cannot isolate two woofers sharing a band. SGV2 model activity is a routing check and cannot establish physical output by itself.
@@ -24,7 +26,7 @@ The sound duration was at most 0 s including signal-file padding. The main test 
 
 7.3.0+ (07adaadd88ab), Aura dev-8785b07e4bf4, firmware 27.2, speakerguardd-v2 1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
 
-**PASS** · Protected mono playback passed for both input trials at 50%, with 16 clean control transitions. The adjacent J616s recorded with its speakers muted. Left and right are input trials into one mono output. The two clocks and transport add timing uncertainty. The 25 November run had only 3–8 dB room margin on this bench. Broadband levels here are dominated by the room. The matched sweep above 1 kHz is more informative. The 1 kHz fundamentals differed by 0.34 dB. The 315 Hz higher harmonics did not exceed the quiet measurement. The 1 kHz harmonic sum was within 3 dB of quiet, so the THD figures are noise-limited. No buzz or clipping was detected. The low sweep bands remain unverified. All ten suspended starts completed. Four of five long-idle trials yielded acoustic matches. On the fifth the first capture timestamp in that group came 720 ms after the call. No timing or dropout inference is possible for that trial.
+**[FAIL](https://github.com/aurora-silicon/speakerguardd/issues/417)** · The [opening after idle](20261216-sgv2-wake.md) failed in all nine measurable trials. Protected mono playback passed for both input trials at 50%, with 16 clean control transitions. The adjacent J616s recorded with its speakers muted. Left and right are input trials into one mono output. The two clocks and transport add timing uncertainty. The 25 November run had only 3–8 dB room margin on this bench. Broadband levels here are dominated by the room. The matched sweep above 1 kHz is more informative. The 1 kHz fundamentals differed by 0.34 dB. The 315 Hz higher harmonics did not exceed the quiet measurement. The 1 kHz harmonic sum was within 3 dB of quiet, so the THD figures are noise-limited. No buzz or clipping was detected. The low sweep bands remain unverified. All ten suspended starts completed. Four of five long-idle trials yielded acoustic matches. On the fifth the first capture timestamp in that group came 720 ms after the call. No timing or dropout inference is possible for that trial.
 
 The sound duration was at most 26.94 s including signal-file padding. The main test had 4646 engine records, 0 lost and 0 unhealthy polls. Model activity was nonzero on 1 of 1 channels.
 
@@ -124,7 +126,7 @@ The two pilot files totalled 3.10 s. The main player stopped within 5.92 s of in
 
 7.3.0+ (07adaadd88ab), Aura dev-8785b07e4bf4, firmware 27.2, speakerguardd-v2 1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
 
-**[FAIL](https://github.com/aurora-silicon/speakerguardd/issues/380#issuecomment-7756923076)** · The Speaker Sense follower reported delay 4384 and resynced 85 ms after a silent pause request. A stale heartbeat caused withdrawal while demand was true. The 10.09 dB sweep difference at the mic needs a matched balance reference. Both low and high identifiers were present. The 14 December check measured 880 Hz at 8.26 dB over quiet. The earlier macOS 27.0 trace measured 0.144% THD and relative response +1.5, +2.7, −1.5, 0, +2.0, +0.7, −2.2, −2.0 dB using both sides together.
+**[FAIL](https://github.com/aurora-silicon/speakerguardd/issues/380#issuecomment-7756923076)** · The Speaker Sense follower reported delay 4384 and resynced 85 ms after a silent pause request. A stale heartbeat caused withdrawal while demand was true. The 10.09 dB sweep difference at the mic needs a matched balance reference. Both low and high identifiers were present. The 14 December check measured 880 Hz at 8.26 dB over quiet. The earlier macOS 27.0 trace measured 0.144% THD and relative response +1.5, +2.7, −1.5, 0, +2.0, +0.7, −2.2, −2.0 dB using both sides together. [Wake check](20261216-sgv2-wake.md) also failed in 1 of 1 measured starts after idle ([#417](https://github.com/aurora-silicon/speakerguardd/issues/417)).
 
 The sound duration was at most 25.32 s including signal-file padding. The main test had 4658 engine records, 0 lost and 0 unhealthy polls. Model activity was nonzero on 6 of 6 channels. Current and voltage sense were nonzero on 4 channels.
 
@@ -190,7 +192,7 @@ Warm · idle · long idle median/worst milliseconds (count) were 207.8/230.0 (5)
 
 7.3.0+ (07adaadd88ab), Aura dev-8785b07e4bf4, firmware 27.2, speakerguardd-v2 1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
 
-**[FAIL](https://github.com/aurora-silicon/speakerguardd/issues/334#issuecomment-7756755241)** · The kernel lease expired in a muted gap following the third long-idle pair. The supervisor reported system sleep without a requested suspend. The right was 8.2 dB stronger in broadband RMS during the 1 kHz segment and 12.8 dB stronger in the tone bin. The earlier run on 26 November also favoured the right by 9.3 dB near 1036 Hz. The sweeps differed by only 0.02 dB.
+**[FAIL](https://github.com/aurora-silicon/speakerguardd/issues/334#issuecomment-7756755241)** · The kernel lease expired in a muted gap following the third long-idle pair. The supervisor reported system sleep without a requested suspend. The right was 8.2 dB stronger in broadband RMS during the 1 kHz segment and 12.8 dB stronger in the tone bin. The earlier run on 26 November also favoured the right by 9.3 dB near 1036 Hz. The sweeps differed by only 0.02 dB. [Wake check](20261216-sgv2-wake.md) also failed in 7 of 7 measured starts after idle ([#417](https://github.com/aurora-silicon/speakerguardd/issues/417)).
 
 The sound duration was at most 26.4 s including signal-file padding. The main test had 4344 engine records, 0 lost and 0 unhealthy polls. Model activity was nonzero on 4 of 4 channels.
 
@@ -266,7 +268,7 @@ Warm · idle · long idle median/worst milliseconds (count) were 209.9/223.2 (5)
 
 7.3.0+ (07adaadd88ab), Aura dev-8785b07e4bf4, firmware 27.2, speakerguardd-v2 1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
 
-**[FAIL](https://github.com/aurora-silicon/speakerguardd/issues/416)** · The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. No dropout during a tone was established. A separate native GStreamer pause test timed out. The silent pause test completed through the PulseAudio interface of PipeWire. The old Linux tone had insufficient margin for a distortion comparison.
+**[FAIL](https://github.com/aurora-silicon/speakerguardd/issues/416)** · The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. No dropout during a tone was established. A separate native GStreamer pause test timed out. The silent pause test completed through the PulseAudio interface of PipeWire. The old Linux tone had insufficient margin for a distortion comparison. [Wake check](20261216-sgv2-wake.md) also failed in 7 of 7 measured starts after idle ([#417](https://github.com/aurora-silicon/speakerguardd/issues/417)).
 
 The sound duration was at most 26.4 s including signal-file padding. The main test had 4615 engine records, 0 lost and 0 unhealthy polls. Model activity was nonzero on 2 of 2 channels.
 
