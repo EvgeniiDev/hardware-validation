@@ -5741,14 +5741,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 42,
-    "partial": 3,
+    "working": 41,
+    "partial": 4,
     "broken": 3,
     "untested": 3,
     "na": 1,
     "applicable": 51,
     "working_on_pin": 0,
-    "stale_working": 42
+    "stale_working": 41
    },
    "features": {
     "boot": {
@@ -5840,14 +5840,15 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#speakers",
      "date": "2026-12-16",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j473",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/417",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j473",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, SGV2 0.75. Protected mono playback passed for both input trials at 50%, with 16 clean control transitions. Neighbour mic, noise-limited THD, low bands unverified and 4/5 long-idle matches. Sweep -48.96/-48.67 dBFS, recorded THD 0.997/1.690%, 0 full-scale samples.",
+     "note": "27.2, SGV2 0.75. Protected mono playback passed for both input trials at 50%, with 16 clean control transitions. Neighbour mic, noise-limited THD, low bands unverified and 4/5 long-idle matches. Sweep -48.96/-48.67 dBFS, recorded THD 0.997/1.690%, 0 full-scale samples. Opening at 10–30 ms was 10.2 dB below warm relative to the body after idle (median, n=9, speakerguardd #417).",
      "matches_pin": false
     },
     "headphones": {
@@ -9394,14 +9395,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 53,
-    "partial": 9,
+    "working": 54,
+    "partial": 8,
     "broken": 0,
     "untested": 9,
     "na": 0,
     "applicable": 71,
     "working_on_pin": 0,
-    "stale_working": 53
+    "stale_working": 54
    },
    "features": {
     "boot": {
@@ -9963,14 +9964,14 @@
      "matches_pin": false
     },
     "hdmi-cec": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j516s.md#hdmi-cec",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-aurora-diag-9814ad3-cec.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-aurora-diag-9814ad3-cec.log",
      "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g10f2289c",
-     "note": "27.2 stub, linux@main 8537edfad77b: /dev/cec0 (apple-dcp 2d2c00000.dcp, CEC 2.0, card 1 connector 82, PA 1.0.0.0) claims LA 4 (Playback Device 1, OSD 'Playback'), topology 1.0.0.0: Playback Device 1, TX to LA 0 (GIVE_DEVICE_VENDOR_ID/OSD_NAME/POWER_STATUS) cleanly transmits and reports NACK (Dell S2725QC has no CEC), --clear releases cleanly. needs: a CEC-capable TV/AVR or Pulse-Eight responder on HDMI.",
+     "note": "27.2 stub, linux@main 8537edfad77b (and re-verified on 7.3.0-j516s-stack9+ alongside aurora-diag@9814ad3): /dev/cec0 (apple-dcp 2d2c00000.dcp, CEC 2.0, card 1 connector 82, PA 1.0.0.0) claims LA 4 (Playback Device 1, OSD 'Playback'), topology 1.0.0.0: Playback Device 1, clean TX to LA 0 with NACKed polls on non-CEC Dell S2725QC, --clear releases cleanly, 0 CEC errors (works; no CEC sink attached for end-to-end RX).",
      "matches_pin": false
     },
     "sdcard": {
@@ -11408,7 +11409,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j616s",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, SGV2 0.75. The Speaker Sense follower reported delay 4384 and resynced 85 ms after a silent pause request. Sweep -29.08/-39.17 dBFS, recorded THD 0.524/0.272%, 0 full-scale samples.",
+     "note": "27.2, SGV2 0.75. The Speaker Sense follower reported delay 4384 and resynced 85 ms after a silent pause request. Sweep -29.08/-39.17 dBFS, recorded THD 0.524/0.272%, 0 full-scale samples. Opening at 10–30 ms was 36.1 dB below warm relative to the body after idle (median, n=1, speakerguardd #417).",
      "matches_pin": false
     },
     "headphones": {
@@ -12230,7 +12231,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j713",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, SGV2 0.75. The kernel lease expired in a muted gap following the third long-idle pair. Sweep -24.74/-24.72 dBFS, recorded THD 0.651/0.198%, 0 full-scale samples.",
+     "note": "27.2, SGV2 0.75. The kernel lease expired in a muted gap following the third long-idle pair. Sweep -24.74/-24.72 dBFS, recorded THD 0.651/0.198%, 0 full-scale samples. Opening at 10–30 ms was 28.5 dB below warm relative to the body after idle (median, n=7, speakerguardd #417).",
      "matches_pin": false
     },
     "headphones": {
@@ -17971,14 +17972,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 47,
-    "partial": 9,
+    "working": 48,
+    "partial": 8,
     "broken": 3,
     "untested": 19,
     "na": 0,
     "applicable": 78,
     "working_on_pin": 0,
-    "stale_working": 47
+    "stale_working": 48
    },
    "features": {
     "boot": {
@@ -18379,14 +18380,14 @@
      "matches_pin": false
     },
     "nvram": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#nvram",
      "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-ea65d2d2-nvram-diag9814ad3.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-ea65d2d2-nvram-diag9814ad3.log",
+     "kernel": "6f0099cc6c344d0a84366d407e834074b96a0cec",
      "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: spi_apple_qspi loads cleanly, but t6050-j714s.dts leaves qspi@505118000 disabled (unlike t6050-k114-k116.dtsi and t6050-j775d.dts), so no /dev/mtd/by-name/nvram partition is exposed yet.",
+     "note": "OS FW 27.2 / Aura 1.0.0b21, linux#6548 (ea65d2d240e8, merged at 6f0099cc6c34, t6050-qspi-nvram.dtsi): spi-nor spi1.0 exposes /dev/mtd/by-name/nvram (mtd0, 0x700000..0x7c0000, 768 KiB read in 0.15 s / 5.1 MB/s at 25 MHz 1-1-2 dual-IO); asahi-nvram read parsed 45 vars, asahi-bless --list-volumes listed all 4 boot volumes, pre/post-s2idle SHA-256 bit-identical (0 errors); evidence also includes aurora-diag@9814ad3 11-suite read-only capture.",
      "matches_pin": false
     },
     "nvme": {
@@ -21181,7 +21182,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j700",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30 dBFS, recorded THD 0.067/0.200%, 0 full-scale samples.",
+     "note": "27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30 dBFS, recorded THD 0.067/0.200%, 0 full-scale samples. Opening at 10–30 ms was 39.4 dB below warm relative to the body after idle (median, n=7, speakerguardd #417).",
      "matches_pin": false
     },
     "headphones": {
