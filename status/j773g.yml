@@ -58,6 +58,20 @@ features:
       0 failed units, 0 Oops/WARN/BUG), dual 4K@120Hz displays active, reserved_regions
       x10 (30 IOMMU groups) PASS pre- and post-sleep, 60s HW watchdog armed
     state: working
+  boot-attestation:
+    aura: 1.0.0b20-g12c923bf
+    by: DjDeveloperr
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 4bf40e07c5ce
+    note: Phase 1 live J773g SEP CSR proof passed (meta[11] RO 0x00 + ratchet+lock
+      0x02->0x06, 4/4 oska(DAK) ECDSA offline verified against pinned Basic Attestation
+      User Root CA, rko=0x100 sealedHashesBound enforced); Draft linux#6536 (4bf40e07c5ce)
+      /dev/sep-attest ABI v1 ATTEST_INFO/PNON_RO/MBL_READ + 86/86 KUnit PASS and aurora-platform#99
+      (c02e03ed3877) 80/80 tests + live fail-closed collector PASS; pending Stage
+      2 /chosen/aurora,sep-handoff and linux#6536 attest_cached_machine Variant5 fix
+    state: partial
   cpu-info:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -156,6 +170,17 @@ features:
       connected/enabled pre-sleep and across 3/3 settled deep sleeps, 0 display dmesg
       errors'
     state: working
+  ext-display-max:
+    aura: 1.0.0b20-g12c923bf
+    by: DjDeveloperr
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log
+    kernel: 8537edfad77b
+    note: 2 of Apple's maximum 3 simultaneous external displays verified active on
+      J773g (card2-DP-3 DELL S2725QC 3840x2160@120Hz VRR HDR behind TREBLEET TB5 dock
+      + card2-DP-6 Odyssey G81SF 3840x2160@120Hz VRR HDR) across 3/3 settled deep
+      sleeps with 0 DCP errors; 3rd display (HDMI-A-1) not physically attached
+    state: partial
   gpu:
     aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
@@ -194,6 +219,18 @@ features:
       (boot object resumes 0 -> 1, suspend_stats 1/0), and across 3x DPMS Off->On
       re-auth cycles (Type 0 -> Type 1 -> Type 0); HDCP 1.x cleanly declined, 0 errors'
     state: working
+  hdmi-cec:
+    aura: 1.0.0b20-g12c923bf
+    by: DjDeveloperr
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log
+    kernel: 8537edfad77b
+    note: 'apple-dcp 286e00000.dcp exposes /dev/cec0 (CEC 2.0, Capabilities 0x0000034e:
+      Logical Addresses, Transmit, Passthrough, Needs HPD, Connector Info, Reply Vendor
+      ID, DRM card 1 connector 62); cec-ctl -d /dev/cec0 --playback accepted (Logical
+      Addresses: 1 Playback); Physical Address f.f.f.f / Logical Address Not Allocated
+      because no HDMI sink cable is physically attached to HDMI-A-1'
+    state: partial
   hdmi-out:
     aura: 1.0.0b20-gfaaeed17
     by: rock3tup
@@ -456,12 +493,13 @@ features:
       + IPv6 UP pre-sleep and post-3x-deep-sleep, carries lab SSH traffic cleanly'
     state: working
   wifi-6ghz:
-    aura: 1.0.0b19-g06c581d1
+    aura: 1.0.0b20-g12c923bf
     by: DjDeveloperr
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log
-    kernel: 1c415a208e16
-    note: 'unmodified linux@main 1c415a208e16: BCM4388c2 wld0 advertises full 6 GHz
-      Band 4 (HE160 2x2 MCS 0-11, 59 active channels 5955-7115 MHz at 30.0 dBm) in
-      iw phy; no 6 GHz AP in scan range to associate'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log
+    kernel: 8537edfad77b
+    note: BCM4388c2 wld0 advertises full 6 GHz Band 4 (5925-7125 MHz @ 160 MHz, HE160
+      2x2) and completes live 15-channel 6 GHz PSC + flush scans cleanly with 0 errors;
+      0 6 GHz APs present in physical range of the lab Mac mini (2.4/5 GHz only) to
+      associate
     state: partial
