@@ -9090,14 +9090,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 19,
+    "working": 22,
     "partial": 21,
     "broken": 2,
-    "untested": 29,
+    "untested": 26,
     "na": 0,
     "applicable": 71,
     "working_on_pin": 0,
-    "stale_working": 19
+    "stale_working": 22
    },
    "features": {
     "boot": {
@@ -9147,13 +9147,22 @@
     "ext-display": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j514s.md#ext-display",
-     "date": "2026-12-06",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log",
-     "issue": "https://github.com/aurora-silicon/aura/pull/636",
-     "url": "https://github.com/aurora-silicon/aura/pull/636",
-     "kernel": "f5f6446c0265",
-     "aura": "1.0.0b19-gb226aae1",
-     "note": "card1-eDP-1 is the only DRM connector exposed; external DCPs are not handed over on T6030 27.2 stub (tracked in aura#636, no monitor attached).",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261214-omarchy-6249-dptx-left-direct.txt",
+     "issue": "https://github.com/aurora-silicon/linux/issues/6249",
+     "url": "https://github.com/aurora-silicon/linux/issues/6249",
+     "kernel": "1a7ab9adbe32",
+     "note": "aurora11: connectors enumerate and EDID reads (2x1 tiled 5120x2160) but DP link training never completes on all three USB-C ports (link fault 23 / link-config timeout on dcp@2d6c00000). Same cable+monitor do 5120x2160@60 on macOS 27.2.1 of the same machine",
+     "matches_pin": false
+    },
+    "hdmi-out": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j514s.md#hdmi-out",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261214-omarchy-hdmi-working.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261214-omarchy-hdmi-working.txt",
+     "kernel": "1a7ab9adbe32",
+     "note": "DP2HDMI hotplug -> 29 modes, card1-HDMI-A-1 connected+enabled at 3840x2160@60, desktop extended; identical to the macOS HDMI baseline for this sink (EDID-capped)",
      "matches_pin": false
     },
     "gpu": {
@@ -9562,6 +9571,26 @@
      "kernel": "f5f6446c0265",
      "aura": "1.0.0b19-gb226aae1",
      "note": "lscpu + cpufreq report 11/11 online CPUs (Apple M3 Pro T6030: 6 E-cores 744-2748 MHz + 5 P-cores 696-4056 MHz, L1d 1 MiB, L1i 1.7 MiB, L2 20 MiB).",
+     "matches_pin": false
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j514s.md#bench-cpu",
+     "date": "2026-12-16",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19597843",
+     "url": "https://browser.geekbench.com/v6/cpu/19597843",
+     "kernel": "1a7ab9adbe32",
+     "note": "SC 2921 / MC 10555 (GB6 6.7.1 AArch64 preview, Omarchy, AC, performance profile, clocks verified 4056/2748 MHz under 40-thread load). macOS comparison target (same 6.7.1): SC 3057 / MC 15447 -> https://browser.geekbench.com/v6/cpu/19604055",
+     "matches_pin": false
+    },
+    "bench-gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j514s.md#bench-gpu",
+     "date": "2026-12-16",
+     "evidence": "https://browser.geekbench.com/v6/compute/7016266",
+     "url": "https://browser.geekbench.com/v6/compute/7016266",
+     "kernel": "1a7ab9adbe32",
+     "note": "Vulkan 117782 (GB6 6.7.1 preview). OpenCL not runnable: mesa-aurora 26.3.0-devel ships no Rusticl and there is no standalone package. macOS Metal comparison target (6.7.1): 84578 -> https://browser.geekbench.com/v6/compute/7018134 (Vulkan +39%)",
      "matches_pin": false
     }
    }
