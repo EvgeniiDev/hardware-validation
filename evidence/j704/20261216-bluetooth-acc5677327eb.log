@@ -1,0 +1,38 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) bluetooth live validation — 2026-12-16
+# Hostname, username, BD_ADDR, peer MAC addresses, and partition UUIDs redacted.
+
+RESULT bluetooth working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+os_fw_version: 27.2
+system_fw_version: 27.2
+boot_mode: default unmodified stock kernel and DTB (Wave 7)
+
+=== PCI device & controller state ===
+01:00.1 Network controller [0280]: Broadcom Inc. and subsidiaries BCM4388 Bluetooth Controller [14e4:5f72] (rev 06)
+driver: hci_bcm4377 (hci0)
+btmgmt info:
+  hci0: Primary controller
+  current settings: powered bondable ssp br/edr le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver ll-privacy past-sender past-receiver
+  supported options: public-address
+
+=== live discovery scan (6 s bluetoothctl scan on) ===
+SetDiscoveryFilter success
+Discovery started
+[CHG] Controller <MAC> Discovering: yes
+discovered_count=9 (3 paired + 6 newly discovered LE/BR peers with live RSSI updates)
+
+=== kernel & suspend recovery check ===
+0 HCI errors during discovery scan.
+Across two consecutive hardware deep suspend/resume cycles in the same boot:
+  hci_bcm4377 0000:01:00.1: hardware reset recovery completed successfully
+  Bluetooth: hci0: firmware booted again after the sleep

@@ -1,0 +1,47 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) nvme live validation — 2026-12-16
+# Hostname, username, home paths, and partition UUIDs redacted.
+
+RESULT nvme working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+os_fw_version: 27.2
+system_fw_version: 27.2
+cmdline: BOOT_IMAGE=/vmlinuz-linux-aurora root=UUID=<redacted> rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0
+boot_mode: default unmodified stock kernel and DTB (Wave 7)
+
+=== device & discard properties ===
+model: APPLE SSD AP1024Z
+firmware_rev: 241.40.4
+discard_granularity: 4096
+discard_max_bytes: 2199023255040 (2 TiB)
+partitions: nvme0n1 (931.8G, p1..p7), nvme0n2 (3M), nvme0n3 (128M)
+root: /dev/mapper/root (btrfs over dm-crypt on nvme0n1p6)
+boot: /dev/nvme0n1p5 (ext4 direct on NVMe)
+
+=== 256 MiB direct write+fsync & direct read+sha256 ===
+src_sha256=9d3d4d2253e7cf782746b43d1b4da884df188b76eb77aeff87d3b36b0bf4b762
+268435456 bytes (268 MB, 256 MiB) copied, 0.136047 s, 2.0 GB/s (oflag=direct conv=fsync)
+268435456 bytes (268 MB, 256 MiB) copied, 0.0537844 s, 5.0 GB/s (iflag=direct)
+dst_sha256=9d3d4d2253e7cf782746b43d1b4da884df188b76eb77aeff87d3b36b0bf4b762
+NVME_256M_SHA256=MATCH
+
+=== 1 GiB sustained direct write+fsync & direct read+sha256 ===
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 0.255971 s, 4.2 GB/s (oflag=direct conv=fsync)
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 0.167317 s, 6.4 GB/s (iflag=direct)
+NVME_1G_SHA256=MATCH (4e1571ca6e5c6505158939f6a2854c6af83db6b696cd6ab73babb6076e62f33a)
+
+=== live TRIM ===
+$ sudo fstrim -v /boot
+/boot: 897 MiB (940593152 bytes) trimmed
+
+=== kernel status ===
+nvme-apple 4c5cc0000.nvme: 0 I/O errors across boot, sustained read/write, TRIM, and two deep suspend/resume cycles (ANS reset on resume OK).
