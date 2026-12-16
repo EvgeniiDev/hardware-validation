@@ -31,14 +31,17 @@ features:
     note: charging, 61 cycles, 96.3% health; charge_control_end_threshold exists (100)
     state: working
   bluetooth:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/bt.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: hci_bcm4377 powered with 5 paired devices; no live connection during the
-      test
-    state: partial
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-bluetooth-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2: hci_bcm4377 (01:00.1,
+      BCM4388 [14e4:5f72], hci0) powered (SSP, BR/EDR, LE, secure-conn, ll-privacy);
+      6 s live bluetoothctl discovery scan found 9 devices (3 paired + 6 discovered)
+      with 0 HCI errors; firmware reset recovery also verified across two deep suspend/resume
+      cycles.'
+    state: working
   boot:
     aura: 1.0.0b19
     by: wyr1028
