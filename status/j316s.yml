@@ -145,13 +145,13 @@ features:
       xts(aes) and cbc(aes) round-trip PASS.'
     state: working
   deep-sleep:
-    aura: dev-8785b07e4bf4
+    aura: dev-c990d9e908b9
+    by: MAC-J316S
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-d90cb868-272-deep-sleep.md
-    kernel: d90cb8683a3f
-    note: 3/3 committed rtc1 deep sleeps + 6/6 post-wake GL/VK GPU PASS on d90cb868
-      (os_fw/sys_fw 27.2, Stage 2 4baa5dd3, witnessed saved return d4c375c7); BT off
-      before Cycle 3 not verified (runner SIGPIPE rc 141)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/4096830/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md
+    kernel: e5ad5200
+    note: 'RTB-1 e5ad5200: 3/3 rtc1 deep on both b21.2 and aura#893 Stage 2; GPU fw
+      back each wake with #893'
     state: working
   device-security:
     aura: dev-0b0660152462
