@@ -12,3 +12,14 @@ Both gpubench-vk tests used queue depth 4, 300 ms warmup and five 250 ms runs. E
 | compute.light | 32,183 | 38.844 | 6b6a16c2 |
 
 Before and after the tests the kernel journal showed zero GPU faults, kernel oopses or coprocessor crashes. The boot ID, saved entry, kernel and Stage 2 hashes stayed unchanged. SELinux remained enforcing, no units failed, boot success was set and the next entry was empty. The display stayed off and the temporary files were removed. There was no sleep, reboot or EDGE trial.
+
+## Mesa 182a0d4e on the saved system
+
+At 15:33 UTC on 16 December, the same Apple M3 passed both checks again on a fresh saved boot with the same kernel and Aura hashes. The [new Mesa build](https://github.com/aurora-silicon/mesa/actions/runs/49827819956) was artifact 17015158672 at `182a0d4e62ac08047b22888fffb0ef5f054fd09e`. The archive SHA-256 was `396a47c22063c61e7daaedc47c2761fc7b06921f193dcca0191f9c3790366a4f` and the Borealis library SHA-256 was `a1d96881df4ccdf12f063b56caafc3843516a59bcce12e3074ff329e7f246afb`.
+
+| Test | Submits | Median µs per submit | CRC matched |
+| --- | ---: | ---: | --- |
+| render.light, triangle | 17,071 | 73.2064 | 505e62e2 |
+| compute.light | 32,134 | 38.9045 | 9c1312bd |
+
+Both commands used the same parameters as above and exited zero. The before and after checks found zero GPU faults, kernel oopses or coprocessor crashes. The saved boot, entry, hashes, dark display, enforcing SELinux and zero failed units were unchanged. Boot success remained set and the next entry was empty. The temporary driver was removed. This test covered only the process-local driver. See the [separate 624-case comparison](20261217-signed-alarm.md) for the packaged drivers.
