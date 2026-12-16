@@ -8189,7 +8189,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-mesa-rt.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. Installed Mesa, rebuilt Fedora 861, 64e8a270 overlay and 4b5e037d development driver agree on 119 cases. Updates 28/28, queries 24/24, mesh 61/67 with 6 unsupported. Fedora and ALARM drivers fail all updates at 76276c81. Zero GPU faults.",
+     "note": "27.2 stub. Signed ALARM Testing 20261216.7 Vulkan driver on saved F45 fixed 0/28 to 28/28 updates. All 119 results match installed Mesa and rebuilt Fedora 861. Queries 24/24, mesh 61/67 with 6 unsupported. Zero GPU faults. No ALARM install.",
      "matches_pin": false
     },
     "speakers": {
