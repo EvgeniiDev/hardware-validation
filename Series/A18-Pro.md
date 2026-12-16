@@ -6,13 +6,13 @@
 
 | Feature | MacBook Neo<br>`j700` T8140 |
 |---|---|
-| Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md) |
+| Boot to desktop (default cmdline) | [✅](evidence/j700/20261216-stable-9259190d.md) |
 | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
-| Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md) |
+| Internal display + brightness | [✅](evidence/j700/20261216-stable-9259190d.md) |
 | External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-linux-6026-h2-dock.md) |
 | Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-msi-audio.md) |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-hdcp-msi-735485e6.md) |
-| GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md) |
+| GPU full clocks + GL/Vulkan | [✅](evidence/j700/20261216-stable-9259190d.md) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [⚠️](https://github.com/aurora-silicon/linux/issues/5996) |
 | Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md) |
 | Headphone jack | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md) |
@@ -39,8 +39,8 @@
 | CPU idle states (deep idle, residency) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | CPU performance counters (perf on every core type) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | Arm SME matrix unit (M4 / A18 Pro and later) | [⚠️](https://github.com/aurora-silicon/linux/issues/5960) |
-| Sleep (s2idle) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261215-promote-07adaadd.md) |
-| Deep sleep (SoC off) + wake | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md) |
+| Sleep (s2idle) + wake | [✅](evidence/j700/20261216-stable-9259190d.md) |
+| Deep sleep (SoC off) + wake | [✅](evidence/j700/20261216-stable-9259190d.md) |
 | Reboot, power off, watchdog | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md) |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
