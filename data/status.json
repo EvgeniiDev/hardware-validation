@@ -2246,7 +2246,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md",
      "kernel": "7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge",
      "aura": "dev-b93a92cf49ae",
-     "note": "Stub 27.2 silent check: speakerguardd-v2 0.75 active, sgv2.speakers.j316 sink + AppleJ316 Primary/Secondary/Speaker Sense ALSA devices bound (no audible playback during night hours; retains prior greeter/audible receipts 20261212-speakers-login-screen.log and 20261209-speakers-volume-mute-load.log)."
+     "note": "Stub 27.2 silent check: speakerguardd-v2 0.75 active, sgv2.speakers.j316 sink + AppleJ316 Primary/Secondary/Speaker Sense ALSA devices bound (no audible playback during night hours; retains prior greeter/audible receipts 20261212-speakers-login-screen.log and 20261209-speakers-volume-mute-load.log). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j316s."
     },
     "headphones": {
      "state": "working",
@@ -2272,7 +2272,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md",
      "kernel": "7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge",
      "aura": "dev-b93a92cf49ae",
-     "note": "Stub 27.2: PipeWire sgv2.mic.j316 silent capture 141312 frames (48 kHz, 2ch, RMS -76.0 dBFS, peak -63.9 dBFS; WAV deleted)."
+     "note": "Stub 27.2: PipeWire sgv2.mic.j316 silent capture 141312 frames (48 kHz, 2ch, RMS -76.0 dBFS, peak -63.9 dBFS; WAV deleted). Follow-up on 07adaadd88ab blocked by headless capture privacy (no display, -19). Prior measurement retained."
     },
     "mic-lid-disconnect": {
      "state": "working",
@@ -4915,7 +4915,7 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-speakers-login-screen.log",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261211-speakers-login-screen.log",
      "kernel": "5ad369613e0a",
-     "note": "Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720, live on Fedora 45 Testing): speakers work at the login screen, after login and after logout; quiet chime heard by the Mac's own microphones each time after a reboot (kernel 876e1144deec, CI build of the same packages), signed packages checked silently on 5ad369613e0a; 0 protection trips. Earlier playback row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j413 sink present; audible re-row is daytime only (night rules)."
+     "note": "Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720, live on Fedora 45 Testing): speakers work at the login screen, after login and after logout; quiet chime heard by the Mac's own microphones each time after a reboot (kernel 876e1144deec, CI build of the same packages), signed packages checked silently on 5ad369613e0a; 0 protection trips. Earlier playback row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-speakers-sgv2.log 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j413 sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j413."
     },
     "headphones": {
      "state": "working",
@@ -4936,12 +4936,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#mics",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j413",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j413",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Active-seat PipeWire capture on effect_output.j413-mic, RMS -40.4 dBFS (WAV deleted), saved 07adaadd."
+     "note": "27.2, effect_output.j413-mic default built-in input. 336000 mono samples at 48 kHz, ambient RMS -40.37 dBFS, peak -27.41 dBFS, 0 full-scale samples."
     },
     "mic-lid-disconnect": {
      "state": "working",
@@ -5553,7 +5553,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-speakers-mute-fix-375.log",
      "kernel": "669c36d9743b",
      "aura": "1.0.0b19",
-     "note": "speakerguardd-v2 0.69 protected playback working (12-05 row). Mute fix speakerguardd#375 (merged e86879fb): exact-head package with PipeWire filter-graph soft-mute (fedora-aurora#706) mute/unmute 1.0x of steady (stock 4-45x mute, 4-152x unmute); on a PipeWire without it the head package cuts like stock (15-45x). Ships with the co-pin requiring pipewire-speaker-graph >= 3 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j473 sink present; audible re-row is daytime only (night rules)."
+     "note": "speakerguardd-v2 0.69 protected playback working (12-05 row). Mute fix speakerguardd#375 (merged e86879fb): exact-head package with PipeWire filter-graph soft-mute (fedora-aurora#706) mute/unmute 1.0x of steady (stock 4-45x mute, 4-152x unmute); on a PipeWire without it the head package cuts like stock (15-45x). Ships with the co-pin requiring pipewire-speaker-graph >= 3 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j473 sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j473."
     },
     "headphones": {
      "state": "working",
@@ -7418,8 +7418,8 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 52,
-    "partial": 6,
+    "working": 51,
+    "partial": 7,
     "broken": 1,
     "untested": 4,
     "na": 0,
@@ -7519,14 +7519,15 @@
      "note": "Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent sweep PASS (Enforcing, 0 failed, 0 oops)"
     },
     "speakers": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#speakers",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/415",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Silent SGv2 verification PASS on promoted 07adaadd88ab (speakerguardd-v2 0.75 supervising, pipewire 1.6.11 aurora5, j615 wiring a46e56034fa096f0, 12 V/I sense switches read back, default sink sgv2.voicing.j615, 0 trips, 0 AVC, survived 3 resumes). Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261205-board-sync-rows.log"
+     "note": "27.2, SGV2 0.75. Verification refused after 1 speaker xrun across five silent starts. No audible test."
     },
     "headphones": {
      "state": "working",
@@ -7547,12 +7548,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#mics",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent sweep PASS (Enforcing, 0 failed, 0 oops)"
+     "note": "27.2, sgv2.mic.j615 default built-in input. 336000 mono samples at 48 kHz, ambient RMS -53.03 dBFS, peak -40.91 dBFS, 0 full-scale samples."
     },
     "mic-lid-disconnect": {
      "state": "working",
@@ -10703,7 +10704,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-speakers-735485e6.md",
      "kernel": "735485e60c8c",
      "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): speakerguardd-v2 0.75 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5; SGv2-guarded playback via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR). 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 active, sgv2.voicing.j616 sink present; audible re-row is daytime only (night rules)."
+     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb (fw 27.2): speakerguardd-v2 0.75 + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5; SGv2-guarded playback via sgv2.voicing.j616 granted protection (0 trips, 0 AVC, 0 oops) and verified via acoustic mic loopback (880 Hz +8.26 dB over quiet, +7.68 dB SNR). 12-15 BOARD-SYNC: Silent check on 07adaadd: speakerguardd-v2 active, sgv2.voicing.j616 sink present; audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j616s."
     },
     "headphones": {
      "state": "working",
@@ -10724,12 +10725,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#mics",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j616s",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j616s",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab: sgv2.mic.j616 ambient capture 151,552 samples at -49.2 dBFS RMS (user session)."
+     "note": "27.2, sgv2.mic.j616 default built-in input. 336000 mono samples at 48 kHz, ambient RMS -49.56 dBFS, peak -36.06 dBFS, 0 full-scale samples."
     },
     "mic-lid-disconnect": {
      "state": "working",
@@ -11455,7 +11456,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab (silent check, no playback): speakerguardd-v2 0.75 active, sgv2.voicing.j713.out linked 4ch to RawSpeakers, 0 trips, 0 AVC."
+     "note": "Promoted EDGE 07adaadd88ab (silent check, no playback): speakerguardd-v2 0.75 active, sgv2.voicing.j713.out linked 4ch to RawSpeakers, 0 trips, 0 AVC. Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j713."
     },
     "headphones": {
      "state": "partial",
@@ -11477,12 +11478,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#mics",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-wowl-privacy-aop.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-wowl-privacy-aop.md",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j713",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j713",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Promoted EDGE 07adaadd88ab (boot 5872d247, fw 27.2, #5770): 5/5 silent s2idle cycles delivered 576000 B (1.0s FLOAT_LE 3ch 48kHz) fresh AOP capture with 0 errors."
+     "note": "27.2, sgv2.mic.j713 default built-in input. 336000 mono samples at 48 kHz, ambient RMS -47.89 dBFS, peak -35.31 dBFS, 0 full-scale samples."
     },
     "mic-lid-disconnect": {
      "state": "working",
@@ -14874,13 +14875,13 @@
     "speakers": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#speakers",
-     "date": "2026-12-12",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-speakers-sgv2-075-audible.log",
-     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/188",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-speakers-sgv2-075-audible.log",
-     "kernel": "565bb6607ea1",
-     "aura": "1.0.0b20-102-g2f575c73",
-     "note": "Released signed F44 speakerguardd-v2 0.75 + aurora-audio 4.1-26 (AID49 v2), day rules: audible Noise.wav at 30 % to sgv2.voicing.k114 from the greeter seat: protection granted on demand, amps=1 play=1 and speaker PCM RUNNING on 12/12 samples, 0 frames over capacity, 0 trips, 0 AVC; amp I/V sense carries signal during playback (coil driven). Not yet: by-ear/acoustic confirmation (greeter raw mic stays at floor) and the logged-in user audible leg. Earlier silent greeter->user->greeter handover PASS (20261212-speakers-login-screen.log)."
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/380",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, SGV2 0.75. Verification refused after 8 sense and 2 speaker xruns, stale 79 ms heartbeat and one refused start across five silent starts. No audible test. Earlier qualification tracked in speakerguardd#188."
     },
     "headphones": {
      "state": "working",
@@ -14901,12 +14902,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#mics",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Promoted EDGE 735485e60c8c + Aura 048369eb: hw:0,0 (hpai) silent 3ch 48 kHz FLOAT_LE capture PASS (144000 samples, RMS -72.1 dBFS, WAV deleted); speakerguardd-v2 0.75 active; apple,hpai/lpai-indicator 0 errors."
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, alsa_input.platform-sound.RawMics default built-in input. 336000 mono samples at 48 kHz, ambient RMS -77.81 dBFS, peak -64.29 dBFS, 0 full-scale samples."
     },
     "mic-lid-disconnect": {
      "state": "working",
@@ -19119,7 +19120,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md",
      "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
      "aura": "dev-048369eb64c8",
-     "note": "27.2 Silent SGV2 routing only. Snapshots across boot and both sleep modes showed default sink sgv2.voicing.j700, both output links and zero service restarts. No sound played. Prior login check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log"
+     "note": "27.2 Silent SGV2 routing only. Snapshots across boot and both sleep modes showed default sink sgv2.voicing.j700, both output links and zero service restarts. No sound played. Prior login check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j700."
     },
     "headphones": {
      "state": "working",
@@ -19134,12 +19135,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#mics",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md",
-     "kernel": "735485e60c8cc28bd195ea846793cd54a53c916c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 Processed SGV2 input supplied 48000 samples at −52.88 dBFS. Microphone activity returned to idle after individual and combined capture."
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j700",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j700",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2, sgv2.mic.j700 default built-in input. 336000 mono samples at 48 kHz, ambient RMS -52.74 dBFS, peak -40.57 dBFS, 0 full-scale samples."
     },
     "mic-lid-disconnect": {
      "state": "working",
