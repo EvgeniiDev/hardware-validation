@@ -294,12 +294,15 @@ features:
     aura: 1.0.0b21
     by: DjDeveloperr
     date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: spi_apple_qspi loads cleanly, but t6050-j714s.dts
-      leaves qspi@505118000 disabled (unlike t6050-k114-k116.dtsi and t6050-j775d.dts),
-      so no /dev/mtd/by-name/nvram partition is exposed yet.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-ea65d2d2-nvram-diag9814ad3.log
+    kernel: 6f0099cc6c344d0a84366d407e834074b96a0cec
+    note: 'OS FW 27.2 / Aura 1.0.0b21, linux#6548 (ea65d2d240e8, merged at 6f0099cc6c34,
+      t6050-qspi-nvram.dtsi): spi-nor spi1.0 exposes /dev/mtd/by-name/nvram (mtd0,
+      0x700000..0x7c0000, 768 KiB read in 0.15 s / 5.1 MB/s at 25 MHz 1-1-2 dual-IO);
+      asahi-nvram read parsed 45 vars, asahi-bless --list-volumes listed all 4 boot
+      volumes, pre/post-s2idle SHA-256 bit-identical (0 errors); evidence also includes
+      aurora-diag@9814ad3 11-suite read-only capture.'
+    state: working
   perf-pmu:
     aura: 1.0.0b21
     by: DjDeveloperr
