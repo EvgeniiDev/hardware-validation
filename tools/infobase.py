@@ -92,8 +92,12 @@ def _validate_pin(errs):
     for k, v in pin.items():
         if k not in PIN_KEYS:
             errs.append(f"pin.yml: unknown key {k} (allowed: {', '.join(PIN_KEYS)})")
-        elif v is not None and not isinstance(v, (str, int, float)):
-            errs.append(f"pin.yml: pin.{k} must be a scalar string")
+        elif v is not None:
+            if k in ("kernel", "aura", "label"):
+                if not isinstance(v, str):
+                    errs.append(f"pin.yml: pin.{k} must be a quoted string (got {type(v).__name__})")
+            elif isinstance(v, bool) or not isinstance(v, (str, int, float)):
+                errs.append(f"pin.yml: pin.{k} must be a scalar string")
 
 
 def _is_placeholder(val):

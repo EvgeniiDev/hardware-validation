@@ -119,6 +119,17 @@ class BoardKernelTest(unittest.TestCase):
             infobase._validate_pin(errs)
             self.assertEqual(len(errs), 2)
 
+            (Path(root) / "pin.yml").write_text(
+                "pin:\n  kernel: 07123456\n  aura: 1.2e+5\n  label: true\n  firmware: true\n"
+            )
+            errs = []
+            infobase._validate_pin(errs)
+            self.assertEqual(len(errs), 4)
+            self.assertTrue(any("pin.kernel must be a quoted string" in e for e in errs))
+            self.assertTrue(any("pin.aura must be a quoted string" in e for e in errs))
+            self.assertTrue(any("pin.label must be a quoted string" in e for e in errs))
+            self.assertTrue(any("pin.firmware must be a scalar string" in e for e in errs))
+
     def test_hv_series_cell_and_pin_banner(self):
         hv = _load_hv()
         pin = {"label": "stable", "kernel": "9259190d828f8f123868fff6f5842888ac0b2f99", "aura": "v1.0.0b21.1", "firmware": "27.2"}
