@@ -1,0 +1,49 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) vrr live validation — 2026-12-16
+# Hostname, username, home paths, and partition UUIDs redacted.
+
+RESULT vrr working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+os_fw_version: 27.2
+system_fw_version: 27.2
+compositor: Hyprland 0.57.2 (Wayland)
+boot_mode: default unmodified stock kernel and DTB (Wave 7)
+
+=== DRM connector properties (modetest -M apple -c, eDP-1) ===
+55	54	connected	eDP-1          	302x196		26	54
+  #0 3024x1964 120.00 (preferred, driver)
+  56 vrr_capable:
+      flags: immutable range
+      values: 0 1
+      value: 1
+
+=== live desktop VRR enable/disable (Hyprland Lua eval) ===
+$ hyprctl eval 'hl.config({ misc = { vrr = 1 } })' -> ok
+hyprctl getoption misc:vrr -> int: 1, set: true
+hyprctl monitors -j -> eDP-1 vrr: True refresh: 120.0
+modetest -M apple -p (CRTC):
+  25 VRR_ENABLED:
+      flags: range
+      values: 0 1
+      value: 1
+
+$ hyprctl eval 'hl.config({ misc = { vrr = 0 } })' -> ok
+hyprctl getoption misc:vrr -> int: 0, set: true
+hyprctl monitors -j -> eDP-1 vrr: False refresh: 120.0
+modetest -M apple -p (CRTC):
+  25 VRR_ENABLED:
+      flags: range
+      values: 0 1
+      value: 0
+
+=== kernel DCP check ===
+journalctl -k during VRR 0 -> 1 -> 0 toggle: 0 modeset errors, 0 DCP warnings/crashes.

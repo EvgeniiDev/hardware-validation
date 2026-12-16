@@ -416,14 +416,16 @@ features:
       reads 60 frames back)
     state: working
   vrr:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/hdr-vrr.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: panel reported VRR capable; kscreen-doctor on KWin 6.8.2 has no vrrPolicy
-      and DCP mode_set logs VRR=NO, so it cannot be enabled from the desktop
-    state: partial
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-vrr-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (Hyprland 0.57.2):
+      internal eDP-1 (3024x1964@120 Hz) exposes vrr_capable=1; live desktop toggle
+      switched hyprctl eDP-1 vrr False -> True -> False and DRM CRTC VRR_ENABLED 0
+      -> 1 -> 0 with 0 modeset errors and 0 DCP crashes.'
+    state: working
   wifi:
     aura: 1.0.0b19
     by: wyr1028
