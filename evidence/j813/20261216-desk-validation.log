@@ -1,0 +1,35 @@
+# J813 (Apple MacBook Air M5 13", apple,j813, T8142) Interactive Hardware Validation
+# Date: 2026-12-16
+# Kernel: 7.3.0-10-aurora (Debian Testing)
+# Aura: Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21.3-ga50b4a4c, FW 27.2
+
+## 1. Camera Privacy LED (cam-privacy-led)
+- Opened /dev/video0 (MacBook Air Camera, platform:4a0000000.isp) via v4l2-ctl --stream-mmap --stream-count=120 (~4 s @ 30.07 fps).
+- Owner visually confirmed green camera privacy indicator LED beside the webcam turned ON while streaming and turned OFF cleanly on stream stop.
+
+## 2. MagSafe 3 Charging + LED (magsafe)
+- MagSafe 3 charger connected to J813:
+  - macsmc-ac: POWER_SUPPLY_ONLINE=1, POWER_SUPPLY_POWER_NOW=5691001 uW, POWER_SUPPLY_INPUT_POWER_LIMIT=44800000 uW
+  - macsmc-battery: STATUS=Full, HEALTH=Good, CAPACITY=100%, VOLTAGE_NOW=13164000 uV, CYCLE_COUNT=7
+  - Owner visually confirmed MagSafe 3 connector LED illuminated green (battery Full / 100%).
+
+## 3. External USB-C Display (ext-display)
+- Plugged external USB-C DisplayPort monitor (EIZO EV2780) into J813 alongside internal panel:
+  - card1-DP-1 (apple-dcp 506e00000.dcp): status=connected, modes=2560x1440 (dcp_hotplug connected:1 nr_modes:22, Ext XPan M3 pixel_clock 241500000, htot 2720 vtot 1481, set_digital_out_mode finished)
+  - Simultaneous dual output with internal card1-eDP-1 (2560x1664)
+  - Owner visually confirmed clean display output on external monitor; 0 kernel/DCP errors.
+
+## 4. Hardware Mic Disconnect & Touch ID Lid Disable (mic-lid-disconnect, touchid-lid-disable)
+- Held systemd-inhibit --what=handle-lid-switch:sleep to keep J813 awake across physical lid closure; monitored SW_LID on event5 (Apple SMC power/lid events).
+- Open-lid baseline (SW_LID=0):
+  - ALSA card 0 Internal Mic Jack: values=on
+  - Live PipeWire capture (alsa_input.platform-sound.HiFi__Mic__source, 48 kHz 1ch s16): 70656 frames, 61215 non-zero samples, peak=2901, rms=675.9
+  - fprintd GetDevices: ao 1 "/net/reactivated/Fprint/Device/0"
+- Closed-lid sample (SW_LID=1, no suspend):
+  - ALSA card 0 Internal Mic Jack: values=off
+  - Live PipeWire capture: 70656 frames, 0 non-zero samples, peak=0, rms=0.0 (hardware disconnected)
+  - fprintd GetDevices: ao 0 (Touch ID reader disabled while lid closed)
+- Post-reopen recovery (SW_LID=0):
+  - ALSA card 0 Internal Mic Jack: values=on
+  - Live PipeWire capture: 70656 frames, 60232 non-zero samples, peak=1290, rms=51.0
+  - fprintd GetDevices: ao 1 "/net/reactivated/Fprint/Device/1" (Touch ID reader re-enabled cleanly)

@@ -43,6 +43,16 @@ features:
     note: 'RTB-1 9017509234a5 (runtime-identical to c7eccabb): 0 failed systemd units,
       taint=4, 0 oops/WARN; aurora-diag@9814ad3 suite 41 pass / 0 warn / 0 fail.'
     state: working
+  cam-privacy-led:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'V4L2 stream on /dev/video0 (4a0000000.isp, 120 frames @ 30.07 fps): owner
+      confirmed green camera privacy LED turned ON during capture and OFF cleanly
+      on stop.'
+    state: working
   camera:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -118,6 +128,16 @@ features:
     note: 'RTB-1 9017509234a5: 3 DCP devices (fw 27.2.0), card1-eDP-1 2560x1664@60.0
       Hz active, apple-panel-bl 140/500 after 3x deep sleep.'
     state: working
+  ext-display:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: External USB-C DisplayPort monitor on card1-DP-1 (506e00000.dcp, 2560x1440,
+      241.5 MHz pixel clock) alongside internal eDP-1 (2560x1664); owner confirmed
+      clean picture.
+    state: working
   gpu:
     aura: 1.0.0b21-g500e5111
     by: sithglan
@@ -186,6 +206,25 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261209-board-rows.log
     kernel: e89765077333
     note: kbd_backlight sysfs write 0 -> 64 -> 0 verified (max 255).
+    state: working
+  magsafe:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'MagSafe 3 charging and LED verified: macsmc-ac online (44.8 W input limit),
+      battery 100% Full (13.164 V), MagSafe 3 LED illuminated green.'
+    state: working
+  mic-lid-disconnect:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'Lid-close test under systemd-inhibit: Internal Mic Jack on -> off -> on;
+      48 kHz capture non-zero samples 61215 (rms 675.9) -> 0 (peak 0, rms 0.0) ->
+      60232 (rms 51.0) on reopen.'
     state: working
   mics:
     aura: 1.0.0b19
@@ -377,6 +416,16 @@ features:
       reboot persistence, post-deep-sleep swaylock unlock, 0 xART guard refusals);
       stock e89765077333 on stub 27.2 also confirmed apple-sep touchid=ready, sensor=online,
       sensor_attach=attached, fprintd /net/reactivated/Fprint/Device/0 (evidence/j813/20261210-gpu-camera-touchid.log).
+    state: working
+  touchid-lid-disable:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log
+    kernel: 7.3.0-10-aurora
+    note: 'Lid-close test under systemd-inhibit: fprintd GetDevices transitioned Device/0
+      (SW_LID=0) -> 0 devices (SW_LID=1, disabled in clamshell) -> Device/1 (SW_LID=0,
+      re-enabled on open).'
     state: working
   usb:
     aura: 1.0.0b21-g500e5111
