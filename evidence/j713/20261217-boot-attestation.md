@@ -1,6 +1,6 @@
 # J713 boot attestation on 17 December 2026
 
-**Partial.** A one-time diagnostic boot on the 13-inch M4 MacBook Air with the 27.2 stub preserved the existing Touch ID enrolment and passed both quote checks. The default installation still needs a successful attestation run.
+**Partial.** Three diagnostic boots on the 13-inch M4 MacBook Air with the 27.2 stub preserved the existing Touch ID enrolment and passed both quote checks. The [latest run](#hosted-stage-2-on-the-diagnostic-kernel) used the hosted Aura binary. The default installation still needs a successful attestation run.
 
 ## What changed
 
@@ -28,3 +28,16 @@ The [05:31–05:39 AEDT hardware run](https://github.com/aurora-silicon/aura/pul
 Stage 2 handled all eleven xART requests. All three enrolment loads returned zero. The existing identity was available and the unlock preflight passed. Each of the 16-byte and 32-byte challenges passed four signature checks, matched the measured boot log and rejected tampering. An offline check with the [proposed verifier](https://github.com/aurora-silicon/aurora-platform/pull/105) matched the device tree and U-Boot hashes for both challenges. The Apple certificate chain remains unchecked.
 
 The saved boot snapshot matched preflight again. The trial files were gone, boot success was set, the next entry was empty, SELinux was enforcing and zero units failed. Touch ID enrolment loaded again. The quote checks ran only on the diagnostic boot.
+
+## Hosted Stage 2 on the diagnostic kernel
+
+The [06:04–06:11 AEDT hardware run](https://github.com/aurora-silicon/aura/pull/897#issuecomment-7782549210) used the [release workflow artifact](https://github.com/aurora-silicon/aura/actions/runs/49874845944) from the merged Aura commit. The earlier test covered the same source tree but a different binary.
+
+| Input | Build | SHA-256 |
+| --- | --- | --- |
+| Stage 2 | `dev-f3bec73c7210`, artifact `17034773652`, `aura.bin` | `50aa692e333666fe9774e8340134c646f02892cadf7242f2127dde661de7b672` |
+| Linux | `fbdfe8e19eb1` with logging, `7.3.0-aurora-6536dbg` | `8b771bfb6158342143cea9de9097a009215e80e422ff01a1a0bc09da11482518` |
+
+The hosted build handled eleven xART requests with zero refusals. The master, owner and user enrolment loads all returned zero. The existing identity was available and unlock preflight passed. The 16-byte and 32-byte challenges each passed four of four signature checks, matched the measured boot log and rejected tampering. The Apple certificate chain was not checked.
+
+On return, the saved boot snapshot matched preflight. The one-time files were gone, boot success was set and the next entry was empty. SELinux was enforcing, zero units failed and the existing Touch ID enrolment loaded again. No attestation test ran on the saved kernel.
