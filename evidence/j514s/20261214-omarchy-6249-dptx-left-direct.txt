@@ -1,0 +1,32 @@
+Dec 14 21:39:50 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:50 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 21 size 144 reply 144
+Dec 14 21:39:50 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: port 0 carries tile (0,0) of a 2x1 tiled 5120x2160 display
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_connect: timed out waiting for port 0 link configuration
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 21 size 144 reply 144
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 5 size 16 reply 16
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 12 size 32 reply 32
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 9 size 32 reply 32
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 6 size 16 reply 16
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 1 size 16 reply 16
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:39:51 j514s kernel: apple-dcp 2d6c00000.dcp: Type-C DPTX reconnect failed after 5 retries: -110
+Dec 14 21:39:53 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#260] if:99 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:50427448634
+Dec 14 21:39:53 j514s kernel: apple-dcp 2d6c00000.dcp: RTKit: syslog message: dpointInterface.cpp:663: [AFK][AFKMailboxSharedMemoryEndpointInterface:#258] if:97 inCmd:0 inResp:0 outRepErr:0 outCmdErr:0 t:50427454566
+Dec 14 21:44:13 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:44:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:44:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 20 size 16 reply 16
+Dec 14 21:44:13 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:44:13 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+--final:
+card1-eDP-1 mode=3024x1964

@@ -1,0 +1,42 @@
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: allocated Type-C DPTX PHY 1
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: display routed to Thunderbolt DP tunnel dpin0
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 18 size 32 reply 32
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 10 size 32 reply 32
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 0 size 16 reply 16
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 101
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: AFK[ep:28]: new service DCPDP13Service on channel 103
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 23 size 16 reply 16
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 23 size 16 reply 16
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 23 size 16 reply 16
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 23 size 16 reply 16
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 23 size 16 reply 16
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTXPort: firmware reports link fault 23 on target 0:1
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:09 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+--final:
+card1-eDP-1 mode=3024x1964

@@ -20,6 +20,25 @@ features:
       Wh), charge thresholds (75/80) and charge_behaviour exposed; AC charging and
       charge-limit enforcement not exercised (captured on battery).
     state: partial
+  bench-cpu:
+    by: dolfth
+    date: '2026-12-16'
+    evidence: https://browser.geekbench.com/v6/cpu/19597843
+    kernel: 1a7ab9adbe32
+    note: 'SC 2921 / MC 10555 (GB6 6.7.1 AArch64 preview, Omarchy, AC, performance
+      profile, clocks verified 4056/2748 MHz under 40-thread load). macOS comparison
+      target (same 6.7.1): SC 3057 / MC 15447 -> https://browser.geekbench.com/v6/cpu/19604055'
+    state: working
+  bench-gpu:
+    by: dolfth
+    date: '2026-12-16'
+    evidence: https://browser.geekbench.com/v6/compute/7016266
+    kernel: 1a7ab9adbe32
+    note: 'Vulkan 117782 (GB6 6.7.1 preview). OpenCL not runnable: mesa-aurora 26.3.0-devel
+      ships no Rusticl and there is no standalone package. macOS Metal comparison
+      target (6.7.1): 84578 -> https://browser.geekbench.com/v6/compute/7018134 (Vulkan
+      +39%)'
+    state: working
   bluetooth:
     aura: 1.0.0b20-gfaaeed17
     by: sithglan
@@ -117,14 +136,15 @@ features:
       transitions logged in dmesg.
     state: working
   ext-display:
-    aura: 1.0.0b19-gb226aae1
-    by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    issue: https://github.com/aurora-silicon/aura/pull/636
-    kernel: f5f6446c0265
-    note: card1-eDP-1 is the only DRM connector exposed; external DCPs are not handed
-      over on T6030 27.2 stub (tracked in aura#636, no monitor attached).
+    by: dolfth
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261214-omarchy-6249-dptx-left-direct.txt
+    issue: https://github.com/aurora-silicon/linux/issues/6249
+    kernel: 1a7ab9adbe32
+    note: 'aurora11: connectors enumerate and EDID reads (2x1 tiled 5120x2160) but
+      DP link training never completes on all three USB-C ports (link fault 23 / link-config
+      timeout on dcp@2d6c00000). Same cable+monitor do 5120x2160@60 on macOS 27.2.1
+      of the same machine'
     state: broken
   gpu:
     aura: 1.0.0b19-gb226aae1
@@ -136,6 +156,14 @@ features:
       T6030 power acknowledged, card0/card1/renderD128, GNOME Wayland on Mesa 26.3.0~devel.202612042059.932669a560f-1);
       vulkaninfo and GL/Vulkan benchmarks not run yet.
     state: partial
+  hdmi-out:
+    by: dolfth
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261214-omarchy-hdmi-working.txt
+    kernel: 1a7ab9adbe32
+    note: DP2HDMI hotplug -> 29 modes, card1-HDMI-A-1 connected+enabled at 3840x2160@60,
+      desktop extended; identical to the macOS HDMI baseline for this sink (EDID-capped)
+    state: working
   headphones:
     aura: 1.0.0b20-gfaaeed17
     by: sithglan

@@ -1,0 +1,52 @@
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=83
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=89
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=87
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=0, error=87
+Dec 14 21:46:36 j514s kernel: thunderbolt-apple-acio b01ac0000.cio: RTKit: syslog message: high_speed_lane.c:289: Gen2/3 link error. lane=1, error=82
+Dec 14 21:46:36 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_hotplug() connected:0 valid_mode:0 nr_modes:0
+Dec 14 21:46:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX callback 20 size 16 reply 16
+Dec 14 21:46:36 j514s kernel: apple-dcp 2d6c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:36 j514s kernel: apple-dcp 2d6c00000.dcp: dcp_dptx_disconnect(port=0)
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DP2HDMI HPD irq, connected:1
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DP2HDMI HPD irq, 500ms debounce: connected:1
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX callback 18 size 32 reply 32
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX callback 10 size 32 reply 32
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX callback 0 size 16 reply 16
+Dec 14 21:46:39 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:28]: new service AppleDCPPS190 on channel 29
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:28]: new service AppleDCPPS190 on channel 31
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: AV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: AFK[ep:29]: new service DCPDPCECInterface on channel 7
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: AV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX callback 21 size 144 reply 144
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX callback 7 size 32 reply 32
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX callback 13 size 32 reply 32
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPTX callback 7 size 32 reply 32
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAVSERV message 0x85000000000000
+Dec 14 21:46:40 j514s kernel: apple-dcp 2d2c00000.dcp: DPAVSERV message 0x85000000000000
+--final:
+card1-eDP-1 mode=3024x1964
