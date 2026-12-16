@@ -2,7 +2,9 @@
 
 [Back to the board](../README.md) · [All features](../Features.md)
 
-✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.
+Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura [`v1.0.0b21.1`](https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b21.1) · firmware `27.2` ([`pin.yml`](../pin.yml))
+
+✅ working on target pin · ✅⏳ stale working (older/other kernel or Aura) · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.
 
 | Feature | iMac 24", 4× USB-C M1<br>`j456` T8103 | iMac 24", 2× USB-C M1<br>`j457` T8103 | iMac 24" M3 (2 ports)<br>`j433` T8122 | iMac 24" M3 (4 ports)<br>`j434` T8122 | iMac 24" M4 (2 ports)<br>`j623` T8132 | iMac 24" M4 (4 ports)<br>`j624` T8132 | iMac 24" M6<br>`j833ct` T8152 |
 |---|---|---|---|---|---|---|---|
@@ -70,5 +72,5 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-0 of 399 applicable cells working (0 not applicable).
+0 of 399 applicable cells working on target pin (0 stale working, 0 not applicable).
 

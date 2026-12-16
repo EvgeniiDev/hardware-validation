@@ -2,7 +2,9 @@
 
 [Back to the board](../README.md) · [All features](../Features.md)
 
-✅ working · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.
+Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura [`v1.0.0b21.1`](https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b21.1) · firmware `27.2` ([`pin.yml`](../pin.yml))
+
+✅ working on target pin · ✅⏳ stale working (older/other kernel or Aura) · ⚠️ partial · ❌ not working (links to its issue) · ⬜ untested · ➖ not applicable (this Mac lacks the hardware). Click a mark for the receipt.
 
 | Feature | Developer Transition Kit (A12Z, 2020)<br>`j273a` T8027 |
 |---|---|
@@ -47,7 +49,7 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | ❓ |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ❓ |
 
-0 of 0 applicable cells working (0 not applicable).
+0 of 0 applicable cells working on target pin (0 stale working, 0 not applicable).
 
 ❓ **Developer Transition Kit (A12Z, 2020)** (`j273a`): how did you even get here?
 
