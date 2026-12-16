@@ -16,13 +16,13 @@ features:
       P010, and 4K 8-bit NV12 all bit-exact vs software ffmpeg with 0 AVD errors'
     state: working
   battery:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: macsmc-battery 100% (387 cycles) verified via aurora-diag@9814ad3
-      sensors suite.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: macsmc-battery 100% (387 cycles) verified via
+      aurora-diag@9814ad3 sensors suite.'
     state: working
   bench-cpu:
     aura: 1.0.0b17-g683a128b
@@ -50,14 +50,15 @@ features:
       5 s scan active (22 scan events, 9 devices known).
     state: working
   boot:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5 (7.3.0-j516s-rtb1+, FW 27.2, aura 1.0.0b20-g10f2289c): /lib
-      -> usr/lib OK, 0 Oops/BUG/WARNING, 0 GPU faults, aurora-diag@9814ad3 11-suite clean
-      (only legacy speakersafetyd failed while speakerguardd-v2 is active).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c (linux-aurora -71, 7.3.0-1-71-ARCH, aura 1.0.0b21-10-gf05476d7,
+      U-Boot g1a09488a581d): /lib -> usr/lib OK, 0 Oops/BUG/WARNING, 0 GPU faults,
+      aurora-diag@9814ad3 suite clean (only legacy speakersafetyd failed while speakerguardd-v2
+      is active).'
     state: working
   cam-privacy-led:
     aura: 1.0.0b19-40-g2cf23900
@@ -124,23 +125,24 @@ features:
     note: ctr/cbc/ecb-aes-apple-sio registered in /proc/crypto on 8537edfad77b.
     state: working
   deep-sleep:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 3/3 committed physical mem deep sleeps (rtcwake -m mem -s 10,
-      suspend_stats success=3 fail=0, Stage A S2R warm restart gen=1..3); post-wake eDP-1
-      + HDMI-A-1 + render.deferred 3404 FPS (crc=2cfe9a54) intact, 0 Oops/GPU faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: 3/3 physical mem deep sleeps (rtcwake -m mem
+      -s 10, suspend_stats success=3 fail=0); eDP-1 + HDMI-A-1 back at the same modes
+      after every wake, post-wake render.deferred d=2 3336.7/3343.3/3393.3 FPS (crc=2cfe9a54),
+      0 Oops/GPU faults.'
     state: working
   display:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: internal card1-eDP-1 3456x2234@120.0 Hz ProMotion active (backlight
-      425/500) pre- and post-3/3 deep sleeps, 0 DCP crashes.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: internal card1-eDP-1 3456x2234@120.0 Hz ProMotion
+      active before and after 3/3 deep sleeps, 0 DCP crashes.'
     state: working
   display-audio:
     aura: 1.0.0b20-g10f2289c
@@ -152,25 +154,26 @@ features:
       and post-3 s2idle + 2 deep sleeps on Dell S2725QC.
     state: working
   ext-display:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: external HDMI-A-1 (2d2c00000.dcp) 3840x2160@120.0 Hz active
-      alongside eDP-1 across 3/3 deep sleeps; 0 co-processor crashes / 0 warm restart failures
-      (4 non-fatal AFK[ep:27] DCPDPDevice channel 1/5/9/13 logs).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: Dell HDMI-A-1 (2d2c00000.dcp) 3840x2160@60.0
+      Hz active (4K@120/119.88 offered) alongside eDP-1 across 3/3 deep sleeps; 0
+      co-processor crashes / 0 warm restart failures (4 non-fatal AFK[ep:27] DCPDPDevice
+      channel 1/5/9/13 logs, as on 9017509234a5).'
     state: working
   gpu:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5 (drm_aurora, G15S B1, Borealis VK 1.4.370): gles-compute PASS,
-      dEQP-VK.api.smoke 8/8, synchronization.smoke 12/12, render.mdi 57.54 Mdraws/s (crc=06f8412a),
-      render.deferred d=2 3404 FPS (crc=2cfe9a54) post-3/3 deep sleeps, Stage A S2R gen=1..3,
-      0 GPU faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c (stock drm/asahi aurora-g16, G15S B1, Borealis
+      VK 1.4.370): gles-compute PASS, dEQP-VK.api.smoke 8/8, synchronization.smoke
+      12/12, render.deferred 3326.7 FPS (crc=2cfe9a54), render.mdi 59.87 Mdraws/s
+      (crc=06f8412a), GPU firmware restart once per wake, 0 GPU faults.'
     state: working
   gpu-rt-mesh:
     aura: 1.0.0b17-g683a128b
@@ -438,31 +441,31 @@ features:
       Secure Boot + lockdown trial.'
     state: partial
   sensors-aop:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 6 IIO AOP sensors (las, als, als-temp, devmotion6, accel, gyro)
-      verified via aurora-diag@9814ad3.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: 6 IIO AOP sensors (las, als, als-temp, devmotion6,
+      accel, gyro) verified via aurora-diag@9814ad3.'
     state: working
   sep:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: apple_sep bound with 5 state files and /dev/sep-bio present
-      via aurora-diag@9814ad3.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: apple_sep bound with 5 state files and /dev/sep-bio
+      present via aurora-diag@9814ad3.'
     state: working
   smc:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: macsmc-hwmon 34 temp channels (peak 58.95 C), 2 fans, and macsmc-rtc
-      wakealarm exercised across 3/3 deep sleeps.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: macsmc-hwmon 37 temp channels (peak 53.7 C),
+      2 fans, and macsmc-rtc wakealarm exercised across 3/3 deep sleeps.'
     state: working
   speakers:
     aura: 1.0.0b20-g10f2289c
@@ -516,20 +519,21 @@ features:
       on lid close (No devices available) and re-probes cleanly on open.'
     state: working
   usb:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 2 root hubs, 4 Type-C ports, 3 TB domains verified via aurora-diag@9814ad3.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: 2 root hubs, 4 Type-C ports, 3 TB domains verified
+      via aurora-diag@9814ad3.'
     state: working
   usb-pd:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 4 Type-C port PD roles (PD rev 2.0, CONFIG_TYPEC_TPS6598X_DEBUG_COMMANDS=y)
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: 4/4 Type-C port PD roles (PD rev 2.0, CONFIG_TYPEC_TPS6598X_DEBUG_COMMANDS=y)
       verified via aurora-diag@9814ad3.'
     state: working
   usb4-pcie:
@@ -585,13 +589,13 @@ features:
       0x471800), GPU restarts in 4.7-4.9 ms; s2idle WoWLAN also passed 2/2.'
     state: working
   wifi:
-    aura: 1.0.0b20-g10f2289c
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: brcmfmac wld0 linked (5220.0 MHz, -58 dBm) verified via aurora-diag@9814ad3
-      and across 3/3 deep sleeps.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/rtb1-e5ad5200.txt
+    kernel: e5ad5200035c
+    note: 'RTB-1 final e5ad5200035c: brcmfmac wld0 linked (5220.0 MHz, -54 dBm) verified
+      via aurora-diag@9814ad3 and across 3/3 deep sleeps.'
     state: working
   wifi-6ghz:
     aura: 1.0.0b20-g10f2289c
