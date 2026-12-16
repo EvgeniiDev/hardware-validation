@@ -539,11 +539,15 @@ features:
       including 3024x1986 and 5040x3312 with vrr_capable=1.'
     state: working
   s2idle:
-    aura: dev-0b0660152462
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-c12141127-488bd033.md
-    kernel: 488bd03352d9
-    note: EDGE cut c12141127-488bd033 guarded one-shot
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261216-rtb1-90175092-smoke.md
+    kernel: 9017509234a5224a66671c390d3674a35312389c
+    note: 'RTB-1 pre-cut smoke on linux main 90175092 (one-shot, matched K114s DTB
+      e0b9f7cf, saved aura dev-8785b07e): one rtc1 s2idle PASS, 0 DCP crashes/warm-restart
+      failures, eDP + DP-2 dock monitor back with modes. Warning, cause unconfirmed:
+      ''392e00000.dcp: scanout stop was not confirmed'' at suspend (DP-2 recovered).'
     state: working
   scaler:
     aura: dev-048369eb64c8
