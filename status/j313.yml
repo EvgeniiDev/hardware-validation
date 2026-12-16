@@ -18,6 +18,29 @@ features:
     kernel: e5ad5200035c
     note: 'RTB-1 e5ad5200035c: macsmc-battery 100% (Full, 424 cycles), macsmc-ac online.'
     state: working
+  bench-cpu:
+    aura: 1.0.0b21-g7cbf02da
+    by: Sedmio
+    date: '2026-12-17'
+    evidence: https://browser.geekbench.com/v6/cpu/19606353
+    kernel: 1ade2939537b
+    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora18-1 (7.3.0-18-1-ARCH,
+      base 1ade2939537b). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (100%
+      Full, performance profile, after 120 s quiet idle at load 0.02): 32/32 workloads
+      completed, 0 kernel errors; scores on linked page (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-bench-cpu-gpu.md).'
+    state: working
+  bench-gpu:
+    aura: 1.0.0b21-g7cbf02da
+    by: Sedmio
+    date: '2026-12-17'
+    evidence: https://browser.geekbench.com/v6/compute/7018819
+    kernel: 1ade2939537b
+    note: 'Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora18-1 +
+      vulkan-aurora 27.0.0-devel (3373905f2dc). Geekbench 6.7.1 Preview GPU Vulkan
+      PASS on AC (Apple M1 G13G B1, 7 active cores): 8/8 workloads completed, 0 GPU/MMU
+      faults; scores on linked page. OpenCL (Rusticl) not runnable: mesa-aurora ships
+      no Rusticl package (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-bench-cpu-gpu.md).'
+    state: working
   bluetooth:
     aura: 1.0.0b21-g500e5111
     by: sithglan
