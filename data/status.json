@@ -8791,7 +8791,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-boot-usb.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. Both hosts and PHYs match saved, Fedora and signed ALARM 20261216.7 U-Boot offline. Last inventory showed root hubs only. Direct and docked keyboard navigation in U-Boot and GRUB remains untested.",
+     "note": "27.2 stub. Saved inventory showed root hubs only. Offline b21.3 release and Fedora 45 Stage 2 checks matched both U-Boot payloads with hosted e5ad5200 DTB. Direct and docked navigation in U-Boot and GRUB remains untested.",
      "matches_pin": false
     }
    }
