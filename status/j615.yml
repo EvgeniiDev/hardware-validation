@@ -197,15 +197,15 @@ features:
       MORNING.md).'
     state: working
   ext-display:
+    aura: 1.0.0b18
     by: RyanTheTide
-    date: '2026-12-04'
+    date: '2026-12-16'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261204-ext-display-hotplug.log
     issue: https://github.com/aurora-silicon/linux/issues/4301
-    kernel: 7.3.0-aurora-edge
-    note: 'USB-C DP alt mode video 1920x1080, unplug/replug OK; no DP audio (linux#4301).
-      12-05 BOARD-SYNC: receipt predates nightly 1675a623; a re-test needs a monitor
-      attached 12-15 BOARD-SYNC: Needs a USB-C DP monitor attached (hands); linux#4301
-      open.'
+    kernel: 933f822675e4
+    note: 27.2 stub. On 4 Dec the saved EDGE build drove 1920x1080 over USB-C DP via
+      Plugable and Acer, including unplug and replug. DP audio failed. Both DP connectors
+      were disconnected on 16 Dec, so a current display retest is pending.
     state: partial
   gpu:
     aura: dev-8785b07e4bf4
