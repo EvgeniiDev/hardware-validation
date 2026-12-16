@@ -2897,14 +2897,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 42,
+    "working": 44,
     "partial": 0,
     "broken": 0,
-    "untested": 14,
+    "untested": 12,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 42
+    "stale_working": 44
    },
    "features": {
     "boot": {
@@ -3355,6 +3355,28 @@
      "kernel": "f5f6446c",
      "aura": "1.0.0b20",
      "note": "lscpu + cpufreq + cpu-x --dump: 4 Icestorm E-cores (policy0, 600-2064 MHz) + 4 Firestorm P-cores (policy4, 600-3204 MHz), all 8 CPUs online",
+     "matches_pin": false
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#bench-cpu",
+     "date": "2026-12-17",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19606353",
+     "url": "https://browser.geekbench.com/v6/cpu/19606353",
+     "kernel": "1ade2939537b",
+     "aura": "1.0.0b21-g7cbf02da",
+     "note": "Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora18-1 (7.3.0-18-1-ARCH, base 1ade2939537b). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (100% Full, performance profile, after 120 s quiet idle at load 0.02): 32/32 workloads completed, 0 kernel errors; scores on linked page (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-bench-cpu-gpu.md).",
+     "matches_pin": false
+    },
+    "bench-gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#bench-gpu",
+     "date": "2026-12-17",
+     "evidence": "https://browser.geekbench.com/v6/compute/7018819",
+     "url": "https://browser.geekbench.com/v6/compute/7018819",
+     "kernel": "1ade2939537b",
+     "aura": "1.0.0b21-g7cbf02da",
+     "note": "Sys fw 27.2 / OS fw 13.5 stub; Omarchy linux-aurora 7.3.0.aurora18-1 + vulkan-aurora 27.0.0-devel (3373905f2dc). Geekbench 6.7.1 Preview GPU Vulkan PASS on AC (Apple M1 G13G B1, 7 active cores): 8/8 workloads completed, 0 GPU/MMU faults; scores on linked page. OpenCL (Rusticl) not runnable: mesa-aurora ships no Rusticl package (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-bench-cpu-gpu.md).",
      "matches_pin": false
     },
     "boot-kbd-internal": {
@@ -17133,14 +17155,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 44,
+    "working": 49,
     "partial": 1,
     "broken": 2,
-    "untested": 22,
+    "untested": 17,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 44
+    "stale_working": 49
    },
    "features": {
     "boot": {
@@ -17183,6 +17205,17 @@
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b20-gfaaeed17",
      "note": "Stub 27.2: apple-dcp detects 64 px notch in both hidden (2560x1600@60, evidence/j813/20261209-board-rows.log) and shown mode (Detected display with notch of 64 pixel (shown) on stock 7.3.0-10-aurora default boot).",
+     "matches_pin": false
+    },
+    "ext-display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#ext-display",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "External USB-C DisplayPort monitor on card1-DP-1 (506e00000.dcp, 2560x1440, 241.5 MHz pixel clock) alongside internal eDP-1 (2560x1664); owner confirmed clean picture.",
      "matches_pin": false
     },
     "gpu": {
@@ -17249,6 +17282,17 @@
      "kernel": "f5f6446c02653b0458d25d8f89b6d3977944c492",
      "aura": "1.0.0b19",
      "note": "Internal microphone works on -56.",
+     "matches_pin": false
+    },
+    "mic-lid-disconnect": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#mic-lid-disconnect",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Lid-close test under systemd-inhibit: Internal Mic Jack on -> off -> on; 48 kHz capture non-zero samples 61215 (rms 675.9) -> 0 (peak 0, rms 0.0) -> 60232 (rms 51.0) on reopen.",
      "matches_pin": false
     },
     "camera": {
@@ -17341,6 +17385,17 @@
      "note": "Merged linux#1732 daily-driver verified on J813 (fprintd enrolment, verify-match, reboot persistence, post-deep-sleep swaylock unlock, 0 xART guard refusals); stock e89765077333 on stub 27.2 also confirmed apple-sep touchid=ready, sensor=online, sensor_attach=attached, fprintd /net/reactivated/Fprint/Device/0 (evidence/j813/20261210-gpu-camera-touchid.log).",
      "matches_pin": false
     },
+    "touchid-lid-disable": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#touchid-lid-disable",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Lid-close test under systemd-inhibit: fprintd GetDevices transitioned Device/0 (SW_LID=0) -> 0 devices (SW_LID=1, disabled in clamshell) -> Device/1 (SW_LID=0, re-enabled on open).",
+     "matches_pin": false
+    },
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#sep",
@@ -17372,6 +17427,17 @@
      "kernel": "9017509234a5",
      "aura": "1.0.0b21-g500e5111",
      "note": "RTB-1 9017509234a5: macsmc-battery 100% (Full, 7 cycles), macsmc-ac online.",
+     "matches_pin": false
+    },
+    "magsafe": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#magsafe",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "MagSafe 3 charging and LED verified: macsmc-ac online (44.8 W input limit), battery 100% Full (13.164 V), MagSafe 3 LED illuminated green.",
      "matches_pin": false
     },
     "usb-pd": {
@@ -17617,6 +17683,17 @@
      "kernel": "e89765077333",
      "aura": "1.0.0b18-100-g99488019",
      "note": "kbd_backlight sysfs write 0 -> 64 -> 0 verified (max 255).",
+     "matches_pin": false
+    },
+    "cam-privacy-led": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#cam-privacy-led",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "V4L2 stream on /dev/video0 (4a0000000.isp, 120 frames @ 30.07 fps): owner confirmed green camera privacy LED turned ON during capture and OFF cleanly on stop.",
      "matches_pin": false
     },
     "crypto-aes": {
