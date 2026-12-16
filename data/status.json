@@ -13072,9 +13072,9 @@
    ],
    "counts": {
     "working": 43,
-    "partial": 2,
+    "partial": 5,
     "broken": 0,
-    "untested": 9,
+    "untested": 6,
     "na": 1,
     "applicable": 54,
     "working_on_pin": 0,
@@ -13112,6 +13112,17 @@
      "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g12c923bf",
      "note": "unmodified linux@main 8537edfad77b (apple-dcp FW 27.2): dual 3840x2160@120.0 Hz active VRR HDR (card1-DP-3 DELL S2725QC + card1-DP-6 Samsung Odyssey G81SF) connected/enabled pre-sleep and across 3/3 settled deep sleeps, 0 display dmesg errors",
+     "matches_pin": false
+    },
+    "ext-display-max": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md#ext-display-max",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-g12c923bf",
+     "note": "2 of Apple's maximum 3 simultaneous external displays verified active on J773g (card2-DP-3 DELL S2725QC 3840x2160@120Hz VRR HDR behind TREBLEET TB5 dock + card2-DP-6 Odyssey G81SF 3840x2160@120Hz VRR HDR) across 3/3 settled deep sleeps with 0 DCP errors; 3rd display (HDMI-A-1) not physically attached",
      "matches_pin": false
     },
     "hdmi-out": {
@@ -13204,12 +13215,12 @@
     "wifi-6ghz": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md#wifi-6ghz",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-1c415a20-re-rows.log",
-     "kernel": "1c415a208e16",
-     "aura": "1.0.0b19-g06c581d1",
-     "note": "unmodified linux@main 1c415a208e16: BCM4388c2 wld0 advertises full 6 GHz Band 4 (HE160 2x2 MCS 0-11, 59 active channels 5955-7115 MHz at 30.0 dBm) in iw phy; no 6 GHz AP in scan range to associate",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-g12c923bf",
+     "note": "BCM4388c2 wld0 advertises full 6 GHz Band 4 (5925-7125 MHz @ 160 MHz, HE160 2x2) and completes live 15-channel 6 GHz PSC + flush scans cleanly with 0 errors; 0 6 GHz APs present in physical range of the lab Mac mini (2.4/5 GHz only) to associate",
      "matches_pin": false
     },
     "bluetooth": {
@@ -13239,6 +13250,18 @@
      "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g12c923bf",
      "note": "unmodified linux@main 8537edfad77b: apple_sep active (aurora-sep.service active/exited, aurora-sep.timer active/running), /dev/hwrng read 32 bytes cleanly",
+     "matches_pin": false
+    },
+    "boot-attestation": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md#boot-attestation",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "kernel": "4bf40e07c5ce",
+     "aura": "1.0.0b20-g12c923bf",
+     "note": "Phase 1 live J773g SEP CSR proof passed (meta[11] RO 0x00 + ratchet+lock 0x02->0x06, 4/4 oska(DAK) ECDSA offline verified against pinned Basic Attestation User Root CA, rko=0x100 sealedHashesBound enforced); Draft linux#6536 (4bf40e07c5ce) /dev/sep-attest ABI v1 ATTEST_INFO/PNON_RO/MBL_READ + 86/86 KUnit PASS and aurora-platform#99 (c02e03ed3877) 80/80 tests + live fail-closed collector PASS; pending Stage 2 /chosen/aurora,sep-handoff and linux#6536 attest_cached_machine Variant5 fix",
      "matches_pin": false
     },
     "smc": {
@@ -13503,6 +13526,17 @@
      "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g12c923bf",
      "note": "unmodified linux@main 8537edfad77b (FW 27.2): 4K@120Hz VRR HDR display (DELL S2725QC, card1-DP-3) behind TREBLEET TB5 dock on 419f00000.nhi runs alongside card1-DP-6 (Odyssey G81SF 4K@120Hz) pre-sleep and across 3/3 settled physical deep sleeps (boot object resumes 0 -> 1 -> 2 -> 3, 0 DCP errors / 0 Oops)",
+     "matches_pin": false
+    },
+    "hdmi-cec": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md#hdmi-cec",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log",
+     "kernel": "8537edfad77b",
+     "aura": "1.0.0b20-g12c923bf",
+     "note": "apple-dcp 286e00000.dcp exposes /dev/cec0 (CEC 2.0, Capabilities 0x0000034e: Logical Addresses, Transmit, Passthrough, Needs HPD, Connector Info, Reply Vendor ID, DRM card 1 connector 62); cec-ctl -d /dev/cec0 --playback accepted (Logical Addresses: 1 Playback); Physical Address f.f.f.f / Logical Address Not Allocated because no HDMI sink cable is physically attached to HDMI-A-1",
      "matches_pin": false
     },
     "ethernet": {
