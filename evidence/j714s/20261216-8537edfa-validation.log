@@ -1,0 +1,158 @@
+# J714s (MacBook Pro 14-inch, M5 Pro, T6050 / G17S B1) live validation — 2026-12-16
+# Hostname, username, MAC addresses, Wi-Fi SSID, and partition UUIDs redacted.
+
+=== identity ===
+board: j714s (apple,j714s apple,t6050 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5 Pro, 2026)
+date: 2026-12-16
+uname -r: 7.3.0-m5-8537edfa+
+kernel_commit: 8537edfad77b4630dee9668293cc67d10619ee74
+aura_stage1_version: 1.0.0b21
+aura_stage2_version: 1.0.0b21
+iboot1_version: mBoot-20457.61.4
+iboot2_version: mBoot-20457.41.3
+os_fw_version: 27.2
+system_fw_version: unknown (not published in /chosen)
+boot_mode: one-shot trial via /boot/aura-try (rel8537-trial); default rootfs, 18/18 CPUs online
+dmesg_health: 0 WARN, 0 BUG, 0 Oops, 0 GPU/DART faults
+audio_policy: all output sinks held at Volume 0.00 [MUTED], zero audible playback
+
+=== aurora-diag 0.6.0 status ===
+39 works, 1 partial (PMP), 0 broken, 0 off or absent (40 works on initial boot prior to s2idle)
+- ANE (Neural Engine): WORKS (1/1 bound: ane_t6021, /dev/accel/accel0)
+- AVE (video encoder): WORKS (1/1 bound: apple-ave, /dev/video16)
+- AVD (video decoder): WORKS (1/1 bound: avd, /dev/video19, /dev/media0)
+- ISP (camera): WORKS (fw 27.2.0, 4/4 bound: apple-dart, apple-isp, /dev/video0, /dev/media1)
+- SEP (Secure Enclave, Touch ID): WORKS (1/1 bound: apple_sep, /dev/hwrng, /dev/sep-bio)
+- AOP (always-on processor): WORKS (8/8 bound: apple-mailbox, apple_aop, iio_aop_als, iio_aop_las, iio_aop_motion)
+- DCP (display): WORKS (fw 27.2.0, 5/5 bound: apple-dcp)
+- GPU (AGX): WORKS (fw 27.2.0, aurora 1.0.0, /dev/dri/card0, /dev/dri/renderD128)
+- SMC: WORKS (6/6 bound: macsmc, macsmc-gpio, macsmc-hwmon, macsmc-reboot, macsmc-rtc)
+- MTP (keyboard, trackpad): WORKS (4/4 bound: dockchannel, dockchannel-hid, rtkit-helper)
+- SIO (audio DMA): WORKS (1/1 bound: apple-sio)
+- ANS (NVMe): WORKS (1/1 bound: nvme-apple, APPLE SSD AP2048Z fw 241.60.3, 32 C)
+- JPEG: WORKS (2/2 bound: apple-jpeg, /dev/video10..13)
+- ProRes: WORKS (apple-prores, /dev/video14..15)
+- Scaler: WORKS (2/2 bound: apple-scaler, /dev/video17..18)
+- Touch ID: WORKS (/dev/sep-bio present; 1 user enrolled; pam_fprintd in gdm-fingerprint; interactive touch not exercised remotely)
+
+=== display / ProMotion / VRR / HDR / notch ===
+eDP-1 (apple-dcp 48ae00000.dcp, fw 27.2.0): connected, 26 modes
+active mode: 3024x1964@120.00Hz, VRR 24-121 Hz (hyprctl vrr: true), HDR via dcp
+available refresh rates: 120.00, 60.00, 59.94, 50.00, 48.00, 47.95 Hz (0 DCP crashes)
+backlight: apple-panel-bl brightness=6 max_brightness=600 (actual_brightness=6)
+notch: apple-dcp 48ae00000.dcp detected 74 px notch (/chosen/aurora,show-notch = 1)
+external display (TB5 eGPU): HDMI-A-1 3840x2160@240Hz VRR verified simultaneously with eDP-1 3024x1964@120Hz via TREBLEET TB5 RTX 5070 eGPU dock
+
+=== GPU (G17S B1) / Vulkan / OpenGL / RT / mesh / cooperative matrix ===
+Vulkan: Apple M5 Pro (G17S B1), API 1.4.370, Borealis (Mesa 27.0.0-devel)
+OpenGL core/compat: 4.6 Mesa 27.0.0-devel; OpenGL ES 3.2
+vkcube --wsi wayland --c 10: PASS (rc=0)
+gpubench-vk (5/5 ok on mesa#2874 @ 6717053d5b52):
+  render.heavy (depth 64): 267.95 Gpix/s (123.82 us/submit)
+  compute.heavy (depth 64): 8200.70 GFLOP/s (261.87 us/submit)
+  copy.bw (depth 4): 235.72 GB/s (284.76 us/submit)
+  mem.image: 112.03 us cycle (0.50 us alloc / 0.21 us free)
+  sync.signal (compute.light): 87.50 us latency
+deqp-vk texture-coord & sampling CTS: 1,113/1,113 supported PASS (0 Fail, 0 Warnings)
+deqp-vk ray tracing + mesh shader (VK_KHR_ray_query, VK_KHR_ray_tracing_pipeline, VK_EXT_mesh_shader):
+  dEQP-VK.mesh_shader.ext.smoke.*: 61/61 supported PASS (6 N/S, 0 Fail)
+  dEQP-VK.ray_query.watertightness.*: 36/36 PASS (0 Fail)
+  dEQP-VK.ray_query.misc.*: 52/52 PASS (0 Fail)
+  dEQP-VK.ray_tracing_pipeline.acceleration_structures.header_bottom_address.*: 9/9 PASS (0 Fail)
+deqp-vk GPU Neural Accelerators (VK_KHR_cooperative_matrix):
+  dEQP-VK.compute.pipeline.cooperative_matrix.khr_a.subgroupscope.length.*: 30/30 supported PASS (12 N/S, 0 Fail)
+  dEQP-VK.compute.pipeline.cooperative_matrix.khr_a.subgroupscope.add.float16_float16.*: 6/6 PASS (0 Fail)
+kernel GPU/DART faults: 0
+
+=== audio / microphones (strict Volume 0.00 [MUTED] output policy) ===
+ALSA capture: AppleJ714Mic card 0 device 0 hpai (HQAI default), device 1 lpai (hidden)
+aurora-diag mic-standard (uid 1000 PipeWire): 14/14 PASS
+all PipeWire output sinks: 0.00 [MUTED] (zero audible playback; speakers not audibly tested)
+
+=== camera (ISP) ===
+MacBook Pro Camera (platform:580000000.isp, /dev/video0, /dev/media1, fw 27.2.0)
+v4l2-ctl -d /dev/video0 --stream-mmap --stream-count=3 --stream-to=/dev/null: 3/3 frames captured (<<<), 0 ISP errors
+
+=== Wi-Fi / 6 GHz / Bluetooth / WoWLAN ===
+Wi-Fi: apple_centauri_t6050 (0000:01:00.0, fw Rev 92.4.3 PrxB1, wlp1s0f0)
+  connected on LAN (-36 dBm); firmware channels: 2.4 GHz 13, 5 GHz 25, 6 GHz 59 (167 entries)
+  live scan APs discovered: 2.4 GHz=19, 5 GHz=3, 6 GHz=1
+  WoWLAN: enabled ("wake up on special any trigger"); wakes s2idle on LAN frames
+Bluetooth: btcentauri_t6050 (0000:01:00.2, hci0, powered, bluetooth.service active)
+  live 5 s bluetoothctl discovery scan: 10+ LE/BR devices discovered, 0 HCI errors
+
+=== input / keyboard backlight / AOP sensors ===
+input: Apple MTP keyboard, Apple MTP multi-touch, Apple MTP multi-touch Force Click, Apple SMC power/lid events
+kbd_backlight: /sys/class/leds/kbd_backlight (max=255) write/readback verified 128 -> 64 -> 128
+AOP IIO sensors (iio:device0..5):
+  iio:device0 (aop-sensors-las): lid angle 106.0 deg
+  iio:device1 (aop-sensors-als-temp): 25000 (25.0 C)
+  iio:device2 (aop-sensors-accel): live 3-axis acceleration (0.14, -1.91, -9.46 m/s^2)
+  iio:device3 (aop-sensors-als): 0.208 lux, 12506 K
+  iio:device4 (aop-sensors-devmotion6): live 6-axis fusion values
+  iio:device5 (aop-sensors-gyro): live 3-axis angular velocity
+
+=== CPU: cpufreq / cpuidle / perf-pmu / MTE / crypto-aes / cpu-info ===
+18 CPUs online (0-17) across 3 clusters (schedutil):
+  policy0 (cpus 0-5): min 300 MHz, max 4380 MHz, busy peak 4380 MHz, idle 1344 MHz
+  policy6 (cpus 6-11): min 300 MHz, max 4380 MHz, busy peak 4380 MHz, idle 1644 MHz
+  policy12 (cpus 12-17): min 300 MHz, max 4608 MHz, busy peak 4608 MHz, idle 1620 MHz
+cpuidle (menu): cpu0/state0 (WFI) + cpu0/state1 (WFI), active residency (state1 usage +59 in 0.5 s); no deeper cluster idle exposed
+perf-pmu (apple_t6050_pmu):
+  cpu0:  90,933,876 cycles / 427,986,783 instructions
+  cpu6:  86,126,653 cycles / 427,829,920 instructions
+  cpu12: 71,677,940 cycles / 427,893,137 instructions
+MTE: /proc/cpuinfo exposes mte mtefar mtestoreonly; /chosen/aurora,mte-tag-storage present;
+  prctl(PR_SET_TAGGED_ADDR_CTRL, PR_TAGGED_ADDR_ENABLE | PR_MTE_TCF_SYNC | 0xfffe<<3) rc=0, state=0x7fff3
+crypto-aes (apple_aes): ctr-aes-apple-sio, cbc-aes-apple-sio, ecb-aes-apple-sio selftests passed
+
+=== SEP / SMC / battery / USB-PD / power profiles / watchdog / NFC ===
+SEP TRNG: /dev/hwrng (rng_current=apple-sep) 64-byte hardware read PASS
+SMC: 277 hwmon temperature channels (macsmc_soc_die 43.6 C), 7 power channels, Fan 1 & Fan 2 readable, lid open, power button, macsmc-rtc rtc0 + rtc1 wake
+battery: macsmc-battery 100% Full, 83 cycles, 94.0% health, 13.044 V, charge_control_end_threshold=100
+USB-PD (sn201202x / tps6598x):
+  port0 (1-0a): sink, host, usb_power_delivery, online=1, 20.0 V / 4.7 A (94 W)
+  port1 (1-08): sink, device, usb_power_delivery, online=1, 5.0 V
+  port2 (2-0c): source, host, default
+power-profiles: powerprofilesctl (platform_profile) live switch balanced -> power-saver -> performance -> balanced
+watchdog: /dev/watchdog0 (Apple SoC Watchdog) active, timeout=60s
+NFC: apple-stockholm 3-09 (SPMI) bound (NCI 1.0 controller, manufacturer 0x04, firmware 45010160; parked off)
+
+=== storage (NVMe) & SDXC ===
+NVMe: APPLE SSD AP2048Z (1.8T, fw 241.60.3, nvme-apple, 32 C)
+  direct read (dd bs=4M count=64 iflag=direct): 256 MiB in 0.0254235 s = 10.6 GB/s
+  TRIM: 4K DISC-GRAN supported; clean across 3/3 s2idle cycles
+SDXC: sdhci-pci 0000:02:00.0 (Genesys Logic GL9755 [17a0:9755] rev 2, mmc0, ADMA 64-bit) bound; no card inserted
+
+=== hardware media engines (AVD / AV1 / AVE / JPEG / ProRes / Scaler) ===
+AVD (/dev/video19, 2309080000.avd):
+  v4l2slh264dec (H.264): PASS
+  v4l2slh265dec (HEVC): PASS
+  v4l2slvp9dec (VP9): PASS
+  v4l2slav1dec (AV1): PASS
+AVE (/dev/video16, 2283100000.video-encod):
+  v4l2h264enc (10 frames 640x480 NV12 -> 146 KiB): PASS
+  v4l2h265enc (10 frames 640x480 NV12 -> 149 KiB): PASS
+JPEG (/dev/video10..13, apple-jpeg):
+  v4l2jpegenc ! jpegparse ! v4l2jpegdec roundtrip (5 frames 640x480 NV12): PASS
+Scaler (/dev/video17..18, apple-scaler):
+  v4l2convert (640x480 NV12 -> 320x240 NV12, 5 frames): PASS
+ProRes (/dev/video14..15, apple-prores): bound, enumerates PRES (end-to-end ProRes clip not run)
+dmesg media errors: 0
+
+=== USB-C / Thunderbolt 5 / USB4 PCIe / eGPU ===
+thunderbolt-apple-acio 2a9ac0000.acio (fw AppleCIOFirmwareV2-761.40.2):
+  USB4 Gen4 link established (gen=4, rs_fec=1, l0_en=1, l1_en=1, TxFFE RX Gen4 Line 0+1, 2x40 Gb/s = 80 Gb/s)
+  TB 0-1: TREBLEET / TBT5 eGPU -> Intel JHL9480 Barlow Ridge 80G -> NVIDIA GeForce RTX 5070 [10de:2f04] (0002:03:00.0)
+eGPU: dual-GPU + dual-display Hyprland + Vulkan acceleration live-verified (RDR2 1440p High 66.33 FPS, 0 Xids/faults; NVIDIA 620.85.02 out-of-tree driver)
+USB-C Ethernet: r8152 (enu1, 1 Gbps) active and survives 3/3 s2idle cycles
+
+=== s2idle & linux#6424 regression check ===
+linux#6424 reserved_regions x10 read (43 IOMMU groups): PASS (0 faults, 0 reset)
+s2idle (rtcwake -d /dev/rtc1 -m freeze -s 5, 3 consecutive cycles, WoWLAN disabled during sleep test and restored after):
+  cycle 1: wall_ms=5833 (suspend 0.258 s, resume 0.260 s) PASS
+  cycle 2: wall_ms=5998 (suspend 0.161 s, resume 0.258 s) PASS
+  cycle 3: wall_ms=5899 (suspend 0.157 s, resume 0.258 s) PASS
+  post-wake: DCP grim capture, GPU vkcube, Wi-Fi, BT, enu1, reserved_regions, and Volume 0.00 [MUTED] all PASS
+  (committed mem deep sleep skipped on this boot while M3<->M5 VDM cable is unplugged for TB5 dock)
