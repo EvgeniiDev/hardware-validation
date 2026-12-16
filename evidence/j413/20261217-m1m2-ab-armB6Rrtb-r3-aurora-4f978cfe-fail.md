@@ -1,0 +1,11 @@
+# J413 M2 Air on firmware 27.2, Aurora repeat 3
+
+**The GPU crashed in the first glmark2 scene.** The three Aurora boots on 17 December 2026 all lost the device. The [first](https://github.com/aurora-silicon/hardware-validation/blob/358be8a1a50f516b1cebdae8d9b2e9776222ee71/evidence/j413/20261217-m1m2-ab-armB6Rrtb-aurora-4f978cfe-fail.md) failed during Vulkan. The [second](https://github.com/aurora-silicon/hardware-validation/blob/4ed62e9a89b5526aa9457ceb7504e044d5e20426/evidence/j413/20261217-m1m2-ab-armB6Rrtb-r2-aurora-4f978cfe-fail.md) and third failed while running the build scene with use-vbo=false. The [Asahi control](https://github.com/aurora-silicon/hardware-validation/blob/33fceb85f6da3b98175ee5e74dfbe291fba4200b/evidence/j413/20261217-m1m2-ab-armA6Rrtb-asahi-f8f4db5e.md) completed the suite.
+
+- Trial 8f31ffb1 ran [Linux 4f978cfe](https://github.com/aurora-silicon/cloud-build/actions/runs/49809576021), 7.3.0-aurora-g14ab6r. Live kernel 9d1ce3a9 and drm_aurora.ko 420cc849 matched the artifact. The driver reported aurora-agx on G14G B0. Borealis and hardware GL both reported git-64e8a270a7 from overlay dbe40f33.
+- Initrd udevd used 1.729 seconds of CPU. Settle took 0.992 seconds and switch root finished at 2.604 seconds. The saved boots before and after used 1.779 and 1.737 seconds of udevd CPU.
+- All 132 Vulkan measurements, 42 GL measurements and three tiler runs succeeded. The kernel reported an RTKit crash at 650.709 seconds, followed by fail-stop at 650.737 seconds with a single command in flight on event 2, ASID 0. GL submission returned EIO. No valid mark scores or CTS results.
+- Stopped the benchmark. The unit had disappeared by the time the wrapper attempted cleanup. Verified the boot ID, empty cgroup and absence of benchmark processes separately. Verified 21 files against remote SHA-256 before removing the run directory.
+- Restored 7.3.0+ on d6241d64 with matching saved files and Stage 2, no trial files, boot success set, no next entry, enforcing SELinux and zero failed units. Panel and keyboard dark throughout testing. No sound or sleep test.
+
+This diagnostic one-shot for [linux #6465](https://github.com/aurora-silicon/linux/pull/6465) included the tipd revert and driver-selection fragment. The regression remains under investigation.
