@@ -80,7 +80,7 @@ features:
     by: RyanTheTide
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md
-    issue: https://github.com/aurora-silicon/u-boot/pull/105
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/122
     kernel: 735485e60c8c
     note: '27.2 stub. U-Boot #105 (86f81f143560) and M5/0x14 (c63243bc2b8b) Stage
       2 one-shots confirmed mtpkbd ready, DART retained T8132 MTP bypass, Linux adopted
@@ -490,7 +490,7 @@ features:
     by: RyanTheTide
     date: '2026-12-16'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j713
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/334
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/417
     kernel: 07adaadd88ab
     note: '27.2, SGV2 0.75. The kernel lease expired in a muted gap following the
       third long-idle pair. Sweep -24.74/-24.72 dBFS, recorded THD 0.651/0.198%, 0
