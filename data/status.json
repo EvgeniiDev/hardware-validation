@@ -2897,25 +2897,25 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 36,
+    "working": 42,
     "partial": 0,
     "broken": 0,
-    "untested": 20,
+    "untested": 14,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 36
+    "stale_working": 42
    },
    "features": {
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#boot",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "default cmdline, Startup finished in 251ms (kernel) + 22.342s (initrd) + 8.568s (userspace) = 31.163s , Enforcing, 0 failed units, taint 4 (kvm non-architectural vgic); stub 13.5, aura 1.0.0b20-gfaaeed17. Separate Mu #58 contributor Aurora CSM test at b41694206ca6: eight OS boots passed. Windows 7 SP1 x64 reached the installer in 35 seconds and Windows 10 x64 reached setup. This is the unified-windows branch trial. https://github.com/aurora-silicon/mu/pull/58",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c (tree 0d57b12e, 7.3.0-rtb1-6602): clean one-shot boot (fixes pre-rootfs hang hit on 90175092), taint=4, 0 oops/BUG/WARNING.",
      "matches_pin": false
     },
     "stub-272": {
@@ -2932,22 +2932,34 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#display",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "eDP-1 2560x1600@60 Hz enabled; brightness via org.kde.ScreenBrightness (4467/10000 -> 2500/10000 -> apple-panel-bl 106/420, restored to 188/420)",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: 2 DCP devices (fw 27.2.0), card1-eDP-1 2560x1600@60.0 Hz active, apple-panel-bl 140/420 across 3x deep sleep.",
+     "matches_pin": false
+    },
+    "ext-display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#ext-display",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; external USB-C display on card1-DP-2 (apple-dcp 271c00000.dcp) connected and enabled at 1920x1080@60 Hz (pixel_clock 148.5 MHz, 10 modes, dpms=On) simultaneously alongside internal card1-eDP-1 (2560x1600@60 Hz); picture visually confirmed crisp, 0 errors.",
      "matches_pin": false
     },
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#gpu",
-     "date": "2026-12-12",
-     "evidence": "https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571",
-     "url": "https://github.com/aurora-silicon/mesa/pull/2198#issuecomment-7643284571",
-     "kernel": "7.3.0-daily15+",
-     "note": "aurora DRM driver on G13G B1 (/dev/dri/card0, renderD128), Borealis Vulkan 1.4.363 (vkcube 10 frames OK) + OpenGL 4.6 (Mesa 26.3.0-40, glxgears OK). Contributor row mesa#2347 exact 0febcd49fd4f on 7.3.0-7-aurora: D32/S8 renderpass2 dedicated and suballocation each passed 129/129. Zero GPU faults or admission rejections. https://github.com/aurora-silicon/mesa/pull/2347 Mesa #2362 exact 8aa5d19745029684277683ea4fdcf29ac25e0bb9 on 7.3.0-7-aurora: the 4x MSAA two-tile direct-resolve probe improved from 2/7 on d0d4c6b1949 to 7/7 on the PR head. All 2,048 pixels matched in each case, the diagonal edge matched the unsplit resolve across 32 antialiased pixels, and there were zero GPU faults. https://github.com/aurora-silicon/mesa/pull/2362 Prior evidence https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log . J313 contributor, stock Arch 7.3.0-daily15+, Borealis Mesa #2198 at 4d9264185fe7 vs df8eba7ac66a. Both CTS arms 44,612 pass, 14,904 skip, zero fail. All 59,516 case statuses match. No GPU faults, new kernel messages or failed units.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: aurora (/dev/dri/renderD128, G13G B1, 6 OPP states 396-1278 MHz); Borealis VK 1.4.363 + GL 4.6 / GLES 3.2 + gles-compute smoke PASS after 3x deep sleep, 0 GPU errors.",
      "matches_pin": false
     },
     "speakers": {
@@ -2961,6 +2973,17 @@
      "note": "Stub 27.2; speakerguardd-v2 1.0.0~alpha.2-5 active (supervising) on AppleJ313 (dual tas2770 1-0031/2-0034): V/I sense 4 switches verified, crossover declared, direct bypass refused (-EIO), PipeWire playback transitions protection granted -> released cleanly.",
      "matches_pin": false
     },
+    "headphones": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#headphones",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; 3.5 mm earphones plugged into MacBook Air J313 Headphone Jack: ALSA Headphone Jack on -> off verified, PipeWire auto-switched to External Headphones, L/R/Both stereo chime (-20 dBFS) heard cleanly in left, right, and both channels.",
+     "matches_pin": false
+    },
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#mics",
@@ -2970,6 +2993,17 @@
      "kernel": "7.3.0-7-aurora",
      "aura": "1.0.0b19-gb226aae1",
      "note": "AppleJ313HPAI hw:0,0 3-channel FLOAT_LE 48 kHz live capture (47997-47998/48000 non-zero samples per channel, RMS 0.000160-0.000178)",
+     "matches_pin": false
+    },
+    "mic-lid-disconnect": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#mic-lid-disconnect",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; physical lid close/reopen without suspend (systemd-inhibit handle-lid-switch): AppleJ313HPAI Internal Mic Jack transitioned on -> off -> on; live 3ch 48 kHz capture hw:0,0 dropped from 143,994/144,000 non-zero (RMS 0.000277) to 0/144,000 (RMS 0.0) while closed and recovered cleanly to 143,994/144,000 (RMS 0.000278) on reopen.",
      "matches_pin": false
     },
     "camera": {
@@ -2986,23 +3020,23 @@
     "wifi": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#wifi",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "wld0 brcmfmac (fw 01-b37727a5) associated and passing traffic; gateway ping 3 packets transmitted, 3 received, 0% packet loss, time 2002ms | rtt min/avg/max/mdev = 7.021/7.805/8.271/0.557 ms",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: brcmfmac wld0 linked and serving SSH traffic cleanly across boot and all 3 deep-sleep cycles.",
      "matches_pin": false
     },
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#bluetooth",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "hci_bcm4377 powered, 2 paired, 5s scan discovered 20 devices (no active HID/audio pairing run)",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: hci_bcm4377 hci0 bound and powered after 3x deep sleep.",
      "matches_pin": false
     },
     "input": {
@@ -3026,48 +3060,59 @@
      "note": "apple-mesa spi1.0 (8 MHz) and apple_sep (factory calibration from iBoot System Container) verified interactively via fprintd-enroll (right-index-finger, user/master catacomb persisted) and fprintd-verify (verify-match, SCRD unlock policy satisfied)",
      "matches_pin": false
     },
+    "touchid-lid-disable": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#touchid-lid-disable",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; physical lid close/reopen without suspend (systemd-inhibit handle-lid-switch): fprintd GetDevices reported 1 reader (Device/0) while open, 0 readers (ao 0) across all closed-lid samples, and re-enabled cleanly (Device/2) on reopen.",
+     "matches_pin": false
+    },
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#sep",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "kernel": "7.3.0-7-aurora",
-     "aura": "1.0.0b19-gb226aae1",
-     "note": "apple_sep ready in 3534 ms (12 endpoints, key store open, xART writes enabled, trusted keys registered, /dev/hwrng 32 B read with 30 unique non-zero bytes)",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: apple_sep bound (4 host state files), /dev/sep-bio present, fprintd 1 print intact after 3x deep sleep.",
      "matches_pin": false
     },
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#smc",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "macsmc-hwmon (5 temp channels, 5 power rails), macsmc-ac online=1, RTCs (macsmc-rtc, apple-pmu-rtc), lid/power events active; fanless hardware, RTC wake not exercised",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: 9 hwmon devices, 30 temp channels (20.8-49.7 C), 11 power rails, fanless, macsmc-ac online.",
      "matches_pin": false
     },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#battery",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "macsmc-battery: 100% Full, 210 cycles (40.3/50.0 Wh), charge_control_end_threshold=100 and charge_behaviour exposed (threshold write requires root, not tested)",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: macsmc-battery 100% (Full, 424 cycles), macsmc-ac online.",
      "matches_pin": false
     },
     "usb-pd": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#usb-pd",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "tps6598x port0+port1 bound; active USB-C PD sink negotiation verified on port1 (tps6598x-source-psy-0-0038 online=1 [PD]); second port swap and source power-out not separately tested",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; both Type-C PD ports verified active simultaneously (port0 sink/host usb_power_delivery + port1 source/host usb_power_delivery with external USB-C display).",
      "matches_pin": false
     },
     "power-profiles": {
@@ -3128,23 +3173,23 @@
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#deep-sleep",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "kernel": "7.3.0-7-aurora",
-     "aura": "1.0.0b19-gb226aae1",
-     "note": "rtcwake -d /dev/rtc1 -m mem -s 4 entered deep sleep and woke via NUB.SPMI0Sw3IRQ (apple-sleep: back from sleep, boot object resumes 0 -> 1); Wi-Fi/SSH intact",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: 3/3 physical mem deep sleeps (rtcwake -d rtc1 -m mem -s 8, suspend_stats 3/0, boot object resumes 0->1->2->3, wake source NUB.SPMI0Sw3IRQ); apple-dcp, pcie-apple, brcmfmac wld0, and speakerguardd-v2 all recovered cleanly.",
      "matches_pin": false
     },
     "reboot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#reboot",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-j274-j313-j813-nvram-watchdog.md",
-     "kernel": "7.3.0-10-aurora",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "Clean warm reboots verified; /dev/watchdog0 (Apple SoC Watchdog) ioctls (GETSUPPORT/GETTIMEOUT/SETTIMEOUT/KEEPALIVE/magic close) and live 5 s hardware expiry self-reset verified cleanly back to saved kernel. Power-off not exercised remotely.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: clean one-shot grub-reboot into 7.3.0-rtb1-6602 and clean reboot back to stock 7.3.0-10-aurora.",
      "matches_pin": false
     },
     "nvram": {
@@ -3161,12 +3206,12 @@
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#nvme",
-     "date": "2026-12-08",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261208-board-rows.log",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b20",
-     "note": "APPLE SSD AP0512Q (fw 591.40.3): 128 MiB write+fsync on /var/tmp 1845 MB/s, read+sha256 MATCH, discard_max_bytes=2199023255040 + fstrim.timer active (across-sleep flush not tested)",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: APPLE SSD AP0512Q fw 591.40.3 live (3 namespaces, 23.9 C).",
      "matches_pin": false
     },
     "ane": {
@@ -3227,11 +3272,12 @@
     "usb": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#usb",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-usb-usbc-data.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261214-usb-usbc-data.md",
-     "kernel": "7.3.0-10-aurora",
-     "note": "Stub 27.2.1: Realtek USB-C Ethernet (r8152) enumerates over xHCI and sustains DHCP/SSH/build traffic on stock 7.3.0-10-aurora; USB4 peer link (thunderbolt-apple-acio 381ac0000.cio Gen2/3 CL0, thunderbolt 0-1) verified in evidence/j313/20261209-board-rows.log.",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: 2 USB controller/PHY drivers bound, 2 Type-C ports (PD rev 2.0), 2 Thunderbolt/USB4 domains (2 devices).",
      "matches_pin": false
     },
     "tb-p2p": {
@@ -3248,12 +3294,12 @@
     "sensors-aop": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#sensors-aop",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261209-board-rows.log",
-     "kernel": "7.3.0-7-aurora",
-     "aura": "1.0.0b19-gb226aae1",
-     "note": "aop-sensors-als (ALSCT720) live via IIO: illuminance 44.68 lux, colortemp 5933 K, RGBC 89/125/75/273",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-rtb1-e5ad5200-suite.log",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "RTB-1 e5ad5200035c: aop-sensors-als IIO sensor live after 3x deep sleep.",
      "matches_pin": false
     },
     "kbd-backlight": {
@@ -3265,6 +3311,17 @@
      "kernel": "f5f6446c",
      "aura": "1.0.0b20",
      "note": "UPower KbdBacklight SetBrightness(96) read back 96/255 in sysfs and 96 via D-Bus, restored to 0/255",
+     "matches_pin": false
+    },
+    "cam-privacy-led": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#cam-privacy-led",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; /dev/video0 (apple-isp) V4L2 MMAP stream 1280x720 NV12 (150 frames, 5.07 s, 4096/4096 non-zero): green webcam privacy LED visually confirmed ON during capture and OFF on close.",
      "matches_pin": false
     },
     "crypto-aes": {
@@ -3298,6 +3355,17 @@
      "kernel": "f5f6446c",
      "aura": "1.0.0b20",
      "note": "lscpu + cpufreq + cpu-x --dump: 4 Icestorm E-cores (policy0, 600-2064 MHz) + 4 Firestorm P-cores (policy4, 600-3204 MHz), all 8 CPUs online",
+     "matches_pin": false
+    },
+    "boot-kbd-internal": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#boot-kbd-internal",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261216-desk-validation.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "FW 27.2; Aura Stage 1 1.0.0b20-gfaaeed17 / Stage 2 1.0.0b21-g500e5111 / U-Boot 2026.07: built-in SPI keyboard physically verified navigating the GRUB menu (Up/Down arrow keys + Enter) and booting cleanly into 7.3.0-10-aurora.",
      "matches_pin": false
     }
    }
@@ -4542,14 +4610,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 32,
-    "partial": 3,
+    "working": 34,
+    "partial": 2,
     "broken": 0,
-    "untested": 14,
+    "untested": 13,
     "na": 0,
     "applicable": 49,
     "working_on_pin": 0,
-    "stale_working": 32
+    "stale_working": 34
    },
    "features": {
     "boot": {
@@ -4641,14 +4709,14 @@
      "matches_pin": false
     },
     "headphones": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#headphones",
      "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-headphones.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-headphones.log",
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21-g500e5111",
-     "note": "FW 27.2; cs42l83 2-0048 Rev B0 + Mac mini J274 Headphone Jack endpoint present; aurora-diag@9814ad3 read-only PASS (physical headset playback/mic test pending).",
+     "note": "FW 27.2; cs42l83 2-0048 Rev B0 TRRS headset verified: Headphone Jack=on + Headset Mic Jack=on, PipeWire auto-switched External Headphones + External Microphone, clean stereo L/R tone separation (440/660 Hz), headset mic capture (3.88 s @ 48 kHz, peak -4.2 dBFS, RMS -20.7 dBFS) + clear voice loopback confirmed.",
      "matches_pin": false
     },
     "wifi": {
@@ -4704,6 +4772,17 @@
      "kernel": "7.3.0-j274-sleep+",
      "aura": "1.0.0b20",
      "note": "tps6598x (apple,cd321x) bound on both rear USB-C ports (port0 0-003f, port1 0-0038, PD rev 2.0); active port1-partner in host/source PD mode (USB_TYPE=C [PD]).",
+     "matches_pin": false
+    },
+    "power-profiles": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#power-profiles",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-power-profiles.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-power-profiles.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "power-profiles-daemon + aurora-power-budget (4559 mW CPU budget): power-saver caps policy4 to 1956 MHz (6.35M iters/s) vs balanced 3204 MHz (9.80M iters/s); restored cleanly to balanced.",
      "matches_pin": false
     },
     "cpufreq": {
@@ -17053,14 +17132,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 43,
+    "working": 44,
     "partial": 1,
     "broken": 2,
-    "untested": 23,
+    "untested": 22,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 43
+    "stale_working": 44
    },
    "features": {
     "boot": {
@@ -17358,6 +17437,17 @@
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21-g500e5111",
      "note": "FW 27.2; AT_HWCAP2 SME=1 SME2=1 (sme/sme2/sme2p1); userspace SMSTART/RDSVL/SMSTOP verified with streaming vector length 64 bytes (512-bit), 0 faults; aurora-diag@9814ad3 11-suite PASS (41 pass, 0 fail).",
+     "matches_pin": false
+    },
+    "mte": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#mte",
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-mte-qual.log",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-mte-qual.log",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "ARM64 MTE qualified on T8142 without arm64.nomte (522944 KiB mte-tag-storage, AT_HWCAP2 MTE=1, PR_GET_TAGGED_ADDR_CTRL=0x7fff3): granule tag readback 5/9, matching rw OK, mismatched tag raises SIGSEGV SEGV_MTESERR both before and after physical mem deep sleep (0 dmesg faults).",
      "matches_pin": false
     },
     "s2idle": {

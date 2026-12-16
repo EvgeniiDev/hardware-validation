@@ -108,7 +108,7 @@
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
-    "working": 36,
+    "working": 42,
     "applicable": 56,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md"
    }
@@ -374,7 +374,7 @@
    "chip_name": "M1",
    "gpu_gen": "G13G",
    "validation": {
-    "working": 32,
+    "working": 34,
     "applicable": 49,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md"
    }
@@ -2541,7 +2541,7 @@
    "chip_name": "M5",
    "gpu_gen": "G17G",
    "validation": {
-    "working": 43,
+    "working": 44,
     "applicable": 69,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md"
    }
