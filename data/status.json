@@ -2255,9 +2255,9 @@
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md",
      "issue": "https://github.com/aurora-silicon/aura/pull/894",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-rtb1-e5ad5200-aura893b-894-gpu.md",
-     "kernel": "2e0e064b",
+     "kernel": "e5ad5200",
      "aura": "dev-0efe389fa74b",
-     "note": "27.2 RTB-1 (local 2e0e064b, 7.3.0-rtb1; label e5ad5200 corrected): GPU works with aura#894 (b21.3, merged a50b4a4c) and #893; Aura b21.2 disables the GPU on 27.2 T6000",
+     "note": "27.2 RTB-1 tree 0d57b12e (e5ad5200 = #6602 head 2e0e064b), local build 7.3.0-rtb1: GPU works with aura#894 (b21.3, merged a50b4a4c) and #893; Aura b21.2 disables the GPU on 27.2 T6000",
      "matches_pin": false
     },
     "speakers": {
@@ -2548,9 +2548,9 @@
      "date": "2026-12-17",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261216-rtb1-e5ad5200-aura893-gpu-deep.md",
-     "kernel": "2e0e064b",
+     "kernel": "e5ad5200",
      "aura": "dev-c990d9e908b9",
-     "note": "RTB-1 local 2e0e064b (7.3.0-rtb1; label e5ad5200 corrected): 3/3 rtc1 deep on b21.2 and aura#893/#894 Stage 2; GPU fw back each wake",
+     "note": "RTB-1 tree 0d57b12e (e5ad5200), local build 7.3.0-rtb1: 3/3 rtc1 deep on b21.2 and aura#893/#894 Stage 2; GPU fw back each wake",
      "matches_pin": false
     },
     "reboot": {
@@ -8386,13 +8386,13 @@
     "boot-attestation": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-attestation",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-paired-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-pr6536-fbdfe8e1-sep-attest.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-paired-attestation.md",
      "kernel": "fbdfe8e19eb1",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Exact-head linux#6536 fbdfe8e19eb1 (7.3.0-aurora-6536v5) one-shot kernel-only PASS on saved Stage 2 dev-8785b07e4bf4: 29/29 /dev/sep-attest ABI v1 + PNON + DAK CSR checks PASS, dual 16B & 32B captures 4/4 ECDSA ACCEPT + tamper reject (aurora-platform#99/#102), 0 oops/warn, clean saved return 93961642. x509_dcrt_chain NOT RUN (no Apple BAA root/dcrt on Linux); paired Aura v1.0.0b22 Stage 2 handoff_active=1 and PR merge pending.",
+     "aura": "1.0.0b22",
+     "note": "27.2 paired one-shot with b22 d0524bb20816 and 7.3.0-aurora-6536v5. Both challenges, 4/4 signatures and five-event log passed. Apple certificate chain unchecked. Signed reference requires a command-line event absent at Stage 2. Saved 07adaadd88ab / dev-8785b07e4bf4 restored, default boot attestation pending.",
      "matches_pin": false
     },
     "smc": {
