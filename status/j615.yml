@@ -167,12 +167,13 @@ features:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-f45-settings.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-settings.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
     kernel: 07adaadd88ab
-    note: 27.2 stub. Stock Fedora 45 fwupd reports code 10. Temporary fwupd aurora4
-      and Settings aurora8 displayed all 19 checks. Signed Testing index 1796994048
-      lacks fwupd and lists Settings aurora2. Signed default retest pending.
+    note: 27.2 stub. F45 installed Settings reports no physical hardware. Settings
+      aurora8 alone has no data. With fwupd aurora4 alone the API and CLI return 19
+      checks but Settings reports failure. Only the temporary pair displayed all 19.
+      Awaiting signed install.
     state: partial
   display:
     aura: dev-8785b07e4bf4
