@@ -36,3 +36,25 @@
 3. **Motion rejection:** Fast-motion ghosting is minimal (`on_vs_off_moving_mad = 2.131` LSB, `r1 = 0.456` vs macOS `0.359`, `Laplacian RMS 4.422` vs `4.551`).
 4. **Trigger observation:** `aurora-camera-denoise-bench` estimated `sigma = 5.69` on `01-lowlight-static` (`mean_y = 118.9`), below `[apple,j616s]` `enter-noise = 7`.
 5. **Follow-up:** Benchmark J616s on-device hardware `ave` MCTF and `ane` backends on these same 4 raw clips once J616s is free.
+
+
+## Update — Luma+Noise-Gated CPU Tuning (`camera-denoise#41` `b249b2c2`) & On-Device Hardware `AVE` / `ANE` / `AVE+ANE` Benchmarks
+
+Measured natively on `J616s` (`boot_id=0548ba5a-f191-4340-b7b6-ed58693b5e15`, `7.3.0+`, `Enforcing`, `failed=0`, `/dev/shm` tmpfs only, zero rootfs writes, zero reboots) over the exact same 4 saved Linux clips (AE-settled frames `30..299` for static scenes; `cdn-metrics` frames `15..269` + drift-free 2 s window `frames 60..119`):
+
+- **Native Apple M4 Pro `test_cpu` (`NEON == scalar` bit-for-bit across dark `ll=256` & bright `ll=0`):** PASS (`dark +19.87 dB`, `bright +18.32 dB`, moving-block trail MSE `12.5` vs raw `64.6`).
+
+### Low-Light Static (`01-lowlight-static`, AE-settled)
+
+| Pipeline | 9 s `stdY / Cb / Cr` (LSB) | 9 s `PSNR Y / C` (dB) | 9 s `SSIM Y` | 2 s `mean / p50 / p90` (LSB) | Static-50% Pair Noise (LSB) | `r1` | `Laplacian RMS` | M4 Pro Latency / CPU @ 30 fps |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Linux raw ISP (`OFF`) | `6.136 / 1.590 / 2.194` | `30.48 / 41.59` | `0.7676` | `4.704 / 4.158 / 7.540` | `2.199` | `0.571` | `11.901` | — |
+| Linux HW `AVE` MCTF (`-b ave`) | `5.390 / 1.379 / 1.877` | `31.33 / 42.95` | `0.8246` | `3.856 / 3.369 / 5.914` | `1.572` | `0.699` | `8.596` | `10.59 ms` / `5.2%` |
+| Linux CPU base (`main` `543c19f`) | `4.056 / 0.698 / 0.937` | `32.37 / 47.18` | `0.9135` | `2.288 / 1.404 / 4.681` | `0.405` | `0.902` | `4.618` | `2.79 ms` / `8.4%` |
+| Linux HW `ANE` (`h16g-960x540`) | `3.661 / 1.590 / 2.194` | `33.01 / 41.59` | `0.9314` | `2.129 / 1.510 / 3.820` | `0.754` | `0.651` | `5.566` | `7.20 ms` / `12.9%` |
+| Linux CPU tuned (`camera-denoise#41` `b249b2c2`) | `3.696 / 0.600 / 0.789` | `32.70 / 48.18` | `0.9324` | `1.831 / 0.974 / 3.834` | `0.314` | `0.905` | `3.996` | `2.79 ms` / `8.4%` |
+| Linux HW `AVE + ANE` cascade | `3.439 / 1.379 / 1.877` | `33.27 / 42.95` | `0.9436` | `1.857 / 1.305 / 3.157` | `0.582` | `0.749` | `4.585` | `10.6+7.2 ms` / `18.2%` |
+| macOS 27.0 reference | `2.133 / 0.297 / 0.397` | `33.89 / 52.19` | `0.9748` | `1.568 / 0.500 / 3.428` | `0.114` | `0.940` | `4.357` | — |
+
+- **Normal-light static (`01b`):** Tuned CPU `#41` is 100% bit-for-bit identical to `main` (`stdY 3.188`, `SSIM 0.9296`, `PSNR 32.78/49.86 dB`). HW `AVE` gives `stdY 3.988 / SSIM 0.8970` (`10.60 ms`, `5.0%` CPU); HW `ANE` gives `stdY 2.754 / SSIM 0.9403` with raw chroma (`1.175/1.323`, `7.19 ms`, `13.0%` CPU).
+- **Motion (`03` dim slow wave / `04b` lit fast wave):** `#41` `moving_mad 4.646 / 2.426` (vs base `4.482 / 2.131`), `AVE` `3.583 / 0.529`, `ANE` `4.493 / 2.472`.
