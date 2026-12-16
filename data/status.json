@@ -12418,8 +12418,8 @@
    ],
    "counts": {
     "working": 51,
-    "partial": 9,
-    "broken": 2,
+    "partial": 10,
+    "broken": 1,
     "untested": 3,
     "na": 0,
     "applicable": 65,
@@ -12723,15 +12723,15 @@
      "matches_pin": false
     },
     "boot-attestation": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot-attestation",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/67d6c5b13d5cc3ab658f1a18eb1c0fee520e0d1a/evidence/j713/20261216-rtb2-paired-b22-6536.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "fbdfe8e19eb1 (linux#6536 trial)",
-     "aura": "1.0.0b22 (trial)",
-     "note": "RTB-2 paired trial (Aura b22 Stage 2 SEP attach + linux#6536 handoff): booted Enforcing with 3 measurements, but the SEP refused the stored Touch ID enrolment (master LOAD_CATACOMB 0x6); saved boots before and after restore Touch ID. Probe not run; pair held until the root cause is fixed.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-boot-attestation.md",
+     "kernel": "fbdfe8e19eb1 + logging (trial)",
+     "aura": "b9966642eb63 + chosen fix (c03427b02562 trial)",
+     "note": "27.2 stub, diagnostic boot. Looking up /chosen again restored the existing Touch ID enrolment. Both 16-byte and 32-byte challenges passed 4/4 signature checks, log match and tamper rejection. Apple certificate chain unchecked. Saved boot restored. Default attestation pending.",
      "matches_pin": false
     },
     "smc": {
