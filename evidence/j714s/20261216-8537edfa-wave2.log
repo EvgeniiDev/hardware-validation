@@ -1,0 +1,80 @@
+# J714s (MacBook Pro 14-inch, M5 Pro, T6050 / G17S B1) Wave 2 validation — 2026-12-16
+# Hostname, username, MAC addresses, Wi-Fi SSID, and partition UUIDs redacted.
+
+=== identity ===
+board: j714s (apple,j714s apple,t6050 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5 Pro, 2026)
+date: 2026-12-16
+uname -r: 7.3.0-m5-8537edfa+
+kernel_commit: 8537edfad77b4630dee9668293cc67d10619ee74
+aura_stage1_version: 1.0.0b21
+aura_stage2_version: 1.0.0b21
+os_fw_version: 27.2
+audio_policy: all output sinks held at Volume 0.00 [MUTED], zero audible playback
+
+=== prores (/dev/video14 encoder + /dev/video15 decoder) ===
+Driver: apple-prores (48d000000.prores, ProRes codec id 0x40018)
+  /dev/video14 (Apple ProRes encoder): NV16/P216/NV24/P416 -> PRES
+  /dev/video15 (Apple ProRes decoder): PRES/PRRW -> NV16/P216/NV24/P416
+Live 5-frame 640x480 NV16 -> PRES -> NV16 hardware roundtrip:
+  PRORES_ENCODE_OK: 5/5 frames, sizes=[36044, 36044, 36104, 36104, 36104], magic=b'icpf'
+  PRORES_DECODE_OK: 5/5 frames, nv16_sizes=[614400, 614400, 614400, 614400, 614400] (non-zero decoded pixels)
+  kernel ProRes errors: 0
+
+=== bench-cpu & bench-gpu (Geekbench 6.7.1 Preview Linux/AArch64) ===
+CPU (AC power, balanced profile, 18 cores, 60.4 GB):
+  All 32 workloads (16 Single-Core + 16 Multi-Core) completed cleanly.
+  Result URL: https://browser.geekbench.com/v6/cpu/19603258
+GPU Vulkan (VK_DRIVER_FILES=/etc/vulkan/icd.d/aurora-m5.json, Apple M5 Pro G17S B1, Borealis Mesa 27.0.0-devel):
+  All 8/8 Vulkan compute workloads (Background Blur, Face Detection, Horizon Detection,
+  Edge Detection, Gaussian Blur, Feature Matching, Stereo Matching, Particle Physics) completed cleanly.
+  Result URL: https://browser.geekbench.com/v6/compute/7017911
+  OpenCL: clGetPlatformIDs returned -1001 (OpenCL/rusticl not installed on ALARM; Geekbench 6.7.1 LinuxARMPreview lists Vulkan)
+  Post-run kernel GPU/DART faults: 0
+
+=== cpuidle ===
+cpuidle governor: menu
+  cpu0/state0: name=WFI desc="CPU clock-gated" latency=1 usage=514 time=911
+  cpu0/state1: name=WFI desc="CPU clock-gated" latency=1 usage=775567 time=2528408280 (usage delta +59 in 0.5 s)
+
+=== center-stage (12MP camera high-res modes) ===
+/dev/video0 (apple-isp 580000000.isp, fw 27.2.0):
+  Discrete modes exposed: 1920x1080, 1760x1328, 1328x1760, 1552x1552, 1080x1920, 1280x960, 960x1280, 1012x1012, 1280x720, 640x480
+  Live 3-frame NV12 capture PASS at 1920x1080 (<<<) and 1760x1328 (<<<), 0 ISP errors.
+  Center Stage auto-framing / Desk View not exercised.
+
+=== sme ===
+linux#6008 (32e972a891cf: "arm64: keep SME off by default on Apple SoCs without SVE") disables SME on default cmdline:
+  AT_HWCAP2 = 0x1005003e6181 (SME bit unset)
+  prctl(PR_SME_GET_VL) = -1
+
+=== nvram (QSPI DTS gap on t6050-j714s.dts) ===
+spi_apple_qspi module loaded (refcnt 0); /proc/mtd only exposes aura_stage1.log (mtd0), aura_stage2.log (mtd1), adt (mtd2).
+Root cause: t6050-die0.dtsi defines qspi: spi@505118000 with status="disabled"; t6050-k114-k116.dtsi and t6050-j775d.dts enable &qspi with the nvram partition, while t6050-j714s.dts does not yet enable &qspi.
+
+=== wifi7 & thread (Apple N1 / apple_centauri_t6050) ===
+wifi7 (tracked in linux#4730):
+  apple_centauri_t6050 (0000:01:00.0, fw Rev 92.4.3 PrxB1) registers HE on 2.4/5/6 GHz (59 6 GHz channels) with no EHT / 320 MHz / MLO capabilities in iw phy phy0 info.
+thread (tracked in linux#2390):
+  No 802.15.4 / wpan network interface present; 0000:01:00.1 [106b:1902] is claimed internally by apple_centauri_t6050.
+
+=== display-audio (muted bind check only) ===
+ALSA playback devices bound:
+  card 8: USBC [Apple USB-C DisplayPort], device 0 (dcpaud_comp_ops audio-controller-1)
+  card 9: USBC_1 [Apple USB-C DisplayPort], device 0 (dcpaud_comp_ops audio-controller-2)
+  card 10: USBC_2 [Apple USB-C DisplayPort], device 0 (dcpaud_comp_ops audio-controller-3)
+  card 2: NVidia [HDA NVidia], devices 3/7/8/9 (HDMI 0..3 via TB5 eGPU)
+All sinks held strictly at Volume 0.00 [MUTED]; zero audible playback performed.
+
+=== capture-privacy-overlay & secure-boot ===
+capture_privacy kernel subsystem active at boot:
+  capture_privacy: mode 1 (strict), style auto, panel off: revoke, camera: auto
+  (Hyprland desktop on Arch Linux ARM; GNOME privacy pill not visually exercised in this run.)
+secure-boot (tracked in aurora-platform#57):
+  /sys/kernel/security/lockdown = [none] integrity confidentiality
+  /dev/tpm*: absent; trial boot via /boot/aura-try without enforcing UEFI Secure Boot / signed UKI.
+
+=== accessories / cables not attached in this run ===
+tb-p2p: TB port 0-1 is connected to TREBLEET TBT5 eGPU dock (no peer Mac cabled for thunderbolt-net).
+magsafe: AC power supplied via USB-PD port0 (tps6598x-source-psy-1-0a 20 V / 4.7 A); MagSafe 3 cable not attached.
+hdmi-out / hdmi-hfr / hdcp / hdmi-cec: native HDMI-A / USB-C DP sinks disconnected (external 4K240 display attached to TB5 RTX 5070 eGPU).
