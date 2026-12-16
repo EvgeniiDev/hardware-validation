@@ -90,9 +90,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-boot-usb.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/116
     kernel: 07adaadd88ab
-    note: 27.2 stub. Both USB-C hosts and PHYs match saved and Fedora U-Boot offline,
-      including hosted e5ad5200 DTBs. Only root hubs attached at last check. Direct
-      and docked keyboard navigation in U-Boot and GRUB remains untested.
+    note: 27.2 stub. Both hosts and PHYs match saved, Fedora and signed ALARM 20261216.7
+      U-Boot offline. Last inventory showed root hubs only. Direct and docked keyboard
+      navigation in U-Boot and GRUB remains untested.
     state: untested
   cam-privacy-led:
     aura: dev-13ecd872706b
