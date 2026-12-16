@@ -1,18 +1,34 @@
 # Status for j293. Edit with tools/hv set; history: git log -p status/j293.yml
 features:
+  ane:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. ane 26bc04000.ane (/dev/accel/accel0,
+      DART containment armed): omarchy-ane-smoke add-fixture on t8103 passed 20/20
+      calls bit-exact (golden_sha256 5ad7eccd..., min 0.047 ms, median 0.065 ms, ane_stats
+      jobs 0->20, busy_ns 514755, wedged=0, performance_error=0). No full neural network
+      model ran.'
+    state: working
   battery:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
     kernel: 508e6329d3ba
-    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
-      stub 13.5, Touch Bar modules blacklisted on the cmdline. macsmc-battery: 270
-      cycles, 47.7 of 58.2 Wh, 5.2 W average idle draw over 30 s, with Bluetooth,
-      avahi and Touch Bar services masked. Charge limit set to 80% and 100%, SMC read
-      back each, then restored; Omarchy keeps the saved limit for the next boot. Charging
-      on AC not observed (on battery during the run).'
-    state: partial
+    note: 'Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. On AC (macsmc-ac online=1, 60
+      W input limit), raising charge_control_end_threshold 80->100 moved macsmc-battery
+      from Not charging to Charging (+0.527 A, 6.46 W at 12.259 V); restoring 80 returned
+      it to Not charging (start=75, end=80). UPower history in the same boot recorded
+      14.8% to 79.0% pending-charge (135 samples, mean 32.9 W, peak 48.9 W), then
+      held at 80%. Earlier run in 20261215-omarchy-maclab.md: 270 cycles, 47.7 of
+      58.2 Wh, 5.2 W average idle draw over 30 s, charge limit 80% and 100% read back
+      from the SMC, 80% still set after the next boot.'
+    state: working
   cpu-info:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
@@ -99,13 +115,57 @@ features:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
     kernel: 508e6329d3ba
-    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
-      stub 13.5, Touch Bar modules blacklisted on the cmdline. Apple M1 (G13G B1)
-      on the aurora DRM driver, Mesa 27.0.0-devel b55088aa4e: OpenGL 4.6, ES 3.2 and
-      Vulkan 1.4.370 (spec spot check, 0 missing). glmark2 off-screen 1080p 1213,
-      vkmark headless 6997. Max GPU clock not checked.'
+    note: 'Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. Apple M1 (G13G B1) on aurora DRM,
+      Mesa 27.0.0-devel 3373905f2d: OpenGL 4.6 Core, ES 3.2 and Vulkan 1.4.370 (vkCreateDevice
+      + vkQueueWaitIdle pass; 20-frame FFmpeg Vulkan flip matched CPU MD5). agx_stats
+      reached pstate 6 (top DT OPP, 1278 MHz requested; no measured clock on this
+      firmware) under offscreen GLES (6.62 W, returning to pstate 1 / 396 MHz at idle),
+      5 s GL 4.6 (7.24 W), 5 s GLES 3.2 (7.17 W), and headless vkmark (8.98 W), 0
+      GPU faults. Earlier run on Mesa b55088aa4e in 20261215-omarchy-maclab.md: glmark2
+      off-screen 1080p 1213, vkmark headless 6997, Vulkan spec spot check 0 missing.'
+    state: working
+  jpeg:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. Both apple-jpeg engines (265000000.jpeg
+      /dev/video12-13 and 265008000.jpeg /dev/video14-15, HWREV 0xd2013) passed 1920x1080
+      NV12 encode/decode round-trip (byte-identical 77578 B baseline JPEG; PSNR Y
+      43.36 dB, UV 39.10 dB, overall 41.44 dB matching ffmpeg software decode), NV12/NV16
+      1080p plus 640x480 and 3840x2160 encode/decode, and direct V4L2 decode of standard
+      cjpeg 4:2:0 (NV12), 4:2:2 (NV16), 4:4:4 (NV24) and HW 4:2:2 within max diff
+      1 vs libjpeg; IRQs rose, 0 DART faults. Non-standard FFmpeg 4:2:2/4:4:4 sampling
+      factors (2x2 1x2 1x2, 1x2 1x2 1x2) time out with no source-change event.
+    state: working
+  kbd-backlight:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. UPower KbdBacklight SetBrightness
+      accepted 64, 255 and 0; both /sys/class/leds/kbd_backlight/brightness and UPower
+      read back each value identically, restored to 0. Lid closed during check, so
+      physical illumination was not verified by eye.
+    state: partial
+  nfc:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. apple-stockholm 1-0c bound cleanly
+      on SPMI (NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces;
+      parked off; IRQ 166 count=2, error IRQ 163 count=0). RF polling, tag reads,
+      suspend/resume and unbind/rebind not tested.
     state: partial
   nvme:
     aura: 1.0.0b20-g28a8bc29
@@ -132,6 +192,49 @@ features:
       through perf_event_open at perf_event_paranoid=2: the same loop gave 1.0998e9
       instructions on cpu0 (337M cycles) and cpu4 (166M cycles).'
     state: working
+  power-profiles:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. omarchy-power-profiles-daemon
+      0.30-11 switches balanced/power-saver/performance (power-saver disables cpufreq/boost,
+      capping Firestorm from 3204 to 2988 MHz; performance sets performance governor;
+      restored to balanced). PlatformDriver is placeholder, /sys/class/platform-profile
+      is empty and aurora-power-budget is not installed, so macOS-like power budgets
+      are not active.
+    state: partial
+  reboot:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. Passive journal history across
+      boots -14 to -1 on this kernel: 12 clean reboots (System is rebooting followed
+      by clean boot) and 2 forced power-key shutdowns (macsmc-input: Triggering forced
+      shutdown!). apple-watchdog bound as /dev/watchdog0 (expiry reset not triggered).
+      Normal clean power-off not observed in journal.'
+    state: partial
+  scaler:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. apple-scaler 263000000.scaler
+      (MSR10, id 0xb001c, /dev/video10) passes NV12->NV12 (1080p 1:1 bit-exact; 720p/540p/360p/1440p/2160p
+      >=51.18 dB, max diff 2) and NV12->P010 1080p bit-exact, 0 DART faults. RGB math
+      is accurate as B,G,R,A bytes (NV12->RGB 47.52-48.50 dB max diff 5; RGB->NV12
+      52.24-58.86 dB max diff 2), but the driver advertises BA24 (V4L2_PIX_FMT_ARGB32,
+      bytes A,R,G,B) instead of ABGR32 (AR24), so V4L2 ARGB32 reads/writes give 7.95/12.11
+      dB and GStreamer v4l2convert NV12->ARGB gives wrong colours (2.46 dB vs FFmpeg;
+      ARGB->NV12 fails colorimetry preroll). P010 input and AL8V untested.
+    state: partial
   sensors-aop:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
@@ -159,14 +262,16 @@ features:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
     kernel: 508e6329d3ba
-    note: Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
-      stub 13.5, Touch Bar modules blacklisted on the cmdline. 19 temperature channels
-      on 8 hwmon devices, 12 of them on macsmc_hwmon (SoC die 34-40 C, NAND, battery
-      hotspot, Wi-Fi/BT module, charge regulator), fan reads 0 rpm (target 0, range
-      1199-7199), macsmc-ac present (online=0, AC not plugged in). Lid, power button
-      and RTC wake not tested.
+    note: 'Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. Earlier run in 20261215-omarchy-maclab.md:
+      19 temperature channels on 8 hwmon devices, 12 on macsmc_hwmon (SoC die 34-40
+      C, NAND, battery hotspot, Wi-Fi/BT module, charge regulator), fan reads 0 rpm
+      (target 0, range 1199-7199). Follow-up: macsmc-ac online=1 (3.63-10.47 W input
+      reported, 60 W limit), lid open/close events logged in this boot, power-key
+      forced shutdown verified in prior boots of this kernel, and rtc0/rtc1 match
+      system time within 2 s. Fan spin under load and RTC wake not tested.'
     state: partial
   speakers:
     aura: 1.0.0b20-g28a8bc29
@@ -192,18 +297,48 @@ features:
       14.3 and 16.9 Gb/s, all with retransmissions. Each Mac logged a GRO warning
       once. Replug, module reload and sleep not tested.
     state: working
+  usb:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. USB4 XDomain link to peer Mac
+      up at 20.0 Gb/s x2 lanes (thunderbolt0 carrying traffic, 30 RX errors and 29
+      missed since boot; 4 host-disconnected events logged earlier in this boot with
+      reconnect after each). Only USB 2.0/3.0 root hubs present; no USB-C data device
+      or Thunderbolt dock attached or tested.
+    state: partial
+  usb-pd:
+    aura: 1.0.0b20-g28a8bc29
+    by: kaczordodgers
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
+    kernel: 508e6329d3ba
+    note: 'Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. Both tps6598x (apple,cd321x) ports
+      bound (PD rev 2.0): port0 (2-0038) active PD sink charging (online=1, C [PD],
+      macsmc-ac 60 W limit, up to 48.9 W into battery); port1 (2-003f) in source/vconn_source
+      role on Thunderbolt peer. Earlier in the boot port1 logged one ''failed to configure
+      Type-C connection: -67'' on peer reconnect. Second-port charging swap, fast-charge
+      peak wattage and measured downstream power draw not tested.'
+    state: partial
   video:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261215-omarchy-maclab.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j293/20261216-omarchy-clamshell-checks.md
     kernel: 508e6329d3ba
-    note: 'Omarchy lab run on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag),
-      stub 13.5, Touch Bar modules blacklisted on the cmdline. AVD through VA-API
-      (vaapi-copy): H.264 and HEVC test cards full screen on eDP-1, all 6 colour bars
-      correct. 1080p decode to null: H.264 497 fps, HEVC 495 fps, both slower than
-      software decode (1191 and 1269 fps). VP9 not tested.'
-    state: partial
+    note: 'Omarchy on linux-aurora 7.3.0.aurora14-1 (aurora-7.3.0-14 tag), stub 13.5,
+      Touch Bar modules blacklisted on the cmdline. avd 269080000.avd (/dev/video11)
+      decoded H.264, HEVC and VP9 bit-exact vs software decode via both libva-v4l2_request-avd/ffmpeg
+      (640x480 30/30 + 1080p MD5 match) and GStreamer v4l2sl*dec (480p 30/30, 720p
+      30/30, 1080p 60/60), 0 AVD/DART faults. Earlier run in 20261215-omarchy-maclab.md:
+      H.264 and HEVC test cards full screen on eDP-1 with all 6 colour bars correct;
+      1080p decode to null at 497 (H.264) and 495 (HEVC) fps, slower than software
+      decode (1191 and 1269 fps).'
+    state: working
   wifi:
     aura: 1.0.0b20-g28a8bc29
     by: kaczordodgers
