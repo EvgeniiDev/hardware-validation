@@ -56,6 +56,7 @@ features:
       reported 24 device lines, 0 HCI errors.'
     state: working
   boot:
+    aura: dev-8785b07e4bf4
     date: '2026-12-16'
     evidence: evidence/j700/20261216-stable-9259190d.md
     kernel: 9259190d
@@ -153,6 +154,7 @@ features:
       xts(aes) and cbc(aes) round-trip PASS.'
     state: working
   deep-sleep:
+    aura: dev-8785b07e4bf4
     date: '2026-12-16'
     evidence: evidence/j700/20261216-stable-9259190d.md
     kernel: 9259190d
@@ -163,6 +165,7 @@ features:
       saved 54533192 restored.'
     state: working
   display:
+    aura: dev-8785b07e4bf4
     date: '2026-12-16'
     evidence: evidence/j700/20261216-stable-9259190d.md
     kernel: 9259190d
@@ -195,6 +198,7 @@ features:
       HDR+VRR also verified.
     state: working
   gpu:
+    aura: dev-8785b07e4bf4
     date: '2026-12-16'
     evidence: evidence/j700/20261216-stable-9259190d.md
     kernel: 9259190d
@@ -340,6 +344,7 @@ features:
       s). Cold power-off/on queued.
     state: working
   s2idle:
+    aura: dev-8785b07e4bf4
     date: '2026-12-16'
     evidence: evidence/j700/20261216-stable-9259190d.md
     kernel: 9259190d

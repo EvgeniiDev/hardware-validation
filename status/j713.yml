@@ -173,8 +173,10 @@ features:
       physical resumes 0->4, failures 0, 0 faults).'
     state: working
   device-security:
+    aura: dev-048369eb64c8
     date: '2026-12-15'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md
+    kernel: 735485e60c8c
     note: fedora-aurora#805 (b8e9a66229ed) F45 runtime fwupd 2.1.10-1.fc45.aurora3
       + Settings 51.1-1.fc45.aurora7 verified on saved 735485e6 (19 HSI checks + Xvfb
       panel screenshot); partial pending signed RPM install
