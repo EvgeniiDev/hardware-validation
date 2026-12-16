@@ -183,13 +183,14 @@ features:
   display-audio:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261216-dp-audio.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-jack-routing.md
     issue: https://github.com/aurora-silicon/linux/issues/4301
     kernel: 07adaadd88ab
-    note: 27.2 stub. DCP and SIO TX 0x66 bound, ALSA card 8 PCM 0 present. Both DP
-      ports disconnected. Jack off, ELD all zero, PipeWire one device and no sink.
-      Need a connected monitor for routing, playback and replug.
+    note: 27.2. Stock UCM 10-12 and temporary 10-15 both expose HDMI1 on USB-C card
+      8 PCM 0 with priority 500. The candidate removed the route when the PCM match
+      was absent. Both DP connectors disconnected. Connected ELD, sink selection,
+      playback and replug remain open.
     state: partial
   egpu:
     aura: 1.0.0b19
