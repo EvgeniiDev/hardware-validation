@@ -1,0 +1,182 @@
+# J704 (MacBook Pro 14-inch, M5, T8142) sep & touchid-internal live validation — 2026-12-16
+# Hostname, username, and enclave identity UUID redacted.
+
+RESULT sep working
+RESULT touchid-internal working
+
+=== identity ===
+board: j704 (apple,j704 apple,t8142 apple,arm-platform)
+model: Apple MacBook Pro (14-inch, M5, 2025)
+date: 2026-12-16
+uname -r: 7.3.0-1-61-ARCH
+kernel_package: linux-aurora 7.3.0.aurora1-61
+kernel_commit: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+aura_package: aura 1.0.0b20.r20261213-1
+stage1_version: 1.0.0b18-g16648d69
+stage2_version: 1.0.0b20-179-gb8c198bd
+mesa_package: mesa-aurora 1:27.0.0_devel.202612130948.53d0ae50e04-1
+stub_firmware: 27.2
+
+fprintd_package: fprintd-aurora 1.94.5-6
+libfprint_package: libfprint-aurora 1.94.100-11
+aurora_sep_package: aurora-sep 1-32
+
+=== stock DTB sensor node ===
+node=/proc/device-tree/soc/spi@3a5108000/fingerprint@0
+compatible=apple,mesa-fingerprint 
+firmware-name=apple/mesacal-j704.bin apple/msrk-j704.bin
+
+=== sealed factory rebuild parity (touchid-root-key --chip 00008142) ===
+=== J704 touchid-root-key Byte-for-Byte Verification (2026-12-16T01:56:15Z) ===
+ESP archive: /boot/efi/asahi/all_firmware.tar.gz present
+check msrk-j704.bin: OK
+check mesacal-j704.bin: OK
+byte-for-byte msrk-j704.bin: MATCH (12551 bytes, mode 600)
+byte-for-byte mesacal-j704.bin: MATCH (132130 bytes, mode 600)
+
+=== pre-reboot verify (after fprintd-enroll completed) ===
+=== J704 Touch ID Re-Arm + Pre-Reboot Verify (2026-12-16T01:43:05Z) ===
+Step 1/3: Enter your password once for sudo (re-arms Touch ID now that your finger is enrolled).
+
+Step 2/3: Running fprintd-verify <user> — place your right index finger on the Touch ID sensor...
+Using device /net/reactivated/Fprint/Device/0
+Listing enrolled fingers:
+ - #0: right-index-finger
+Verify started!
+Verifying: right-index-finger
+Verify result: verify-match (done)
+
+Step 3/3: Testing sudo with Touch ID — place your right index finger when prompted...
+SUDO_TOUCHID_OK
+
+=== Post-verify SEP diag & kernel log (redacted) ===
+diag/keystore: open
+diag/xart_guard: 1
+diag/matching: unverified
+diag/ready_ms: 1456
+diag/endpoints: 12
+Dec 16 01:42:11 <host> kernel: apple_sep 30a600000.sep: enrol: opt-in opt-in post-user master catacomb state Some(7)
+Dec 16 01:42:12 <host> kernel: apple_sep 30a600000.sep: verify: Touch ID waits for the first password since this boot; refusing without a capture until a password authentication
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: Touch ID: armed by the first password since this boot
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 1
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 16 01:43:23 <host> kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 1
+Dec 16 01:43:26 <host> kernel: apple_sep 30a600000.sep: verify: enclave matched identity <redacted-uuid> (host index present)
+Dec 16 01:43:26 <host> kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 16 01:43:26 <host> kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 1
+Dec 16 01:43:26 <host> kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 16 01:43:26 <host> kernel: apple_sep 30a600000.sep: sbio: the enclave has a background operation result ready
+Dec 16 01:43:26 <host> kernel: apple_sep 30a600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 16 01:43:26 <host> kernel: apple_sep 30a600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: sbio: template update persisted (user, then master)
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: verify: post-result steps done 562 ms after the touch was finished
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 16 01:43:27 <host> kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+Dec 16 01:43:28 <host> kernel: apple_sep 30a600000.sep: verify: enclave matched identity <redacted-uuid> (host index present)
+Dec 16 01:43:28 <host> kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 16 01:43:28 <host> kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 2
+Dec 16 01:43:28 <host> kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+
+=== post-reboot persistence verify (cold reboot -> restore -> match -> sudo) ===
+=== J704 Touch ID Post-Reboot Persistence Verify (2026-12-16T01:46:45Z) ===
+Kernel: Linux <host> 7.3.0-1-61-ARCH #1 SMP PREEMPT_DYNAMIC Sun, 13 Dec 2026 22:22:39 +0000 aarch64 GNU/Linux
+Uptime: up 1 minute
+mem_sleep: s2idle [deep]
+
+=== aurora-sep-ready journal ===
+Dec 16 01:45:03 <host> systemd[1]: Starting Aurora SEP services...
+Dec 16 01:45:03 <host> aurora-sep-load[1197]: Joined session keyring: 111953629
+Dec 16 01:45:05 <host> aurora-sep-load[1197]: aurora-sep-load: trusted keys work after 2 s
+Dec 16 01:45:05 <host> aurora-sep-load[1197]: aurora-sep-load: /dev/sep-bio is available
+Dec 16 01:45:05 <host> systemd[1]: Finished Aurora SEP services.
+Dec 16 01:45:05 <host> systemd[1]: Starting Activate Touch ID and restore its fingerprints...
+Dec 16 01:45:06 <host> aurora-sep-ready[1747]: aurora-sep-ready: Touch ID is restored, matching UNVERIFIED, after 0 s: the enrolled fingerprints are restored; the xART guard (level 1) has refused nothing yet, but whether it allows every record a match rewrites is untested on this Mac. If a verify fails with an "xART guard: refused" kernel message, see XART-SAFETY.md
+Dec 16 01:45:06 <host> systemd[1]: Finished Activate Touch ID and restore its fingerprints.
+
+=== Pre-verify diag attrs ===
+diag/keystore: open
+diag/xart_guard: 1
+diag/matching: unverified
+diag/ready_ms: 1453
+diag/endpoints: 12
+
+=== fprintd-list <user> ===
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user <user> on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+
+Touch ID not yet armed this boot — enter sudo password once to arm it...
+
+Step 1/2: Post-reboot fprintd-verify <user> — place your right index finger on the Touch ID sensor...
+Using device /net/reactivated/Fprint/Device/0
+Listing enrolled fingers:
+ - #0: right-index-finger
+Verify started!
+Verifying: right-index-finger
+Verify result: verify-match (done)
+
+Step 2/2: Post-reboot sudo Touch ID test — place your right index finger when prompted...
+SUDO_POST_REBOOT_TOUCHID_OK
+
+=== Post-verify diag attrs & redacted kernel log ===
+diag/keystore: open
+diag/xart_guard: 1
+diag/matching: unverified
+diag/ready_ms: 1453
+diag/endpoints: 12
+Dec 16 01:45:06 <host> kernel: apple_sep 30a600000.sep: Touch ID: unlock preflight gate passed for user 1000
+Dec 16 01:45:06 <host> kernel: apple-mesa spi1.0: sep sensor: data-ready IRQ 184 configured for interrupt capture
+Dec 16 01:45:06 <host> kernel: apple_sep 30a600000.sep: sensor: data-ready interrupt configured
+Dec 16 01:45:06 <host> kernel: apple_sep 30a600000.sep: sbio: lock state of user 1000 is 0x0228 (lockout clear: unlock-token password-validated)
+Dec 16 01:45:06 <host> kernel: apple_sep 30a600000.sep: scrd: cold-match credential established true (3 live)
+Dec 16 01:45:06 <host> kernel: apple_sep 30a600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+Dec 16 01:45:11 <host> kernel: apple_sep 30a600000.sep: Touch ID: armed by the first password since this boot
+Dec 16 01:45:11 <host> kernel: apple_sep 30a600000.sep: sbio: lock state of user 1000 is 0x0208 (lockout clear: unlock-token)
+Dec 16 01:45:11 <host> kernel: apple_sep 30a600000.sep: sbio: lockout record loaded after the first password: Restored
+Dec 16 01:46:45 <host> kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+Dec 16 01:46:45 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+Dec 16 01:46:45 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+Dec 16 01:46:45 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+Dec 16 01:46:45 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+Dec 16 01:46:45 <host> kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 16 01:46:45 <host> kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+Dec 16 01:47:15 <host> kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 16 01:47:15 <host> kernel: apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished
+Dec 16 01:48:46 <host> kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+Dec 16 01:48:46 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+Dec 16 01:48:46 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+Dec 16 01:48:46 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 3
+Dec 16 01:48:46 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+Dec 16 01:48:46 <host> kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 16 01:48:46 <host> kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 3
+Dec 16 01:48:48 <host> kernel: apple_sep 30a600000.sep: verify: enclave matched identity <redacted-uuid> (host index present)
+Dec 16 01:48:48 <host> kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 16 01:48:48 <host> kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 3
+Dec 16 01:48:48 <host> kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 16 01:48:48 <host> kernel: apple_sep 30a600000.sep: sbio: the enclave has a background operation result ready
+Dec 16 01:48:48 <host> kernel: apple_sep 30a600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 16 01:48:48 <host> kernel: apple_sep 30a600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: sbio: template update persisted (user, then master)
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: verify: post-result steps done 563 ms after the touch was finished
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 4
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 16 01:48:49 <host> kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 4
+Dec 16 01:48:51 <host> kernel: apple_sep 30a600000.sep: verify: enclave matched identity <redacted-uuid> (host index present)
+Dec 16 01:48:51 <host> kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 16 01:48:51 <host> kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 4
+Dec 16 01:48:51 <host> kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted

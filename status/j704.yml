@@ -376,16 +376,16 @@ features:
       quaternion at 50 Hz)'
     state: working
   sep:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/14-sep-touchid/touchid-works.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 'with a boot whose device tree carries soc/sep@30a600000, apple_sep binds
-      (profile T8142/J813, J815), the identity keybag is provisioned, 12 endpoints
-      including sbio/sks/xars attach, the keystore opens and xART writes are enabled.
-      The release DTB t8142-j704.dtb contains no apple,sep, so this needs the SEP
-      enablement in PR #3791'
+    aura: 1.0.0b20.r20261213-1
+    by: tony-nexartis
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-sep-touchid-acc5677327eb.log
+    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
+    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (default release
+      DTB, no custom DTB needed): apple_sep 30a600000.sep ready in 1453 ms with 12
+      endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), diag/keystore:
+      open, diag/xart_guard: 1 (0 guard refusals), aurora-sep.service and aurora-sep-ready.service
+      active.'
     state: working
   smc:
     aura: 1.0.0b19
