@@ -361,20 +361,15 @@ features:
     note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   speakers:
-    aura: 1.0.0b19
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261209-speakers-mute-fix-375.log
-    kernel: 669c36d9743b
-    note: 'speakerguardd-v2 0.69 protected playback working (12-05 row). Mute fix
-      speakerguardd#375 (merged e86879fb): exact-head package with PipeWire filter-graph
-      soft-mute (fedora-aurora#706) mute/unmute 1.0x of steady (stock 4-45x mute,
-      4-152x unmute); on a PipeWire without it the head package cuts like stock (15-45x).
-      Ships with the co-pin requiring pipewire-speaker-graph >= 3 12-15 BOARD-SYNC:
-      Silent check on 07adaadd: speakerguardd-v2 running, sgv2.voicing.j473 sink present;
-      audible re-row is daytime only (night rules). Follow-up on 07adaadd88ab (27.2,
-      SGV2 0.75) recorded zero xruns in five silent starts. Acoustic validation still
-      pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j473.'
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j473
+    kernel: 07adaadd88ab
+    note: 27.2, SGV2 0.75. Protected mono playback passed for both input trials at
+      50%, with 16 clean control transitions. Neighbour mic, noise-limited THD, low
+      bands unverified and 4/5 long-idle matches. Sweep -48.96/-48.67 dBFS, recorded
+      THD 0.997/1.690%, 0 full-scale samples.
     state: working
   stub-272:
     aura: dev-8785b07e4bf4

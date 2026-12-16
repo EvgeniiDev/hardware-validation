@@ -462,14 +462,14 @@ features:
   speakers:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
+    date: '2026-12-16'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j713
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/334
     kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab (silent check, no playback): speakerguardd-v2
-      0.75 active, sgv2.voicing.j713.out linked 4ch to RawSpeakers, 0 trips, 0 AVC.
-      Follow-up on 07adaadd88ab (27.2, SGV2 0.75) recorded zero xruns in five silent
-      starts. Acoustic validation still pending. See https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j713.'
-    state: working
+    note: 27.2, SGV2 0.75. The kernel lease expired in a muted gap following the third
+      long-idle pair. Sweep -24.74/-24.72 dBFS, recorded THD 0.651/0.198%, 0 full-scale
+      samples.
+    state: partial
   stub-272:
     aura: dev-8785b07e4bf4
     by: RyanTheTide

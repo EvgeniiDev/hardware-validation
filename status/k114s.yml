@@ -611,12 +611,11 @@ features:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#k114s
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#k114s
     issue: https://github.com/aurora-silicon/speakerguardd/issues/380
     kernel: 07adaadd88ab
-    note: 27.2, SGV2 0.75. Verification refused after 8 sense and 2 speaker xruns,
-      stale 79 ms heartbeat and one refused start across five silent starts. No audible
-      test. Earlier qualification tracked in speakerguardd#188.
+    note: 27.2, SGV2 0.75. The verifier recorded eight sense and two speaker xruns.
+      Stale heartbeat at 79 ms, no audible test.
     state: partial
   stub-272:
     aura: dev-048369eb64c8
