@@ -1,120 +1,120 @@
-CTS case,Installed,PR 850,Fedora main,PR 861,ALARM Testing,ALARM PR 761
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.fullscreen_gradient,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.fullscreen_gradient_fs2x1,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.fullscreen_gradient_fs2x2,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.mesh_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.mesh_shader_triangle_rasterization_disabled,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.mesh_task_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.partial_usage,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.partial_usage_without_compaction,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.fast_lib.task_only_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient_fs2x1,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported
-dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient_fs2x2,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported
-dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle_rasterization_disabled,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_task_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.partial_usage,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.partial_usage_without_compaction,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.monolithic.task_only_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.fullscreen_gradient,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.fullscreen_gradient_fs2x1,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.fullscreen_gradient_fs2x2,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_shader_triangle_rasterization_disabled,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_task_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.partial_usage,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.partial_usage_without_compaction,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.optimized_lib.task_only_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.ahit.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.ahit.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.call.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.call.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.chit.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.chit.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.comp.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.comp.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.frag.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.frag.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.geom.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.geom.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.miss.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.miss.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.rgen.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.rgen.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.sect.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.sect.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.tesc.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.tesc.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.tese.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.tese.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.vert.aabbs,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_query.builtin.flow.vert.triangles,Pass,Not run,Pass,Pass,Pass,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.degenerate,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.indices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.vertices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.degenerate,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.indices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.vertices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.degenerate,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.indices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.vertices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.degenerate,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.indices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.vertices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.degenerate,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.indices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.vertices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.degenerate,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.indices,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.transform,Pass,Fail,Fail,Pass,Fail,Pass
-dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.vertices,Pass,Fail,Fail,Pass,Fail,Pass
+CTS case,Installed,PR 850,Fedora main,PR 861,ALARM Testing,ALARM PR 761,Fedora 45 overlay
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.fullscreen_gradient,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.fullscreen_gradient_fs2x1,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported,NotSupported
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.fullscreen_gradient_fs2x2,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported,NotSupported
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.mesh_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.mesh_shader_triangle_rasterization_disabled,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.mesh_task_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.partial_usage,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.partial_usage_without_compaction,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.shared_frag_library_primid_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.fast_lib.task_only_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient_fs2x1,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported,NotSupported
+dEQP-VK.mesh_shader.ext.smoke.monolithic.fullscreen_gradient_fs2x2,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported,NotSupported
+dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_shader_triangle_rasterization_disabled,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.mesh_task_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.partial_usage,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.partial_usage_without_compaction,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.monolithic.task_only_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.fullscreen_gradient,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.fullscreen_gradient_fs2x1,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported,NotSupported
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.fullscreen_gradient_fs2x2,NotSupported,Not run,NotSupported,NotSupported,NotSupported,NotSupported,NotSupported
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_shader_triangle_rasterization_disabled,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.mesh_task_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.partial_usage,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.partial_usage_without_compaction,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.shared_frag_library_primid_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.optimized_lib.task_only_shader_triangle,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_points,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_points_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.depth_only_triangles_position_components,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first_extra_input,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.ahit.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.ahit.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.call.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.call.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.chit.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.chit.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.comp.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.comp.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.frag.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.frag.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.geom.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.geom.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.miss.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.miss.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.rgen.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.rgen.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.sect.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.sect.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.tesc.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.tesc.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.tese.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.tese.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.vert.aabbs,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_query.builtin.flow.vert.triangles,Pass,Not run,Pass,Pass,Pass,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.degenerate,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.indices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.compact.vertices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.degenerate,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.indices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.sparse_binding_structures.gpu.normal.vertices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.degenerate,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.indices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.compact.vertices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.degenerate,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.indices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.cpu.normal.vertices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.degenerate,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.indices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.compact.vertices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.degenerate,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.geometry_transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.indices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.transform,Pass,Fail,Fail,Pass,Fail,Pass,Pass
+dEQP-VK.ray_tracing_pipeline.acceleration_structures.update.traditional_structures.gpu.normal.vertices,Pass,Fail,Fail,Pass,Fail,Pass,Pass
