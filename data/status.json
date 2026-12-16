@@ -10543,12 +10543,11 @@
     "boot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "kernel": "9259190d",
+     "note": "27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact 16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643, compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285, Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function unconfirmed)."
     },
     "stub-272": {
      "state": "working",
@@ -10563,12 +10562,11 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#display",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "kernel": "9259190d",
+     "note": "27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact 16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643, compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285, Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function unconfirmed)."
     },
     "refresh": {
      "state": "working",
@@ -10671,12 +10669,11 @@
     "gpu": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#gpu",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "kernel": "9259190d",
+     "note": "27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact 16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643, compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285, Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function unconfirmed)."
     },
     "gpu-rt-mesh": {
      "state": "working",
@@ -10972,22 +10969,20 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#s2idle",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted Fedora 45 p6 (49CCA624) saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 95d9e7e2 + saved a76d2fa1 PASS: glmark2 23269->23631, compute.heavy 4/4, s2idle PASS)"
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "kernel": "9259190d",
+     "note": "27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact 16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643, compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285, Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function unconfirmed)."
     },
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#deep-sleep",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab: mem_sleep default [deep]; CAMERA-CAL 3-resume gate (boot a76d2fa1) ran s2idle x3 then deep with suspend_stats fail=0 and the camera streaming 20/20 frames after each wake. Receipt excerpt in the evidence file."
+     "date": "2026-12-16",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261216-stable-9259190d.md",
+     "kernel": "9259190d",
+     "note": "27.2 stable candidate 9259190d (7.3.0-aurora-ci, run 49633900349 artifact 16935379848) guarded one-shot trial PASS: boot 40ab7030, glmark2 23805/23646/23643, compute 4/4, s2idle PASS, deep 1/1 PASS (rtc1 60s +1/0, post-deep glmark2 23285, Wi-Fi/BT OK), silent aurora-diag@bd5578585e83 PASS (status 40/40 works, suite boot WARN taint only), saved d0eef60c restored. WARN: USB roots observed 4 before -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function unconfirmed)."
     },
     "reboot": {
      "state": "working",
