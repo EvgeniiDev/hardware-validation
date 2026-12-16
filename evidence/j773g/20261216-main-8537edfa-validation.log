@@ -1,0 +1,159 @@
+# J773g (Apple M4 Mac mini, Mac16,10 / apple,t8132) — linux@main 8537edfad77b Validation Log
+# Date: 2026-12-16 (UTC)
+# Host: alarm (minihw, J773g)
+# Kernel: aurora-silicon/linux@main 8537edfad77b4630dee9668293cc67d10619ee74 (7.3.0-j773g-8537edfa+ #40)
+# Firmware / Stub: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3
+# Aura Stage 2: 1.0.0b20-g12c923bf
+# Mesa: Borealis Mesa 27.0.0-devel (git-17e007aeb1), Vulkan 1.4.370, OpenGL 4.6, GLES 3.2
+# Audio state: all 3 sinks 0.00 [MUTED] (silent lab policy; speaker acoustic test preserved at prior receipt)
+
+=== 1. KERNEL & BOOT HEALTH ===
+$ uname -a
+Linux alarm 7.3.0-j773g-8537edfa+ #40 SMP PREEMPT_DYNAMIC Tue Dec 15 20:04:44 EST 2026 aarch64 GNU/Linux
+LIB_SYMLINK=OK (usr/lib)
+
+$ systemd-analyze
+Startup finished in 663ms (kernel) + 15.891s (userspace) = 16.555s
+graphical.target reached after 15.891s in userspace.
+
+$ systemctl --failed
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+
+OOPS_WARN_BUG_COUNT=0
+dmesg -p 3 (non-fatal):
+[    1.788983] systemd[1]: bpf-restrict-fs: Failed to load BPF object: No such process
+[    5.057541] apple-dcp 48ae00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 1
+[    6.343696] pcieport 0001:02:00.0: of_irq_parse_pci: failed with rc=-22
+[    6.348181] pcieport 0001:04:00.0: of_irq_parse_pci: failed with rc=-22
+[    6.348936] pcieport 0001:05:00.0: of_irq_parse_pci: failed with rc=-22
+[    6.349748] nvme 0001:06:00.0: of_irq_parse_pci: failed with rc=-22
+[    7.549753] apple-dcp 48ae00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 5
+[    9.170503] apple-dcp 286e00000.dcp: AFK[ep:27]: unable to match service DCPDPDevice on channel 1
+
+=== 2. IOMMU RESERVED_REGIONS x10 (PRE-SLEEP) ===
+RESERVED_REGIONS_X10: iters=10/10 groups=30 oops_after=0
+
+=== 3. DISPLAYS, GPU, NETWORK, USB, TB4, NVME, SEP, ANE (PRE-SLEEP) ===
+card1-DP-3: status=connected enabled=enabled mode=3840x2160  (DELL S2725QC, 3840x2160@120.0 Hz active VRR HDR, behind TREBLEET TB5 dock)
+card1-DP-6: status=connected enabled=enabled mode=3840x2160  (Odyssey G81SF, 3840x2160@120.0 Hz active VRR HDR)
+  mode: "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x48 0x0
+
+/dev/accel/accel0 -> present
+/dev/hwrng        -> read 32 bytes OK (hwrng_bytes=32)
+/dev/watchdog0    -> armed (60s HW watchdog)
+/sys/class/drm/card0/device/driver -> aurora-g16 (/lib/modules/7.3.0-j773g-8537edfa+/kernel/drivers/gpu/drm/asahi/aurora.ko)
+/sys/class/drm/card1/device/driver -> apple-drm
+
+end0         UP   10.55.0.5/24    Speed: 1000Mb/s, Duplex: Full, Supports Wake-on: g, Wake-on: g, Link detected: yes
+wld0         UP   10.0.0.219/24   (IPv4 + IPv6, carries lab SSH traffic)
+thunderbolt0 UP
+Bluetooth: Controller D0:11:E5:93:91:A2 (public), Powered: yes, PowerState: on
+
+USB devices (14 enumerated):
+  1-1     05ac:800b speed=480   prod=USB2 Hub
+  2-1     05ac:800c speed=10000 prod=USB3 Gen2 Hub
+  3-1..3-1.5.7 (rear USB/TB dock hubs, HID, Billboard, Controller)
+
+Thunderbolt / USB4 domains:
+  domain0 (0-0), domain1 (1-0, 1-1, 1-301 on 419f00000.nhi), domain2 (2-0, 2-1, 2-1.0 on 409f00000.nhi)
+
+NVMe:
+  nvme0n1 APPLE SSD AP0512Z 465.9G (plus nvme0n2 3M, nvme0n3 128M)
+  nvme1n1 NVME SSD 512GB    476.9G (external TB4 NVMe)
+
+Audio sinks (all muted):
+  80. Built-in Audio HDMI / DisplayPort Output [Odyssey G81SF] (Stereo) [vol: 0.00 MUTED]
+  81. Built-in Audio HDMI / DisplayPort Output [DELL S2725QC] (Stereo)  [vol: 0.00 MUTED]
+  82. Built-in Audio Stereo                                             [vol: 0.00 MUTED]
+
+=== 4. GPU SMOKE & GPUBENCH-VK (PRE-SLEEP, drm/asahi aurora-g16) ===
+dEQP-VK.api.smoke.*:
+  Passed:        8/8 (100.0%)
+  Failed:        0/8 (0.0%)
+  Not supported: 0/8 (0.0%)
+  Warnings:      0/8 (0.0%)
+  Waived:        0/8 (0.0%)
+
+gpubench-vk render.deferred (depth=4, runs=3):
+  us_per_submit median: 415.9734 us (samples: 415.9734, 415.9734, 416.6667)
+  fps median:           2404 fps    (samples: 2404, 2404, 2400)
+  gpix_s median:        4.9849 Gpix/s
+  crc:                  2cfe9a54 (expected: 2cfe9a54, valid: true)
+  status:               ok
+
+=== 5. AURORA-DIAG GATE (19/19 PASS, 0 FAIL, 1 EXPECTED WARN) ===
+gate all: WARN (19 pass, 1 warn, 0 skip, 0 fail, 37.22s)
+  PASS  gpu.discovery              1 render device(s): aurora-g16
+  WARN  gpu.opp_table              no usable static GPU frequencies in DT
+  PASS  gpu.workload               gles-compute completed cleanly
+  PASS  gpu.pstate                 GPU pstate 0 to 10
+  PASS  gpu.scaling                activity rose under load (busy_delta=508622000 ns, engine_delta=0 ns) and returned to idle
+  PASS  gpu.dmesg                  0 new matching kernel errors (0 total new dmesg err lines)
+  PASS  video.v4l2                 decoder=/dev/video10, encoder=/dev/video11
+  PASS  video.vaapi                8 VAEntrypointVLD profile(s)
+  PASS  video.decode.h264          VA-API downloaded 5/5 frames
+  PASS  video.decode.h265          VA-API downloaded 5/5 frames
+  PASS  video.decode.vp9           VA-API downloaded 5/5 frames
+  PASS  video.decode.av1           VA-API downloaded 5/5 frames
+  PASS  video.encode.h264_v4l2m2m  h264_v4l2m2m encoded 5 frames to null
+  PASS  video.encode.hevc_v4l2m2m  hevc_v4l2m2m encoded 5 frames to null
+  PASS  video.dmesg                0 new matching kernel errors (0 total new dmesg err lines)
+  PASS  power.rails                PSTR median 4.84 W (min 4.80, max 9.00, n=30)
+  PASS  display.internal           no internal panel (desktop/headless) with external display
+  PASS  display.external.DP-3      card1-DP-3 DEL (3840x2160@120.0 Hz active VRR HDR)
+  PASS  display.external.DP-6      card1-DP-6 SAM (3840x2160@120.0 Hz active VRR HDR)
+  PASS  display.dmesg              0 new matching kernel errors (0 total new dmesg err lines)
+
+aurora-diag status highlights:
+  WORKS    external power          online: tps6598x-source-psy-1-08
+  WORKS    power meters            41 power channels
+  WORKS    temperature sensors     149 hwmon temperature channels, 2 unreadable
+  WORKS    fans                    Fan 999 rpm
+  OK       speaker protection      speakerguardd v2 active, graph pass
+  OK       aurora-sep.service      active/exited
+  OK       aurora-sep.timer        active/running
+  OK       bluetooth.service       active/running
+  OK       NetworkManager.service  active/running
+  OK       power-profiles-daemon   active/running
+  (Note: lean kernel config omitted JPEG and Scaler modules; those remain validated on prior full-config builds.)
+
+=== 6. DEEP SLEEP x3 (SETTLED, ARMED WATCHDOG, DUAL 4K@120 DISPLAYS LIT) ===
+boot_id: cbcf8448-97de-439d-8c9d-1207d108e786
+mem_sleep: s2idle [deep]
+
+dmesg apple-sleep & nhi prepare log:
+[    0.056913] apple-sleep 380700000.sleep-controller: deep sleep is the default: boot object resumes 0
+[  102.505998] apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 0 -> 1
+[  141.896235] thunderbolt-apple-nhi 419f00000.nhi: PM: device_prepare(): apple_nhi_prepare [thunderbolt_apple] returns -16
+[  183.197397] apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 1 -> 2
+[  228.049005] thunderbolt-apple-nhi 419f00000.nhi: PM: device_prepare(): apple_nhi_prepare [thunderbolt_apple] returns -16
+[  270.200890] apple-sleep 380700000.sleep-controller: back from sleep, boot object resumes 2 -> 3
+
+suspend_stats: success=3 fail=2 (the 2 rapid <25s attempts cleanly aborted in prepare via apple_nhi_prepare -EBUSY while TB5 dock 419f00000.nhi settled; 3/3 settled physical deep sleeps entered and resumed on the same boot)
+OOPS=0
+
+=== 7. POST-WAKE VERIFICATION ===
+boot_id: cbcf8448-97de-439d-8c9d-1207d108e786 (unchanged)
+card1-DP-3: status=connected enabled=enabled mode=3840x2160 (120 Hz)
+card1-DP-6: status=connected enabled=enabled mode=3840x2160 (120 Hz)
+
+dEQP-VK.api.smoke.* (post-wake):
+  Passed:        8/8 (100.0%)
+  Failed:        0/8 (0.0%)
+
+gpubench-vk render.deferred (post-wake, depth=4, runs=3):
+  us_per_submit median: 417.7109 us (samples: 417.7109, 417.3623, 417.7109)
+  fps median:           2394 fps    (samples: 2394, 2396, 2394)
+  gpix_s median:        4.9642 Gpix/s
+  crc:                  2cfe9a54 (expected: 2cfe9a54, valid: true)
+  status:               ok
+
+end0: UP 10.55.0.5/24 (1000Mb/s Full, Link detected: yes)
+wld0: UP 10.0.0.219/24
+Bluetooth: Controller D0:11:E5:93:91:A2 Powered: yes, PowerState: on
+USB count: 14 (front 05ac: 2)
+TB4: 0-0 1-0 1-1 1-301 2-0 domain0 domain1 domain2
+POST_WAKE_RESERVED_REGIONS_X10=OK
+FINAL_OOPS_WARN_BUG=0
+Audio sinks post-wake: all 3 sinks 0.00 [MUTED]
