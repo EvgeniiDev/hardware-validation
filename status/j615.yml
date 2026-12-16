@@ -155,11 +155,13 @@ features:
     state: working
   deep-sleep:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    by: RyanTheTide
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-pr6570-cdf881cb.md
+    kernel: 6c7b5e31918a
+    note: '27.2. Linux #6570 cdf881cb plus drm_aurora config only. Matched DTB, default
+      options. Same boot 3/3 deep, GPU warm restarts 1–3, 16/16 Vulkan benchmarks,
+      32/32 smoke. Restored saved 07adaadd88ab.'
     state: working
   device-security:
     aura: dev-8785b07e4bf4
