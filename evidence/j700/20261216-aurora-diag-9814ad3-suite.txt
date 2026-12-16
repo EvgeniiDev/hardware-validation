@@ -1,0 +1,84 @@
+aurora-diag suite  board=j700  (Apple MacBook Neo, apple,t8140)
+kernel: 7.3.0-neo-stack+  mode: read-only  generated: 2026-12-16T02:38:05Z
+
+[boot] Boot health: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.02s)
+  PASS  boot.failed_units  0 failed systemd units
+  PASS  boot.taint         tainted 4 (S:out-of-spec SMP, expected on Apple silicon heterogeneous cores)
+  PASS  boot.oops          0 kernel oops/BUG/panic or WARNING traces
+  PASS  boot.selinux       SELinux Enforcing
+[display] Display: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  display.dcp         2 DCP device(s) bound (apple-dcp, fw 26.6.2)
+  PASS  display.connectors  2 connector(s), 1 connected (card2-eDP-1)
+  PASS  display.internal    card2-eDP-1 connected (2408x1506@59.98 Hz active, 7 modes)
+  PASS  display.backlight   apple-panel-bl brightness=263/525 bl_power=0
+  SKIP  display.external    no external display connected
+[gpu] GPU: PASS (6 pass, 0 warn, 0 skip, 0 fail, 0.91s)
+  PASS  gpu.driver  1 render device(s): drm_aurora (/dev/dri/renderD128)
+  PASS  gpu.opp     15 OPP states (338-1470 MHz)
+  PASS  gpu.vulkan  Apple A18 Pro (G17P B1) (Borealis, API 1.4.370)
+  PASS  gpu.gl      GL 4.6 (Core Profile) Mesa 27.0.0-devel (Apple A18 Pro (G17P B1), native); GLES OpenGL ES 3.2 Mesa 27.0.0-devel (Apple A18 Pro (G17P B1), native)
+  PASS  gpu.smoke   gles-compute smoke verified cleanly
+  PASS  gpu.dmesg   0 new matching kernel errors (0 total new dmesg err lines)
+[audio] Audio: PASS (4 pass, 0 warn, 1 skip, 0 fail, 0.59s)
+  PASS  audio.cards             3 ALSA card(s) (AppleJ700Mic, AppleJ700, USBC), 6 PCM(s)
+  PASS  audio.speakerguardd_v2  speakerguardd-v2 active (graph=pass, amps=1)
+  PASS  audio.headphones        headphone jack endpoint present (MacBook Neo J700 Headphone Jack)
+  PASS  audio.mics              built-in mic PCM(s): hq-mic=hpai, lp-mic=lpai (read-only)
+  SKIP  audio.playback          read-only mode; no playback (pass --audible --owner-allow-audible to opt in)
+[radio] Wi-Fi & Bluetooth: PASS (3 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  radio.rfkill     2 rfkill device(s), all unblocked (bluetooth, wlan)
+  PASS  radio.wifi       wld0 linked (mt7932-fullmac, 5220.0 MHz, -60 dBm)
+  PASS  radio.bluetooth  hci0 bound (mt7932_bt_pcie) and powered
+[usb] USB-C & Thunderbolt: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  usb.controllers  2 USB root hub(s), 1 authorized device(s)
+  PASS  usb.typec        2 Type-C port(s), 1 partner(s) (port0:sink/device, port1:source/host)
+  PASS  usb.pd           2/2 port(s) report PD roles, PD rev 2.0
+  SKIP  usb.thunderbolt  no Thunderbolt/USB4 domains (USB-C only or TB not in DT)
+[storage] Storage & NVMe: PASS (4 pass, 0 warn, 0 skip, 0 fail, 0.02s)
+  PASS  storage.nvme.controller  1 controller(s) live (APPLE SSD AP0256Z fw 2973.120, 4 namespace(s))
+  PASS  storage.nvme.namespaces  nvme0n1 (233.76 GiB), nvme0n2 (0.01 GiB), nvme0n3 (0.0 GiB), nvme0n4 (0.12 GiB)
+  PASS  storage.nvme.health      SMART passed (4% used, spare 100%, media_errors=0, 32.9 C)
+  PASS  storage.filesystems      / 74% used (14104 MiB free), /boot 84% used (154 MiB free), /boot/efi 80% used (102 MiB free)
+[sensors] Sensors, Battery & AC: PASS (5 pass, 0 warn, 0 skip, 0 fail, 0.04s)
+  PASS  sensors.hwmon    7 hwmon device(s), 99 temp channels (22.8-89.5 C), 47 power rail(s)
+  PASS  sensors.fans     fanless (no fan hwmon channels)
+  PASS  sensors.ac       3 AC/USB supply(s) (macsmc-ac=offline, tps6598x-source-psy-1-0a=offline, tps6598x-source-psy-1-0c=offline)
+  PASS  sensors.battery  macsmc-battery 91% (Discharging, 40 cycles)
+  PASS  sensors.iio      1 IIO sensor(s): aop-sensors-als
+[camera] Camera: PASS (2 pass, 0 warn, 0 skip, 0 fail, 0.00s)
+  PASS  camera.isp   1 ISP device(s) bound (apple-isp)
+  PASS  camera.v4l2  1 V4L2 camera node(s): /dev/video0 (apple-isp) (enumeration only, no capture)
+[touchid] Touch ID & SEP: FAIL (2 pass, 0 warn, 0 skip, 1 fail, 0.47s)
+  PASS  touchid.sep      SEP bound (apple_sep), 4 host state file(s)
+  FAIL  touchid.sensor   /dev/sep-bio missing on laptop
+  PASS  touchid.fprintd  fprintd D-Bus activatable, 0 print(s), PAM=none
+[sleep] Sleep capability: PASS (3 pass, 0 warn, 1 skip, 0 fail, 0.00s)
+  PASS  sleep.mem_sleep   state=mem supported; mem_sleep=s2idle deep (active=deep)
+  PASS  sleep.wake_rtc    PMU wake RTC rtc0 (apple-pmu-rtc 308714000.spmi:pmic@e:rtc) present with wakealarm
+  PASS  sleep.stats       suspend_stats: 0 success, 0 fail
+  SKIP  sleep.transition  read-only mode; actual sleep disabled (pass --sleep to test suspend/resume)
+
+Hardware-validation cells (j700)
+  cell              status  hv_state  suite       summary
+  boot              PASS    working   boot        0 failed units, taint=4, oops=0, SELinux=Enforcing
+  display           PASS    working   display     card2-eDP-1 2408x1506@59.98 Hz active; backlight 263/525
+  ext-display       SKIP    untested  display     no external display connected
+  gpu               PASS    working   gpu         drm_aurora (/dev/dri/renderD128); VK 1.4.370; gles-compute smoke pass
+  speakers          PASS    partial   audio       speakerguardd-v2 active (graph=pass; read-only, no playback)
+  headphones        PASS    partial   audio       jack endpoint present (read-only)
+  mics              PASS    partial   audio       hq-mic=hpai, lp-mic=lpai present (read-only)
+  wifi              PASS    working   radio       wld0 linked (mt7932-fullmac, 5220.0 MHz, -60 dBm)
+  bluetooth         PASS    working   radio       hci0 (mt7932_bt_pcie) powered
+  usb-pd            PASS    partial   usb         2 port(s) PD roles (port0:sink/device, port1:source/host, PD rev 2.0; read-only)
+  usb               PASS    working   usb         2 root hubs, 2 Type-C ports, 0 TB domains
+  nvme              PASS    working   storage     APPLE SSD AP0256Z fw 2973.120 (4 ns, state=live)
+  battery           PASS    working   sensors     macsmc-battery 91% (Discharging, 40 cycles)
+  sensors-aop       PASS    working   sensors     1 IIO sensors (aop-sensors-als)
+  smc               PASS    working   sensors     99 temp channels (peak 89.48 C), 0 fans
+  camera            PASS    partial   camera      apple-isp, 1 V4L2 node(s) enumerated (read-only, no capture)
+  sep               PASS    working   touchid     apple_sep bound (4 state file(s))
+  touchid-internal  FAIL    broken    touchid     /dev/sep-bio missing; fprintd inactive (read-only presence)
+  s2idle            PASS    partial   sleep       s2idle advertised; wake RTC rtc0 (read-only, no sleep)
+  deep-sleep        PASS    partial   sleep       deep advertised; wake RTC rtc0 (read-only, no sleep)
+
+RESULT: FAIL (40 pass, 0 warn, 4 skip, 1 fail, 2.08s)
