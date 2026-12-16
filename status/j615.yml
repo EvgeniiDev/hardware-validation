@@ -176,15 +176,12 @@ features:
     state: partial
   display:
     aura: dev-8785b07e4bf4
-    by: RyanTheTide
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/linux/issues/6627#issuecomment-7783547248
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-pr6636-809bcb88-dpms.md
     issue: https://github.com/aurora-silicon/linux/issues/6627
-    kernel: 6c7b5e31918a
-    note: 27.2. Saved 07adaadd88ab display sweep passed. Trial journal confirms one
-      early DCP stop, wake and last-frame replay per deep sleep (3/3). DPMS Off, actual_brightness
-      0 before and 32 after each wake. Both CRTCs inactive at final check. Physical
-      light unverified. Saved return read 0.
+    kernel: 809bcb88a1e6
+    note: Fix linux#6636 PASS on J615 (3/3 dark deep wakes actual_brightness 0, lit
+      wake 32); default still unfixed
     state: partial
   display-audio:
     aura: dev-8785b07e4bf4
