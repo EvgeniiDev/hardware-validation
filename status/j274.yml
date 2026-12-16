@@ -132,11 +132,13 @@ features:
     aura: 1.0.0b21-g500e5111
     by: sithglan
     date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-headphones.log
     kernel: 7.3.0-10-aurora
-    note: FW 27.2; cs42l83 2-0048 Rev B0 + Mac mini J274 Headphone Jack endpoint present;
-      aurora-diag@9814ad3 read-only PASS (physical headset playback/mic test pending).
-    state: partial
+    note: 'FW 27.2; cs42l83 2-0048 Rev B0 TRRS headset verified: Headphone Jack=on
+      + Headset Mic Jack=on, PipeWire auto-switched External Headphones + External
+      Microphone, clean stereo L/R tone separation (440/660 Hz), headset mic capture
+      (3.88 s @ 48 kHz, peak -4.2 dBFS, RMS -20.7 dBFS) + clear voice loopback confirmed.'
+    state: working
   jpeg:
     aura: 1.0.0b20
     by: sithglan

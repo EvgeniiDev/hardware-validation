@@ -1,0 +1,23 @@
+# Hardware validation evidence: J274 (Mac mini M1, apple,j274, T8103)
+# Date: 2026-12-16
+# Kernel: 7.3.0-10-aurora (Debian Testing)
+# Aura: Stage 1 1.0.0b20-gfaaeed17, Stage 2 1.0.0b21-g500e5111
+
+## headphones (3.5 mm TRRS headset on cs42l83 2-0048 Rev B0)
+- Kernel driver: cs42l83 2-0048: Cirrus Logic CS42L83, Revision: B0
+- ALSA card 0: AppleJ274 [Mac mini J274], Headphone Playback Mux=Primary, Jack Mixer Volume=56,56 (-7 dB)
+- Jack detection on TRRS headset insertion:
+  - numid=1 'Headphone Jack': values=on
+  - numid=2 'Headset Mic Jack': values=on
+  - numid=20 'Headphone Switch': values=on
+  - numid=21 'Headset Mic Switch': values=on
+- PipeWire / WirePlumber (1.6.9) auto-switched default endpoints:
+  - Audio/Sink: alsa_output.platform-sound.HiFi__Headphones__sink (External Headphones)
+  - Audio/Source: alsa_input.platform-sound.HiFi__Headset__source (External Microphone)
+- Stereo L/R playback check (pw-play -> External Headphones, 48 kHz stereo):
+  - 440 Hz tone on left channel only (1.2 s) -> 0.3 s gap -> 660 Hz tone on right channel only (1.2 s)
+  - Confirmed clean L/R separation by owner on headset.
+- Headset mic capture + loopback check (pw-record -> External Microphone -> pw-play -> External Headphones):
+  - Captured 186368 frames (3.88 s @ 48000 Hz 1ch s16), peak=20232 (-4.2 dBFS), rms=3023.4 (-20.7 dBFS), per-second RMS [-16.7, -21.6, -24.9, -27.2] dBFS.
+  - Played back cleanly in stereo to External Headphones; owner confirmed clear voice loopback.
+- Kernel dmesg: 0 cs42l83/macaudio errors.
