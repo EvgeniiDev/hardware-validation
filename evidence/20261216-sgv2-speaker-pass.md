@@ -2,6 +2,8 @@
 
 The [wake analysis](20261216-sgv2-wake.md) found a weak or displaced opening after idle on all four Macs with usable wake captures. This changes J473 from pass to partial on the board. The other three already had separate failures. See [speakerguardd #417](https://github.com/aurora-silicon/speakerguardd/issues/417).
 
+The [driver groups and left/right comparison](20261216-sgv2-balance.md) separate modeled activity, fresh woofer sense readings and microphone measurements. The large microphone differences on J616s and J713 remain unresolved.
+
 The [silent starts and input checks](20261216-sgv2-silent-starts.md) cover all eight systems. The installed speakerguardd v2 supervisor owned protection throughout. After five clean silent starts, the test opened the normal desktop PipeWire voicing sink, checked a silent grant and used 15%, 30% and at most 50% system volume. No remote audio sink was used. Each system ran separately. Speaker volume and mute were restored and verified after testing.
 
 Each left and right input carried 315 Hz and 5 kHz identifiers, a 1 kHz tone and a four-second logarithmic 100 Hz to 16 kHz sweep. Three seconds of pink noise followed. The low and high bands exercise the normal crossover. The mic cannot isolate two woofers sharing a band. SGV2 model activity is a routing check and cannot establish physical output by itself.
