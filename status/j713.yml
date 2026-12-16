@@ -64,16 +64,16 @@ features:
       + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b22 (trial)
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-boot-attestation.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/67d6c5b13d5cc3ab658f1a18eb1c0fee520e0d1a/evidence/j713/20261216-rtb2-paired-b22-6536.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 07adaadd88ab
-    note: Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device
-      challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures
-      and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
-      Hardware admission remains closed. DMA audit 44dd5c05 failed both policies.
+    kernel: fbdfe8e19eb1 (linux#6536 trial)
+    note: 'RTB-2 paired trial (Aura b22 Stage 2 SEP attach + linux#6536 handoff):
+      booted Enforcing with 3 measurements, but the SEP refused the stored Touch ID
+      enrolment (master LOAD_CATACOMB 0x6); saved boots before and after restore Touch
+      ID. Probe not run; pair held until the root cause is fixed.'
     state: broken
   boot-kbd-internal:
     aura: dev-048369eb64c8
