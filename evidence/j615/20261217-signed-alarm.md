@@ -29,3 +29,9 @@ The signed GL binary differed from the PR build. This test used the released bin
 | Vulkan CTS | d3ef839af652df22ee79e3c9746ff43175feb4776ceb40cce94bbbe339ec3c7f |
 
 After each suite the kernel journal showed zero GPU faults, oopses or coprocessor crashes. The saved boot, kernel and Stage 2 hashes, enforcing SELinux, zero failed units, successful boot flag and empty next entry were unchanged. Removed the temporary files. See also the [installed driver benchmarks](20261216-saved-gpu.md), [development build smoke test](20261217-fleet-mesa.md) and [acceleration structure retest](20261217-mesa-rt.md#signed-alarm-retest).
+
+## Fedora 45 package comparison
+
+At 15:31 UTC on the same boot, repeated both suites with [Fedora PR 861](https://github.com/aurora-silicon/fedora-aurora/pull/861) and the signed ALARM drivers in separate processes. Both use Mesa `64e8a270a7`. Verified the [Fedora CI archive](https://github.com/aurora-silicon/fedora-aurora/actions/runs/49791572125) 17008966963 and the DRI, filesystem and Vulkan RPMs against the build manifest. The Fedora process mapped libgallium `282aa1031781528fdd78fa8d350599c1e9f84610c3860c1faebcf7466309b408` and Borealis `ee7fa68d2f0d9db7d52dacd76317de78fd11f19c88f24e1ea78644339c7c440b`.
+
+The strict equality test passed all 624 comparisons. Both drivers produced 127 GL passes, one GL compatibility warning, 458 Vulkan passes and 38 unsupported Vulkan cases. All four readbacks passed. The four kernel journal checks were clean. The saved system and the installed driver stayed unchanged. The Fedora files came from unsigned CI packages. A signed Fedora upgrade remains unverified.
