@@ -150,13 +150,14 @@ features:
       xts(aes) and cbc(aes) round-trip PASS.'
     state: working
   deep-sleep:
-    aura: v1.0.0b21.3
-    by: MAC-J316S
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md
-    kernel: e5ad5200
-    note: '27.2 release row: 3/3 rtc1 deep on published v1.0.0b21.3 + hosted RTB-1
-      e5ad5200; Wi-Fi back after wakes (linux#6606 D3hot lines still logged); witnessed'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-6738-pcie-deep.md
+    kernel: 1e4a79d6f570
+    note: FW 27.2 linux#6738. 2/2 sequential rtc1 deep wakes on FW 27.2. Both cold
+      PCIe ports returned before function resume twice. Zero D3hot-to-D0 errors. EDAC
+      source 19 remains.
     state: working
   device-security:
     aura: dev-8785b07e4bf4
