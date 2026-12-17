@@ -6177,14 +6177,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 41,
-    "partial": 5,
+    "working": 42,
+    "partial": 4,
     "broken": 1,
     "untested": 3,
     "na": 1,
     "applicable": 50,
     "working_on_pin": 0,
-    "stale_working": 41
+    "stale_working": 42
    },
    "features": {
     "boot": {
@@ -6381,15 +6381,15 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#device-security",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261217-f45-device-security.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261217-f45-signed-devsec.md",
      "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/866",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261217-f45-device-security.md",
-     "kernel": "07adaadd88ab",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261217-f45-signed-devsec.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub, saved 07adaadd88ab. Stock F45 fwupd 2.1.10-1.fc45: HSI not supported (code 10). Publisher-selected #801 fwupd aurora4 (plan 49829879349) run from /run, not installed: 19 distinct HSI checks over D-Bus and CLI, identical sets. CLI/D-Bus only (HDMI disconnected, no Settings screenshot). Stock fwupd restored active; 0 failed units, Enforcing, 0 kernel errors/AVCs in window. Installed package test pending signed publication (fedora-aurora#866).",
+     "note": "27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings aurora8 via dnf (no reboot): system fwupd reports 19/19 HSI checks over JSON and CLI. No Settings screenshot on this headless mini (no sink, no Xvfb); same Settings build as the J615/J713 screenshots.",
      "matches_pin": false
     },
     "boot-attestation": {
