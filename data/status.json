@@ -11886,14 +11886,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 62,
-    "partial": 8,
+    "working": 63,
+    "partial": 7,
     "broken": 1,
     "untested": 3,
     "na": 0,
     "applicable": 74,
     "working_on_pin": 0,
-    "stale_working": 62
+    "stale_working": 63
    },
    "features": {
     "boot": {
@@ -12680,15 +12680,14 @@
      "matches_pin": false
     },
     "boot-kbd-internal": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot-kbd-internal",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261217-boot-kbd-limine.md",
-     "issue": "https://github.com/aurora-silicon/u-boot/issues/104",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261217-boot-kbd-limine.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-boot-kbd-internal.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-boot-kbd-internal.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Improved from broken: Ryan physically confirmed built-in keyboard works in Limine on J616s Arch (2026-12-17 17:09; u-boot#105/#119/#133 merged to main). Remains partial because Fedora default still runs U-Boot 2026.07-g5c0d5fe1a222 (pre-#105) and physical GRUB arrow-key verification on Fedora default awaits the uboot-aurora pin (fedora-aurora#877).",
+     "note": "Firmware 27.2, one-shot U-Boot #141 at 461a9369ff78 (merged 1f43cd77e1c9), boot 74c2a447. Bootstage recorded mtpkbd ready before main_loop and efi_install_fdt. Linux retained live MTP DART bypass, adopted 3 retained buffers at 1.678 s, and registered Apple MTP keyboard (input5) at 1.846 s with 0 faults. Initialization inferred without a keypress on this trial (Limine keys separately confirmed 2026-12-17). Saved boot 05465f90 restored. Signed packaged U-Boot verification pending.",
      "matches_pin": false
     }
    }
