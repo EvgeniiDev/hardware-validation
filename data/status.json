@@ -2130,8 +2130,8 @@
    ],
    "counts": {
     "working": 46,
-    "partial": 4,
-    "broken": 1,
+    "partial": 5,
+    "broken": 0,
     "untested": 10,
     "na": 6,
     "applicable": 61,
@@ -2432,15 +2432,15 @@
      "matches_pin": false
     },
     "boot-attestation": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#boot-attestation",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-boot-attestation.md",
+     "kernel": "fbdfe8e19eb1 + logging (trial)",
+     "aura": "lab f8e43c0b (#909 + #906 code)",
+     "note": "Stage 2 started the cold SEP, read the pinned OS identity from the ESP, sealed the log and kept Touch ID (11 xART requests, 0 refused; 3 enrolment loads 0). Quote measured-boot part verified offline (sealed hashes, DTB + U-Boot, CoRIM). Strict check rejects M1 quotes (no aaBlob): verifier policy open. Saved boot restored. Default attestation pending.",
      "matches_pin": false
     },
     "smc": {
@@ -11759,8 +11759,8 @@
    ],
    "counts": {
     "working": 60,
-    "partial": 8,
-    "broken": 3,
+    "partial": 9,
+    "broken": 2,
     "untested": 3,
     "na": 0,
     "applicable": 74,
@@ -12127,15 +12127,15 @@
      "matches_pin": false
     },
     "boot-attestation": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot-attestation",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261214-boot-attestation.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261217-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures and refused 48 changes across 8 ASIG records. No saved TPM or firmware log. Hardware admission remains closed.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261217-boot-attestation.md",
+     "kernel": "fbdfe8e19eb1 + logging (trial)",
+     "aura": "lab f8e43c0b (#909 + #906 code)",
+     "note": "Stage 2 read the pinned OS identity from the ESP, sealed the log and kept Touch ID (11 xART requests, 0 refused; 3 enrolment loads 0). 16- and 32-byte challenges passed the strict offline check: 4/4 signatures, sealed hashes, DTB + U-Boot, CoRIM, tamper rejected. Apple chain unchecked. Saved boot restored. Default attestation pending.",
      "matches_pin": false
     },
     "smc": {
