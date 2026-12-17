@@ -87,6 +87,18 @@ features:
     note: apple-isp (/dev/video0) 1280x720 NV12, 3-frame RGB24 capture via ffmpeg
       (8294400 B, min=0 max=195 mean=9.34)
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b20-gfaaeed17
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-capture-privacy-overlay.md
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17):
+      kernel capture_privacy (mode=1, camera=on, style=auto, panel_off=revoke) live
+      on card1-eDP-1/video0/pcmC0D{0,1}c (=kernel); verified off -> mic (1120 0 320
+      32 bar) -> camera -> both -> idle off (uncovered=0), ratchets refuse downgrade
+      (EPERM), DPMS-off revokes both mic and camera (-19), 0 faults.'
+    state: working
   cpu-info:
     aura: 1.0.0b20
     by: Yasuno-5555
