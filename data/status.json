@@ -6186,14 +6186,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 42,
+    "working": 43,
     "partial": 4,
     "broken": 1,
-    "untested": 3,
+    "untested": 2,
     "na": 1,
     "applicable": 50,
     "working_on_pin": 0,
-    "stale_working": 42
+    "stale_working": 43
    },
    "features": {
     "boot": {
@@ -6230,14 +6230,14 @@
      "matches_pin": false
     },
     "ext-display-max": {
-     "state": "untested",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#ext-display-max",
-     "date": "2026-12-05",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log",
-     "kernel": "1675a62307d2",
-     "aura": "1.0.0b19",
-     "note": "Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors disconnected. A second active display is required for the two-sink row.",
+     "date": "2026-12-13",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261213-dual-output-421d31d2.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261213-dual-output-421d31d2.md",
+     "kernel": "421d31d215d7",
+     "aura": "dev-b8c198bdd3c1",
+     "note": "27.2 stub. Promoted EDGE on 13 Dec, DP-2 and HDMI-A-1 simultaneously enabled with DPMS On before and after s2idle, DCP 2/2. Beta retest pending.",
      "matches_pin": false
     },
     "hdmi-out": {
