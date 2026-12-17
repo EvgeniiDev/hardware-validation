@@ -215,6 +215,7 @@ features:
     by: DjDeveloperr
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/176
     kernel: c8ac7b988c5a
     note: '27.2 stub, ALARM #787. Native apple-dcp CEC 2.0 adapter claimed LA 4 at
       EDID address 1.0.0.0. The TV address NACKed GIVE_PHYSICAL_ADDR. Two-way traffic
@@ -225,6 +226,7 @@ features:
     by: DjDeveloperr
     date: '2026-12-17'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/176
     kernel: c8ac7b988c5a
     note: '27.2 stub, ALARM #787. Built-in HDMI passed boot with the sink attached,
       HPD high and nonblack 1920×1280 60 Hz scanout alongside the dock. Physical hotplug
