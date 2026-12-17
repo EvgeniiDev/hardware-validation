@@ -8281,13 +8281,13 @@
     "display": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#display",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-e2-nightly-83a914b8.md",
-     "issue": "https://github.com/aurora-silicon/linux/pull/6636",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-e2-nightly-83a914b8.md",
-     "kernel": "83a914b881b8",
-     "aura": "dev-c0f172cdac44",
-     "note": "linux#6636 dark-wake fix verified on nightly 83a914b8 one-shot (E2 PASS: DPMS Off -> actual_brightness 0 after deep wake). Default install 07adaadd does not have it yet; flips to working when the default rolls to a kernel >= 83a914b8.",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-rtb1-6724-aa460a90.md",
+     "issue": "https://github.com/aurora-silicon/linux/pull/6724",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-rtb1-6724-aa460a90.md",
+     "kernel": "aa460a907e6b",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Dark-wake fix proven on main 83a914b8 (E2) and on rtb-1 + #6724 backport aa460a90 (dark x2 actual 0, lit wake 20/20). Default 07adaadd lacks it; flips to working when the default/packaged beta kernel carries #6636/#6724.",
      "matches_pin": false
     },
     "notch": {
