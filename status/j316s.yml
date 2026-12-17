@@ -156,15 +156,14 @@ features:
     state: working
   device-security:
     aura: dev-8785b07e4bf4
+    by: MAC-J316S
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-device-security-recheck.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-device-security-signed.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
     kernel: 07adaadd88ab
-    note: '27.2 saved default 2026-12-17: stock fwupd 2.1.10-1.fc45 still installed,
-      HSI code 10. No Aurora fwupd is published to the repo. The /run build of fwupd
-      from #802 gave 18 HSI checks on 12-15. Signed package publication is tracked
-      in #866 (MAC-J615).'
-    state: partial
+    note: 'fwupd 2.1.10-1.fc45.aurora4 + gnome-control-center 51.1-1.fc45.aurora8
+      from F45 Testing, no reboot: 20 HSI attrs, Settings 19 rows'
+    state: working
   display:
     by: RyanTheTide
     date: '2026-12-14'
