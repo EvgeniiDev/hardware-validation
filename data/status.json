@@ -6473,23 +6473,23 @@
     "s2idle": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#s2idle",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md",
-     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-p6638-5f69e362.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-p6638-5f69e362.md",
+     "kernel": "5f69e3620839 (linux#6638 trial)",
      "aura": "dev-8785b07e4bf4",
-     "note": "07adaadd saved zero-reboot re-verify 2026-12-15",
+     "note": "27.2 stub, guarded PR trial with matching DTB. 1/1 wakes, same boot, Vulkan 4/4 after each wake. Saved default 07adaadd88ab.",
      "matches_pin": false
     },
     "deep-sleep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#deep-sleep",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261216-43398ada-deep-entry-hang.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261216-43398ada-deep-entry-hang.md",
-     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-p6638-5f69e362.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-p6638-5f69e362.md",
+     "kernel": "5f69e3620839 (linux#6638 trial)",
      "aura": "dev-8785b07e4bf4",
-     "note": "saved 07adaadd deep re-verified 12-16 02:29; candidate 43398ada (main 3700f076 + #6313) hangs on deep entry 2/2, held (linux#6455)",
+     "note": "27.2 stub, guarded PR trial with matching DTB. 2/2 wakes, same boot, Vulkan 4/4 after each wake. Saved default 07adaadd88ab.",
      "matches_pin": false
     },
     "reboot": {
