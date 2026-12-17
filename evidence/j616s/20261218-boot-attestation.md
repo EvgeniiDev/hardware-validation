@@ -56,3 +56,20 @@ This tests remote freshness for a one-time SEP CSR trial over a lab connection. 
 ## Saved return after the paired trial
 
 The Mac returned to the saved kernel on a distinct boot. Boot success was set, the next entry was empty, SELinux was enforcing and zero units failed. The saved boot snapshot and guard state matched preflight after the trial files were removed.
+
+## Repeat paired boot after two deep resumes
+
+Before preflight, the lab signed a one-hour ES256 reference manifest using the preceding paired trial's image hashes and an earlier policy observation. The lab recorded the SHA-256 of the signed CoRIM as `a63c87868c85873e587c033df2180fd9d8d8bc109ebfc2be5fd1cc5074bde78f`. Independent checks before arming matched the staged image, device tree, U-Boot, kernel and boot entry to the preceding paired trial.
+
+| Deep cycle | Journal interval (AEDT) | Success counter | Failures |
+|---|---|---|---|
+| 1 | 03:10:07–03:10:24 | 0 → 1 | 0 |
+| 2 | 03:16:05–03:16:23 | 1 → 2 | 0 |
+
+The boot ID stayed constant. The SEP handoff and one fingerprint enrolment remained visible. Both intervals covered the scheduled RTC alarm. Neither journal identified the wake source.
+
+After the second resume, the probe generated new 16-byte and 32-byte challenges. Both quotes passed all four signature checks with the earlier lab public key. The sealed 728-byte log matched the five expected SHA-384 values and verdicts. Changing the expected digest of each event in turn caused five refusals.
+
+The previous-stage event reported an unsigned next stage. Stage 2 reported policy off, state unverified and development flavour. The kernel event measured U-Boot. This checks post-resume lab attestation with a disposable publisher key. It establishes neither a fresh remote challenge after resume nor enforcement of a signed Linux image. Physical tamper tests and release admission remain open.
+
+The saved kernel returned on a distinct boot. The one-shot marker and candidate were absent. After cleanup the default boot and guard snapshots matched preflight, the next entry was empty, SELinux was enforcing and zero units failed.
