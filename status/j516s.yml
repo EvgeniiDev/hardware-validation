@@ -136,11 +136,11 @@ features:
   cpuidle:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-sweep2.log
-    kernel: 8537edfad77b
-    note: '27.2 stub, linux@main 8537edfad77b: CPU PD state1 active on 12/12 cores (11,044.2
-      ms over 1 s idle, ~92% residency).'
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261217-hdmi-idle.md#cpu-idle
+    kernel: 9305301a4961
+    note: 27.2 stub. CPU PD state1 advanced on all 12 cores over 10.02 s on AC. Aggregate
+      residency 99.674%, median system power 20.75 W over 20 samples.
     state: working
   crypto-aes:
     aura: 1.0.0b20-g10f2289c
@@ -267,17 +267,14 @@ features:
       releases cleanly, 0 CEC errors (works; no CEC sink attached for end-to-end RX).'
     state: working
   hdmi-hfr:
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261211-partials-probe.log
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261217-hdmi-idle.md#hdmi-high-refresh
     kernel: 9305301a4961
-    note: '4K@120 Hz with DSC is verified live on the Dell S2725QC over the built-in HDMI
-      2.1 port (linux#5136, held across 2 deep sleeps). HDMI-A-1 exposes vrr_capable=1 with
-      this sink''s EDID (HF-VSDB VRR 48-120 Hz, max TMDS character rate 600 MHz, no FRL).
-      The 48 Gbps modes (8K@60, 4K@240) cannot run on it. needs: an HDMI 2.1 FRL 48 Gbps sink
-      (4K 240 Hz or 8K 60 Hz) and an Ultra High Speed HDMI cable. A stack with Linux #5591
-      d02e2b482e86 enabled VRR on the Dell in KWin, with 30/30 lit samples and zero commit
-      failures. The stack logged no VRR-off modesets.'
+    note: 27.2 stub. Dell S2725QC advertises FRL 4 × 12 Gbit/s and VRR 48–120 Hz.
+      Cached DRM modes top out at 4K120. Neither 4K240 nor 8K60 was offered. Active
+      link rate unverified. Prior 4K120 DSC and stacked VRR tests are separate.
     state: partial
   hdmi-out:
     aura: 1.0.0b20-g10f2289c
