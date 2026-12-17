@@ -120,6 +120,17 @@ features:
       attempt four. Stock -72 reset on attempt one. Failure phase unknown. No -74
       sleep test.
     state: partial
+  device-security:
+    aura: 1.0.0b21-10-gf05476d7
+    by: DjDeveloperr
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-device-security.md
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: e5ad5200035c
+    note: 27.2 stub, restored ALARM -73 KDE system. Isolated fwupdtool reported 14
+      attributes including SEP and Stage 1 manifest found, IOMMU enabled and missing
+      UEFI data. Installed daemon and GNOME panel unverified.
+    state: partial
   display-audio:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
