@@ -1,13 +1,13 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
   ane:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: ane_t6021 (400000000.ane, H17) bound with /dev/accel/accel0
-      ready (ABI 3); 0 faults across 3x deep sleep.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   av1:
     aura: dev-8785b07e4bf4
@@ -19,13 +19,13 @@ features:
       including both 8K Main 10 inputs at 3/3 and 4/4.
     state: working
   battery:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: macsmc-battery 86% Charging (40 cycles) via aurora-diag@9814ad3
-      sensors suite (5/5 pass).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   bench-cpu:
     aura: dev-048369eb64c8
@@ -46,14 +46,13 @@ features:
       and OpenCL https://browser.geekbench.com/v6/compute/7014895
     state: working
   bluetooth:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5 (post-#6578): mt7932_bt_pcie hci0 Powered: yes with
-      0 HCI/socket errors pre- and post-3x deep sleep (aurora-diag@9814ad3 radio 3/3
-      pass).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   boot:
     aura: dev-8785b07e4bf4
@@ -182,17 +181,16 @@ features:
       clean; evidence/j700/rtb1-90175092.txt).'
     state: working
   device-security:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
-    kernel: 8537edfad77b
-    note: Stock Fedora 44 fwupd-2.1.9-1.fc44.aarch64 reports 'Host Security ID (HSI)
-      is not supported'. fedora-aurora#805 (2a9e0e186c6c) merged the Apple Silicon
-      HSI plugin/Settings refresh; signed Aurora fwupd package delivery and installed
-      verification on Fedora 44/45 feed pending.
-    state: partial
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: 'Signed Fedora 45 Testing fwupd 2.1.10-1.fc45.aurora4 + gnome-control-center
+      51.1-1.fc45.aurora8 on 27.2 default 07adaadd88ab: fwupdmgr security --force
+      --json reports 20 SecurityAttributes across 19 unique AppstreamIds (Apple.Sep,
+      Apple.Stage1Manifest, Kernel.Swap, Iommu, Uefi.BootserviceVars, Uefi.MemoryProtection,
+      Fwupd.Plugins, Kernel.Tainted, etc.; HSI:INVALID:arch[aarch64] (v2.1.10)).'
+    state: working
   display:
     aura: dev-8785b07e4bf4
     date: '2026-12-16'
@@ -309,13 +307,13 @@ features:
       No audio was captured.
     state: working
   mics:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: hq-mic (hpai) and lp-mic (lpai) endpoints present via
-      aurora-diag@9814ad3 audio suite (read-only, Volume: 0.00 [MUTED]).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   nfc:
     aura: dev-8785b07e4bf4
@@ -327,13 +325,13 @@ features:
       0x04, fw 41010160, parked off).'
     state: working
   nvme:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: APPLE SSD AP0256Z fw 2973.120 (4 ns, state=live) healthy
-      across 3x deep sleep (aurora-diag@9814ad3 storage).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   nvram:
     aura: dev-8785b07e4bf4
@@ -374,13 +372,12 @@ features:
       on the same packets.
     state: working
   reboot:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: clean reboot into 7.3.0-neo-rtb1-90175092+ (22 s to
-      SSH) and clean return to saved 7.3.0-58.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
+    kernel: 735485e60c8c
+    note: Verified clean reboot on 27.2 firmware (20261214-edge-735485e6-platform.md;
+      replaces 26.6.2 control rtb1-90175092.txt).
     state: working
   s2idle:
     aura: dev-8785b07e4bf4
@@ -423,31 +420,31 @@ features:
       cleanly. Restored saved default verified.'
     state: working
   sensors-aop:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: aop-sensors-als IIO sensor active via aurora-diag@9814ad3
-      sensors suite (5/5 pass).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   sep:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: apple_sep bound with 5 state files via aurora-diag@9814ad3
-      touchid/sep check (pass).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   smc:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 94 SMC temp channels and power/hwmon/reboot/input drivers
-      active via aurora-diag@9814ad3 sensors suite (5/5 pass).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   sme:
     aura: dev-8785b07e4bf4
@@ -520,13 +517,13 @@ features:
       hub enumerated cleanly.'
     state: working
   usb-pd:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt
-    kernel: 9017509234a5
-    note: 'RTB-1 9017509234a5: 2 Type-C ports PD rev 2.0 roles verified via aurora-diag@9814ad3
-      usb suite (3/3 pass).'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
+      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
+      rtb1-90175092.txt).
     state: working
   video:
     aura: dev-8785b07e4bf4
