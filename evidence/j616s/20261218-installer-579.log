@@ -1,0 +1,30 @@
+tools/upgrade/aurora_owner.py: OK
+tools/upgrade/aurora-upgrade: OK
+tests/test_stage1_owner_enrol.py: OK
+Linux 7.3.0+ aarch64
+Python 3.15.2
+apple,j616s
+apple,t6040
+test_compare_all_bytes_after_volume_flush (test_stage1_owner_enrol.JobPersistenceTests.test_compare_all_bytes_after_volume_flush) ... ok
+test_directory_sync_failure_stops_after_rename (test_stage1_owner_enrol.JobPersistenceTests.test_directory_sync_failure_stops_after_rename) ... ok
+test_file_sync_failure_keeps_original (test_stage1_owner_enrol.JobPersistenceTests.test_file_sync_failure_keeps_original) ... ok
+test_filesystem_flush_precedes_directory_flush (test_stage1_owner_enrol.JobPersistenceTests.test_filesystem_flush_precedes_directory_flush) ... ok
+test_syncfs_required_before_publication (test_stage1_owner_enrol.JobPersistenceTests.test_syncfs_required_before_publication) ... ok
+test_volume_flush_failure_stops_handoff (test_stage1_owner_enrol.JobPersistenceTests.test_volume_flush_failure_stops_handoff) ... ok
+test_directory_creation_failure_is_a_writer_error (test_stage1_owner_enrol.Stage1JobCompressionTests.test_directory_creation_failure_is_a_writer_error) ... ok
+test_directory_replaced_after_check_never_receives_the_job (test_stage1_owner_enrol.Stage1JobCompressionTests.test_directory_replaced_after_check_never_receives_the_job) ... ok
+test_identical_bytes_on_replacement_volume_do_not_verify (test_stage1_owner_enrol.Stage1JobCompressionTests.test_identical_bytes_on_replacement_volume_do_not_verify) ... ok
+test_lock_is_released_after_a_failed_publication (test_stage1_owner_enrol.Stage1JobCompressionTests.test_lock_is_released_after_a_failed_publication) ... ok
+test_other_objects_and_added_compression_still_publish (test_stage1_owner_enrol.Stage1JobCompressionTests.test_other_objects_and_added_compression_still_publish) ... ok
+test_overlapping_writer_is_busy_and_retries_cleanly (test_stage1_owner_enrol.Stage1JobCompressionTests.test_overlapping_writer_is_busy_and_retries_cleanly) ... ok
+test_prior_read_refuses_a_symlink_or_pipe (test_stage1_owner_enrol.Stage1JobCompressionTests.test_prior_read_refuses_a_symlink_or_pipe) ... ok
+test_temporary_empty_directory_during_prior_read_cannot_drop_compression (test_stage1_owner_enrol.Stage1JobCompressionTests.test_temporary_empty_directory_during_prior_read_cannot_drop_compression) ... ok
+test_transient_read_error_keeps_previous_job (test_stage1_owner_enrol.Stage1JobCompressionTests.test_transient_read_error_keeps_previous_job) ... ok
+test_uncompressed_republication_keeps_the_compressed_job (test_stage1_owner_enrol.Stage1JobCompressionTests.test_uncompressed_republication_keeps_the_compressed_job) ... ok
+test_writer_in_another_process_holds_the_lock (test_stage1_owner_enrol.Stage1JobCompressionTests.test_writer_in_another_process_holds_the_lock) ... ok
+test_writer_lock_covers_volume_flush_and_readback (test_stage1_owner_enrol.Stage1JobCompressionTests.test_writer_lock_covers_volume_flush_and_readback) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.123s
+
+OK
