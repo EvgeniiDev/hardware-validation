@@ -570,16 +570,13 @@ features:
   sme:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md
-    issue: https://github.com/aurora-silicon/linux/issues/5960
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md
     kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab hides SME by default: it carries linux#6008
-      (32e972a891cf, arm64.nosme fallback on Apple SoCs with SME but no SVE, stopgap
-      for prebuilt-userspace SIGILL, #5960). /proc/cpuinfo has no sme flags, sme_default_vector_length
-      absent, SMSTART probe SIGILL; 9 SMFR0 fields forced to 0. 735485e6 boots exposed
-      SME. Opt-in id_aa64pfr1.sme=2 not yet checked (needs a one-shot cmdline boot).'
-    state: partial
+    note: Default policy passes on 27.2. Linux hides SME without SVE to protect prebuilt
+      software. No override, no SME flag or vector sysctl, PR_SME_GET_VL returned
+      EINVAL. Exposure remains tracked in linux#5960.
+    state: working
   speakers:
     aura: dev-8785b07e4bf4
     date: '2026-12-18'
