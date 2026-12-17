@@ -4731,14 +4731,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 35,
+    "working": 37,
     "partial": 1,
     "broken": 0,
-    "untested": 13,
+    "untested": 11,
     "na": 0,
     "applicable": 49,
     "working_on_pin": 0,
-    "stale_working": 35
+    "stale_working": 37
    },
    "features": {
     "boot": {
@@ -5135,6 +5135,28 @@
      "kernel": "7.3.0-j274-sleep+",
      "aura": "1.0.0b20",
      "note": "lscpu reports 4x Icestorm-M1 + 4x Firestorm-M1 (8 CPUs online)",
+     "matches_pin": false
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#bench-cpu",
+     "date": "2026-12-16",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19606572",
+     "url": "https://browser.geekbench.com/v6/cpu/19606572",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora (7.3.0-10). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (balanced desktop profile, after 90 s quiet idle at load 0.02): 32/32 workloads completed, 0 new dmesg lines, 0 failed units (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-bench-cpu-gpu.md).",
+     "matches_pin": false
+    },
+    "bench-gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#bench-gpu",
+     "date": "2026-12-16",
+     "evidence": "https://browser.geekbench.com/v6/compute/7018884",
+     "url": "https://browser.geekbench.com/v6/compute/7018884",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora + mesa-vulkan-drivers 26.3.0~devel.202612070125.73256d5c5e0-3 (Borealis). Geekbench 6.7.1 Preview GPU Vulkan PASS on Apple M1 (G13G B1): 8/8 workloads completed, 0 new dmesg lines, 0 GPU/MMU faults; OpenCL (Rusticl) not installed (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-bench-cpu-gpu.md).",
      "matches_pin": false
     }
    }
@@ -17254,14 +17276,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 49,
+    "working": 51,
     "partial": 1,
     "broken": 2,
-    "untested": 17,
+    "untested": 15,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 49
+    "stale_working": 51
    },
    "features": {
     "boot": {
@@ -17826,6 +17848,28 @@
      "kernel": "e89765077333",
      "aura": "1.0.0b18-100-g99488019",
      "note": "lscpu + cpufreq: 6 E-cores (300-2964 MHz) + 4 P-cores (300-4464 MHz), 10/10 online.",
+     "matches_pin": false
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#bench-cpu",
+     "date": "2026-12-16",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19606614",
+     "url": "https://browser.geekbench.com/v6/cpu/19606614",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora (7.3.0-10). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (100% Full, performance profile, after 90 s quiet idle at load 0.02): 10 cores, 32/32 workloads completed, 0 new dmesg lines, 0 failed units (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-bench-cpu-gpu.md).",
+     "matches_pin": false
+    },
+    "bench-gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#bench-gpu",
+     "date": "2026-12-16",
+     "evidence": "https://browser.geekbench.com/v6/compute/7018898",
+     "url": "https://browser.geekbench.com/v6/compute/7018898",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora + mesa-vulkan-drivers 26.3.0~devel.202612070125.73256d5c5e0-3 (Borealis). Geekbench 6.7.1 Preview GPU Vulkan PASS on Apple M5 (G17G C0): 8/8 workloads completed, 0 new dmesg lines, 0 GPU/MMU faults; OpenCL (Rusticl) not installed (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-bench-cpu-gpu.md).",
      "matches_pin": false
     }
    }
@@ -21174,14 +21218,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 41,
+    "working": 42,
     "partial": 1,
     "broken": 2,
-    "untested": 15,
+    "untested": 14,
     "na": 0,
     "applicable": 59,
     "working_on_pin": 0,
-    "stale_working": 41
+    "stale_working": 42
    },
    "features": {
     "boot": {
@@ -21662,6 +21706,17 @@
      "kernel": "63108936100b",
      "aura": "1.0.0b19-g4d795572",
      "note": "lscpu + cpufreq: 6 E-cores (972-2940 MHz) + 6 P/M-cores (1440-4788 MHz), 12/12 online.",
+     "matches_pin": false
+    },
+    "bench-cpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#bench-cpu",
+     "date": "2026-12-16",
+     "evidence": "https://browser.geekbench.com/v6/cpu/19606580",
+     "url": "https://browser.geekbench.com/v6/cpu/19606580",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora (7.3.0-10). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (balanced desktop profile, after 90 s quiet idle): 12 cores, 32/32 workloads completed, 0 kernel warnings, 0 failed units (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-bench-cpu.md).",
      "matches_pin": false
     }
    }
