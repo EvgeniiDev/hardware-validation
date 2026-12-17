@@ -6699,9 +6699,10 @@
      "state": "na",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#hdmi-cec",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/linux/pull/6635#pullrequestreview-6386157615",
-     "url": "https://github.com/aurora-silicon/linux/pull/6635#pullrequestreview-6386157615",
-     "note": "J473 (Mac mini M2) has no HDMI-CEC hardware (Apple support 108928: CEC only on Mac mini M4+, MBP M3+, Mac Studio M4 Max/M3 Ultra). The /dev/cec0 on main is a spurious adapter on a port with no CEC line, gated off by linux#6684; J473 row for #6684 queued.",
+     "evidence": "https://github.com/aurora-silicon/linux/pull/6684#issuecomment-7804689126",
+     "url": "https://github.com/aurora-silicon/linux/pull/6684#issuecomment-7804689126",
+     "kernel": "7.3.0-p6684-6ac1cfcb-local (linux#6684 merged head)",
+     "note": "J473 (Mac mini M2) has no HDMI-CEC hardware (Apple support 108928). linux#6684 (merged) gates the DCP CEC adapter on DT apple,hdmi-cec: on its head J473 registers no /dev/cec* (saved pre-#6684 main shows a spurious /dev/cec0), HDMI + DCP audio unchanged. 2026-12-17 post-merge row.",
      "matches_pin": false
     },
     "ethernet": {
