@@ -224,16 +224,6 @@ features:
       s, DPMS off/on re-auth Enabled (4 s), s2idle (freeze, rtc1) re-auth Enabled
       (3 s), post-sleep fresh type0/1 1.159/1.110 s, 0 errors.'
     state: working
-  hdmi-cec:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/linux/issues/4117#issuecomment-7431752902
-    kernel: 1675a62307d2
-    note: Apple HT108928 lists built-in HDMI-CEC for M4/M4 Pro onward; J316s built-in
-      HDMI 2.0 (289c00000.dcp, stub 13.5) exposes no CEC endpoint (0x2b/dcpav-cec-interface-epic).
-      USB-C adapter CEC is a separate path.
-    state: na
   hdmi-out:
     aura: 1.0.0b19
     by: RyanTheTide

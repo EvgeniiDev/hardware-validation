@@ -185,14 +185,6 @@ features:
       Mesa, the bench-gpu row from the same Mesa on 43600d85; no devfreq node, GPU
       clock not read
     state: working
-  hdmi-cec:
-    aura: 1.0.0b19
-    by: JoeKL
-    date: '2026-12-06'
-    note: no /dev/cec* and no CEC class device; same T600x DCP HDMI path as J316s.
-      Apple HT108928 lists built-in HDMI-CEC from M4/M4 Pro on; the J316s cec0 absence
-      is in the linux#4117 audit; na as on the j316s and j473 rows
-    state: na
   hdr:
     aura: 1.0.0b19
     by: JoeKL
