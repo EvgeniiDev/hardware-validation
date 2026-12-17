@@ -349,15 +349,13 @@ features:
   speakers:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j473
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/417
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/425
     kernel: 07adaadd88ab
-    note: '27.2, SGV2 0.75. Protected mono playback passed for both input trials at
-      50%, with 16 clean control transitions. Neighbour mic, noise-limited THD, low
-      bands unverified and 4/5 long-idle matches. Sweep -48.96/-48.67 dBFS, recorded
-      THD 0.997/1.690%, 0 full-scale samples. Opening at 10–30 ms was 10.2 dB below
-      warm relative to the body after idle (median, n=9, speakerguardd #417).'
+    note: 27.2, saved SGV2 0.75. Speaker device error, grant released after 185 ms,
+      heartbeat age 195 ms, PCM closed. 0 s audible. J616s neighbour stream started
+      but its mic was muted. No acoustic credit.
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4

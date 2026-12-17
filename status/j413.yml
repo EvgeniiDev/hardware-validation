@@ -442,12 +442,11 @@ features:
   speakers:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j413
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/415
     kernel: 07adaadd88ab
-    note: 27.2, SGV2 0.75. The Speaker Sense follower resynced at delay 2031 during
-      the muted digital-zero check, 2.529 s after grant. No audible test.
+    note: 27.2, saved SGV2 0.75. 3 speaker xruns in 5 silent starts. 0 s audible.
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4

@@ -632,12 +632,12 @@ features:
   speakers:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#k114s
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/380
     kernel: 07adaadd88ab
-    note: 27.2, SGV2 0.75. The verifier recorded eight sense and two speaker xruns.
-      Stale heartbeat at 79 ms, no audible test.
+    note: 27.2, saved SGV2 0.75. 5 silent pilots clean. Greeter offered only the raw
+      microphone device, no processed built-in source. 0 s audible.
     state: partial
   stub-272:
     aura: dev-048369eb64c8

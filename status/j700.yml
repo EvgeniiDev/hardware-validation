@@ -307,12 +307,12 @@ features:
     state: working
   mics:
     aura: dev-8785b07e4bf4
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md
+    by: RyanTheTide
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
     kernel: 07adaadd88ab
-    note: Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17
-      silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control
-      rtb1-90175092.txt).
+    note: 27.2, saved SGV2 0.75. 48 kHz built-in capture, matched L/R sweeps at both
+      levels, ambient -44.9 dBFS, peak -2.9 dBFS, zero full-scale samples.
     state: working
   nfc:
     aura: dev-8785b07e4bf4
@@ -458,15 +458,12 @@ features:
   speakers:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j700
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/416
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/417
     kernel: 07adaadd88ab
-    note: '27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after
-      demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30
-      dBFS, recorded THD 0.067/0.200%, 0 full-scale samples. Opening at 10–30 ms was
-      39.4 dB below warm relative to the body after idle (median, n=7, speakerguardd
-      #417).'
+    note: 27.2, saved SGV2 0.75. Idle opening 17.2 dB below warm, 387 vs 211 ms. 100%
+      sweep −24.89/−24.24 dBFS, THD 0.54/0.95%, 0 full-scale samples.
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4

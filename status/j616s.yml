@@ -399,12 +399,14 @@ features:
   mics:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j616s
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/417
     kernel: 07adaadd88ab
-    note: 27.2, sgv2.mic.j616 default built-in input. 336000 mono samples at 48 kHz,
-      ambient RMS -49.56 dBFS, peak -36.06 dBFS, 0 full-scale samples.
-    state: working
+    note: 27.2, saved SGV2 0.82. Built-in SGV2 source at 48 kHz, peak -4.4 dBFS, 0
+      full-scale samples. Both matched idle openings had 960 zero samples. Capture
+      continuity unresolved.
+    state: partial
   nfc:
     aura: dev-8785b07e4bf4
     by: RyanTheTide
@@ -581,16 +583,13 @@ features:
     state: working
   speakers:
     aura: dev-8785b07e4bf4
+    by: RyanTheTide
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-sgv2-082-signed-default.md
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/380
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/417
     kernel: 07adaadd88ab
-    note: 27.2, signed F45 Testing SGv2 0.82 (2285f4a4ed1c) + upgrade 0.48 + aurora-audio
-      4.1-30 + ucm 10-15 + pipewire 1.6.11-1.fc45.aurora6 (10 pipewire versionlock
-      pins moved aurora5->aurora6). Silent check PASS (no reboot, 12 V/I switches
-      read back, fresh libsgv2_lv2.so, RR 20 sgv2-speakers, FF 70 speakerguardd, protection
-      ready, 0 faults/xruns/AVCs). Stays partial pending daytime audible sweep/opening-latency
-      pass (speakerguardd#417; sgv2.voicing.j616 left muted at 0.00 for night rules).
+    note: 27.2, saved SGV2 0.82. Both idle openings had 960/960 zero samples. 100%
+      sweep −13.60/−22.04 dBFS, THD 1.27/0.71%, 0 full-scale samples.
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4
