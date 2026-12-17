@@ -65,17 +65,14 @@ features:
       Default attestation pending.'
     state: partial
   boot-kbd-usb:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/u-boot/pull/118#issuecomment-7726971232
-    issue: https://github.com/aurora-silicon/u-boot/pull/118
-    kernel: 735485e60c8c
-    note: '27.2 stub. U-Boot #118 (d572fe557663) Stage 2 one-shot passed with USB
-      hubs and Bluetooth intact and restored cleanly (prior J473 trial verified bootstage
-      usb_start before efi_install_fdt). Physical direct and docked wired USB arrow
-      keys in GRUB still pending hands-on verification. 12-15 BOARD-SYNC: Not re-rowed
-      on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J473.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#usb-keyboard
+    issue: https://github.com/aurora-silicon/hardware-validation/issues/169
+    kernel: 07adaadd88ab
+    note: 27.2 stub, saved default. No usb_start bootstage marker. U-Boot 118 trial
+      booted with USB hubs intact. Direct and docked GRUB keypresses still untested.
     state: partial
   cpu-info:
     aura: dev-8785b07e4bf4
@@ -324,18 +321,14 @@ features:
       frames (5,184,000 B as expected), PSNR 35.77 dB vs ffmpeg bilinear.'
     state: working
   secure-boot:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#secure-boot
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8: 5 DT boot-security
-      measurements, dev Stage 1/2, policy=off, uefi-secure-boot=off, SELinux Enforcing.
-      Enforcing Stage 1 enrolment, release keys, installer option and read-only root
-      still open (preserves 2026-12-07 enforcing Stage 2 trial). 12-15 BOARD-SYNC:
-      Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row
-      is with MAC-J473.'
+    kernel: 07adaadd88ab
+    note: 27.2 stub, saved default. Five measurements, policy off, unverified, UEFI
+      secure boot off. Enforcement pending.
     state: partial
   sep:
     aura: dev-8785b07e4bf4
