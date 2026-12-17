@@ -16321,8 +16321,8 @@
    ],
    "counts": {
     "working": 63,
-    "partial": 7,
-    "broken": 5,
+    "partial": 8,
+    "broken": 4,
     "untested": 4,
     "na": 0,
     "applicable": 79,
@@ -16702,15 +16702,14 @@
      "matches_pin": false
     },
     "secure-boot": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#secure-boot",
-     "date": "2026-12-07",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-secure-boot-default.log",
-     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "kernel": "f5f6446c",
-     "aura": "1.0.0b19",
-     "note": "Default install: UEFI Secure Boot disabled (setup mode), lockdown none, kexec allowed, module sig not enforced. Enforce chain (aura#710, merged 12-07) not yet trialled on T6050; routed to SECBOOT-SHIP.",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-secure-boot-default-readback.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-secure-boot-default-readback.md",
+     "kernel": "07adaadd88ab",
+     "aura": "1.0.0b17",
+     "note": "measurements present, SB off (setup mode); enforce row owned by SECBOOT-SHIP",
      "matches_pin": false
     },
     "device-security": {
