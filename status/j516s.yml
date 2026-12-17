@@ -70,13 +70,13 @@ features:
     aura: 1.0.0b22.1
     by: DjDeveloperr
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261217-beta-74.md#keyboard-initialization
-    issue: https://github.com/aurora-silicon/alarm-aurora/pull/776
+    evidence: https://github.com/aurora-silicon/u-boot/pull/141#issuecomment-7818096873
     kernel: c8ac7b988c5a
-    note: 27.2 stub. U-Boot 6d88db74b3d5 excludes the T6030 helper on both Stage 2
-      versions. usb_start, no mtpkbd ready or live handoff. Linux initializes the
-      keyboard later. Both controls retain four buffers. No keystroke test.
-    state: broken
+    note: '27.2 stub, saved Stage 1 b17. Upstream U-Boot #141 at 461a9369ff78 (CI
+      merge 8e025a3ed70e) reported mtpkbd ready and mtp-live-v1. Linux adopted four
+      retained buffers. The keyboard was ready at 2.421 s. Inferred from initialization
+      in both stages. No physical keypress or packaged U-Boot test.'
+    state: working
   boot-kbd-usb:
     aura: 1.0.0b22.1
     by: DjDeveloperr
