@@ -1,0 +1,78 @@
+# Status for j815. Edit with tools/hv set; history: git log -p status/j815.yml
+features:
+  boot:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: Cold boot from macOS 27.2.1 (stub 27.2) into Aurora 45 / niri 26.04 Wayland
+      desktop; systemctl --failed empty (system and user).
+    state: working
+  cpufreq:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: apple-cpufreq, schedutil; policy0 max 4464 MHz, policy1 max 2964 MHz; current
+      frequency scales (1608/972 MHz idle, 2508 MHz in performance).
+    state: working
+  cpuidle:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: 'apple_idle driver: cpu0 state0/state1 WFI, latency 1 us each; usage/time
+      counters advance (no deeper state exposed).'
+    state: working
+  deep-sleep:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: 'mem_sleep = s2idle [deep]; systemctl suspend entered deep sleep (PM: suspend
+      entry (deep)); 20-min sleep and short sleep both resumed by key, Wi-Fi re-associated;
+      post-wake screen-off idle 0.700 W vs 0.650 W.'
+    state: working
+  display:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: eDP-1 2880x1864@60; brightnessctl 55/250/500 readback and DPMS off/on via
+      niri worked; SMC total power follows brightness (0.676 W off to 9.63 W at 500/500).
+    state: working
+  input:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: Apple MTP keyboard, Apple MTP multi-touch Force Click, Apple MTP multi-touch
+      in /proc/bus/input/devices; internal keyboard and trackpad used for login and
+      desktop.
+    state: working
+  power-profiles:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: 'powerprofilesctl: performance/balanced/power-saver via platform_profile,
+      all three set and read back; screen-off idle identical in all three (0.642-0.667
+      W).'
+    state: working
+  wifi:
+    aura: 1.0.0b20
+    by: EvgeniiDev
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md
+    kernel: 5c54ae5ad223
+    note: wlp1s0f0 on the 5 GHz AP 5 GHz ch36 160 MHz (936 Mb/s rx), power save on;
+      nmcli radio off, then on 360 s later, re-associated automatically; whole session
+      over Wi-Fi.
+    state: working
