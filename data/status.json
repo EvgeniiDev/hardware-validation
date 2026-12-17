@@ -9018,11 +9018,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-kbd-internal",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/u-boot/pull/141#issuecomment-7818468418",
-     "url": "https://github.com/aurora-silicon/u-boot/pull/141#issuecomment-7818468418",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Firmware 27.2, one-shot U-Boot #141 at 461a9369ff78, boot 306356c6. mtpkbd ready and mtp-live-v1. Linux adopted four buffers at 0.756 s and registered the keyboard at 2.576 s. Initialization inferred without a keypress. Saved boot restored. Signed package verification pending.",
+     "evidence": "https://github.com/aurora-silicon/fedora-aurora/pull/877#issuecomment-7823162861",
+     "url": "https://github.com/aurora-silicon/fedora-aurora/pull/877#issuecomment-7823162861",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21.3",
+     "note": "Fedora 45 #877 isolated DNF export on J615, U-Boot 2b7cca5bb0c8 (5395809b), GRUB -70 with default options. mtpkbd ready, mtp-live-v1, four retained buffers, Linux keyboard ready and multi-touch present before and after one lit deep wake. Saved boot restored. Initialization only, no physical keys or USB claim.",
      "matches_pin": false
     },
     "boot-kbd-usb": {
