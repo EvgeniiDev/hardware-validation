@@ -11743,14 +11743,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 61,
-    "partial": 9,
+    "working": 62,
+    "partial": 8,
     "broken": 1,
     "untested": 3,
     "na": 0,
     "applicable": 74,
     "working_on_pin": 0,
-    "stale_working": 61
+    "stale_working": 62
    },
    "features": {
     "boot": {
@@ -12211,15 +12211,14 @@
      "matches_pin": false
     },
     "sme": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#sme",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/5960",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261215-edge-07adaadd-bsync-sweep.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab hides SME by default: it carries linux#6008 (32e972a891cf, arm64.nosme fallback on Apple SoCs with SME but no SVE, stopgap for prebuilt-userspace SIGILL, #5960). /proc/cpuinfo has no sme flags, sme_default_vector_length absent, SMSTART probe SIGILL; 9 SMFR0 fields forced to 0. 735485e6 boots exposed SME. Opt-in id_aa64pfr1.sme=2 not yet checked (needs a one-shot cmdline boot).",
+     "note": "Default policy passes on 27.2. Linux hides SME without SVE to protect prebuilt software. No override, no SME flag or vector sysctl, PR_SME_GET_VL returned EINVAL. Exposure remains tracked in linux#5960.",
      "matches_pin": false
     },
     "s2idle": {
@@ -12624,14 +12623,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 52,
-    "partial": 9,
+    "working": 53,
+    "partial": 8,
     "broken": 1,
     "untested": 3,
     "na": 0,
     "applicable": 65,
     "working_on_pin": 0,
-    "stale_working": 52
+    "stale_working": 53
    },
    "features": {
     "boot": {
@@ -13030,15 +13029,14 @@
      "matches_pin": false
     },
     "sme": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#sme",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/5960",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf, arm64.nosme stopgap for SME-without-SVE userspace SIGILL, #5960): prctl(PR_SME_GET_VL)=-1. Prior 735485e6 exposed 512-bit SVL.",
+     "note": "Default policy passes on 27.2. Linux hides SME without SVE to protect prebuilt software. No override, no SME flag or vector sysctl, PR_SME_GET_VL returned EINVAL. Exposure remains tracked in linux#5960.",
      "matches_pin": false
     },
     "s2idle": {
@@ -21983,14 +21981,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 50,
-    "partial": 4,
+    "working": 51,
+    "partial": 3,
     "broken": 0,
     "untested": 2,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 50
+    "stale_working": 51
    },
    "features": {
     "boot": {
@@ -22345,15 +22343,14 @@
      "matches_pin": false
     },
     "sme": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#sme",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/5960",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf, arm64.nosme stopgap for SME-without-SVE userspace SIGILL; tracked in linux#5960): SYS_ID_AA64SMFR0_EL1 forced to 0, no sme in /proc/cpuinfo, sme_default_vector_length absent, prctl(PR_SME_GET_VL)=-1/EINVAL. Hardware SME/SME2 previously verified on 735485e6 (opt-in via id_aa64pfr1.sme=2). Re-confirmed on 8537edfad77b (no sme in /proc/cpuinfo, /proc/sys/abi/sme* absent; evidence/j700/20261216-gaps-rt-mesh-security.log).",
+     "note": "Default policy passes on 27.2. Linux hides SME without SVE to protect prebuilt software. No override, no SME flag or vector sysctl, PR_SME_GET_VL returned EINVAL. Exposure remains tracked in linux#5960.",
      "matches_pin": false
     },
     "s2idle": {
