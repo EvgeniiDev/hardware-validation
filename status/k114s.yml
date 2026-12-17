@@ -570,16 +570,13 @@ features:
       SDR104 SDXC 59.7 GiB bound; 16 MiB sequential read-only verify 79.2 MB/s.'
     state: working
   secure-boot:
-    aura: 1.0.0b19
+    aura: 1.0.0b17
     by: MAC-K114S
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-secure-boot-default.log
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: f5f6446c
-    note: 'Default install: UEFI Secure Boot disabled (setup mode), lockdown none,
-      kexec allowed, module sig not enforced. Enforce chain (aura#710, merged 12-07)
-      not yet trialled on T6050; routed to SECBOOT-SHIP.'
-    state: broken
+    date: '2026-12-17'
+    evidence: evidence/k114s/20261217-secure-boot-default-readback.md
+    kernel: 07adaadd88ab
+    note: measurements present, SB off (setup mode); enforce row owned by SECBOOT-SHIP
+    state: partial
   sensors-aop:
     aura: dev-048369eb64c8
     by: RyanTheTide
