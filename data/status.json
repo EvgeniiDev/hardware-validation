@@ -12076,8 +12076,8 @@
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-boot-attestation.md",
      "kernel": "c8ac7b988c5a487da6bf1caf6f09560b988ffa2d",
-     "aura": "1.0.0b21-ga50b4a4c",
-     "note": "Kernel-only trial verified four signatures per challenge. Strict verification rejected both missing and substituted logs. Prior paired diagnostic evidence linked. Default boot and remote challenge pending.",
+     "aura": "dev-c0f172cdac44",
+     "note": "Paired trial accepted two local challenges and a fresh 32-byte buildbox challenge in 1.35 s. Seven offline substitutions against the fresh response were rejected. Prior lab key, test CoRIM. Saved install and release admission pending.",
      "matches_pin": false
     },
     "smc": {
