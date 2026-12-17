@@ -3,13 +3,14 @@ features:
   ane:
     aura: dev-8785b07e4bf4
     by: MAC-J413
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-ane-6383-deep-row.md
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-ane-4532-ab.md
     issue: https://github.com/aurora-silicon/linux/issues/4532
-    kernel: 07adaadd88ab
-    note: '07adaadd: ANE fails after deep (ane_base power-on, #4532). #6383 one-shot
-      12-16: 9/9 0-ulp over 4 deep, 0 failures, but fault not provoked (0 slow power-on);
-      no cure claim'
+    kernel: 7.3.0+ (07adaadd88ab saved)
+    note: 'ANE works until deep sleep: 0-ulp add/mul/relu on saved 07adaadd. 12-18 provoking
+      A/B (ANE wake before each deep, then s2idle): ane_base fails to reach 0xf (0x30f)
+      on saved 07adaadd and on #6383 (10 ms budget), each 1 run, ~95 s after a deep burst,
+      ANE parked; #6383 logged no slow ramp. Open in linux#4532.'
     state: partial
   battery:
     aura: dev-8785b07e4bf4
