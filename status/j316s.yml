@@ -210,15 +210,13 @@ features:
       monitors simultaneously.
     state: untested
   gpu:
-    aura: v1.0.0b21.3
-    by: MAC-J316S
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-b21.3-hosted-e5ad5200-gpu-deep.md
-    issue: https://github.com/aurora-silicon/aura/releases/tag/v1.0.0b21.3
-    kernel: e5ad5200
-    note: '27.2 release row: published v1.0.0b21.3 (aura.bin 1545d23f) + hosted RTB-1
-      e5ad5200 (7.3.0-aurora-ci): GPU fw 27.2 up, VK+GL render/compute 6/6 after 3
-      deep wakes; witnessed'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-6738-pcie-deep.md
+    kernel: 1e4a79d6f570
+    note: FW 27.2 linux#6738. 6/6 post-wake GL/Vulkan records after two deep wakes.
+      G13S C0 Mesa e186063e44, Vulkan device identity per boot.
     state: working
   hdcp:
     aura: dev-b93a92cf49ae
