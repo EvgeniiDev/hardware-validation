@@ -56,17 +56,18 @@ features:
       + saved c6aec32c PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
+    aura: 'lab f8e43c0b (#909 + #906 code)'
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-boot-attestation.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 07adaadd88ab
-    note: Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device
-      challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures
-      and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
-      Hardware admission remains closed.
-    state: broken
+    kernel: fbdfe8e19eb1 + logging (trial)
+    note: 'Stage 2 started the cold SEP, read the pinned OS identity from the ESP,
+      sealed the log and kept Touch ID (11 xART requests, 0 refused; 3 enrolment loads
+      0). Quote measured-boot part verified offline (sealed hashes, DTB + U-Boot,
+      CoRIM). Strict check rejects M1 quotes (no aaBlob): verifier policy open. Saved
+      boot restored. Default attestation pending.'
+    state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
