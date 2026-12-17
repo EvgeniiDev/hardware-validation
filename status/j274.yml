@@ -49,6 +49,17 @@ features:
     note: 'RTB-1 9017509234a5 (runtime-identical to c7eccabb): 0 failed systemd units,
       taint=4, 0 oops/WARN; aurora-diag@9814ad3 suite 32 pass / 0 warn / 0 fail.'
     state: working
+  boot-kbd-usb:
+    aura: 1.0.0b21-g500e5111 / U-Boot 2026.07-g1f58cfba1a48
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-boot-kbd-usb.md
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; merged u-boot#137 (1f58cfba1a48): both USB-C (Keychron K1
+      05ac:024f) and rear PCIe FL1100 USB-A (KVM 1d6b:0104 behind Razer Viper 8KHz)
+      enumerated with 0 timeouts and navigated U-Boot + GRUB 2.14-5 menu into Debian
+      (0 failed units).'
+    state: working
   cpu-info:
     aura: 1.0.0b20
     by: sithglan
@@ -93,6 +104,16 @@ features:
     note: 'RTB-1 9017509234a5: 3/3 physical mem deep sleeps (rtcwake -d rtc1 -m mem
       -s 8, suspend_stats 3/0, boot object resumes 0->1->2->3); aurora GPU back in
       5.7-6.3 ms, tg3 + brcmfmac + apple_sep all recovered cleanly.'
+    state: working
+  device-security:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-device-security.md
+    kernel: 7.3.0-10-aurora
+    note: 'Debian Aurora Testing fwupd 2.1.10-1+aurora2 + gnome-control-center 1:51.1-2+aurora6
+      (no reboot): 18 HSI attrs including all 6 Apple Silicon IDs (Apple.Sep and Apple.Stage1Manifest
+      found); Settings Device Security panel verified offscreen on Xvfb.'
     state: working
   display-audio:
     aura: 1.0.0b20

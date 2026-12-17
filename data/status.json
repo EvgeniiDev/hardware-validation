@@ -2877,14 +2877,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 44,
+    "working": 45,
     "partial": 0,
     "broken": 0,
-    "untested": 12,
+    "untested": 11,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 44
+    "stale_working": 45
    },
    "features": {
     "boot": {
@@ -3060,6 +3060,17 @@
      "kernel": "e5ad5200035c",
      "aura": "1.0.0b21-g500e5111",
      "note": "RTB-1 e5ad5200035c: apple_sep bound (4 host state files), /dev/sep-bio present, fprintd 1 print intact after 3x deep sleep.",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#device-security",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-device-security.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Debian Aurora Testing fwupd 2.1.10-1+aurora2 + gnome-control-center 1:51.1-2+aurora6 (no reboot): 18 HSI attrs including all 6 Apple Silicon IDs (Apple.Sep and Apple.Stage1Manifest found); Settings Device Security panel verified offscreen on Xvfb.",
      "matches_pin": false
     },
     "smc": {
@@ -4699,14 +4710,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 37,
+    "working": 39,
     "partial": 1,
     "broken": 0,
-    "untested": 9,
+    "untested": 7,
     "na": 1,
     "applicable": 47,
     "working_on_pin": 0,
-    "stale_working": 37
+    "stale_working": 39
    },
    "features": {
     "boot": {
@@ -4846,6 +4857,17 @@
      "kernel": "9017509234a5",
      "aura": "1.0.0b21-g500e5111",
      "note": "RTB-1 9017509234a5: apple_sep ready (12 endpoints, key store open, 4 state files) and resumed cleanly across 3x deep sleep.",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#device-security",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-device-security.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Debian Aurora Testing fwupd 2.1.10-1+aurora2 + gnome-control-center 1:51.1-2+aurora6 (no reboot): 18 HSI attrs including all 6 Apple Silicon IDs (Apple.Sep and Apple.Stage1Manifest found); Settings Device Security panel verified offscreen on Xvfb.",
      "matches_pin": false
     },
     "smc": {
@@ -5132,6 +5154,17 @@
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21-g500e5111",
      "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora + mesa-vulkan-drivers 26.3.0~devel.202612070125.73256d5c5e0-3 (Borealis). Geekbench 6.7.1 Preview GPU Vulkan PASS on Apple M1 (G13G B1): 8/8 workloads completed, 0 new dmesg lines, 0 GPU/MMU faults; OpenCL (Rusticl) not installed (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-bench-cpu-gpu.md).",
+     "matches_pin": false
+    },
+    "boot-kbd-usb": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#boot-kbd-usb",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-boot-kbd-usb.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-boot-kbd-usb.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111 / U-Boot 2026.07-g1f58cfba1a48",
+     "note": "Sys fw 27.2; merged u-boot#137 (1f58cfba1a48): both USB-C (Keychron K1 05ac:024f) and rear PCIe FL1100 USB-A (KVM 1d6b:0104 behind Razer Viper 8KHz) enumerated with 0 timeouts and navigated U-Boot + GRUB 2.14-5 menu into Debian (0 failed units).",
      "matches_pin": false
     }
    }
@@ -17225,14 +17258,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 51,
+    "working": 53,
     "partial": 1,
     "broken": 2,
-    "untested": 15,
+    "untested": 13,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 51
+    "stale_working": 53
    },
    "features": {
     "boot": {
@@ -17379,12 +17412,12 @@
     "center-stage": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#center-stage",
-     "date": "2026-12-10",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261210-gpu-camera-touchid.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261210-gpu-camera-touchid.log",
-     "kernel": "e89765077333",
-     "aura": "1.0.0b18-100-g99488019",
-     "note": "Stub 27.2; apple-isp (/dev/video0) exposes 12 discrete NV12 modes up to 2024x2024@30; live 5-frame captures verified at 1280x720, 1920x1080, and 2024x2024 with non-zero pixels and 0 kernel errors; userspace auto-framing / Desk View not exercised.",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-center-stage.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-center-stage.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Debian Aurora Testing aurora-camera-denoise(-framing) 0.1.0-9 on sensor:imx958-uw: PipeWire publishes camera.framing.supported=true and camera.zoom 1.0-3.0x across 6 discrete NV12 modes; live eyes-on face tracking and Desk View still pending.",
      "matches_pin": false
     },
     "wifi": {
@@ -17475,6 +17508,17 @@
      "kernel": "9017509234a5",
      "aura": "1.0.0b21-g500e5111",
      "note": "RTB-1 9017509234a5: apple_sep bound (6 host state files), /dev/sep-bio present, resumed cleanly across 3x deep sleep.",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#device-security",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-device-security.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Debian Aurora Testing fwupd 2.1.10-1+aurora2 + gnome-control-center 1:51.1-2+aurora6 (no reboot): 17 HSI attrs including all 6 Apple Silicon IDs (Apple.Sep and Apple.Stage1Manifest found); Settings Device Security panel verified offscreen on Xvfb.",
      "matches_pin": false
     },
     "smc": {
@@ -17819,6 +17863,17 @@
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21.3-ga50b4a4c",
      "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora + mesa-vulkan-drivers 26.3.0~devel.202612070125.73256d5c5e0-3 (Borealis). Geekbench 6.7.1 Preview GPU Vulkan PASS on Apple M5 (G17G C0): 8/8 workloads completed, 0 new dmesg lines, 0 GPU/MMU faults; OpenCL (Rusticl) not installed (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261216-bench-cpu-gpu.md).",
+     "matches_pin": false
+    },
+    "boot-kbd-internal": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#boot-kbd-internal",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-boot-kbd-internal.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-boot-kbd-internal.md",
+     "kernel": "7.3.0-aurora-6538+",
+     "aura": "1.0.0b21.3 / U-Boot 2026.07-g6d88db74b3d5",
+     "note": "Sys fw 27.2; merged u-boot#133 (6d88db74b3d5) paired with linux#6264: built-in ASC4/MTP keyboard physically navigated GRUB menu (Up/Down/Enter) and handed off retained RTKit session cleanly into Linux with keyboard and trackpad working.",
      "matches_pin": false
     }
    }
@@ -21256,14 +21311,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 42,
+    "working": 43,
     "partial": 1,
     "broken": 2,
-    "untested": 13,
+    "untested": 12,
     "na": 1,
     "applicable": 58,
     "working_on_pin": 0,
-    "stale_working": 42
+    "stale_working": 43
    },
    "features": {
     "boot": {
@@ -21448,6 +21503,17 @@
      "kernel": "024e3c75e959",
      "aura": "1.0.0b19-g4d795572",
      "note": "apple_sep ready in 1433 ms (12 endpoints incl. hdcp, key store open, xART writes enabled, hwrng=apple-sep 32 B read, trusted key applesep seal/unseal PASS, 102/102 KUnit PASS; no Touch ID on Mac mini).",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#device-security",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-device-security.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-device-security.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Debian Aurora Testing fwupd 2.1.10-1+aurora2 + gnome-control-center 1:51.1-2+aurora6 (no reboot): 16 HSI attrs (Apple.Stage1Manifest found, BootChain/FullSecurity/Stage2/CtrrPolicy/Iommu/Lockdown/SecureBoot); Settings Device Security panel verified offscreen on Xvfb.",
      "matches_pin": false
     },
     "smc": {

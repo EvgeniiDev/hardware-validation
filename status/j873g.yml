@@ -92,6 +92,16 @@ features:
       restart, iBoot DCP + HDMI, audio, USB, and NVMe with zero warnings/Oops; pci@0,0
       N1 has a known intermittent detect miss on repeated cycles.'
     state: working
+  device-security:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-device-security.md
+    kernel: 7.3.0-10-aurora
+    note: 'Debian Aurora Testing fwupd 2.1.10-1+aurora2 + gnome-control-center 1:51.1-2+aurora6
+      (no reboot): 16 HSI attrs (Apple.Stage1Manifest found, BootChain/FullSecurity/Stage2/CtrrPolicy/Iommu/Lockdown/SecureBoot);
+      Settings Device Security panel verified offscreen on Xvfb.'
+    state: working
   display-audio:
     aura: 1.0.0b21-g8785b07e
     by: sithglan

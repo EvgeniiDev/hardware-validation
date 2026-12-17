@@ -133,6 +133,16 @@ features:
       -s 8, suspend_stats 3/0, boot object resumes 0->1->2->3, wake source NUB.SPMI0Sw3IRQ);
       apple-dcp, pcie-apple, brcmfmac wld0, and speakerguardd-v2 all recovered cleanly.'
     state: working
+  device-security:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-device-security.md
+    kernel: 7.3.0-10-aurora
+    note: 'Debian Aurora Testing fwupd 2.1.10-1+aurora2 + gnome-control-center 1:51.1-2+aurora6
+      (no reboot): 18 HSI attrs including all 6 Apple Silicon IDs (Apple.Sep and Apple.Stage1Manifest
+      found); Settings Device Security panel verified offscreen on Xvfb.'
+    state: working
   display:
     aura: 1.0.0b21-g500e5111
     by: sithglan
