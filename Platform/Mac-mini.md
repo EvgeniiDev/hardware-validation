@@ -68,9 +68,9 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md) | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
 | Geekbench 6 CPU (single / multi) | [✅⏳](https://browser.geekbench.com/v6/cpu/19606572) | [✅⏳](https://browser.geekbench.com/v6/cpu/19592891) | ⬜ | [✅⏳](https://browser.geekbench.com/v6/cpu/19564319) | ⬜ | ⬜ | [✅⏳](https://browser.geekbench.com/v6/cpu/19606580) |
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅⏳](https://browser.geekbench.com/v6/compute/7018884) | [✅⏳](https://browser.geekbench.com/v6/compute/7014909) | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-bench-gpu.md) |
-| Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-boot-kbd-usb.md) | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/169) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-boot-kbd-usb.md) | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/169) | ⬜ | ⬜ | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-boot-kbd-usb.md) |
 
-0 of 377 applicable cells working on target pin (166 stale working, 4 not applicable).
+0 of 377 applicable cells working on target pin (167 stale working, 4 not applicable).
 
 ## Not working / partial
 

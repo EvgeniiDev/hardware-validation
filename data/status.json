@@ -21492,14 +21492,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 44,
+    "working": 45,
     "partial": 2,
     "broken": 2,
-    "untested": 10,
+    "untested": 9,
     "na": 1,
     "applicable": 58,
     "working_on_pin": 0,
-    "stale_working": 44
+    "stale_working": 45
    },
    "features": {
     "boot": {
@@ -22032,6 +22032,17 @@
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21-g500e5111",
      "note": "Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17) + Mesa 27.0.0~devel.202612170409.e26a82586e1-1. Geekbench 6.7.1 Preview GPU on Apple M6 (G18G B1): 8/8 Vulkan (https://browser.geekbench.com/v6/compute/7019724) and 8/8 OpenCL rusticl (https://browser.geekbench.com/v6/compute/7019730), 0 GPU faults, 0 failed units.",
+     "matches_pin": false
+    },
+    "boot-kbd-usb": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#boot-kbd-usb",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-boot-kbd-usb.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-boot-kbd-usb.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b22-40-g340fb12f / U-Boot 2026.07-gab9e32232fdf",
+     "note": "Sys fw 27.2; merged u-boot#137+#139 (7121482ea498 & ab9e32232fdf): bootstage recorded usb_start -> usb_kbd -> efi_install_fdt and Linux enumerated Keychron K1 (05ac:024f) behind front-left Apple USB2 hub (05ac:800f), 0 failed units.",
      "matches_pin": false
     }
    }
