@@ -6278,12 +6278,12 @@
     "stub-272": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#stub-272",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-stub-272.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-stub-272.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Saved default 07adaadd88ab: OS/system fw 27.2, Aura Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-8785b07e4bf4.",
+     "note": "Saved default 7.3.0+ reports stub OS and system firmware 27.2. Stage 1 1.0.0b20-179-gb8c198bd measured the saved Stage 2 image. Kernel notes and DTB match the hosted build.",
      "matches_pin": false
     },
     "ext-display": {
