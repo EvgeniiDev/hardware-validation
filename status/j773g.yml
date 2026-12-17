@@ -112,14 +112,14 @@ features:
   deep-sleep:
     aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/rtb1-e5ad5200.txt
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    issue: https://github.com/aurora-silicon/linux/issues/6679
     kernel: e5ad5200035c
-    note: 'RTB-1 final e5ad5200035c: 1/1 rtcwake -d rtc1 -m mem -s 8 with the session
-      stopped, RTX soft-removed and thunderbolt_net unloaded; suspend_stats 1/0, GPU
-      firmware back in 2.4 ms, both DCP displays back at 4K@120, RTX re-attached by
-      rescan with CUDA PASS'
-    state: working
+    note: 27.2 stub. Stock ALARM -71 resumed three times on one boot then reset on
+      attempt four. Stock -72 reset on attempt one. Failure phase unknown. No -74
+      sleep test.
+    state: partial
   display-audio:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
@@ -155,23 +155,23 @@ features:
   ext-display:
     aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/rtb1-e5ad5200.txt
-    kernel: e5ad5200035c
-    note: 'RTB-1 final e5ad5200035c: card1-DP-6 Odyssey G81SF and card1-DP-3 DELL
-      S2725QC both 3840x2160@120 active before and after deep sleep, 0 DCP co-processor
-      crashes / 0 warm restart failures (benign AFK[ep:27] DCPDPDevice ch1/5 only)'
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    kernel: c8ac7b988c5a
+    note: '27.2 stub, ALARM #787. Apple HDMI-A-1 1920×1280 at 60 Hz and dock DP-3
+      3840×2160 at 120 Hz had simultaneous nonblack scanout on separate CRTCs at startup
+      and 83 seconds later.'
     state: working
   ext-display-max:
-    aura: 1.0.0b20-g12c923bf
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log
-    kernel: 8537edfad77b
-    note: 2 of Apple's maximum 3 simultaneous external displays verified active on
-      J773g (card2-DP-3 DELL S2725QC 3840x2160@120Hz VRR HDR behind TREBLEET TB5 dock
-      + card2-DP-6 Odyssey G81SF 3840x2160@120Hz VRR HDR) across 3/3 settled deep
-      sleeps with 0 DCP errors; 3rd display (HDMI-A-1) not physically attached
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    issue: https://github.com/aurora-silicon/linux/issues/6672
+    kernel: c8ac7b988c5a
+    note: '27.2 stub, ALARM #787. Two of three Apple displays verified together, native
+      HDMI and one rear Thunderbolt display. The RTX output is separate. A second
+      rear display remains unverified.'
     state: partial
   gpu:
     aura: 1.0.0b20-g12c923bf
@@ -211,25 +211,25 @@ features:
       re-auth cycles (Type 0 -> Type 1 -> Type 0); HDCP 1.x cleanly declined, 0 errors'
     state: working
   hdmi-cec:
-    aura: 1.0.0b20-g12c923bf
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log
-    kernel: 8537edfad77b
-    note: 'apple-dcp 286e00000.dcp exposes /dev/cec0 (CEC 2.0, Capabilities 0x0000034e:
-      Logical Addresses, Transmit, Passthrough, Needs HPD, Connector Info, Reply Vendor
-      ID, DRM card 1 connector 62); cec-ctl -d /dev/cec0 --playback accepted (Logical
-      Addresses: 1 Playback); Physical Address f.f.f.f / Logical Address Not Allocated
-      because no HDMI sink cable is physically attached to HDMI-A-1'
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    kernel: c8ac7b988c5a
+    note: '27.2 stub, ALARM #787. Native apple-dcp CEC 2.0 adapter claimed LA 4 at
+      EDID address 1.0.0.0. The TV address NACKed GIVE_PHYSICAL_ADDR. Two-way traffic
+      needs a responding peer.'
     state: partial
   hdmi-out:
-    aura: 1.0.0b20-gfaaeed17
-    by: rock3tup
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/linux/discussions/130#discussioncomment-20425314
-    note: Aurora Installer 0.2.0-alpha.1, Fedora Remix (KDE/Wayland), stub 27.2 (asahi,os-fw-version
-      27.2); direct HDMI, 1920x1080@165; kernel 7.3.0-58.fc45.aurora.aarch64
-    state: working
+    aura: 1.0.0b21-10-gf05476d7
+    by: DjDeveloperr
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    kernel: c8ac7b988c5a
+    note: '27.2 stub, ALARM #787. Built-in HDMI passed boot with the sink attached,
+      HPD high and nonblack 1920×1280 60 Hz scanout alongside the dock. Physical hotplug
+      remains untested.'
+    state: partial
   headphones:
     aura: 1.0.0b19-g06c581d1
     by: DjDeveloperr
@@ -324,17 +324,15 @@ features:
       SoC hardware watchdog (/dev/watchdog0, 60s timeout) armed and 0 Oops/WARN/BUG'
     state: working
   s2idle:
-    aura: 1.0.0b18-g0745e
     by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/pull/5551#issuecomment-7600118354
-    kernel: b18c5478
-    note: 's2idle 1/1 on 7.3.0-j773g-m4r5551 (b18c5478, linux#5551 merged 13d6cd42)
-      with apple-mcc''s system level cache allocation on 2 planes and DCS dynamic
-      power gating on 4 channels: eGPU back at 16 GT/s x4 with the RTX 5070, aer=0
-      edac=0 warn=0, dock display dark. With the dock display lit: s2idle 3/3 at linux#3273
-      168263e9 (https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7599533851).'
-    state: working
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    issue: https://github.com/aurora-silicon/linux/issues/6674
+    kernel: e5ad5200035c
+    note: '27.2 stub. NixOS with its own DTB and ALARM -71 with the #6669 HDMI DTB
+      reset after s2idle entry with HDMI and the dock attached. Stage 2 version unconfirmed
+      for these boots. No -74 sleep test.'
+    state: broken
   scaler:
     aura: 1.0.0b19
     by: DjDeveloperr
@@ -393,15 +391,14 @@ features:
     note: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3, stage2=1.0.0b20-g12c923bf
     state: working
   tb-display-tunnel:
-    aura: 1.0.0b20-g12c923bf
+    aura: 1.0.0b21-10-gf05476d7
     by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: 'unmodified linux@main 8537edfad77b (FW 27.2): 4K@120Hz VRR HDR display
-      (DELL S2725QC, card1-DP-3) behind TREBLEET TB5 dock on 419f00000.nhi runs alongside
-      card1-DP-6 (Odyssey G81SF 4K@120Hz) pre-sleep and across 3/3 settled physical
-      deep sleeps (boot object resumes 0 -> 1 -> 2 -> 3, 0 DCP errors / 0 Oops)'
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    kernel: c8ac7b988c5a
+    note: '27.2 stub, ALARM #787. Dell S2725QC through the dock on dpin0 at 3840×2160
+      120 Hz alongside native HDMI. Active scanout and sink frequency agree. No sleep
+      test.'
     state: working
   tb-p2p:
     aura: 1.0.0b13-g5dcf62d0
