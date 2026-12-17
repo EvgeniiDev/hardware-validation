@@ -181,16 +181,13 @@ features:
       rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   device-security:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-device-security.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
-    kernel: 735485e60c8c
-    note: Stub 27.2. Fedora 44 PR 805 at b8e9a66229ed, temporary ARM64 RPM payloads.
-      Settings displayed 19 checks without a rating. Signed delivery and installed
-      test pending.
-    state: partial
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-f44-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: Signed F44 Testing fwupd 2.1.10-1.fc44.aurora4 + gnome-control-center 50.4-1.fc44.aurora7;
+      19/19 unique HSI AppstreamIds verified zero-reboot
+    state: working
   display:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
