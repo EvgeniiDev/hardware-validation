@@ -162,14 +162,16 @@ features:
       0 Oops/GPU faults.'
     state: working
   device-security:
-    aura: 1.0.0b22.1
+    aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261217-beta-74.md#other-results-and-limits
-    kernel: c8ac7b988c5a
-    note: 27.2 stub. KDE installation without fwupdmgr. GNOME Device Security checks
-      outstanding.
-    state: untested
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261217-stock-ave-hsi.md#device-security
+    issue: https://github.com/aurora-silicon/linux/issues/4021
+    kernel: 9305301a4961
+    note: 27.2 stub, saved KDE system. Signed ALARM fwupd 2.1.10-2.4 in read-only
+      isolation returned 16 distinct security attributes including six Apple checks.
+      Installed daemon and GNOME Settings comparison outstanding.
+    state: partial
   display:
     aura: 1.0.0b22.1
     by: DjDeveloperr
@@ -633,11 +635,12 @@ features:
   video-enc:
     aura: 1.0.0b20-g10f2289c
     by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261215-main-8537edfa-release-refresh.log
-    kernel: 8537edfad77b
-    note: apple-ave (/dev/video17) V4L2 M2M H.264 and HEVC encode 5/5 frames PASS in aurora-diag
-      gate shipping, 0 AVE errors.
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j516s/20261217-stock-ave-hsi.md#ave-and-mctf
+    kernel: 9305301a4961
+    note: 27.2 stub, saved kernel. Apple AVE H.264 and HEVC each decoded 30/30 synthetic
+      1080p frames. MCTF preserved timestamps with no blank frames and reduced static
+      temporal noise to 0.46×. Final kernel retest pending.
     state: working
   vrr:
     aura: 1.0.0b17-g683a128b
