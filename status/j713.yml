@@ -64,16 +64,15 @@ features:
       + saved 5872d247 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
     state: working
   boot-attestation:
-    aura: dev-f3bec73c7210 (50aa692e3336 hosted trial)
+    aura: dev-c0f172cdac44
     by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-boot-attestation.md
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-boot-attestation.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: fbdfe8e19eb1 + logging (trial)
-    note: 27.2 stub, diagnostic Linux. Hosted Stage 2 handled all 11 xART requests
-      and restored enrolment. Both 16-byte and 32-byte challenges passed 4/4 signature
-      checks, log match and tamper rejection. Apple certificate chain unchecked. Saved
-      boot restored. Default attestation pending.
+    kernel: c8ac7b988c5a487da6bf1caf6f09560b988ffa2d
+    note: One-time paired trial accepted both challenges with a 728-byte sealed log.
+      Wrong nonces, earlier logs and wrong DTB and U-Boot witnesses rejected. Kernel-only
+      control rejected. Default boot and remote challenge pending.
     state: partial
   boot-kbd-internal:
     aura: dev-048369eb64c8
