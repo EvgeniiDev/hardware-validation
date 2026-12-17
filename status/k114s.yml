@@ -217,12 +217,12 @@ features:
     state: working
   egpu:
     aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/7cd842b00fd7de8c3fd523508276e45e5b533ee0/evidence/k114s/20261216-egpu-arc-a380-day.md
+    by: EGPU-A380
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-egpu-a380-full.md
     issue: https://github.com/aurora-silicon/linux/issues/4494
-    kernel: 07adaadd88abfb8a267ce1dbe38487df10395319
-    note: Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
+    kernel: 07adaadd88ab
+    note: 'Hot-unplug of the idle GTX 1080 on the right Thunderbolt port faulted in
       TTM on saved 3d1b89ee. PCI removal stalled and reboot hung (linux#5794). A tether
       reset restored the saved boot. Separately, e1d509f9 passed 8 NVK, 8 Zink and
       10 fresh-client runs. The final five minutes averaged 1685 MHz, with a peak
@@ -254,7 +254,17 @@ features:
       passed 10/10 twice. Compute stalled once at pass 7 in a BCS0 2 MiB migration
       (CCS blit), with DART faults after reset and a wedge. With DMA tracing on, compute
       passed 3/3 and every unmap followed job completion. Both returned automatically
-      to a verified saved boot. Desktop and removal remain open.
+      to a verified saved boot. Desktop and removal remain open. On 17 December (trial
+      f6038341, saved return 72469da6, 07adaadd + out-of-tree xe.ko): default-cmdline
+      auto-bind passed (#6343); ReBAR step-down (#6710) stepped 8192->512 MiB and
+      restored 256 MiB cleanly (blocked at 4096 MiB by DG2 switch port 0003:03:00.0
+      8086:4fa1 8 MiB BAR0); non-posted smem placement (#6709) eliminated vram0<->gtt
+      thrashing (gtt_to_vram0_2m 46->0 copy, 47->0 compute), with 5/5 untraced ANV
+      compute stress PASS in 159-187 ms (0 stalls) and Vulkan H.264 decode PASS (480p
+      30/30, 1080p 60/60 bit-identical). Iris headless GL (EGL/GBM) failed with bcs1
+      (guc_id=1) seqno=-127 timeout despite RING_HEAD==RING_TAIL==904 and 0 DART faults
+      (lrc->seqno_bo remained -128). Hotplug, deep sleep, and external display remain
+      open.'
     state: partial
   ext-display:
     aura: 1.0.0b19
