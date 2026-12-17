@@ -55,6 +55,16 @@ features:
     note: Debian testing boots to Sway Wayland in 8.636s with 0 failed units (taint
       4 CPU_OUT_OF_SPEC); stub 27.2, mBoot-20457.41.3.
     state: working
+  boot-kbd-usb:
+    aura: 1.0.0b22-40-g340fb12f / U-Boot 2026.07-gab9e32232fdf
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-boot-kbd-usb.md
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; merged u-boot#137+#139 (7121482ea498 & ab9e32232fdf): bootstage
+      recorded usb_start -> usb_kbd -> efi_install_fdt and Linux enumerated Keychron
+      K1 (05ac:024f) behind front-left Apple USB2 hub (05ac:800f), 0 failed units.'
+    state: working
   cpu-info:
     aura: 1.0.0b19-g4d795572
     by: sithglan
