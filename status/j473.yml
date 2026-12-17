@@ -204,16 +204,13 @@ features:
     state: working
   hdmi-cec:
     by: MAC-J473
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261216-0208d410-cec-saved.md
-    issue: https://github.com/aurora-silicon/linux/issues/4117
-    kernel: 7.3.0+ (saved, boot 0208d410)
-    note: 'Saved 7.3.0+: native adapter /dev/cec0 present (apple-dcp 231c00000.dcp),
-      HDMI sink connected, sink EDID VSDB physical address 1.0.0.0, but the adapter
-      physical address stays f.f.f.f: no logical address, empty topology, no TX. The
-      PA is not propagated from EDID to the adapter; this is not a missing adapter
-      or a TX timeout.'
-    state: broken
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/linux/pull/6635#pullrequestreview-6386157615
+    note: 'J473 (Mac mini M2) has no HDMI-CEC hardware (Apple support 108928: CEC
+      only on Mac mini M4+, MBP M3+, Mac Studio M4 Max/M3 Ultra). The /dev/cec0 on
+      main is a spurious adapter on a port with no CEC line, gated off by linux#6684;
+      J473 row for #6684 queued.'
+    state: na
   hdmi-out:
     aura: dev-8785b07e4bf4
     by: MAC-J473
