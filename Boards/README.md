@@ -43,7 +43,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j514m`](j514m.md) | MacBook Pro 14" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 14.2" 3024x1964 120 Hz | [0/71 working](../Series/M3.md) |
 | [`j516m`](j516m.md) | MacBook Pro 16" M3 Max (14-core) | [M3 Max (14-core CPU)](../Chips.md#m3-max-14-core-cpu) |  | 16.2" 3456x2234 120 Hz | [0/71 working](../Series/M3.md) |
 | [`j575d`](j575d.md) | Mac Studio M3 Ultra | [M3 Ultra](../Chips.md#m3-ultra) |  |  | [0/57 working](../Series/M3.md) |
-| [`j616s`](j616s.md) | MacBook Pro 16" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 16.2" 3456x2234 120 Hz | [0/74 on pin (60 stale)](../Series/M4.md) |
+| [`j616s`](j616s.md) | MacBook Pro 16" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 16.2" 3456x2234 120 Hz | [0/74 on pin (61 stale)](../Series/M4.md) |
 | [`j713`](j713.md) | MacBook Air 13" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/65 on pin (52 stale)](../Series/M4.md) |
 | [`j604`](j604.md) | MacBook Pro 14" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 14.2" 3024x1964 120 Hz | [0/73 working](../Series/M4.md) |
 | [`j715`](j715.md) | MacBook Air 15" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/65 working](../Series/M4.md) |
