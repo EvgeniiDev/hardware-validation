@@ -47,3 +47,15 @@ The J316s USB event device had `ID_INPUT_KEY=1` alone among the key classificati
 On the seven matching boots the on-disk image for the running release had the SHA-256 above. Six reported `/boot/vmlinuz-7.3.0+` via `grubby --default-kernel`. On J316s grubby returned only `/boot`, so we checked the saved GRUB ID `aurora-ref-7.3.0+` against the custom menu entry loading `/vmlinuz-7.3.0+`.
 
 All seven returned the same seven `apple_silicon` plugin results within the 19 attributes. Sep and Stage1Manifest reported `found`, Stage2 reported `not-found`, and BootChain, FullSecurity, RootLuks and CtrrPolicy reported `not-enabled`. The counts measure reporting coverage. The seven systems ran fwupd 2.1.10-1 with the aurora4 release and GNOME Control Center 51.1-1.fc45.aurora8 (K114s used 50.4-1.fc44.aurora7). J413 remained on the trial and is excluded.
+
+### J413 saved return at 06:12 AEDT
+
+After the trial, J413 booted the saved 7.3.0+ entry on firmware 27.2. The boot ID prefix stayed at `1eac53f6` throughout the check. The default path was `/boot/vmlinuz-7.3.0+` and its SHA-256 matched the seven saved images above. The package versions before and after the command were `fwupd-2.1.10-1.fc45.aarch64` and `gnome-control-center-51.1-1.fc45.aurora4.aarch64`.
+
+`fwupdmgr security --no-unreported-check --no-metadata-check --json` exited 1 with FwupdError 10, “Host Security ID (HSI) is not supported”. There were no attributes to count. This is the stock package baseline. The updated package and Settings still need separate verification.
+
+Linux registered the Apple MTP keyboard. U-Boot remained at 2026.07-g5c0d5fe1a222, so this return provides no candidate keyboard result.
+
+### MTP device tree check
+
+The [U-Boot ownership check](https://github.com/aurora-silicon/u-boot/blob/6d88db74b3d50b1cb44c84be9c273158bae687aa/arch/arm/mach-apple/rtkit_helper.c#L337-L352) requires `apple,rtkit-keep-running` for this exclusion. In the [c8ac7b98 trees](https://github.com/aurora-silicon/linux/tree/c8ac7b988c5a487da6bf1caf6f09560b988ffa2d/arch/arm64/boot/dts/apple), we inspected the compiled MTP nodes with `fdtget`. J413, J713, J616s, J700 and K114s lacked that property. J615 had it alongside the accepted `apple,t8122-mtp` compatible. None of these six inputs establishes a block at that check. Firmware state and successful keyboard initialization still require paired boot logs.
