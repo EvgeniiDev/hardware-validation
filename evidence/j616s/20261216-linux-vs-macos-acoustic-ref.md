@@ -69,4 +69,15 @@ Every 1/3-octave band from `125 Hz` to `12.5 kHz` matches macOS 27.0 within **`-
   - Warm (1.0 s gap, `n=5`): median **`192.0 ms`** (`181–202 ms`)
   - Idle-suspended (6.5 s gap, `n=4`): median **`255.5 ms`** (`241–268 ms`, `+63.5 ms` over warm)
   - Cold (32 s idle, `n=1`): **`248.0 ms`** (`+56.0 ms` over warm)
-- **Known `#417` signature on stock `aurora5` + `SGV2 0.75`:** Cold/idle bursts measured `306–317 ms` vs `348 ms` warm (`~32–42 ms` lost opening), and `idle_4` showed a `~20 ms` mid-opening zero-gap after the first `19 ms` — matching the PipeWire async-slot-parity + pre-grant quantum issue fixed by merged `fedora-aurora#859` (`speakerguardd#419` + PipeWire Patch 1016).
+- **Start continuity on aurora5 with SGV2 0.75.** In the original analysis the cold and first three idle bursts lasted 306–317 ms against 348 ms warm. The fourth idle burst had a short opening followed by a much longer interruption than the initial 20 ms estimate suggested.
+
+### Fourth idle burst on both microphones
+
+The built-in mic detected 11 ms of tone followed by 96 ms below threshold. The independent J713 mic detected 22 ms followed by 86 ms below threshold. Tone returned at 107 and 108 ms respectively, relative to each mic’s first detection. Neither stream contained a run of 10 ms of digital zeros during this burst. The two recordings support an acoustic interruption. They cannot identify the cause or establish the behavior of later releases.
+
+| Mic | Longest dip on idle 4 | Longest dip across nine other bursts | Tone level 40–90 ms after detection |
+|---|---:|---:|---:|
+| J616s built-in | 96 ms | 0 ms | −39.3 dB |
+| J713 bench | 86 ms | 4 ms | −16.4 dB |
+
+For this continuity check, measure the combined magnitude of the 1 and 3 kHz Fourier bins in consecutive 1 ms windows. Use half the recording’s 99th percentile magnitude as the detection threshold. Count the longest consecutive stretch below threshold between the first and last detections in each burst. Compare median magnitude at 40–90 ms with 160–310 ms on the same mic. Across thresholds of 45%, 50%, 55% and 60%, the fourth idle dip lasted 96 ms locally and 68–86 ms on the bench. All other dips were at most 9 ms. Keep this historical [wake issue](https://github.com/aurora-silicon/speakerguardd/issues/417) separate from subsequent tests with different releases and stimuli.
