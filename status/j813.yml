@@ -94,6 +94,18 @@ features:
     note: apple-isp (/dev/video0 MacBook Air Camera) captures live frames cleanly
       via v4l2-ctl --stream-mmap.
     state: working
+  capture-privacy-overlay:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-capture-privacy-overlay.md
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17):
+      kernel capture_privacy (mode=1, camera=on, style=auto, panel_off=revoke) live
+      on card1-eDP-1/video0/pcmC0D0c (=kernel); verified off -> mic (1444 25 14 14
+      dot) -> camera -> both -> idle off (uncovered=0), ratchets refuse downgrade
+      (EPERM), DPMS-off revokes both mic and camera (-19), 0 faults.'
+    state: working
   center-stage:
     aura: 1.0.0b21.3-ga50b4a4c
     by: sithglan
@@ -376,6 +388,17 @@ features:
       v4l2convert passes NV12 640x480 -> BGRA 1:1 (640x480), 2x downscale (320x240),
       and upscale (1280x720) with non-zero output frames and 0 DART/scaler faults.
     state: working
+  secure-boot:
+    aura: 1.0.0b21.3-ga50b4a4c
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-secure-boot-baseline.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with
+      5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off,
+      lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.'
+    state: partial
   sensors-aop:
     aura: 1.0.0b21-g500e5111
     by: sithglan

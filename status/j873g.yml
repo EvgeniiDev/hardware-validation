@@ -26,6 +26,18 @@ features:
       90 s quiet idle): 12 cores, 32/32 workloads completed, 0 kernel warnings, 0
       failed units (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-bench-cpu.md).'
     state: working
+  bench-gpu:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-bench-gpu.md
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17)
+      + Mesa 27.0.0~devel.202612170409.e26a82586e1-1. Geekbench 6.7.1 Preview GPU
+      on Apple M6 (G18G B1): 8/8 Vulkan (https://browser.geekbench.com/v6/compute/7019724)
+      and 8/8 OpenCL rusticl (https://browser.geekbench.com/v6/compute/7019730), 0
+      GPU faults, 0 failed units.'
+    state: working
   bluetooth:
     aura: 1.0.0b19-g4d795572
     by: sithglan
@@ -393,6 +405,17 @@ features:
     note: T8152 MSR26 apple-scaler merged in linux#5276; NV12->AB24 and BA24 DMA-BUF
       conversions verified on J873g.
     state: working
+  secure-boot:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-secure-boot-baseline.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with
+      5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off,
+      lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.'
+    state: partial
   sep:
     aura: 1.0.0b19-g4d795572
     by: sithglan

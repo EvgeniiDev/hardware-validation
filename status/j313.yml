@@ -311,6 +311,17 @@ features:
       1:1 (640x480), 2x downscale (320x240), and NV12->BA24 upscale (1280x720) with
       exact output pixels and zero DART faults.
     state: working
+  secure-boot:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-secure-boot-baseline.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with
+      5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off,
+      lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.'
+    state: partial
   sensors-aop:
     aura: 1.0.0b21-g500e5111
     by: sithglan

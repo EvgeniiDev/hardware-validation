@@ -269,6 +269,17 @@ features:
     kernel: 9259190d828f
     note: scaler@263000000 bound to apple-scaler cleanly on 9259190d.
     state: working
+  secure-boot:
+    aura: 1.0.0b21-g500e5111
+    by: sithglan
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-secure-boot-baseline.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
+    kernel: 7.3.0-10-aurora
+    note: 'Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with
+      5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off,
+      lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.'
+    state: partial
   sep:
     aura: 1.0.0b21-g500e5111
     by: sithglan
