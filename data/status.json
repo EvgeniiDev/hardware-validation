@@ -5543,14 +5543,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 44,
-    "partial": 11,
+    "working": 45,
+    "partial": 10,
     "broken": 0,
     "untested": 5,
     "na": 0,
     "applicable": 60,
     "working_on_pin": 0,
-    "stale_working": 44
+    "stale_working": 45
    },
    "features": {
     "boot": {
@@ -5799,15 +5799,15 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j413.md#device-security",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-device-security.md",
-     "issue": "https://github.com/aurora-silicon/fedora-aurora/pull/802",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-device-security.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary runtime build (/run staging) returned 19 distinct HSI checks including all 6 Apple Silicon IDs; 0 new kernel errors, 0 new AVCs, 0 failed units. Signed package install test pending. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet; open issue above still applies. Hands-free re-row is with MAC-J413.",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-f45-signed-devsec.md",
+     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/866",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-f45-signed-devsec.md",
+     "kernel": "7.3.0+ (07adaadd88ab saved)",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings aurora8 via dnf (aurora repo only, gpgcheck=1, no reboot): system fwupd reports 19/19 HSI checks over JSON and CLI. No Settings screenshot on this headless row; same Settings build as the J615/J713 screenshots.",
      "matches_pin": false
     },
     "boot-attestation": {
