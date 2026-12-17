@@ -8323,14 +8323,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 52,
-    "partial": 7,
+    "working": 51,
+    "partial": 8,
     "broken": 0,
     "untested": 4,
     "na": 0,
     "applicable": 63,
     "working_on_pin": 0,
-    "stale_working": 52
+    "stale_working": 51
    },
    "features": {
     "boot": {
@@ -8471,14 +8471,15 @@
      "matches_pin": false
     },
     "mics": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#mics",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-silent-starts.md#j615",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/speakerguardd/issues/431#issuecomment-7824354951",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/431",
+     "url": "https://github.com/aurora-silicon/speakerguardd/issues/431#issuecomment-7824354951",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2, sgv2.mic.j615 default built-in input. 336000 mono samples at 48 kHz, ambient RMS -53.03 dBFS, peak -40.91 dBFS, 0 full-scale samples.",
+     "note": "Firmware 27.2, Fedora 45 SGV2 0.82. The default microphone supplied 893440 frames at 48 kHz to an in-memory counter. Four 55.31–56.25 ms runs of zeros after startup coincided with four changes from 1024 to 512 frames during two muted speaker cycles. Cleanup check exited 1 on pw-dump.",
      "matches_pin": false
     },
     "mic-lid-disconnect": {
