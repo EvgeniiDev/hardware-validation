@@ -574,9 +574,10 @@ features:
     state: working
   wifi:
     aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial a7541c8e
-      + saved c6aec32c PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    by: RyanTheTide
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-6738-pcie-deep.md
+    kernel: 1e4a79d6f570
+    note: FW 27.2 linux#6738. brcmfmac returned and gateway ping passed on both deep
+      wakes. No D3hot-to-D0 errors.
     state: working
