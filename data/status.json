@@ -12583,14 +12583,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 51,
-    "partial": 10,
+    "working": 52,
+    "partial": 9,
     "broken": 1,
     "untested": 3,
     "na": 0,
     "applicable": 65,
     "working_on_pin": 0,
-    "stale_working": 51
+    "stale_working": 52
    },
    "features": {
     "boot": {
@@ -12877,15 +12877,15 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#device-security",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-f45-signed-settings.md",
      "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/866",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "27.2 stub, Fedora PR 805 final head 2a9e0e186c6c. Temporary fwupd aurora4 and Settings aurora8 verified 19 individual checks on saved EDGE. Signed package installation and retest pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-f45-signed-settings.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings aurora8 via dnf: installed Settings shows all 19 checks, overall rating 'not available' instead of failure; CLI 19/19.",
      "matches_pin": false
     },
     "boot-attestation": {
