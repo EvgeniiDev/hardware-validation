@@ -153,25 +153,24 @@ features:
       detected, Wake-on: g, 10.55.0.5/24 UP pre-sleep and post-3x-deep-sleep'
     state: working
   ext-display:
-    aura: 1.0.0b21-10-gf05476d7
+    aura: 1.0.0b22.1
     by: DjDeveloperr
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-paired-74.md
     kernel: c8ac7b988c5a
-    note: '27.2 stub, ALARM #787. Apple HDMI-A-1 1920×1280 at 60 Hz and dock DP-3
-      3840×2160 at 120 Hz had simultaneous nonblack scanout on separate CRTCs at startup
-      and 83 seconds later.'
+    note: 27.2 stub, paired -74 with b22.1. Simultaneous Apple HDMI 1920×1280 at 60
+      Hz and DP-3 3840×2160 at 120 Hz. Nonblack scanout on both CRTCs twice, 52 seconds
+      apart.
     state: working
   ext-display-max:
-    aura: 1.0.0b21-10-gf05476d7
+    aura: 1.0.0b22.1
     by: DjDeveloperr
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-paired-74.md
     issue: https://github.com/aurora-silicon/linux/issues/6672
     kernel: c8ac7b988c5a
-    note: '27.2 stub, ALARM #787. Two of three Apple displays verified together, native
-      HDMI and one rear Thunderbolt display. The RTX output is separate. A second
-      rear display remains unverified.'
+    note: 27.2 stub, paired -74 with b22.1. Two Apple outputs active together. A third
+      Apple display remains unverified. RTX output excluded.
     state: partial
   gpu:
     aura: 1.0.0b20-g12c923bf
@@ -222,15 +221,15 @@ features:
       needs a responding peer.'
     state: partial
   hdmi-out:
-    aura: 1.0.0b21-10-gf05476d7
+    aura: 1.0.0b22.1
     by: DjDeveloperr
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-paired-74.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/176
     kernel: c8ac7b988c5a
-    note: '27.2 stub, ALARM #787. Built-in HDMI passed boot with the sink attached,
-      HPD high and nonblack 1920×1280 60 Hz scanout alongside the dock. Physical hotplug
-      remains untested.'
+    note: 27.2 stub, paired -74 with b22.1. HPD high and nonblack scanout at 1920×1280
+      60 Hz with native HDMI attached at boot alongside dock DP. Physical hotplug
+      untested.
     state: partial
   headphones:
     aura: 1.0.0b19-g06c581d1
@@ -385,22 +384,23 @@ features:
       active across s2idle and deep sleep (boot object resumes 0 -> 1)'
     state: working
   stub-272:
-    aura: 1.0.0b20-g12c923bf
-    by: DjDeveloperr
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log
-    kernel: 8537edfad77b
-    note: os-fw-version=27.2, system-fw-version=27.2, iboot=mBoot-20457.41.3, stage2=1.0.0b20-g12c923bf
-    state: working
-  tb-display-tunnel:
-    aura: 1.0.0b21-10-gf05476d7
+    aura: 1.0.0b22.1
     by: DjDeveloperr
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-beta-hdmi.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-paired-74.md
     kernel: c8ac7b988c5a
-    note: '27.2 stub, ALARM #787. Dell S2725QC through the dock on dpin0 at 3840×2160
-      120 Hz alongside native HDMI. Active scanout and sink frequency agree. No sleep
-      test.'
+    note: 'OS and system firmware both 27.2 with ALARM #787 and #789, U-Boot #141
+      and the preserved development Stage 1. The SEP handoff reported warm and attached.'
+    state: working
+  tb-display-tunnel:
+    aura: 1.0.0b22.1
+    by: DjDeveloperr
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-paired-74.md
+    kernel: c8ac7b988c5a
+    note: 27.2 stub, paired -74 with b22.1. Dell S2725QC on dpin0 via the rear dock,
+      3840×2160 at 120 Hz alongside native HDMI. DDC confirms 120 Hz. Sleep stayed
+      inhibited.
     state: working
   tb-p2p:
     aura: 1.0.0b13-g5dcf62d0
