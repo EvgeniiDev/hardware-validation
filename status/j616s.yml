@@ -188,16 +188,18 @@ features:
       unconfirmed).'
     state: working
   device-security:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261214-device-security.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
-    kernel: 735485e60c8c
-    note: Fedora 45 ARM64 PR 802 RPM binaries ran temporarily on the saved boot. All
-      19 checks visible under Xvfb, no overall rating. Signed feed deployment and
-      installed test pending.
-    state: partial
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261217-f45-signed-devsec.md
+    kernel: 07adaadd88ab
+    note: 'Signed F45 Testing upgrade (no reboot, HD-J616S-DEVSEC-2347): fwupd 2.1.10-1.fc45.aurora4
+      (+2 plugins) and gnome-control-center 51.1-1.fc45.aurora8 (+filesystem), rpm
+      -V clean. fwupdmgr security --force --json reports 20 attributes across 19 unique
+      AppstreamIds (Apple.Sep=found, Apple.Stage1Manifest=found, Iommu=enabled, Kernel.Swap=enabled,
+      Uefi.BootserviceVars=locked, Uefi.MemoryProtection=locked; HSI:INVALID:arch[aarch64]).
+      Before/after pins unchanged (boot 80d1eff9, Enforcing, 0 failed, fwupd restored
+      inactive).'
+    state: working
   display:
     date: '2026-12-16'
     evidence: evidence/j616s/20261216-stable-9259190d.md
