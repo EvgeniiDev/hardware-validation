@@ -72,19 +72,18 @@ features:
       0 Oops/WARN, aurora-diag@9814ad3 39 pass / 9 of 11 suites pure pass (evidence/j700/rtb1-90175092.txt).'
     state: working
   boot-attestation:
-    aura: dev-8785b07e4bf4
+    aura: dev-0b515fe4 (aura#904 + ESP identity trial)
     by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-boot-attestation.md
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-boot-attestation-stage2-trial.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 07adaadd88ab
-    note: Platform 231d2c88 passed 14 synthetic tests including the proposed v1 device
-      challenge. Distributions 1a9c590e with Platform 37e0b92b accepted 4 fixtures
-      and refused 48 changes across 8 ASIG records. No saved TPM or firmware log.
-      Hardware admission remains closed. DMA audit 44dd5c05 passed default only. Re-confirmed
-      on 8537edfad77b (/dev/sep-key present, /dev/tpm0 and binary_bios_measurements
-      absent; evidence/j700/20261216-gaps-rt-mesh-security.log).
-    state: broken
+    kernel: fbdfe8e19eb1
+    note: 'Stage 2 attached to the SEP on a one-shot diagnostic boot (6536dbg kernel,
+      t8140 DTB with sep-handoff-version 1), OS identity read from the ESP: Touch
+      ID kept (3 identities), 16 and 32 byte challenges 4/4 signatures, sealed log
+      match, tamper rejected, strict offline verify PASS. Apple certificate chain
+      unchecked. Saved boot restored. Default attestation pending.'
+    state: partial
   boot-kbd-internal:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
