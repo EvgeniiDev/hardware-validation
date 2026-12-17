@@ -13729,9 +13729,9 @@
    ],
    "counts": {
     "working": 40,
-    "partial": 7,
+    "partial": 8,
     "broken": 1,
-    "untested": 6,
+    "untested": 5,
     "na": 1,
     "applicable": 54,
     "working_on_pin": 0,
@@ -13910,6 +13910,18 @@
      "kernel": "8537edfad77b",
      "aura": "1.0.0b20-g12c923bf",
      "note": "unmodified linux@main 8537edfad77b: apple_sep active (aurora-sep.service active/exited, aurora-sep.timer active/running), /dev/hwrng read 32 bytes cleanly",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md#device-security",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-device-security.md",
+     "issue": "https://github.com/aurora-silicon/linux/issues/4021",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261217-device-security.md",
+     "kernel": "e5ad5200035c",
+     "aura": "1.0.0b21-10-gf05476d7",
+     "note": "27.2 stub, restored ALARM -73 KDE system. Isolated fwupdtool reported 14 attributes including SEP and Stage 1 manifest found, IOMMU enabled and missing UEFI data. Installed daemon and GNOME panel unverified.",
      "matches_pin": false
     },
     "boot-attestation": {
@@ -19169,13 +19181,13 @@
     "wifi7": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#wifi7",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-787-efi.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/4730",
      "url": "https://github.com/aurora-silicon/linux/issues/4730",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
-     "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: apple_centauri_t6050 (fw Rev 92.4.3 PrxB1) registers HE on 2.4/5/6 GHz (59 6 GHz channels) with no EHT / 320 MHz / MLO capabilities in iw phy phy0 info.",
+     "kernel": "c8ac7b988c5a487da6bf1caf6f09560b988ffa2d",
+     "aura": "1.0.0b22.1",
+     "note": "OS FW 27.2, Stage 1 b21. Both direct b21 and paired b22.1 EFI boots exposed HE in three bands, with no EHT, 320 MHz or MLO in iw phy phy0 info. Only the EFI boot lost secondary CPUs.",
      "matches_pin": false
     },
     "bluetooth": {
@@ -19192,13 +19204,13 @@
     "thread": {
      "state": "broken",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#thread",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-787-efi.md",
      "issue": "https://github.com/aurora-silicon/linux/issues/2390",
      "url": "https://github.com/aurora-silicon/linux/issues/2390",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
-     "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: no 802.15.4 / wpan interface exposed on Apple N1; 0000:01:00.1 [106b:1902] is claimed internally by apple_centauri_t6050.",
+     "kernel": "c8ac7b988c5a487da6bf1caf6f09560b988ffa2d",
+     "aura": "1.0.0b22.1",
+     "note": "OS FW 27.2, Stage 1 b21. No IEEE 802.15.4 PHY or wpan interface on direct b21 or paired b22.1 EFI. The direct boot had all 18 CPUs online.",
      "matches_pin": false
     },
     "input": {
