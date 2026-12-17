@@ -2111,14 +2111,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 46,
-    "partial": 5,
+    "working": 47,
+    "partial": 4,
     "broken": 0,
     "untested": 10,
     "na": 5,
     "applicable": 61,
     "working_on_pin": 0,
-    "stale_working": 46
+    "stale_working": 47
    },
    "features": {
     "boot": {
@@ -2402,15 +2402,15 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#device-security",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-device-security-recheck.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-device-security-signed.md",
      "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/866",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-device-security-recheck.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-device-security-signed.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 saved default 2026-12-17: stock fwupd 2.1.10-1.fc45 still installed, HSI code 10. No Aurora fwupd is published to the repo. The /run build of fwupd from #802 gave 18 HSI checks on 12-15. Signed package publication is tracked in #866 (MAC-J615).",
+     "note": "fwupd 2.1.10-1.fc45.aurora4 + gnome-control-center 51.1-1.fc45.aurora8 from F45 Testing, no reboot: 20 HSI attrs, Settings 19 rows",
      "matches_pin": false
     },
     "boot-attestation": {
