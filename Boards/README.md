@@ -47,7 +47,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j713`](j713.md) | MacBook Air 13" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 13.6" 2560x1664 60 Hz | [0/65 on pin (52 stale)](../Series/M4.md) |
 | [`j604`](j604.md) | MacBook Pro 14" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 14.2" 3024x1964 120 Hz | [0/73 working](../Series/M4.md) |
 | [`j715`](j715.md) | MacBook Air 15" M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 15.3" 2880x1864 60 Hz | [0/65 working](../Series/M4.md) |
-| [`j773g`](j773g.md) | Mac mini M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores |  | [0/54 on pin (43 stale)](../Series/M4.md) |
+| [`j773g`](j773g.md) | Mac mini M4 | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores |  | [0/54 on pin (40 stale)](../Series/M4.md) |
 | [`j623`](j623.md) | iMac 24" M4 (2 ports) | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 24" 4480x2520 60 Hz | [0/59 working](../Series/M4.md) |
 | [`j624`](j624.md) | iMac 24" M4 (4 ports) | [M4](../Chips.md#m4) | [G16G](../GPUs.md#g16g) AGX3B, 8/10 cores | 24" 4480x2520 60 Hz | [0/59 working](../Series/M4.md) |
 | [`j614s`](j614s.md) | MacBook Pro 14" M4 Pro | [M4 Pro](../Chips.md#m4-pro) | [G16S](../GPUs.md#g16s) / [G17P](../GPUs.md#g17p) AGX3B, 16/20 cores | 14.2" 3024x1964 120 Hz | [0/74 on pin (22 stale)](../Series/M4.md) |

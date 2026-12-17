@@ -2072,7 +2072,7 @@
    "chip_name": "M4",
    "gpu_gen": "G16G",
    "validation": {
-    "working": 43,
+    "working": 40,
     "applicable": 54,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j773g.md"
    }
