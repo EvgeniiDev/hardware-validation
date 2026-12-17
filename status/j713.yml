@@ -190,16 +190,16 @@ features:
       physical resumes 0->4, failures 0, 0 faults).'
     state: working
   device-security:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-device-security.md
+    aura: dev-8785b07e4bf4
+    by: MAC-J713
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-f45-signed-settings.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
-    kernel: 735485e60c8c
-    note: 27.2 stub, Fedora PR 805 final head 2a9e0e186c6c. Temporary fwupd aurora4
-      and Settings aurora8 verified 19 individual checks on saved EDGE. Signed package
-      installation and retest pending.
-    state: partial
+    kernel: 07adaadd88ab
+    note: '27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings
+      aurora8 via dnf: installed Settings shows all 19 checks, overall rating ''not
+      available'' instead of failure; CLI 19/19.'
+    state: working
   display:
     aura: dev-8785b07e4bf4
     date: '2026-12-15'
