@@ -1,0 +1,123 @@
+J714s / Apple M5 Pro / G17S B1 / OS firmware 27.2
+Uninstrumented GRUB-specific CTXR test, 2026-12-17 UTC
+
+This one-shot tested the upstream U-Boot candidate on the internal SSD.
+Stage 1 remained at b21. Stage 2 b22.1 loaded the J714s DTB and U-Boot.
+GRUB 2.14-5 EFI used the plain arm64 Image and separate initramfs with
+the live EFI device tree. The saved command line included nokaslr and
+the entry added a diagnostic path marker. No DT override. The boot used
+the same GRUB executable, GRUB configuration, kernel, DTB and initramfs
+as the preceding instrumented trial. Only the U-Boot payload changed.
+The repinned U-Boot package and other boot paths, including shim and UKI, were outside
+this test. No sleep, policy change or attestation test ran.
+
+Linux c8ac7b988c5a487da6bf1caf6f09560b988ffa2d (ALARM #787)
+Aura a20f83509823f349ed27460166d2e54b02e7c40f (ALARM #789)
+U-Boot base 1f43cd77e1c9faf46593b1d6f52da8aa9c9e901c plus ctxrgrub4.diff
+
+SHA-256 inputs and deployed artifacts
+4d0ac797357eb53eb4b687616fdf6fbe749db81a4164c25994708793b589abe0  ctxrgrub4.bin
+adc7b924aac5ae1a7467f516379235e9914564efd72c5f7fcdbcda77ce707308  ctxrgrub4.diff
+8a723d11116454d2cfb72a4b88759ac3e6c1a2768c7d9a39122c9b84f18f0a15  linux-aurora-7.3.0.aurora1-74-aarch64.pkg.tar.xz
+4eb5ee4ef70da88f5dd04fcc936a23837a1b31817293b891fc1474baf8655614  t6050-j714s.dtb
+a17fc4811be41df1540458791f3c5d578324987699251cc4f04291813943f1f5  aura.bin
+47b7fa57416051a5a133aa3084f8ad82b1f314498067993d325a83ff18aa2b7f  grub4.gz
+503d697c5d91194610936a486c7bbb19f38d9d054ecb87779c9eedb3b4318a3e  /boot/EFI/BOOT/BOOTAA64.EFI
+226380bb444453816a56d583ad49521b42a4a08eaf7a52f73ae7c8cfa122ff40  /boot/EFI/BOOT/grub.cfg
+12b99e501d0989b544b21603ff29eb8e1011666c406e62c99c86e7575ee5557d  /boot/aurora-linux/b22j714/Image
+d211ca37d559b429353f22850ba6225ece9d395c3447221d613a9996e6b2f62f  /boot/aurora-linux/b22j714/initramfs.img
+6da41f18311a6180d89180f4b019fe73639e2e5b17857f74a1bcb5a0c2386eb3  /boot/m1n1/b22j714.bin
+
+Trial result at 20:23 UTC
+aurora,placement-trace absent
+GRUB marker matched
+selector consumed
+{"name":"eDP-1","width":3024,"height":1964,"refreshRate":120.00000,"dpmsStatus":true,"disabled":false}
+kernel 7.3.0-1-74-ARCH EFI True nokaslr True
+compatible apple,j714s apple,t6050 apple,arm-platform
+aurora,os-fw-version 27.2
+aurora,system-fw-version unknown
+aurora,aura-stage1-version 1.0.0b21
+aurora,aura-stage2-version 1.0.0b22.1
+u-boot,version 2026.07-ctxrgrub4
+window bytes 16 size MiB 128.0 s2r-mailbox True
+DT CPU nodes 18 enabled 18 with OPP 18
+possible 0-17
+present 0-17
+online 0-17
+cpufreq policies 3 render nodes 1
+efi: EFI v2.11 by Das U-Boot
+ctxr-execmem: reserved exec window [<redacted>, +128 MiB), enforcing
+smp: Brought up 1 node, 18 CPUs
+ctxr-execmem: executable pool: 91 MiB usable in 2 range(s) of a 128 MiB window (36 MiB already reserved)
+Offsets are bytes from the start of the CTXR window. End offsets are exclusive.
+Kernel code relative bytes 0 31916032 inside True
+Kernel data relative bytes 34275328 38273024 inside True
+SEP identity chosen
+CTXR enforced 1 pool 1 errors 0
+apple_soc_cpufreq loaded build ID verified 282b8394982dad4fbb73595caa61691e603dcb46
+macsmc_hwmon loaded build ID verified e419593c7f9d7f04a23c30ffec1c05d9e7ce1361
+appledrm loaded build ID verified f648802c22696e0352cf61d612011adeeaec6817
+apple_sep loaded build ID verified 56f4d47f6b840ba7cf2b3aa3886902aaf600bd91
+aurora loaded build ID verified 38f821651bbf8047b9d7279246a7cb93272524a5
+EFI CTXR and loaded modules verified
+policy0 CPUs 0 1 2 3 4 5, driver apple-cpufreq, frequency states 16
+policy12 CPUs 12 13 14 15 16 17, driver apple-cpufreq, frequency states 21
+policy6 CPUs 6 7 8 9 10 11, driver apple-cpufreq, frequency states 16
+GPU module /lib/modules/7.3.0-1-74-ARCH/kernel/drivers/gpu/drm/asahi/aurora.ko
+renderD128
+SEP ready in 829 ms: 12 endpoints
+
+Headless Vulkan verification on AC, 15 W input limit. All sinks at zero and muted.
+Null audio routing. No performance claim.
+baf9238b798db25d6774ca7430ea972fb5d96a99c8371d00d3274677e8a63327  deqp-vk
+03b839137c705b2c0e8896db55f9e72075c0710dfb9192265001cce5fa2e396f  libvulkan_aurora.so
+vulkan-cts-1.4.7.1 0d18b347943e5e843529a05c95220e27fe30c538 pristine tagged source
+	apiVersion         = 1.4.370
+	deviceName         = Apple M5 Pro (G17S B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 27.0.0-devel, Borealis
+Test case 'dEQP-VK.api.smoke.asm_triangle'..
+  Pass (Rendering succeeded)
+Test case 'dEQP-VK.api.smoke.asm_triangle_no_opname'..
+  Pass (Rendering succeeded)
+Test case 'dEQP-VK.api.smoke.compute'..
+  Pass (Pass)
+Test case 'dEQP-VK.api.smoke.create_sampler'..
+  Pass (Creating sampler succeeded)
+Test case 'dEQP-VK.api.smoke.create_shader'..
+  Pass (Creating shader module succeeded)
+Test case 'dEQP-VK.api.smoke.transfer'..
+  Pass (Pass)
+Test case 'dEQP-VK.api.smoke.triangle'..
+  Pass (Rendering succeeded)
+Test case 'dEQP-VK.api.smoke.unused_resolve_attachment'..
+  Pass (Rendering succeeded)
+  Passed:        8/8 (100.0%)
+  Failed:        0/8 (0.0%)
+  Not supported: 0/8 (0.0%)
+  Warnings:      0/8 (0.0%)
+  Waived:        0/8 (0.0%)
+GPU fault recovery job-failure
+before 0 0 0
+after 0 0 0
+
+Rollback verified at 20:24:11 UTC
+kernel 7.3.0-m5-pr67 EFI False nokaslr True
+aurora,aura-stage1-version 1.0.0b21
+aurora,aura-stage2-version 1.0.0b21
+online 0-17
+cpufreq policies 3 render nodes 1
+/boot/aurora-linux/current/Image.gz: OK
+/boot/aurora-linux/current/j714s.dtb: OK
+/boot/aurora-linux/current/initrd.gz: OK
+/boot/aurora-linux/current/krel: OK
+/boot/aurora-linux/current/aura-esp.bin: OK
+/boot/aurora-linux/current/vars.txt: OK
+/boot/m1n1/boot-ctxr.bin: OK
+/boot/EFI/AURORA-FIFO/BOOTAA64.EFI: OK
+/boot/ubootefi.var: OK
+/boot/aura-try: OK
+Restored spent selector. Trial modules, EFI files and temporary staging removed.
+Stock PID 1 watchdog active at 60 s. Independent rollback timer inactive.
+AC online. Audio sinks at zero and muted. No reset or sleep test.
