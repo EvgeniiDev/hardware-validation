@@ -15,7 +15,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Audio over HDMI / DisplayPort (incl. multichannel) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-msi-audio.md) |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-hdcp-msi-735485e6.md) |
 | GPU full clocks + GL/Vulkan | [✅⏳](evidence/j700/20261216-stable-9259190d.md) |
-| GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [⚠️](https://github.com/aurora-silicon/linux/issues/5996) |
+| GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-rt-installed-5996.md) |
 | Speakers (speakerguardd v2) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/416) |
 | Headphone jack | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md) |
 | Microphones (HQ default, LP hidden) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
@@ -65,11 +65,10 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Bootloader keyboard: internal (U-Boot and GRUB) | [⚠️](https://github.com/aurora-silicon/u-boot/pull/119) |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 
-0 of 56 applicable cells working on target pin (49 stale working, 0 not applicable).
+0 of 56 applicable cells working on target pin (50 stale working, 0 not applicable).
 
 ## Not working / partial
 
-- ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 stub and system. Installed Fedora 45 Mesa e186063e44 passes mesh 2/2 but lacks hardware RT. Same kernel with process-only 64e8a270a705 passes mesh 2/2, flow 6/6, pipeline updates 28/28 and CPU scene checks. Previous 26.6.2 Mesa 27 pass linked in evidence. (https://github.com/aurora-silicon/linux/issues/5996)
 - ⚠️ **j700** Speakers (speakerguardd v2): 27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30 dBFS, recorded THD 0.067/0.200%, 0 full-scale samples. Opening at 10–30 ms was 39.4 dB below warm relative to the body after idle (median, n=7, speakerguardd #417). (https://github.com/aurora-silicon/speakerguardd/issues/416)
 - ⚠️ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Stage 2 attached to the SEP on a one-shot diagnostic boot (6536dbg kernel, t8140 DTB with sep-handoff-version 1), OS identity read from the ESP: Touch ID kept (3 identities), 16 and 32 byte challenges 4/4 signatures, sealed log match, tamper rejected, strict offline verify PASS. Apple certificate chain unchecked. Saved boot restored. Default attestation pending. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 - ⚠️ **j700** Arm SME matrix unit (M4 / A18 Pro and later): Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf, arm64.nosme stopgap for SME-without-SVE userspace SIGILL; tracked in linux#5960): SYS_ID_AA64SMFR0_EL1 forced to 0, no sme in /proc/cpuinfo, sme_default_vector_length absent, prctl(PR_SME_GET_VL)=-1/EINVAL. Hardware SME/SME2 previously verified on 735485e6 (opt-in via id_aa64pfr1.sme=2). Re-confirmed on 8537edfad77b (no sme in /proc/cpuinfo, /proc/sys/abi/sme* absent; evidence/j700/20261216-gaps-rt-mesh-security.log). (https://github.com/aurora-silicon/linux/issues/5960)
