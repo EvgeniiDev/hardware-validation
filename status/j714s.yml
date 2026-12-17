@@ -464,14 +464,14 @@ features:
       = 80 Gb/s) to TREBLEET TBT5 eGPU (Intel JHL9480 Barlow Ridge 80G).'
     state: working
   thread:
-    aura: 1.0.0b21
+    aura: 1.0.0b22.1
     by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-787-efi.md
     issue: https://github.com/aurora-silicon/linux/issues/2390
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: no 802.15.4 / wpan interface exposed on Apple
-      N1; 0000:01:00.1 [106b:1902] is claimed internally by apple_centauri_t6050.'
+    kernel: c8ac7b988c5a487da6bf1caf6f09560b988ffa2d
+    note: OS FW 27.2, Stage 1 b21. No IEEE 802.15.4 PHY or wpan interface on direct
+      b21 or paired b22.1 EFI. The direct boot had all 18 CPUs online.
     state: broken
   touchid-internal:
     aura: 1.0.0b21
@@ -569,13 +569,13 @@ features:
       and live-discovers 6 GHz AP in iw scan (2.4GHz=19, 5GHz=3, 6GHz=1).'
     state: working
   wifi7:
-    aura: 1.0.0b21
+    aura: 1.0.0b22.1
     by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-787-efi.md
     issue: https://github.com/aurora-silicon/linux/issues/4730
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: apple_centauri_t6050 (fw Rev 92.4.3 PrxB1)
-      registers HE on 2.4/5/6 GHz (59 6 GHz channels) with no EHT / 320 MHz / MLO
-      capabilities in iw phy phy0 info.'
+    kernel: c8ac7b988c5a487da6bf1caf6f09560b988ffa2d
+    note: OS FW 27.2, Stage 1 b21. Both direct b21 and paired b22.1 EFI boots exposed
+      HE in three bands, with no EHT, 320 MHz or MLO in iw phy phy0 info. Only the
+      EFI boot lost secondary CPUs.
     state: broken
