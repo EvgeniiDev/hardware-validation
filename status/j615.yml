@@ -165,15 +165,15 @@ features:
     state: working
   device-security:
     aura: dev-8785b07e4bf4
-    by: RyanTheTide
+    by: MAC-J615
     date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-settings.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-signed-settings.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
     kernel: 07adaadd88ab
-    note: 27.2 stub. Installed Settings reports no physical hardware. Only temporary
-      Settings aurora8 with fwupd aurora4 displayed all 19 checks. All seven tested
-      binaries match the new F45 plan. Signed upgrade still pending.
-    state: partial
+    note: '27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings
+      aurora8 via dnf: installed Settings shows all 19 checks, overall rating ''not
+      available'' instead of failure; CLI 19/19.'
+    state: working
   display:
     aura: dev-c0f172cdac44
     by: MAC-J615
