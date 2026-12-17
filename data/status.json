@@ -8337,12 +8337,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#display",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/linux/pull/6636#issuecomment-7799875320",
-     "issue": "https://github.com/aurora-silicon/linux/issues/6627",
-     "url": "https://github.com/aurora-silicon/linux/pull/6636#issuecomment-7799875320",
-     "kernel": "809bcb88a1e6",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Fix linux#6636 MERGED 83a914b8 (12-17): J615 3/3 dark deep wakes actual_brightness 0 (parent 32), lit wake 32; J713 second-family row no regression. Saved default 07adaadd still lacks it; turns working when an EDGE/nightly with 83a914b8 is the J615 default",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-e2-nightly-83a914b8.md",
+     "issue": "https://github.com/aurora-silicon/linux/pull/6636",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-e2-nightly-83a914b8.md",
+     "kernel": "83a914b881b8",
+     "aura": "dev-c0f172cdac44",
+     "note": "linux#6636 dark-wake fix verified on nightly 83a914b8 one-shot (E2 PASS: DPMS Off -> actual_brightness 0 after deep wake). Default install 07adaadd does not have it yet; flips to working when the default rolls to a kernel >= 83a914b8.",
      "matches_pin": false
     },
     "notch": {
