@@ -173,14 +173,14 @@ features:
       disconnected.'
     state: working
   ext-display-max:
-    aura: 1.0.0b19
-    by: MAC-J473
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f22bb87b6aff89166d1db36fcf41c4762d9994da/evidence/j473/20261205-stock-fixtures.log
-    kernel: 1675a62307d2
-    note: Stub 27.2. HDMI-A-1 connected and enabled at 1920x1080. Both DP connectors
-      disconnected. A second active display is required for the two-sink row.
-    state: untested
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261213-dual-output-421d31d2.md
+    kernel: 421d31d215d7
+    note: 27.2 stub. Promoted EDGE on 13 Dec, DP-2 and HDMI-A-1 simultaneously enabled
+      with DPMS On before and after s2idle, DCP 2/2. Beta retest pending.
+    state: working
   gpu:
     aura: dev-8785b07e4bf4
     by: MAC-J473
