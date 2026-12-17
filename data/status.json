@@ -12071,13 +12071,13 @@
     "boot-attestation": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j616s.md#boot-attestation",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261217-boot-attestation.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261217-boot-attestation.md",
-     "kernel": "fbdfe8e19eb1 + logging (trial)",
-     "aura": "lab f8e43c0b (#909 + #906 code)",
-     "note": "Stage 2 read the pinned OS identity from the ESP, sealed the log and kept Touch ID (11 xART requests, 0 refused; 3 enrolment loads 0). 16- and 32-byte challenges passed the strict offline check: 4/4 signatures, sealed hashes, DTB + U-Boot, CoRIM, tamper rejected. Apple chain unchecked. Saved boot restored. Default attestation pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-boot-attestation.md",
+     "kernel": "c8ac7b988c5a487da6bf1caf6f09560b988ffa2d",
+     "aura": "1.0.0b21-ga50b4a4c",
+     "note": "Kernel-only trial verified four signatures per challenge. Strict verification rejected both missing and substituted logs. Prior paired diagnostic evidence linked. Default boot and remote challenge pending.",
      "matches_pin": false
     },
     "smc": {
@@ -12890,13 +12890,13 @@
     "boot-attestation": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot-attestation",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-boot-attestation.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-boot-attestation.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-boot-attestation.md",
-     "kernel": "fbdfe8e19eb1 + logging (trial)",
-     "aura": "dev-f3bec73c7210 (50aa692e3336 hosted trial)",
-     "note": "27.2 stub, diagnostic Linux. Hosted Stage 2 handled all 11 xART requests and restored enrolment. Both 16-byte and 32-byte challenges passed 4/4 signature checks, log match and tamper rejection. Apple certificate chain unchecked. Saved boot restored. Default attestation pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-boot-attestation.md",
+     "kernel": "c8ac7b988c5a487da6bf1caf6f09560b988ffa2d",
+     "aura": "dev-c0f172cdac44",
+     "note": "One-time paired trial accepted both challenges with a 728-byte sealed log. Wrong nonces, earlier logs and wrong DTB and U-Boot witnesses rejected. Kernel-only control rejected. Default boot and remote challenge pending.",
      "matches_pin": false
     },
     "smc": {
