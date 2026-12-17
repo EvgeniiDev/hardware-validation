@@ -18973,9 +18973,9 @@
    ],
    "counts": {
     "working": 49,
-    "partial": 8,
+    "partial": 9,
     "broken": 3,
-    "untested": 18,
+    "untested": 17,
     "na": 0,
     "applicable": 78,
     "working_on_pin": 0,
@@ -19256,6 +19256,18 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: /sys/kernel/security/lockdown is [none], no /dev/tpm*, trial boot without enforcing UEFI Secure Boot or signed UKI.",
+     "matches_pin": false
+    },
+    "device-security": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#device-security",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-device-security.md",
+     "issue": "https://github.com/aurora-silicon/linux/issues/4021",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-device-security.md",
+     "kernel": "7.3.0-m5-pr67 #171",
+     "aura": "1.0.0b21",
+     "note": "27.2 stub on saved Arch Linux ARM. Isolated fwupdtool reported 15 distinct attributes including six Apple checks. GNOME Settings 50.4-1 installed. Daemon and panel reporting unverified.",
      "matches_pin": false
     },
     "smc": {
