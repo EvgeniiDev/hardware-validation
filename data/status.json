@@ -8301,14 +8301,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 50,
-    "partial": 9,
+    "working": 51,
+    "partial": 8,
     "broken": 0,
     "untested": 4,
     "na": 0,
     "applicable": 63,
     "working_on_pin": 0,
-    "stale_working": 50
+    "stale_working": 51
    },
    "features": {
     "boot": {
@@ -8594,15 +8594,15 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#device-security",
      "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-settings.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-signed-settings.md",
      "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/866",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-settings.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-f45-signed-settings.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. Installed Settings reports no physical hardware. Only temporary Settings aurora8 with fwupd aurora4 displayed all 19 checks. All seven tested binaries match the new F45 plan. Signed upgrade still pending.",
+     "note": "27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings aurora8 via dnf: installed Settings shows all 19 checks, overall rating 'not available' instead of failure; CLI 19/19.",
      "matches_pin": false
     },
     "boot-attestation": {
