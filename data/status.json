@@ -16265,14 +16265,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 63,
-    "partial": 9,
+    "working": 64,
+    "partial": 8,
     "broken": 3,
     "untested": 4,
     "na": 0,
     "applicable": 79,
     "working_on_pin": 0,
-    "stale_working": 63
+    "stale_working": 64
    },
    "features": {
     "boot": {
@@ -16658,15 +16658,14 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#device-security",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-device-security.md",
-     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/724",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-device-security.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2. Fedora 44 PR 805 at b8e9a66229ed, temporary ARM64 RPM payloads. Settings displayed 19 checks without a rating. Signed delivery and installed test pending.",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-f44-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-f44-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Signed F44 Testing fwupd 2.1.10-1.fc44.aurora4 + gnome-control-center 50.4-1.fc44.aurora7; 19/19 unique HSI AppstreamIds verified zero-reboot",
      "matches_pin": false
     },
     "boot-attestation": {
