@@ -154,15 +154,15 @@ features:
       e5ad5200; Wi-Fi back after wakes (linux#6606 D3hot lines still logged); witnessed'
     state: working
   device-security:
-    aura: dev-0b0660152462
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261215-device-security.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/724
-    kernel: 7.3.0-488bd03352d9-49145209430.1-aurora-edge
-    note: '27.2 stub. Stock F45 fwupd HSI disabled. Fedora #802 6a59db3b temporary
-      runtime build (/run staging) returned 18 distinct HSI checks (19 entries, incl.
-      Apple.Sep, Apple.Stage1Manifest, Iommu enabled, UEFI BootserviceVars/MemoryProtection
-      locked). Signed RPM install pending.'
+    aura: dev-8785b07e4bf4
+    date: '2026-12-17'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261217-device-security-recheck.md
+    issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
+    kernel: 07adaadd88ab
+    note: '27.2 saved default 2026-12-17: stock fwupd 2.1.10-1.fc45 still installed,
+      HSI code 10. No Aurora fwupd is published to the repo. The /run build of fwupd
+      from #802 gave 18 HSI checks on 12-15. Signed package publication is tracked
+      in #866 (MAC-J615).'
     state: partial
   display:
     by: RyanTheTide
