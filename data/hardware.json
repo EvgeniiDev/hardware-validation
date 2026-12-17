@@ -663,7 +663,7 @@
    "gpu_gen": "G14G",
    "validation": {
     "working": 41,
-    "applicable": 51,
+    "applicable": 50,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md"
    }
   },
