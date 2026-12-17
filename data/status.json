@@ -2877,14 +2877,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 45,
+    "working": 46,
     "partial": 1,
     "broken": 0,
-    "untested": 10,
+    "untested": 9,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 45
+    "stale_working": 46
    },
    "features": {
     "boot": {
@@ -2995,6 +2995,17 @@
      "kernel": "7.3.0-7-aurora",
      "aura": "1.0.0b19-gb226aae1",
      "note": "apple-isp (/dev/video0) 1280x720 NV12, 3-frame RGB24 capture via ffmpeg (8294400 B, min=0 max=195 mean=9.34)",
+     "matches_pin": false
+    },
+    "capture-privacy-overlay": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#capture-privacy-overlay",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-capture-privacy-overlay.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-capture-privacy-overlay.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b20-gfaaeed17",
+     "note": "Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17): kernel capture_privacy (mode=1, camera=on, style=auto, panel_off=revoke) live on card1-eDP-1/video0/pcmC0D{0,1}c (=kernel); verified off -> mic (1120 0 320 32 bar) -> camera -> both -> idle off (uncovered=0), ratchets refuse downgrade (EPERM), DPMS-off revokes both mic and camera (-19), 0 faults.",
      "matches_pin": false
     },
     "wifi": {
@@ -17560,10 +17571,11 @@
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#center-stage",
      "date": "2026-12-17",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-center-stage.md",
+     "issue": "https://github.com/aurora-silicon/linux/issues/4398",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-center-stage.md",
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21.3-ga50b4a4c",
-     "note": "Debian Aurora Testing aurora-camera-denoise(-framing) 0.1.0-9 on sensor:imx958-uw: PipeWire publishes camera.framing.supported=true and camera.zoom 1.0-3.0x across 6 discrete NV12 modes; live eyes-on face tracking and Desk View still pending.",
+     "note": "Sys fw 27.2; Debian Aurora Testing aurora-camera-denoise(-framing) 0.1.0-9 on sensor:imx958-uw (7.3.0-17): PipeWire camera.framing.supported=true (zoom 1.0-3.0x across 6 discrete NV12 modes); hands-on eyes-on live 1280x720@30 Wayland preview with camera.framing=true and auto-zoom confirmed smooth face tracking and framing (0 ISP/ANE faults). Partial: Desk View not yet tested (/dev/video0 only).",
      "matches_pin": false
     },
     "wifi": {
