@@ -584,15 +584,16 @@ features:
     state: partial
   speakers:
     aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261216-sgv2-speaker-pass.md#j616s
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-sgv2-082-signed-default.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/380
     kernel: 07adaadd88ab
-    note: '27.2, SGV2 0.75. The Speaker Sense follower reported delay 4384 and resynced
-      85 ms after a silent pause request. Sweep -29.08/-39.17 dBFS, recorded THD 0.524/0.272%,
-      0 full-scale samples. Opening at 10–30 ms was 36.1 dB below warm relative to
-      the body after idle (median, n=1, speakerguardd #417).'
+    note: 27.2, signed F45 Testing SGv2 0.82 (2285f4a4ed1c) + upgrade 0.48 + aurora-audio
+      4.1-30 + ucm 10-15 + pipewire 1.6.11-1.fc45.aurora6 (10 pipewire versionlock
+      pins moved aurora5->aurora6). Silent check PASS (no reboot, 12 V/I switches
+      read back, fresh libsgv2_lv2.so, RR 20 sgv2-speakers, FF 70 speakerguardd, protection
+      ready, 0 faults/xruns/AVCs). Stays partial pending daytime audible sweep/opening-latency
+      pass (speakerguardd#417; sgv2.voicing.j616 left muted at 0.00 for night rules).
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4
