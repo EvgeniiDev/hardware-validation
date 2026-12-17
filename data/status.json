@@ -21865,14 +21865,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 48,
-    "partial": 6,
+    "working": 49,
+    "partial": 5,
     "broken": 0,
     "untested": 2,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
-    "stale_working": 48
+    "stale_working": 49
    },
    "features": {
     "boot": {
@@ -21991,12 +21991,12 @@
     "mics": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#mics",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: hq-mic (hpai) and lp-mic (lpai) endpoints present via aurora-diag@9814ad3 audio suite (read-only, Volume: 0.00 [MUTED]).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "mic-lid-disconnect": {
@@ -22057,12 +22057,12 @@
     "bluetooth": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#bluetooth",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5 (post-#6578): mt7932_bt_pcie hci0 Powered: yes with 0 HCI/socket errors pre- and post-3x deep sleep (aurora-diag@9814ad3 radio 3/3 pass).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "input": {
@@ -22108,12 +22108,12 @@
     "sep": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#sep",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: apple_sep bound with 5 state files via aurora-diag@9814ad3 touchid/sep check (pass).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "secure-boot": {
@@ -22128,15 +22128,14 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#device-security",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log",
-     "issue": "https://github.com/aurora-silicon/fedora-aurora/issues/724",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-gaps-rt-mesh-security.log",
-     "kernel": "8537edfad77b",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "Stock Fedora 44 fwupd-2.1.9-1.fc44.aarch64 reports 'Host Security ID (HSI) is not supported'. fedora-aurora#805 (2a9e0e186c6c) merged the Apple Silicon HSI plugin/Settings refresh; signed Aurora fwupd package delivery and installed verification on Fedora 44/45 feed pending.",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Signed Fedora 45 Testing fwupd 2.1.10-1.fc45.aurora4 + gnome-control-center 51.1-1.fc45.aurora8 on 27.2 default 07adaadd88ab: fwupdmgr security --force --json reports 20 SecurityAttributes across 19 unique AppstreamIds (Apple.Sep, Apple.Stage1Manifest, Kernel.Swap, Iommu, Uefi.BootserviceVars, Uefi.MemoryProtection, Fwupd.Plugins, Kernel.Tainted, etc.; HSI:INVALID:arch[aarch64] (v2.1.10)).",
      "matches_pin": false
     },
     "boot-attestation": {
@@ -22154,34 +22153,34 @@
     "smc": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#smc",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: 94 SMC temp channels and power/hwmon/reboot/input drivers active via aurora-diag@9814ad3 sensors suite (5/5 pass).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "battery": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#battery",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: macsmc-battery 86% Charging (40 cycles) via aurora-diag@9814ad3 sensors suite (5/5 pass).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "usb-pd": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#usb-pd",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: 2 Type-C ports PD rev 2.0 roles verified via aurora-diag@9814ad3 usb suite (3/3 pass).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "power-profiles": {
@@ -22265,12 +22264,12 @@
     "reboot": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#reboot",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: clean reboot into 7.3.0-neo-rtb1-90175092+ (22 s to SSH) and clean return to saved 7.3.0-58.",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md",
+     "kernel": "735485e60c8c",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified clean reboot on 27.2 firmware (20261214-edge-735485e6-platform.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "nvram": {
@@ -22287,23 +22286,23 @@
     "nvme": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#nvme",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: APPLE SSD AP0256Z fw 2973.120 (4 ns, state=live) healthy across 3x deep sleep (aurora-diag@9814ad3 storage).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "ane": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#ane",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: ane_t6021 (400000000.ane, H17) bound with /dev/accel/accel0 ready (ABI 3); 0 faults across 3x deep sleep.",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "video": {
@@ -22397,12 +22396,12 @@
     "sensors-aop": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#sensors-aop",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt",
-     "kernel": "9017509234a5",
-     "aura": "1.0.0b20-gfaaeed17",
-     "note": "RTB-1 9017509234a5: aop-sensors-als IIO sensor active via aurora-diag@9814ad3 sensors suite (5/5 pass).",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Verified on live 27.2 firmware (07adaadd88ab, dev-8785b07e4bf4, 2026-12-17 silent re-check + 20261216-edge-07adaadd-8785b07e.md; replaces 26.6.2 control rtb1-90175092.txt).",
      "matches_pin": false
     },
     "cam-privacy-led": {

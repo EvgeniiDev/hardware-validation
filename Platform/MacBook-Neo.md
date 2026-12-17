@@ -18,24 +18,24 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [⚠️](https://github.com/aurora-silicon/linux/issues/5996) |
 | Speakers (speakerguardd v2) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/416) |
 | Headphone jack | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md) |
-| Microphones (HQ default, LP hidden) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
+| Microphones (HQ default, LP hidden) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
 | Mic hardware disconnect on lid close (capture recovers on open) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md) |
 | Camera | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md) |
 | On-screen camera and microphone privacy indicator (GNOME) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gnome.md) |
 | Wi-Fi | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md) |
 | Wi-Fi 6 GHz band (Wi-Fi 6E / 7) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-radio-wowlan-6ghz.md) |
-| Bluetooth | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
+| Bluetooth | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
 | Keyboard, trackpad, Force Touch | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/368139cde75b205efaf04987fbf2589f65ec1122/evidence/j700/20261217-272-saved.md) |
 | Touch ID, built-in sensor (enrol + unlock + sudo) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ |
 | Touch ID disabled while the lid is closed (clamshell; re-enabled on open) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md) |
-| Secure Enclave: mailbox, secure storage, TRNG | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
+| Secure Enclave: mailbox, secure storage, TRNG | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
 | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-272-secure-boot-enforce.md) |
-| Device Security reporting in GNOME Settings (individual fwupd checks) | [⚠️](https://github.com/aurora-silicon/fedora-aurora/issues/724) |
+| Device Security reporting in GNOME Settings (individual fwupd checks) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
 | Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote) | [⚠️](https://github.com/aurora-silicon/aurora-platform/issues/57) |
-| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
-| SMC battery + charging (incl. charge limit) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
-| USB-C power delivery: charge from any USB-C port, fast charge, power to devices | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
+| SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
+| SMC battery + charging (incl. charge limit) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
+| USB-C power delivery: charge from any USB-C port, fast charge, power to devices | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
 | Power profiles (low power / balanced / performance, macOS-like budgets) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | CPU frequency scaling (all clusters reach max, idle down) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | CPU idle states (deep idle, residency) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
@@ -43,10 +43,10 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Arm SME matrix unit (M4 / A18 Pro and later) | [⚠️](https://github.com/aurora-silicon/linux/issues/5960) |
 | Sleep (s2idle) + wake | [✅⏳](evidence/j700/20261216-stable-9259190d.md) |
 | Deep sleep (SoC off) + wake | [✅⏳](evidence/j700/20261216-stable-9259190d.md) |
-| Reboot, power off, watchdog | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
+| Reboot, power off, watchdog | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md) |
 | Boot NVRAM: set startup disk, reboot to macOS / recovery | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
-| Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
-| Neural Engine | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
+| Internal NVMe storage (ANS): throughput, TRIM, flush across sleep | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
+| Neural Engine | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
 | Video decode (AVD: H.264/HEVC/VP9; AV1 on its own row) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log) |
 | AV1 hardware decode (M3 / A18 Pro and later) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log) |
 | Video encode (AVE: H.264/HEVC) + MCTF pre-filter | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log) |
@@ -55,7 +55,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Hardware scaler / colour converter (M2M) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/2bf936c2909a9e9dbcee7ae794a2f083d08112a7/evidence/j700/20261215-media-parity.log) |
 | USB-C data, USB4/Thunderbolt | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-wowlan.md) |
-| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/rtb1-90175092.txt) |
+| AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
 | Camera privacy indicator LED | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/f196744218948b3d9e724182752c18cd8ef9e890/evidence/fleet/20261213-linux-5295-panel-checks.md#j700-combined-kernel) |
 | Hardware AES crypto engine (apple-aes) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | NFC (Stockholm, Apple Pay controller on SPMI) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
@@ -65,13 +65,12 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Bootloader keyboard: internal (U-Boot and GRUB) | [⚠️](https://github.com/aurora-silicon/u-boot/pull/119) |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 
-0 of 56 applicable cells working on target pin (48 stale working, 0 not applicable).
+0 of 56 applicable cells working on target pin (49 stale working, 0 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 stub and system. Installed Fedora 45 Mesa e186063e44 passes mesh 2/2 but lacks hardware RT. Same kernel with process-only 64e8a270a705 passes mesh 2/2, flow 6/6, pipeline updates 28/28 and CPU scene checks. Previous 26.6.2 Mesa 27 pass linked in evidence. (https://github.com/aurora-silicon/linux/issues/5996)
 - ⚠️ **j700** Speakers (speakerguardd v2): 27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30 dBFS, recorded THD 0.067/0.200%, 0 full-scale samples. Opening at 10–30 ms was 39.4 dB below warm relative to the body after idle (median, n=7, speakerguardd #417). (https://github.com/aurora-silicon/speakerguardd/issues/416)
-- ⚠️ **j700** Device Security reporting in GNOME Settings (individual fwupd checks): Stock Fedora 44 fwupd-2.1.9-1.fc44.aarch64 reports 'Host Security ID (HSI) is not supported'. fedora-aurora#805 (2a9e0e186c6c) merged the Apple Silicon HSI plugin/Settings refresh; signed Aurora fwupd package delivery and installed verification on Fedora 44/45 feed pending. (https://github.com/aurora-silicon/fedora-aurora/issues/724)
 - ⚠️ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Stage 2 attached to the SEP on a one-shot diagnostic boot (6536dbg kernel, t8140 DTB with sep-handoff-version 1), OS identity read from the ESP: Touch ID kept (3 identities), 16 and 32 byte challenges 4/4 signatures, sealed log match, tamper rejected, strict offline verify PASS. Apple certificate chain unchecked. Saved boot restored. Default attestation pending. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 - ⚠️ **j700** Arm SME matrix unit (M4 / A18 Pro and later): Saved default 07adaadd88ab hides SME by default via linux#6008 (32e972a891cf, arm64.nosme stopgap for SME-without-SVE userspace SIGILL; tracked in linux#5960): SYS_ID_AA64SMFR0_EL1 forced to 0, no sme in /proc/cpuinfo, sme_default_vector_length absent, prctl(PR_SME_GET_VL)=-1/EINVAL. Hardware SME/SME2 previously verified on 735485e6 (opt-in via id_aa64pfr1.sme=2). Re-confirmed on 8537edfad77b (no sme in /proc/cpuinfo, /proc/sys/abi/sme* absent; evidence/j700/20261216-gaps-rt-mesh-security.log). (https://github.com/aurora-silicon/linux/issues/5960)
 - ⚠️ **j700** Bootloader keyboard: internal (U-Boot and GRUB): Exact-head u-boot#119 8607a47c4384 Stage 2 trial 4cc5ca4f reached bootstage 2: mtpkbd ready in DART v2.3 bypass, Linux rtkit-helper adopted session & dockchannel-hid keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check still pending. (https://github.com/aurora-silicon/u-boot/pull/119)
