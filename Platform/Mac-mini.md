@@ -27,7 +27,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Wi-Fi 7 (320 MHz, MLO) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/4730) |
 | Bluetooth | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md) | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
 | Thread radio (802.15.4) on Apple N1 | ➖ | ➖ | ➖ | ➖ | ➖ | ⬜ | [❌](https://github.com/aurora-silicon/linux/issues/2390) |
-| Keyboard, trackpad, Force Touch | ⬜ | ➖ | ⬜ | ➖ | ⬜ | ⬜ | ⬜ |
+| Keyboard, trackpad, Force Touch | ➖ | ➖ | ⬜ | ➖ | ⬜ | ⬜ | ➖ |
 | Touch ID on an external Magic Keyboard with Touch ID | ⬜ | [❌](https://github.com/aurora-silicon/fedora-aurora/issues/828) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Secure Enclave: mailbox, secure storage, TRNG | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-rtb1-90175092-suite.log) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md) | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) |
 | Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | ⬜ | [⚠️](https://github.com/aurora-silicon/aurora-platform/issues/57) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -60,7 +60,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log) | ⬜ | ⬜ | ⬜ |
 | Thunderbolt 5 (80 Gb/s, 120 Gb/s Bandwidth Boost) | ➖ | ➖ | ➖ | ➖ | ⬜ | ⬜ | ➖ |
 | USB-A ports | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md) | ⬜ | ➖ | ➖ | ➖ | ➖ |
-| HDMI-CEC (/dev/cec0) | ⬜ | ➖ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md) |
+| HDMI-CEC (/dev/cec0) | ➖ | ➖ | ➖ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-aurora-diag-9814ad3-remaining-cells.log) | ⬜ | ⬜ | [⚠️](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261215-nvram-display-audio-reboot.md) |
 | Wired Ethernet (1 / 2.5 / 10 GbE) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md) | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261216-main-8537edfa-validation.log) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261216-wave2-gaps.log) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md) | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/101) |
 | Hardware AES crypto engine (apple-aes) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-board-rows.log) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md) | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/linux/pull/5219) |
@@ -70,7 +70,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅⏳](https://browser.geekbench.com/v6/compute/7018884) | [✅⏳](https://browser.geekbench.com/v6/compute/7014909) | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ | [⚠️](https://github.com/aurora-silicon/u-boot/pull/118) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-0 of 381 applicable cells working on target pin (163 stale working, 3 not applicable).
+0 of 377 applicable cells working on target pin (163 stale working, 4 not applicable).
 
 ## Not working / partial
 

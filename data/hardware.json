@@ -218,7 +218,7 @@
    "gpu_gen": "G13X",
    "validation": {
     "working": 2,
-    "applicable": 67,
+    "applicable": 66,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j314s.md"
    }
   },
@@ -274,7 +274,7 @@
    "gpu_gen": "G13X",
    "validation": {
     "working": 0,
-    "applicable": 67,
+    "applicable": 66,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j314c.md"
    }
   },
@@ -375,7 +375,7 @@
    "gpu_gen": "G13G",
    "validation": {
     "working": 37,
-    "applicable": 49,
+    "applicable": 47,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md"
    }
   },
@@ -418,7 +418,7 @@
    "gpu_gen": "G13X",
    "validation": {
     "working": 0,
-    "applicable": 52,
+    "applicable": 51,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j375c.md"
    }
   },
@@ -461,7 +461,7 @@
    "gpu_gen": "G13X",
    "validation": {
     "working": 0,
-    "applicable": 52,
+    "applicable": 51,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j375d.md"
    }
   },
@@ -825,7 +825,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 2,
-    "applicable": 69,
+    "applicable": 68,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414s.md"
    }
   },
@@ -882,7 +882,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 0,
-    "applicable": 69,
+    "applicable": 68,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j414c.md"
    }
   },
@@ -938,7 +938,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 0,
-    "applicable": 69,
+    "applicable": 68,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j416s.md"
    }
   },
@@ -994,7 +994,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 0,
-    "applicable": 69,
+    "applicable": 68,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j416c.md"
    }
   },
@@ -1036,7 +1036,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 0,
-    "applicable": 53,
+    "applicable": 52,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j474s.md"
    }
   },
@@ -1080,7 +1080,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 0,
-    "applicable": 54,
+    "applicable": 53,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j475c.md"
    }
   },
@@ -1123,7 +1123,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 0,
-    "applicable": 54,
+    "applicable": 53,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j475d.md"
    }
   },
@@ -1166,7 +1166,7 @@
    "gpu_gen": "G14X",
    "validation": {
     "working": 0,
-    "applicable": 55,
+    "applicable": 54,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j180d.md"
    }
   },
@@ -1328,7 +1328,7 @@
    "gpu_gen": "G15G",
    "validation": {
     "working": 0,
-    "applicable": 70,
+    "applicable": 69,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j504.md"
    }
   },
@@ -3271,7 +3271,7 @@
    "gpu_gen": "G18G",
    "validation": {
     "working": 42,
-    "applicable": 59,
+    "applicable": 58,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md"
    }
   },

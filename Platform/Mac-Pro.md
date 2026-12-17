@@ -52,7 +52,6 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ |
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ |
 | USB-A ports | ⬜ |
-| HDMI-CEC (/dev/cec0) | ⬜ |
 | Wired Ethernet (1 / 2.5 / 10 GbE) | ⬜ |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | ⬜ |
 | Mac Pro PCIe Gen 4 slots (third-party cards) | ⬜ |
@@ -64,5 +63,5 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 
-0 of 55 applicable cells working on target pin (0 stale working, 0 not applicable).
+0 of 54 applicable cells working on target pin (0 stale working, 0 not applicable).
 
