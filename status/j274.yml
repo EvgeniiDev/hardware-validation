@@ -161,6 +161,11 @@ features:
       Microphone, clean stereo L/R tone separation (440/660 Hz), headset mic capture
       (3.88 s @ 48 kHz, peak -4.2 dBFS, RMS -20.7 dBFS) + clear voice loopback confirmed.'
     state: working
+  input:
+    by: RyanTheTide
+    date: '2026-12-17'
+    note: 'Mac mini: no built-in keyboard or trackpad (desktop Mac; matches j473/j773g).'
+    state: na
   jpeg:
     aura: 1.0.0b20
     by: sithglan

@@ -269,6 +269,11 @@ features:
       loopback (-15.7 dBFS peak, voice heard cleanly in earbuds), and unplug/replug
       hotplug IRQ + sink re-routing, 0 kernel audio errors.'
     state: working
+  input:
+    by: RyanTheTide
+    date: '2026-12-17'
+    note: 'Mac mini: no built-in keyboard or trackpad (desktop Mac; matches j473/j773g).'
+    state: na
   jpeg:
     aura: 1.0.0b21-g8785b07e
     by: sithglan
