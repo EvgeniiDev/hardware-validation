@@ -17891,16 +17891,105 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 0,
+    "working": 8,
     "partial": 0,
     "broken": 0,
-    "untested": 69,
+    "untested": 61,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 0
+    "stale_working": 8
    },
-   "features": {}
+   "features": {
+    "boot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#boot",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "Cold boot from macOS 27.2.1 (stub 27.2) into Aurora 45 / niri 26.04 Wayland desktop; systemctl --failed empty (system and user).",
+     "matches_pin": false
+    },
+    "display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#display",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "eDP-1 2880x1864@60; brightnessctl 55/250/500 readback and DPMS off/on via niri worked; SMC total power follows brightness (0.676 W off to 9.63 W at 500/500).",
+     "matches_pin": false
+    },
+    "wifi": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#wifi",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "wlp1s0f0 on the 5 GHz AP 5 GHz ch36 160 MHz (936 Mb/s rx), power save on; nmcli radio off, then on 360 s later, re-associated automatically; whole session over Wi-Fi.",
+     "matches_pin": false
+    },
+    "input": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#input",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "Apple MTP keyboard, Apple MTP multi-touch Force Click, Apple MTP multi-touch in /proc/bus/input/devices; internal keyboard and trackpad used for login and desktop.",
+     "matches_pin": false
+    },
+    "power-profiles": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#power-profiles",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "powerprofilesctl: performance/balanced/power-saver via platform_profile, all three set and read back; screen-off idle identical in all three (0.642-0.667 W).",
+     "matches_pin": false
+    },
+    "cpufreq": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#cpufreq",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "apple-cpufreq, schedutil; policy0 max 4464 MHz, policy1 max 2964 MHz; current frequency scales (1608/972 MHz idle, 2508 MHz in performance).",
+     "matches_pin": false
+    },
+    "cpuidle": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#cpuidle",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "apple_idle driver: cpu0 state0/state1 WFI, latency 1 us each; usage/time counters advance (no deeper state exposed).",
+     "matches_pin": false
+    },
+    "deep-sleep": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j815.md#deep-sleep",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261217-owner-baseline-7.3.0-58.md",
+     "kernel": "5c54ae5ad223",
+     "aura": "1.0.0b20",
+     "note": "mem_sleep = s2idle [deep]; systemctl suspend entered deep sleep (PM: suspend entry (deep)); 20-min sleep and short sleep both resumed by key, Wi-Fi re-associated; post-wake screen-off idle 0.700 W vs 0.650 W.",
+     "matches_pin": false
+    }
+   }
   },
   "j704": {
    "name": "MacBook Pro 14\" M5",
