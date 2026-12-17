@@ -451,10 +451,10 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/415
     kernel: 07adaadd88ab
-    note: 27.2, saved SGV2 0.82. Background rose from −42.7 to −28.6 dBFS during a
-      silent control. Excluded 50% take. At 100% guard gain fell 1.3 dB on two channels
-      at 2.52 s, health 0. Repeat stopped at −0.64 dB during silent preflight. Under
-      29 s of signal.
+    note: 27.2, saved SGV2 0.82. Background music invalidated the 50% take. At 100%
+      the harness stopped 2.52 s into the sequence on 1.3 dB attenuation. Silent retries
+      still showed 0.64 dB after 176 s and 0.17 dB after 905 s. Health stayed clear.
+      Under 29 s of signal.
     state: partial
   stub-272:
     aura: dev-8785b07e4bf4
