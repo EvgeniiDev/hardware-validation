@@ -2878,9 +2878,9 @@
    ],
    "counts": {
     "working": 45,
-    "partial": 0,
+    "partial": 1,
     "broken": 0,
-    "untested": 11,
+    "untested": 10,
     "na": 0,
     "applicable": 56,
     "working_on_pin": 0,
@@ -3060,6 +3060,18 @@
      "kernel": "e5ad5200035c",
      "aura": "1.0.0b21-g500e5111",
      "note": "RTB-1 e5ad5200035c: apple_sep bound (4 host state files), /dev/sep-bio present, fprintd 1 print intact after 3x deep sleep.",
+     "matches_pin": false
+    },
+    "secure-boot": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#secure-boot",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-secure-boot-baseline.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-secure-boot-baseline.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
      "matches_pin": false
     },
     "device-security": {
@@ -4711,9 +4723,9 @@
    ],
    "counts": {
     "working": 39,
-    "partial": 1,
+    "partial": 2,
     "broken": 0,
-    "untested": 7,
+    "untested": 6,
     "na": 1,
     "applicable": 47,
     "working_on_pin": 0,
@@ -4857,6 +4869,18 @@
      "kernel": "9017509234a5",
      "aura": "1.0.0b21-g500e5111",
      "note": "RTB-1 9017509234a5: apple_sep ready (12 endpoints, key store open, 4 state files) and resumed cleanly across 3x deep sleep.",
+     "matches_pin": false
+    },
+    "secure-boot": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#secure-boot",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-secure-boot-baseline.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-secure-boot-baseline.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
      "matches_pin": false
     },
     "device-security": {
@@ -17261,14 +17285,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 53,
-    "partial": 1,
+    "working": 54,
+    "partial": 2,
     "broken": 2,
-    "untested": 13,
+    "untested": 11,
     "na": 0,
     "applicable": 69,
     "working_on_pin": 0,
-    "stale_working": 53
+    "stale_working": 54
    },
    "features": {
     "boot": {
@@ -17412,6 +17436,17 @@
      "note": "apple-isp (/dev/video0 MacBook Air Camera) captures live frames cleanly via v4l2-ctl --stream-mmap.",
      "matches_pin": false
     },
+    "capture-privacy-overlay": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#capture-privacy-overlay",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-capture-privacy-overlay.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-capture-privacy-overlay.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17): kernel capture_privacy (mode=1, camera=on, style=auto, panel_off=revoke) live on card1-eDP-1/video0/pcmC0D0c (=kernel); verified off -> mic (1444 25 14 14 dot) -> camera -> both -> idle off (uncovered=0), ratchets refuse downgrade (EPERM), DPMS-off revokes both mic and camera (-19), 0 faults.",
+     "matches_pin": false
+    },
     "center-stage": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#center-stage",
@@ -17511,6 +17546,18 @@
      "kernel": "9017509234a5",
      "aura": "1.0.0b21-g500e5111",
      "note": "RTB-1 9017509234a5: apple_sep bound (6 host state files), /dev/sep-bio present, resumed cleanly across 3x deep sleep.",
+     "matches_pin": false
+    },
+    "secure-boot": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#secure-boot",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-secure-boot-baseline.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-secure-boot-baseline.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
      "matches_pin": false
     },
     "device-security": {
@@ -21314,14 +21361,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 43,
-    "partial": 1,
+    "working": 44,
+    "partial": 2,
     "broken": 2,
-    "untested": 12,
+    "untested": 10,
     "na": 1,
     "applicable": 58,
     "working_on_pin": 0,
-    "stale_working": 43
+    "stale_working": 44
    },
    "features": {
     "boot": {
@@ -21506,6 +21553,18 @@
      "kernel": "024e3c75e959",
      "aura": "1.0.0b19-g4d795572",
      "note": "apple_sep ready in 1433 ms (12 endpoints incl. hdcp, key store open, xART writes enabled, hwrng=apple-sep 32 B read, trusted key applesep seal/unseal PASS, 102/102 KUnit PASS; no Touch ID on Mac mini).",
+     "matches_pin": false
+    },
+    "secure-boot": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#secure-boot",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-secure-boot-baseline.md",
+     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-secure-boot-baseline.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
      "matches_pin": false
     },
     "device-security": {
@@ -21831,6 +21890,17 @@
      "kernel": "7.3.0-10-aurora",
      "aura": "1.0.0b21-g500e5111",
      "note": "Sys fw 27.2; Debian Testing linux-image-7.3.0-10-aurora (7.3.0-10). Geekbench 6.7.1 Preview Linux/AArch64 CPU PASS on AC (balanced desktop profile, after 90 s quiet idle): 12 cores, 32/32 workloads completed, 0 kernel warnings, 0 failed units (receipt: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261216-bench-cpu.md).",
+     "matches_pin": false
+    },
+    "bench-gpu": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#bench-gpu",
+     "date": "2026-12-17",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-bench-gpu.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-bench-gpu.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21-g500e5111",
+     "note": "Sys fw 27.2; Debian Aurora Testing linux-image-7.3.0-10-aurora (7.3.0-17) + Mesa 27.0.0~devel.202612170409.e26a82586e1-1. Geekbench 6.7.1 Preview GPU on Apple M6 (G18G B1): 8/8 Vulkan (https://browser.geekbench.com/v6/compute/7019724) and 8/8 OpenCL rusticl (https://browser.geekbench.com/v6/compute/7019730), 0 GPU faults, 0 failed units.",
      "matches_pin": false
     }
    }
