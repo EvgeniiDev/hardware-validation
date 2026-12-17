@@ -16,9 +16,9 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-hdcp-msi-735485e6.md) |
 | GPU full clocks + GL/Vulkan | [✅⏳](evidence/j700/20261216-stable-9259190d.md) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-rt-installed-5996.md) |
-| Speakers (speakerguardd v2) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/416) |
+| Speakers (speakerguardd v2) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/417) |
 | Headphone jack | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md) |
-| Microphones (HQ default, LP hidden) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261217-f45-signed-devsec.md) |
+| Microphones (HQ default, LP hidden) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md) |
 | Mic hardware disconnect on lid close (capture recovers on open) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md) |
 | Camera | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md) |
 | On-screen camera and microphone privacy indicator (GNOME) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gnome.md) |
@@ -69,7 +69,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 
 ## Not working / partial
 
-- ⚠️ **j700** Speakers (speakerguardd v2): 27.2, SGV2 0.75. The supervisor reported a stale heartbeat at 29 ms after demand fell and the speaker PCM closed following the third pair. Sweep -36.04/-36.30 dBFS, recorded THD 0.067/0.200%, 0 full-scale samples. Opening at 10–30 ms was 39.4 dB below warm relative to the body after idle (median, n=7, speakerguardd #417). (https://github.com/aurora-silicon/speakerguardd/issues/416)
+- ⚠️ **j700** Speakers (speakerguardd v2): 27.2, saved SGV2 0.75. Idle opening 17.2 dB below warm, 387 vs 211 ms. 100% sweep −24.89/−24.24 dBFS, THD 0.54/0.95%, 0 full-scale samples. (https://github.com/aurora-silicon/speakerguardd/issues/417)
 - ⚠️ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Stage 2 attached to the SEP on a one-shot diagnostic boot (6536dbg kernel, t8140 DTB with sep-handoff-version 1), OS identity read from the ESP: Touch ID kept (3 identities), 16 and 32 byte challenges 4/4 signatures, sealed log match, tamper rejected, strict offline verify PASS. Apple certificate chain unchecked. Saved boot restored. Default attestation pending. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 - ⚠️ **j700** Bootloader keyboard: internal (U-Boot and GRUB): Exact-head u-boot#119 8607a47c4384 Stage 2 trial 4cc5ca4f reached bootstage 2: mtpkbd ready in DART v2.3 bypass, Linux rtkit-helper adopted session & dockchannel-hid keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check still pending. (https://github.com/aurora-silicon/u-boot/pull/119)
 
