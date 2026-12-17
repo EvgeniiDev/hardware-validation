@@ -8323,14 +8323,14 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 51,
-    "partial": 8,
+    "working": 52,
+    "partial": 7,
     "broken": 0,
     "untested": 4,
     "na": 0,
     "applicable": 63,
     "working_on_pin": 0,
-    "stale_working": 51
+    "stale_working": 52
    },
    "features": {
     "boot": {
@@ -9015,15 +9015,14 @@
      "matches_pin": false
     },
     "boot-kbd-internal": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#boot-kbd-internal",
-     "date": "2026-12-16",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
-     "issue": "https://github.com/aurora-silicon/hardware-validation/issues/116",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/u-boot/pull/141#issuecomment-7818468418",
+     "url": "https://github.com/aurora-silicon/u-boot/pull/141#issuecomment-7818468418",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub. On 15 Dec the U-Boot #119 trial (8607a47c4384) reached mtpkbd ready. Linux adopted four retained buffers with zero DART faults. Saved boot restored. Physical menu navigation in U-Boot and GRUB remains unverified.",
+     "note": "Firmware 27.2, one-shot U-Boot #141 at 461a9369ff78, boot 306356c6. mtpkbd ready and mtp-live-v1. Linux adopted four buffers at 0.756 s and registered the keyboard at 2.576 s. Initialization inferred without a keypress. Saved boot restored. Signed package verification pending.",
      "matches_pin": false
     },
     "boot-kbd-usb": {

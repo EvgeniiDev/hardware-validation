@@ -1271,7 +1271,7 @@
    "chip_name": "M3",
    "gpu_gen": "G15G",
    "validation": {
-    "working": 51,
+    "working": 52,
     "applicable": 63,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md"
    }
