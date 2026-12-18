@@ -72,5 +72,5 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | [`j804`](j804.md) | MacBook Pro 14" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 14.2" 3024x1964 120 Hz | [0/78 on pin (1 stale)](../Series/M6.md) |
 | [`j873g`](j873g.md) | Mac mini M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores |  | [0/59 on pin (45 stale)](../Series/M6.md) |
 | [`j833ct`](j833ct.md) | iMac 24" M6 | [M6](../Chips.md#m6) | [G18G](../GPUs.md#g18g) AGX3D, 10/12 cores | 24" 4480x2520 60 Hz | [0/64 working](../Series/M6.md) |
-| [`j700`](j700.md) | MacBook Neo | [A18 Pro](../Chips.md#a18-pro) | [G17P](../GPUs.md#g17p) AGX3B, 5 cores | 13.0" 2408x1506 60 Hz | [0/57 on pin (51 stale)](../Series/A18-Pro.md) |
+| [`j700`](j700.md) | MacBook Neo | [A18 Pro](../Chips.md#a18-pro) | [G17P](../GPUs.md#g17p) AGX3B, 5 cores | 13.0" 2408x1506 60 Hz | [0/57 on pin (50 stale)](../Series/A18-Pro.md) |
 | [`j273a`](j273a.md) | Developer Transition Kit (A12Z, 2020) | T8027 |  |  | [❓](../Series/DTK.md) |

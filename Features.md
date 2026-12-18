@@ -52,7 +52,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | <a id="cpufreq"></a>CPU frequency scaling (all clusters reach max, idle down) | `cpufreq` | 5/11 | 2/12 | 4/12 | 7/12 | 7/14 | 1/3 | 1/1 |  |
 | <a id="cpuidle"></a>CPU idle states (deep idle, residency) | `cpuidle` | 5/11 | 2/12 | 5/12 | 6/12 | 6/14 | 1/3 | 1/1 |  |
 | <a id="perf-pmu"></a>CPU performance counters (perf on every core type) | `perf-pmu` | 5/11 | 2/12 | 4/12 | 6/12 | 6/14 | 1/3 | 1/1 |  |
-| <a id="sme"></a>Arm SME matrix unit (M4 / A18 Pro and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `sme` |  |  |  | 4/12 | 4/14 | 1/3 | 1/1 |  |
+| <a id="sme"></a>Arm SME matrix unit (M4 / A18 Pro and later) (only j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `sme` |  |  |  | 4/12 | 4/14 | 1/3 | 0/1 |  |
 | <a id="mte"></a>Memory tagging (EMTE / Memory Integrity Enforcement, M5 and later) (only k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `mte` |  |  |  |  | 4/14 | 1/3 |  |  |
 | <a id="s2idle"></a>Sleep (s2idle) + wake | `s2idle` | 5/11 | 3/12 | 5/12 | 5/12 | 6/14 | 1/3 | 1/1 |  |
 | <a id="deep-sleep"></a>Deep sleep (SoC off) + wake | `deep-sleep` | 4/11 | 2/12 | 3/12 | 4/12 | 5/14 | 1/3 | 1/1 |  |

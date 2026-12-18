@@ -22457,14 +22457,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 51,
-    "partial": 4,
+    "working": 50,
+    "partial": 5,
     "broken": 0,
     "untested": 2,
     "na": 0,
     "applicable": 57,
     "working_on_pin": 0,
-    "stale_working": 51
+    "stale_working": 50
    },
    "features": {
     "boot": {
@@ -22819,14 +22819,15 @@
      "matches_pin": false
     },
     "sme": {
-     "state": "working",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#sme",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md",
-     "kernel": "07adaadd88ab",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-sme-6775.md",
+     "issue": "https://github.com/aurora-silicon/linux/pull/6775",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-sme-6775.md",
+     "kernel": "556655a98e83",
      "aura": "dev-8785b07e4bf4",
-     "note": "Default policy passes on 27.2. Linux hides SME without SVE to protect prebuilt software. No override, no SME flag or vector sysctl, PR_SME_GET_VL returned EINVAL. Exposure remains tracked in linux#5960.",
+     "note": "Verified FULL PASS on linux#6775 (556655a98e83, identical diff to #6774) default cmdline: SME+SME2 VL=64 exposed by default, sme-tests-v2 (za-fork 1/0, za-ptrace 19/0/32 skip all 17 Set VL OK, zt-ptrace 3/0), libyuv r1922 (0x6703, 14/14), OpenBLAS-default (neoversen1) + ARMV8 + FFmpeg-scale all exit=0, deep x1 (rtc0) + identical post-deep PASS. Stays partial until #6774/#6775 merges into the saved default kernel.",
      "matches_pin": false
     },
     "s2idle": {

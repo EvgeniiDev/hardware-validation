@@ -40,7 +40,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | CPU frequency scaling (all clusters reach max, idle down) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | CPU idle states (deep idle, residency) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
 | CPU performance counters (perf on every core type) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261216-edge-07adaadd-8785b07e.md) |
-| Arm SME matrix unit (M4 / A18 Pro and later) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261218-default-policy.md) |
+| Arm SME matrix unit (M4 / A18 Pro and later) | [⚠️](https://github.com/aurora-silicon/linux/pull/6775) |
 | Sleep (s2idle) + wake | [✅⏳](evidence/j700/20261216-stable-9259190d.md) |
 | Deep sleep (SoC off) + wake | [✅⏳](evidence/j700/20261216-stable-9259190d.md) |
 | Reboot, power off, watchdog | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md) |
@@ -66,12 +66,13 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 | Desktop frame pacing and hardware cursor (GNOME and KDE Wayland) | [⚠️](https://github.com/aurora-silicon/linux/pull/5668) |
 
-0 of 57 applicable cells working on target pin (51 stale working, 0 not applicable).
+0 of 57 applicable cells working on target pin (50 stale working, 0 not applicable).
 
 ## Not working / partial
 
 - ⚠️ **j700** Speakers (speakerguardd v2): 27.2, saved SGV2 0.75. Idle opening 17.2 dB below warm, 387 vs 211 ms. 100% sweep −24.89/−24.24 dBFS, THD 0.54/0.95%, 0 full-scale samples. (https://github.com/aurora-silicon/speakerguardd/issues/417)
 - ⚠️ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): Stage 2 attached to the SEP on a one-shot diagnostic boot (6536dbg kernel, t8140 DTB with sep-handoff-version 1), OS identity read from the ESP: Touch ID kept (3 identities), 16 and 32 byte challenges 4/4 signatures, sealed log match, tamper rejected, strict offline verify PASS. Apple certificate chain unchecked. Saved boot restored. Default attestation pending. (https://github.com/aurora-silicon/aurora-platform/issues/57)
+- ⚠️ **j700** Arm SME matrix unit (M4 / A18 Pro and later): Verified FULL PASS on linux#6775 (556655a98e83, identical diff to #6774) default cmdline: SME+SME2 VL=64 exposed by default, sme-tests-v2 (za-fork 1/0, za-ptrace 19/0/32 skip all 17 Set VL OK, zt-ptrace 3/0), libyuv r1922 (0x6703, 14/14), OpenBLAS-default (neoversen1) + ARMV8 + FFmpeg-scale all exit=0, deep x1 (rtc0) + identical post-deep PASS. Stays partial until #6774/#6775 merges into the saved default kernel. (https://github.com/aurora-silicon/linux/pull/6775)
 - ⚠️ **j700** Bootloader keyboard: internal (U-Boot and GRUB): Exact-head u-boot#119 8607a47c4384 Stage 2 trial 4cc5ca4f reached bootstage 2: mtpkbd ready in DART v2.3 bypass, Linux rtkit-helper adopted session & dockchannel-hid keyboard ready (0 faults), restored 538e7073; physical GRUB arrow-key check still pending. (https://github.com/aurora-silicon/u-boot/pull/119)
 - ⚠️ **j700** Desktop frame pacing and hardware cursor (GNOME and KDE Wayland): Stub 27.2, internal 60 Hz GNOME: animation 59.70-59.84 Hz, pointer 59.84 Hz (1000 moves, 1 >1.5p), overview 59.96-59.99 Hz, app_open 59.99 Hz, glmark2-wayland 10397 FPS (0.096 ms, Apple A18 Pro G17P B1 Borealis); 0 DRM cursor planes (dcp@412e00000 iomfb-surfaces=[0], camera-indicator=[1]). Window drag, native KDE, and HW cursor pending. (https://github.com/aurora-silicon/linux/pull/5668)
 
