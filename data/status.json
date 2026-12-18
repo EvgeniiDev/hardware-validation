@@ -8326,14 +8326,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 51,
-    "partial": 9,
+    "working": 52,
+    "partial": 8,
     "broken": 0,
     "untested": 4,
     "na": 0,
     "applicable": 64,
     "working_on_pin": 0,
-    "stale_working": 51
+    "stale_working": 52
    },
    "features": {
     "boot": {
@@ -8474,15 +8474,14 @@
      "matches_pin": false
     },
     "mics": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#mics",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mic-continuity.md",
-     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/431",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mic-continuity.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mics-432-signed.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mics-432-signed.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Firmware 27.2, Fedora 45 SGV2 0.82. Four 55.31–56.25 ms zero runs after startup during two muted protection cycles on the default install. Temporary 92b74006 had none in 912384 frames. After rollback the speaker thread lost RR/20. One staggered restart restored RR/20 and muted zero. Awaiting packaged retest.",
+     "note": "Firmware 27.2, signed Fedora 45 Testing speakerguardd-v2 0.84 (c6a228dbda0b, #432) + aurora-audio 4.1-31 (Key ID 91b639b8c6a77ac1): stock packaged graph hold_driver=true hold_group=sgv2.pregrant.j615; 2 muted protection cycles (Volume 0.00 [MUTED], /dev/zero), 889 raw mic cycles 1024-only (0 non-1024), 910336/910336 frames, 0 post-start zero runs >=10 ms, 0 driver/follower xruns, RR/20 intact on sgv2-speakers + 5 data-loop.0 threads.",
      "matches_pin": false
     },
     "mic-lid-disconnect": {
