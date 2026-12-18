@@ -528,16 +528,27 @@ features:
       decode, 0 AVD/DART messages; HEVC not tested (no software HEVC encoder installed)'
     state: working
   video-enc:
-    aura: 1.0.0b19
+    aura: 1.0.0b21.3
     by: JoeKL
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261206-board-rows.log
-    issue: https://github.com/aurora-silicon/linux/pull/3357
-    kernel: 1675a623
-    note: 'apple-ave probe fails: -EINVAL unexpected firmware segment sizes (TEXT
-      0xec000 DATA 0x134000), no encoder node; PR #3357 admits the M1 Max firmware
-      build'
-    state: broken
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316c/20261218-video-enc.log
+    issue: https://github.com/aurora-silicon/linux/issues/6828
+    kernel: e5ad5200035c
+    note: 'stub 13.5, system firmware 27.2, packaged kernel 7.3.0-70, Stage 2 1.0.0b21.3;
+      cmdline plus aurora.compute_preempt=1, balanced profile, on battery, a browser
+      video playing. Both apple-ave engines (40d100000 and 507100000.video-codec,
+      firmware build 22G74) encode 1920x1080 testsrc2 at 30 fps: GStreamer v4l2h264enc
+      and v4l2h265enc return 120/120 frames on each engine, byte-identical between
+      the engines, luma PSNR against the source 42.5 dB (H.264) and 41.5 dB (HEVC);
+      HEVC Main 10 from P010 60/60 on each engine, byte-identical, 53.0 dB; ffmpeg
+      h264_v4l2m2m and hevc_v4l2m2m 120/120 on the second engine; no kernel message
+      during the test. Partial: MCTF pre-filter not exercised (this boot exposes no
+      MCTF video node); hardware decode of these streams, bitrate against the request
+      and other resolutions not checked. On a 27.2 stub install of this Mac that was
+      not a default install (own build of the same kernel commit, CI build of Stage
+      2) the first engine encoded and the second refused all 4 sessions tried (-19):
+      linux#6828, report hardware-validation#141'
+    state: partial
   vrr:
     aura: 1.0.0b19
     by: JoeKL

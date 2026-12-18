@@ -1,0 +1,147 @@
+# J316c (MacBook Pro 16-inch 2021, M1 Max, T6001): video encode on both apple-ave engines
+# Install: Aurora Fedora Remix 44 from packages. Kernel 7.3.0-70.fc44.aurora = aurora-silicon/linux e5ad5200035c (package changelog
+# below), Stage 2 1.0.0b21.3 (aura package 1.0.0~b21-5), OS firmware (stub) 13.5, system firmware 27.2.
+# Command line as printed below; aurora.compute_preempt=1 on it was added by the tester. Power profile balanced, on battery
+# (charger online 0), a video was playing in a browser during the test (tester).
+# Input: ffmpeg testsrc2 1920x1080 at 30 fps, 120 frames NV12 and 60 frames P010; 12 Mbit/s requested from each encoder.
+# Reading the log: the PSNR figures of about 22 dB next to the HEVC streams, up to and including the first follow-up, are an
+# artefact of the comparison command and say nothing about the streams. Follow-ups 2 and 3 show that and hold the valid
+# figures. The reason named in the title of the first follow-up was wrong; follow-up 2 corrects it. The file path in that
+# title names a local log of the tester.
+# Not exercised: MCTF pre-filter (no MCTF video node in the list below), hardware decode of these streams, bitrate against the
+# request, other resolutions, encode speed.
+# Redacted: host name, UUID, the packager's name and address in the changelog line.
+
+### conditions
+kernel 7.3.0-70.fc44.aurora.aarch64; profile s "balanced"; cmdline extras: aurora.compute_preempt=1 ; charger online: 0 0 0 0 0 
+ffmpeg 8.1.3; gstreamer gstreamer1-plugins-good-1.28.9-1.fc44.aurora5.aarch64
+video21: apple-ave 40d100000.video-codec
+video22: apple-ave 507100000.video-codec
+### ffmpeg v4l2m2m (ffmpeg picks the device)
+h264 8-bit rc=0 .848552012s 2557939 B [h264,Main,1920,1080,yuv420p,120] PSNR y:40.531953 u:38.843944 v:37.337051 average:39.527171
+[h264_v4l2m2m @ 0xaaaafbf8ab10] Using device /dev/video22
+[h264_v4l2m2m @ 0xaaaafbf8ab10] driver 'apple-ave' on card 'Apple AVE video encoder' in mplane mode
+[in#0/rawvideo @ 0xaaaafbf7fe50]   Input stream #0:0 (video): 120 packets read (373248000 bytes); 120 frames decoded; 0 decode errors; 
+hevc 8-bit rc=0 .961179029s 2593140 B [hevc,Main,1920,1080,yuv420p,120] PSNR y:22.370817 u:27.768389 v:30.631115 average:23.680619
+[hevc_v4l2m2m @ 0xaaab88032b10] Using device /dev/video22
+[hevc_v4l2m2m @ 0xaaab88032b10] driver 'apple-ave' on card 'Apple AVE video encoder' in mplane mode
+[in#0/rawvideo @ 0xaaab88027e50]   Input stream #0:0 (video): 120 packets read (373248000 bytes); 120 frames decoded; 0 decode errors; 
+### gstreamer, each engine
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+gst video21 h264 rc=0 .747225254s 3033749 B [h264,Baseline,1920,1080,yuv420p,120] PSNR y:40.568737 u:39.011619 v:37.485148 average:39.619791
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+gst video21 h265 rc=0 .938314301s 2708660 B [hevc,Main,1920,1080,yuv420p,120] PSNR y:22.369675 u:27.825936 v:30.701900 average:23.685671
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+gst video22 h264 rc=0 .706146009s 3033749 B [h264,Baseline,1920,1080,yuv420p,120] PSNR y:40.568737 u:39.011619 v:37.485148 average:39.619791
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+gst video22 h265 rc=0 .890621299s 2708660 B [hevc,Main,1920,1080,yuv420p,120] PSNR y:22.369675 u:27.825936 v:30.701900 average:23.685671
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+gst video21 hevc main10 rc=0 3645624 B [hevc,Main 10,1920,1080,yuv420p10le,60] PSNR y:22.186301 u:28.081714 v:30.734546 average:23.536244
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected format converter /dev/video19 [Apple scaler/CSC]
+gst video22 hevc main10 rc=0 3645624 B [hevc,Main 10,1920,1080,yuv420p10le,60] PSNR y:22.186301 u:28.081714 v:30.734546 average:23.536244
+### kernel log during the test
+### follow-up: frame-aligned PSNR (input rate forced to 30 fps; the 22 dB HEVC lines above are an artefact of ffmpeg's 25 fps default for raw HEVC, as in Aurora-Logs/hv-272/09-media.txt)
+enc.h264: PSNR y:42.486019 u:40.569810 v:40.542723 average:41.743377 min:41.324782 max:42.590806
+   frames compared 120, lowest per-frame Y PSNR 42.16 dB
+enc.hevc: PSNR y:22.398852 u:27.869344 v:31.117002 average:23.728016 min:23.622590 max:24.498953
+   frames compared 120, lowest per-frame Y PSNR 22.29 dB
+g21.h264: PSNR y:42.545542 u:40.826315 v:40.870228 average:41.903211 min:41.472335 max:42.590806
+   frames compared 120, lowest per-frame Y PSNR 42.24 dB
+g21.h265: PSNR y:22.397696 u:27.928311 v:31.196232 average:23.733121 min:23.619980 max:24.507601
+   frames compared 120, lowest per-frame Y PSNR 22.29 dB
+g22.h264: PSNR y:42.545542 u:40.826315 v:40.870228 average:41.903211 min:41.472335 max:42.590806
+   frames compared 120, lowest per-frame Y PSNR 42.24 dB
+g22.h265: PSNR y:22.397696 u:27.928311 v:31.196232 average:23.733121 min:23.619980 max:24.507601
+   frames compared 120, lowest per-frame Y PSNR 22.29 dB
+g10-21.h265: PSNR y:22.243697 u:28.316268 v:31.846360 average:23.633726 min:23.615374 max:23.650218
+   frames compared 60, lowest per-frame Y PSNR 22.22 dB
+g10-22.h265: PSNR y:22.243697 u:28.316268 v:31.846360 average:23.633726 min:23.615374 max:23.650218
+   frames compared 60, lowest per-frame Y PSNR 22.22 dB
+### same bytes from both engines?
+g21.h264 == g22.h264
+g21.h265 == g22.h265
+g10-21.h265 == g10-22.h265
+### kernel log, apple-ave lines of this boot
+[    4.309033] kernel: apple-ave 40d100000.video-codec: firmware build 22G74 (TEXT 0xec000 CRC 65d16c38, DATA 0x134000)
+[    4.352010] kernel: apple-ave 507100000.video-codec: firmware build 22G74 (TEXT 0xec000 CRC 65d16c38, DATA 0x134000)
+### background during the test: a video playing in a browser (user), battery
+### follow-up 2: the 22 dB HEVC lines are an artefact of the ffmpeg filter comparison, also with the input rate forced to 30 fps
+colour tags: H.264 streams carry none (range/space unknown); HEVC streams carry color_range=tv, bt709 (ffprobe). The raw source carries none.
+raw-frame comparison (ffmpeg decode to raw yuv420p without a filter, numpy, luma, frame i against source frame i):
+g21.h264 frames 120 raw Y PSNR min 42.2 mean 42.5 dB
+g21.h265 frames 120 raw Y PSNR min 41.3 mean 41.5 dB
+### follow-up 3: which option removes the artefact (g21.h265 against the source, ffmpeg psnr filter, luma)
+-fps_mode passthrough, no setpts: 20.4 dB; setpts on both (the script): 22.4 dB; source tagged -color_range tv -colorspace bt709: 39.9 dB
+source tagged and stream input forced to -r 30: PSNR y:41.518193 u:40.367875 v:40.066074 average:41.038755
+HEVC Main 10, second engine, same recipe: PSNR y:53.018013 u:50.558759 v:50.975612 average:52.129499
+
+### identity of the boot the encode test ran in (read after the test, same boot)
+read at: 2026-12-18 11:32:36; boot since: 2026-12-18 08:31:03
+kernel: 7.3.0-70.fc44.aurora.aarch64
+kernel package changelog, newest entry:
+  * 7.3.0-70 (packager line shortened)
+  - Restore Linux e5ad5200035c while a deep-sleep reset on the M4 Mac mini with
+    the 7.3.0-69 kernel is investigated (aurora-silicon/alarm-aurora#779).
+cmdline: BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-70.fc44.aurora.aarch64 root=UUID=<uuid> ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto user4k=on plymouth.ignore-serial-consoles rootflags=subvol=root aurora.compute_preempt=1
+aurora,aura-stage1-version: 1.0.0b14-g3ff77894
+aurora,aura-stage2-version: 1.0.0b21.3
+aurora,os-fw-version: 13.5
+aurora,system-fw-version: 27.2
+packages: aura-1.0.0~b21-5.fc44.aarch64 gstreamer1-plugins-good-1.28.9-1.fc44.aurora5.aarch64 gstreamer1-plugins-bad-free-1.28.9-1.fc44.aurora3.aarch64 ffmpeg-free-8.1.3-3.fc44.aurora5.aarch64 
+power profile now: balanced
+### V4L2 nodes (name, device)
+video0 apple-isp 384000000.isp
+video10 avd 287080000.avd
+video11 apple-prores 311000000.video-codec
+video12 apple-prores-decode 311000000.video-codec
+video13 apple-prores 489000000.video-codec
+video14 apple-prores-decode 489000000.video-codec
+video15 apple-jpeg 409000000.jpeg
+video16 apple-jpeg-dec 409000000.jpeg
+video17 apple-jpeg 409008000.jpeg
+video18 apple-jpeg-dec 409008000.jpeg
+video19 apple-scaler 40b000000.scaler
+video20 apple-scaler 505000000.scaler
+video21 apple-ave 40d100000.video-codec
+video22 apple-ave 507100000.video-codec
+### kernel log of this boot, lines naming apple-ave or video-codec
+[    0.462385] kernel: platform 40d100000.video-codec: Adding to iommu group 0
+[    0.463767] kernel: platform 311000000.video-codec: Adding to iommu group 15
+[    0.464162] kernel: platform 489000000.video-codec: Adding to iommu group 19
+[    0.464341] kernel: platform 507100000.video-codec: Adding to iommu group 21
+[    4.191765] kernel: apple-prores 311000000.video-codec: ProRes codec, id 0x10001
+[    4.197004] kernel: apple-prores 489000000.video-codec: ProRes codec, id 0x10001
+[    4.309033] kernel: apple-ave 40d100000.video-codec: firmware build 22G74 (TEXT 0xec000 CRC 65d16c38, DATA 0x134000)
+[    4.352010] kernel: apple-ave 507100000.video-codec: firmware build 22G74 (TEXT 0xec000 CRC 65d16c38, DATA 0x134000)
+### kernel messages err or worse in this boot naming ave or video-codec: 0
+
+### test script (enc.sh SCRATCHDIR). Its psnr() line is the corrected form; the log above was written with the earlier form, see follow-ups 2 and 3
+T=${1:?scratch dir}; mkdir -p $T; cd $T
+psnr(){ ffmpeg -v info -r 30 -i "$1" -f rawvideo -pix_fmt ${4:-nv12} -s $3 -r 30 -color_range tv -colorspace bt709 -i "$2" -lavfi "[0:v]format=${5:-yuv420p},setpts=N/30/TB[a];[1:v]format=${5:-yuv420p},setpts=N/30/TB[b];[a][b]psnr" -f null - 2>&1 | grep -oE 'PSNR y:[0-9.inf]+ .*average:[0-9.inf]+'; }
+nf(){ ffprobe -v error -count_frames -select_streams v -show_entries stream=codec_name,profile,width,height,pix_fmt,nb_read_frames -of csv=p=0 "$1"; }
+echo "### conditions"; echo "kernel $(uname -r); profile $(cat /sys/firmware/acpi/platform_profile 2>/dev/null || busctl get-property net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile 2>/dev/null); cmdline extras: $(grep -oE 'aurora\.[a-z_]+=[^ ]+' /proc/cmdline | tr '\n' ' '); charger online: $(cat /sys/class/power_supply/*/online 2>/dev/null | tr '\n' ' ')"
+echo "ffmpeg $(ffmpeg -version | head -1 | cut -d' ' -f3); gstreamer $(rpm -q gstreamer1-plugins-good 2>/dev/null)"
+for d in 21 22; do echo "video$d: $(cat /sys/class/video4linux/video$d/name) $(readlink -f /sys/class/video4linux/video$d/device | sed 's|.*/||')"; done
+T0=$(date '+%Y-%m-%d %H:%M:%S')
+ffmpeg -v error -y -f lavfi -i testsrc2=s=1920x1080:r=30:d=4,format=nv12 -f rawvideo src.nv12
+ffmpeg -v error -y -f lavfi -i testsrc2=s=1920x1080:r=30:d=2,format=p010le -f rawvideo src.p010
+echo "### ffmpeg v4l2m2m (ffmpeg picks the device)"
+for c in h264 hevc; do s=$(date +%s.%N); ffmpeg -v verbose -y -f rawvideo -pix_fmt nv12 -s 1920x1080 -r 30 -i src.nv12 -c:v ${c}_v4l2m2m -b:v 12M enc.$c > ff.$c.log 2>&1; rc=$?; echo "$c 8-bit rc=$rc $(echo "$(date +%s.%N)-$s"|bc)s $(stat -c %s enc.$c 2>/dev/null) B [$(nf enc.$c 2>&1)] $(psnr enc.$c src.nv12 1920x1080)"; grep -i -E "using device|probing|driver|error|fail|unavail" ff.$c.log | head -8; done
+echo "### gstreamer, each engine"
+for d in 21 22; do for c in h264 h265; do s=$(date +%s.%N); timeout 60 gst-launch-1.0 -q filesrc location=src.nv12 ! rawvideoparse width=1920 height=1080 format=nv12 framerate=30/1 ! v4l2$([ $d = 22 ] && echo video22)${c}enc extra-controls="c,video_bitrate=12000000" ! ${c}parse ! filesink location=g$d.$c 2>&1 | tail -3; echo "gst video$d $c rc=${PIPESTATUS[0]} $(echo "$(date +%s.%N)-$s"|bc)s $(stat -c %s g$d.$c 2>/dev/null) B [$(nf g$d.$c 2>&1)] $(psnr g$d.$c src.nv12 1920x1080)"; done; done
+for d in 21 22; do timeout 60 gst-launch-1.0 -q filesrc location=src.p010 ! rawvideoparse width=1920 height=1080 format=p010-10le framerate=30/1 ! v4l2$([ $d = 22 ] && echo video22)h265enc extra-controls="c,video_bitrate=12000000" ! 'video/x-h265,profile=main-10' ! h265parse ! filesink location=g10-$d.h265 2>&1 | tail -3; echo "gst video$d hevc main10 rc=${PIPESTATUS[0]} $(stat -c %s g10-$d.h265 2>/dev/null) B [$(nf g10-$d.h265 2>&1)] $(psnr g10-$d.h265 src.p010 1920x1080 p010le yuv420p10le)"; done
+echo "### kernel log during the test"; journalctl -k --no-pager --since "$T0" -o short-monotonic | grep -v -- '-- No entries' | sed -E 's/^(\[[^]]+\]) [^ ]+ /\1 /' | tail -40
+
+RESULT video-enc partial: both apple-ave engines (40d100000.video-codec and 507100000.video-codec) encode 1080p H.264, HEVC and HEVC Main 10 with every frame returned, the two engines give byte-identical files from GStreamer, ffmpeg's V4L2 M2M encoders run on the second engine, and the kernel log has no line from the time of the test. Partial because the MCTF pre-filter was not exercised.
