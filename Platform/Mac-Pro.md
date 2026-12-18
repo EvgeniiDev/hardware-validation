@@ -62,6 +62,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Geekbench 6 CPU (single / multi) | ⬜ |
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
+| Desktop frame pacing and hardware cursor (GNOME and KDE Wayland) | ⬜ |
 
-0 of 54 applicable cells working on target pin (0 stale working, 0 not applicable).
+0 of 55 applicable cells working on target pin (0 stale working, 0 not applicable).
 

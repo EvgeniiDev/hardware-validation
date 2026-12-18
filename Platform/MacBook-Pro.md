@@ -88,8 +88,9 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅⏳](https://browser.geekbench.com/v6/compute/7016816) | ⬜ | ⬜ | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7005399) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7016266) | [✅⏳](https://browser.geekbench.com/v6/compute/7001188) | ⬜ | [❌](https://github.com/aurora-silicon/linux/pull/4168) | ⬜ | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7017090) | ⬜ | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7017195) | [✅⏳](https://github.com/aurora-silicon/linux/issues/4155#issuecomment-7374330614) | [✅⏳](https://browser.geekbench.com/v6/compute/7011563) | ⬜ | [✅⏳](https://browser.geekbench.com/v6/compute/7017911) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Bootloader keyboard: internal (U-Boot and GRUB) | [⚠️](https://github.com/aurora-silicon/hardware-validation/issues/164) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/u-boot/pull/141#issuecomment-7818096873) | ⬜ | ⬜ | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-boot-kbd-internal.md) | ⬜ | ⬜ | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j614c/20261215-board-rows.md#daily-use) | ⬜ | [❌](https://github.com/aurora-silicon/u-boot/issues/100) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Desktop frame pacing and hardware cursor (GNOME and KDE Wayland) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-0 of 2291 applicable cells working on target pin (542 stale working, 5 not applicable).
+0 of 2323 applicable cells working on target pin (542 stale working, 5 not applicable).
 
 ## Not working / partial
 

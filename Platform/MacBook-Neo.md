@@ -64,8 +64,9 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md) |
 | Bootloader keyboard: internal (U-Boot and GRUB) | [⚠️](https://github.com/aurora-silicon/u-boot/pull/119) |
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
+| Desktop frame pacing and hardware cursor (GNOME and KDE Wayland) | ⬜ |
 
-0 of 56 applicable cells working on target pin (51 stale working, 0 not applicable).
+0 of 57 applicable cells working on target pin (51 stale working, 0 not applicable).
 
 ## Not working / partial
 

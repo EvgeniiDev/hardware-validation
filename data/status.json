@@ -2034,6 +2034,10 @@
   {
    "id": "boot-kbd-usb",
    "name": "Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock)"
+  },
+  {
+   "id": "desktop-smooth",
+   "name": "Desktop frame pacing and hardware cursor (GNOME and KDE Wayland)"
   }
  ],
  "boards": {
@@ -2108,15 +2112,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 47,
     "partial": 4,
     "broken": 0,
-    "untested": 10,
+    "untested": 11,
     "na": 5,
-    "applicable": 61,
+    "applicable": 62,
     "working_on_pin": 0,
     "stale_working": 47
    },
@@ -2873,15 +2878,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 46,
     "partial": 1,
     "broken": 0,
-    "untested": 9,
+    "untested": 10,
     "na": 0,
-    "applicable": 56,
+    "applicable": 57,
     "working_on_pin": 0,
     "stale_working": 46
    },
@@ -3467,15 +3473,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 13,
     "partial": 14,
     "broken": 0,
-    "untested": 30,
+    "untested": 31,
     "na": 0,
-    "applicable": 57,
+    "applicable": 58,
     "working_on_pin": 0,
     "stale_working": 13
    },
@@ -3850,15 +3857,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 2,
     "partial": 3,
     "broken": 0,
-    "untested": 61,
+    "untested": 62,
     "na": 0,
-    "applicable": 66,
+    "applicable": 67,
     "working_on_pin": 0,
     "stale_working": 2
    },
@@ -3991,15 +3999,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 66,
+    "untested": 67,
     "na": 0,
-    "applicable": 66,
+    "applicable": 67,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -4076,15 +4085,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 43,
     "partial": 6,
     "broken": 2,
-    "untested": 15,
+    "untested": 16,
     "na": 0,
-    "applicable": 66,
+    "applicable": 67,
     "working_on_pin": 0,
     "stale_working": 43
    },
@@ -4729,15 +4739,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 39,
     "partial": 2,
     "broken": 0,
-    "untested": 6,
+    "untested": 7,
     "na": 1,
-    "applicable": 47,
+    "applicable": 48,
     "working_on_pin": 0,
     "stale_working": 39
    },
@@ -5259,15 +5270,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51,
+    "applicable": 52,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -5329,15 +5341,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 51,
+    "untested": 52,
     "na": 0,
-    "applicable": 51,
+    "applicable": 52,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -5400,15 +5413,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 52,
+    "untested": 53,
     "na": 0,
-    "applicable": 52,
+    "applicable": 53,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -5471,15 +5485,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 52,
+    "untested": 53,
     "na": 0,
-    "applicable": 52,
+    "applicable": 53,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -5550,15 +5565,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 45,
     "partial": 10,
     "broken": 0,
-    "untested": 5,
+    "untested": 6,
     "na": 0,
-    "applicable": 60,
+    "applicable": 61,
     "working_on_pin": 0,
     "stale_working": 45
    },
@@ -6250,15 +6266,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 43,
     "partial": 4,
     "broken": 1,
-    "untested": 2,
+    "untested": 3,
     "na": 1,
-    "applicable": 50,
+    "applicable": 51,
     "working_on_pin": 0,
     "stale_working": 43
    },
@@ -6890,15 +6907,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 60,
+    "untested": 61,
     "na": 0,
-    "applicable": 60,
+    "applicable": 61,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -6968,15 +6986,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 1,
     "broken": 0,
-    "untested": 58,
+    "untested": 59,
     "na": 0,
-    "applicable": 59,
+    "applicable": 60,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7066,15 +7085,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 2,
     "partial": 0,
     "broken": 0,
-    "untested": 66,
+    "untested": 67,
     "na": 0,
-    "applicable": 68,
+    "applicable": 69,
     "working_on_pin": 0,
     "stale_working": 2
    },
@@ -7176,15 +7196,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 68,
+    "untested": 69,
     "na": 0,
-    "applicable": 68,
+    "applicable": 69,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7263,15 +7284,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 68,
+    "untested": 69,
     "na": 0,
-    "applicable": 68,
+    "applicable": 69,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7350,15 +7372,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 68,
+    "untested": 69,
     "na": 0,
-    "applicable": 68,
+    "applicable": 69,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7421,15 +7444,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 52,
+    "untested": 53,
     "na": 0,
-    "applicable": 52,
+    "applicable": 53,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7493,15 +7517,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 53,
+    "untested": 54,
     "na": 0,
-    "applicable": 53,
+    "applicable": 54,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7565,15 +7590,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 53,
+    "untested": 54,
     "na": 0,
-    "applicable": 53,
+    "applicable": 54,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7638,15 +7664,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 54,
+    "untested": 55,
     "na": 0,
-    "applicable": 54,
+    "applicable": 55,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -7720,15 +7747,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 38,
     "partial": 9,
     "broken": 0,
-    "untested": 16,
+    "untested": 17,
     "na": 0,
-    "applicable": 63,
+    "applicable": 64,
     "working_on_pin": 0,
     "stale_working": 38
    },
@@ -8319,15 +8347,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 51,
     "partial": 8,
     "broken": 0,
-    "untested": 4,
+    "untested": 5,
     "na": 0,
-    "applicable": 63,
+    "applicable": 64,
     "working_on_pin": 0,
     "stale_working": 51
    },
@@ -9113,15 +9142,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 69,
+    "untested": 70,
     "na": 0,
-    "applicable": 69,
+    "applicable": 70,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -9189,15 +9219,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 57,
+    "untested": 58,
     "na": 0,
-    "applicable": 57,
+    "applicable": 58,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -9265,15 +9296,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 57,
+    "untested": 58,
     "na": 0,
-    "applicable": 57,
+    "applicable": 58,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -9355,15 +9387,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 22,
     "partial": 21,
     "broken": 2,
-    "untested": 26,
+    "untested": 27,
     "na": 0,
-    "applicable": 71,
+    "applicable": 72,
     "working_on_pin": 0,
     "stale_working": 22
    },
@@ -9939,15 +9972,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 55,
     "partial": 9,
     "broken": 0,
-    "untested": 7,
+    "untested": 8,
     "na": 0,
-    "applicable": 71,
+    "applicable": 72,
     "working_on_pin": 0,
     "stale_working": 55
    },
@@ -10819,15 +10853,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 71,
+    "untested": 72,
     "na": 0,
-    "applicable": 71,
+    "applicable": 72,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -10909,15 +10944,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 32,
     "partial": 12,
     "broken": 11,
-    "untested": 16,
+    "untested": 17,
     "na": 0,
-    "applicable": 71,
+    "applicable": 72,
     "working_on_pin": 0,
     "stale_working": 32
    },
@@ -11624,15 +11660,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 71,
+    "untested": 72,
     "na": 0,
-    "applicable": 71,
+    "applicable": 72,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -11714,15 +11751,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 71,
+    "untested": 72,
     "na": 0,
-    "applicable": 71,
+    "applicable": 72,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -11790,15 +11828,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 57,
+    "untested": 58,
     "na": 0,
-    "applicable": 57,
+    "applicable": 58,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -11883,15 +11922,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 62,
     "partial": 8,
     "broken": 1,
-    "untested": 3,
+    "untested": 4,
     "na": 0,
-    "applicable": 74,
+    "applicable": 75,
     "working_on_pin": 0,
     "stale_working": 62
    },
@@ -12763,15 +12803,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 52,
-    "partial": 9,
+    "partial": 10,
     "broken": 1,
     "untested": 3,
     "na": 0,
-    "applicable": 65,
+    "applicable": 66,
     "working_on_pin": 0,
     "stale_working": 52
    },
@@ -13488,6 +13529,17 @@
      "aura": "1.0.0b20-g28a8bc29",
      "note": "Hands-on, stub 26.6.2, uboot-aurora 2026.07.aurora12-1: Magic Keyboard 05ac:0321 on a direct cable gives no input in U-Boot or Limine in either port. usb start at => prints No USB controllers found: T8132 clears preboot and U-Boot has no apple,t8132-dwc3 or apple,t8132-atcphy match. 05ac:0321 interface 0 is not a boot keyboard and its ID is not in usb_kbd.c, so it would not bind even with USB.",
      "matches_pin": false
+    },
+    "desktop-smooth": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#desktop-smooth",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-desktop.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-desktop.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Stub 27.2, internal 60 Hz. GNOME GTK 59.86 Hz with one long gap. VT test reset. Nested KWin 60.00 and 51.71 Hz. Native KDE, cursor and drag pending.",
+     "matches_pin": false
     }
    }
   },
@@ -13569,15 +13621,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 73,
+    "untested": 74,
     "na": 0,
-    "applicable": 73,
+    "applicable": 74,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -13653,15 +13706,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 6,
     "partial": 0,
     "broken": 0,
-    "untested": 59,
+    "untested": 60,
     "na": 0,
-    "applicable": 65,
+    "applicable": 66,
     "working_on_pin": 0,
     "stale_working": 6
    },
@@ -13794,15 +13848,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 40,
     "partial": 8,
     "broken": 1,
-    "untested": 5,
+    "untested": 6,
     "na": 1,
-    "applicable": 54,
+    "applicable": 55,
     "working_on_pin": 0,
     "stale_working": 40
    },
@@ -14425,15 +14480,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 59,
+    "untested": 60,
     "na": 0,
-    "applicable": 59,
+    "applicable": 60,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -14503,15 +14559,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 59,
+    "untested": 60,
     "na": 0,
-    "applicable": 59,
+    "applicable": 60,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -14596,15 +14653,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 22,
     "partial": 8,
     "broken": 1,
-    "untested": 43,
+    "untested": 44,
     "na": 0,
-    "applicable": 74,
+    "applicable": 75,
     "working_on_pin": 0,
     "stale_working": 22
    },
@@ -15012,15 +15070,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 56,
+    "untested": 57,
     "na": 0,
-    "applicable": 56,
+    "applicable": 57,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -15105,15 +15164,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 48,
     "partial": 3,
     "broken": 0,
-    "untested": 23,
+    "untested": 24,
     "na": 0,
-    "applicable": 74,
+    "applicable": 75,
     "working_on_pin": 0,
     "stale_working": 48
    },
@@ -15895,15 +15955,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 40,
     "partial": 2,
     "broken": 0,
-    "untested": 32,
+    "untested": 33,
     "na": 0,
-    "applicable": 74,
+    "applicable": 75,
     "working_on_pin": 0,
     "stale_working": 40
    },
@@ -16431,15 +16492,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 58,
+    "untested": 59,
     "na": 0,
-    "applicable": 58,
+    "applicable": 59,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -16529,15 +16591,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 64,
     "partial": 8,
     "broken": 3,
-    "untested": 4,
+    "untested": 5,
     "na": 0,
-    "applicable": 79,
+    "applicable": 80,
     "working_on_pin": 0,
     "stale_working": 64
    },
@@ -17481,15 +17544,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 54,
     "partial": 2,
     "broken": 2,
-    "untested": 11,
+    "untested": 12,
     "na": 0,
-    "applicable": 69,
+    "applicable": 70,
     "working_on_pin": 0,
     "stale_working": 54
    },
@@ -18202,15 +18266,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 8,
     "partial": 0,
     "broken": 0,
-    "untested": 61,
+    "untested": 62,
     "na": 0,
-    "applicable": 69,
+    "applicable": 70,
     "working_on_pin": 0,
     "stale_working": 8
    },
@@ -18385,15 +18450,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 39,
     "partial": 11,
     "broken": 0,
-    "untested": 25,
+    "untested": 26,
     "na": 0,
-    "applicable": 75,
+    "applicable": 76,
     "working_on_pin": 0,
     "stale_working": 39
    },
@@ -19038,15 +19104,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 49,
     "partial": 9,
     "broken": 3,
-    "untested": 17,
+    "untested": 18,
     "na": 0,
-    "applicable": 78,
+    "applicable": 79,
     "working_on_pin": 0,
     "stale_working": 49
    },
@@ -19809,15 +19876,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 1,
     "partial": 1,
     "broken": 0,
-    "untested": 76,
+    "untested": 77,
     "na": 0,
-    "applicable": 78,
+    "applicable": 79,
     "working_on_pin": 0,
     "stale_working": 1
    },
@@ -19928,15 +19996,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 1,
     "broken": 0,
-    "untested": 77,
+    "untested": 78,
     "na": 0,
-    "applicable": 78,
+    "applicable": 79,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -20037,15 +20106,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 78,
+    "untested": 79,
     "na": 0,
-    "applicable": 78,
+    "applicable": 79,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -20116,15 +20186,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 60,
+    "untested": 61,
     "na": 0,
-    "applicable": 60,
+    "applicable": 61,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -20197,15 +20268,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 33,
     "partial": 0,
     "broken": 0,
-    "untested": 29,
+    "untested": 30,
     "na": 0,
-    "applicable": 62,
+    "applicable": 63,
     "working_on_pin": 0,
     "stale_working": 33
    },
@@ -20641,15 +20713,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 32,
     "partial": 6,
     "broken": 0,
-    "untested": 24,
+    "untested": 25,
     "na": 0,
-    "applicable": 62,
+    "applicable": 63,
     "working_on_pin": 0,
     "stale_working": 32
    },
@@ -21156,15 +21229,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 79,
+    "untested": 80,
     "na": 0,
-    "applicable": 79,
+    "applicable": 80,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -21254,15 +21328,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 79,
+    "untested": 80,
     "na": 0,
-    "applicable": 79,
+    "applicable": 80,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -21352,15 +21427,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 79,
+    "untested": 80,
     "na": 0,
-    "applicable": 79,
+    "applicable": 80,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -21448,15 +21524,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 1,
     "partial": 3,
     "broken": 0,
-    "untested": 73,
+    "untested": 74,
     "na": 0,
-    "applicable": 77,
+    "applicable": 78,
     "working_on_pin": 0,
     "stale_working": 1
    },
@@ -21570,15 +21647,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 45,
     "partial": 2,
     "broken": 2,
-    "untested": 9,
+    "untested": 10,
     "na": 1,
-    "applicable": 58,
+    "applicable": 59,
     "working_on_pin": 0,
     "stale_working": 45
    },
@@ -22196,15 +22274,16 @@
     "cpu-info",
     "bench-cpu",
     "bench-gpu",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 0,
     "partial": 0,
     "broken": 0,
-    "untested": 63,
+    "untested": 64,
     "na": 0,
-    "applicable": 63,
+    "applicable": 64,
     "working_on_pin": 0,
     "stale_working": 0
    },
@@ -22271,15 +22350,16 @@
     "bench-cpu",
     "bench-gpu",
     "boot-kbd-internal",
-    "boot-kbd-usb"
+    "boot-kbd-usb",
+    "desktop-smooth"
    ],
    "counts": {
     "working": 51,
     "partial": 3,
     "broken": 0,
-    "untested": 2,
+    "untested": 3,
     "na": 0,
-    "applicable": 56,
+    "applicable": 57,
     "working_on_pin": 0,
     "stale_working": 51
    },
