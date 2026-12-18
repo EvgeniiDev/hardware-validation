@@ -169,8 +169,9 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-desktop-smooth.md
     kernel: 07adaadd88ab
-    note: 'desktop-smooth v2 control: 60.00 Hz, 0 gaps over 1.5 periods, 0 DRM cursor
-      planes (0/233). Needs linux#5663+#5668 for HW cursor; pointer/GPU/KDE unmeasured.'
+    note: 'desktop-smooth v2 control+pointer+gpu: 60 Hz, 0-1 gaps >1.5p, 0 DRM cursor
+      planes (0/233, 0/495, 0/481), glmark2 vbo 8243 FPS. Needs linux#5663+#5668 for
+      HW cursor; window drag and KDE unmeasured.'
     state: partial
   device-security:
     aura: dev-8785b07e4bf4
