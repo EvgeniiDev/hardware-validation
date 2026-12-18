@@ -4,7 +4,7 @@
 
 ## What ran
 
-Native GNOME 51.1 (`mutter 51.1-31.fc45.aurora`) on the internal 120.0 Hz panel (`eDP-1`, GDK integer scale 2) via `work/desktop-smooth/v2` (`7dd78156`), running `control` followed by `pointer` (Mutter RemoteDesktop relative horizontal motion over a static full-screen window, 1000 requests over 7.991 s).
+Native GNOME 51.1 (`mutter 51.1-31.fc45.aurora`) on the internal 120.0 Hz panel (`eDP-1`, GDK integer scale 2) via `work/desktop-smooth/v2` (`7dd78156`), running `control`, `pointer` (Mutter RemoteDesktop relative horizontal motion over a static full-screen window, 1000 requests over 7.991 s), and `gpu` (`glmark2-wayland --size 800x600 --benchmark build:use-vbo=true`).
 
 Live device tree and DRM plane enumeration (`/dev/dri/card2`):
 
@@ -30,8 +30,14 @@ Successive `iomfb_swap_complete` intervals from monotonic kernel tracefs (`>1.5`
 | Pointer `animation` DCP | 838 | 119.79 | 8.333 | 8.391 | 20.857 | 1 |
 | Pointer GTK presented | 838 | 119.79 | 8.333 | 8.394 | 20.858 | 1 |
 | Pointer motion DCP | 838 | 119.93 | 8.333 | 8.368 | 12.529 | 1 |
+| GPU `overview0..3` | 30 each | 118.06–120.03 | 8.332–8.333 | 8.341–12.600 | 12.600 | 1, 0, 0, 0 |
+| GPU `app_open` | 37 | 120.02 | 8.333 | 8.400 | 8.400 | 0 |
+| GPU `animation` DCP | 838 | 119.71 | 8.334 | 8.837 | 24.463 | 1 |
+| GPU GTK presented | 838 | 119.71 | 8.333 | 8.837 | 24.463 | 1 |
 
-Both runs recorded zero kernel warnings or errors in streamed `dmesg`, zero failed systemd units, and unchanged saved baseline images before and after.
+GPU baseline (`glmark2-wayland --size 800x600 --benchmark build:use-vbo=true`, `GL_RENDERER: Apple M4 Pro (G16S B1)`): **5621 FPS** (`FrameTime: 0.178 ms`), `0/483` hardware cursor active samples.
+
+All three runs recorded zero kernel warnings or errors in streamed `dmesg`, zero failed systemd units, and unchanged saved baseline images before and after.
 
 ## Open checks
 
