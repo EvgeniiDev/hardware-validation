@@ -20,28 +20,21 @@ features:
     note: macsmc-battery 100% Full, charge_control_end_threshold=100.
     state: working
   bench-cpu:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://browser.geekbench.com/v6/cpu/19592883
-    kernel: 735485e60c8c
-    note: 'Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (75%, default cmdline,
-      promoted EDGE 735485e60c8c, 0 dmesg errors). Completion receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md
-      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413
-      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://browser.geekbench.com/v6/cpu/19612276
+    kernel: b06c27f1b913
+    note: 'Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (rtb-1 b06c27f1,
+      aura 1.0.0b23, 0 kernel faults). Summary: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md'
     state: working
   bench-gpu:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://browser.geekbench.com/v6/compute/7014920
-    kernel: 735485e60c8c
-    note: 'Stub 27.2. Geekbench 6.7.1 on AC (75->76%), signed Fedora 45 Mesa 26.3.0-46
-      (git-e186063e44), Apple M2 (G14G B0): Borealis Vulkan PASS and Rusticl OpenCL
-      PASS (0 GPU faults). OpenCL receipt https://browser.geekbench.com/v6/compute/7014925;
-      summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md
-      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413
-      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://browser.geekbench.com/v6/compute/7020354
+    kernel: b06c27f1b913
+    note: 'Stub 27.2. Geekbench 6.7.1 on AC (rtb-1 b06c27f1, aura 1.0.0b23, Mesa 26.3.0-46,
+      Apple M2 G14G B0): Borealis Vulkan PASS and Rusticl OpenCL PASS (0 GPU faults).
+      OpenCL receipt https://browser.geekbench.com/v6/compute/7020356; summary: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md'
     state: working
   bluetooth:
     aura: 1.0.0b23
@@ -107,13 +100,13 @@ features:
       v4l2-ctl capture 6,220,800 B; /dev/video0 present post-deep-sleep.
     state: working
   capture-privacy-overlay:
-    aura: dev-12e72d8212bb
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/684#issuecomment-7507585811
-    kernel: 669c36d9743b
-    note: 'Exact Fedora 45 aurora9 at 1760129b6dce passed shown fullscreen at 2560×1664
-      across all eight camera/HQAI/raw combinations. Original RPMs and saved boot
-      verified after restore. 12-15 BOARD-SYNC: Owner visual check needed on 07adaadd.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Kernel sysfs capture_indicator=off + dmesg capture_privacy mode 0 verified
+      on rtb-1 b06c27f1 (prior visual fullscreen check on 669c36d9; fresh visual overlay
+      check still requires hands).
     state: working
   cpu-info:
     aura: 1.0.0b23
@@ -154,16 +147,15 @@ features:
       OK).
     state: working
   device-security:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
+    aura: 1.0.0b23
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-f45-signed-devsec.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
-    kernel: 7.3.0+ (07adaadd88ab saved)
-    note: '27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings
-      aurora8 via dnf (aurora repo only, gpgcheck=1, no reboot): system fwupd reports
-      19/19 HSI checks over JSON and CLI. No Settings screenshot on this headless
-      row; same Settings build as the J615/J713 screenshots.'
+    kernel: b06c27f1b913
+    note: 'fwupdmgr security --force --json reports 18 HSI attrs (17 distinct IDs)
+      with Apple.Sep=True and Apple.Stage1Manifest=True on rtb-1 b06c27f1 / fwupd-2.1.10-1.fc45.aurora4
+      (CLI --no-authenticate prints HSI:INVALID:arch[aarch64] / IOMMU: Unknown; tracked
+      in fedora-aurora#866).'
     state: working
   display:
     aura: 1.0.0b23
@@ -251,12 +243,12 @@ features:
       and SMC power/lid inputs bound. Physical key/haptic coverage still open in hardware-validation#3.'
     state: partial
   jpeg:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: apple-jpeg encode + decode (PSNR 27.96 dB vs software), rc=0 (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-jpeg encode (/dev/video10, 19927 B, PSNR 39.50 dB) + apple-jpeg-dec
+      decode (/dev/video12, 460800 B, PSNR 72.53 dB), clean EOS on rtb-1 b06c27f1.
     state: working
   kbd-backlight:
     aura: 1.0.0b23
@@ -335,13 +327,12 @@ features:
     note: power-profiles-daemon active (balanced).
     state: working
   prores:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: ProRes decode PSNR 64.02 dB; HW encode ffmpeg prores_v4l2m2m HQ 1080p +
-      GStreamer v4l2proresenc NV16 1080p 30/30 (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-prores-decode (/dev/video15, 614400 B, PSNR 64.63 dB) + apple-prores
+      encode (/dev/video14, 72266 B), clean EOS on rtb-1 b06c27f1.
     state: working
   reboot:
     aura: 1.0.0b23
@@ -360,12 +351,12 @@ features:
       0->1, fail=0, same boot_id=5b9d0c2c).
     state: working
   scaler:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: apple-scaler 640x360 -> 320x180, 60 frames, PSNR 35.77 dB (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-scaler (/dev/video11) NV12 640x360 -> 384x216 (124416 B, PSNR 39.46
+      dB) on rtb-1 b06c27f1.
     state: working
   secure-boot:
     aura: dev-8785b07e4bf4
@@ -444,13 +435,12 @@ features:
       Device/0 present on 07adaadd; a finger verify needs hands.'
     state: partial
   touchid-lid-disable:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Emulated SW_LID: fprintd hides the device in 3.0 s on close and restores
-      it in 3.0 s on open (2 runs, saved 07adaadd).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 'Emulated SW_LID via uinput: fprintd hides Device/0 on lid close (ao 0)
+      and restores Device/1 on lid open on rtb-1 b06c27f1.'
     state: working
   usb:
     aura: 1.0.0b23
@@ -480,20 +470,20 @@ features:
       (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device.'
     state: working
   video:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: AVD H.264/HEVC/VP9 60/60 frames bit-exact vs reference YUV (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: AVD VAAPI v4l2_request bit-exact vs software decode across H.264, HEVC,
+      and VP9 on rtb-1 b06c27f1.
     state: working
   video-enc:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: AVE H.264 669,617 B + H.265 790,194 B, 60 frames each (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 'apple-ave ffmpeg V4L2 M2M encode: h264_v4l2m2m (219396 B) + hevc_v4l2m2m
+      (254236 B), 30 frames each on rtb-1 b06c27f1.'
     state: working
   wake-on-lan:
     aura: dev-8785b07e4bf4
