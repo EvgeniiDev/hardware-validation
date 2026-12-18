@@ -2,13 +2,9 @@
 features:
   ane:
     aura: 1.0.0b23
-    by: RyanTheTide
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-refresh.md#ane-h14-devaccelaccel0
-    kernel: 07adaadd88ab
-    note: 'H14 ANE (/dev/accel/accel0): add 50x (512/512, p50 105.5 us), mul 50x (477/512,
-      p50 104.4 us), relu 50x (512/512, p50 102.1 us), mobilenet 16x (50176/50176,
-      p50 391.5 us), all max 0 ulp PASS; 0 faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   bench-cpu:
     aura: 1.0.0b23
@@ -103,16 +99,10 @@ features:
       rc=0); post-deep Vulkan/ANE/end0/wld0/hci0/USB-A/USB4 live, 0 severe faults.'
     state: working
   device-security:
-    aura: dev-8785b07e4bf4
-    by: MAC-J473
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261217-f45-signed-devsec.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
-    kernel: 7.3.0+ (07adaadd88ab saved)
-    note: '27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings
-      aurora8 via dnf (no reboot): system fwupd reports 19/19 HSI checks over JSON
-      and CLI. No Settings screenshot on this headless mini (no sink, no Xvfb); same
-      Settings build as the J615/J713 screenshots.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   display-audio:
     aura: dev-048369eb64c8
@@ -215,13 +205,9 @@ features:
     state: na
   jpeg:
     aura: 1.0.0b23
-    by: RyanTheTide
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-refresh.md#jpeg-apple-jpeg--apple-jpeg-dec
-    kernel: 07adaadd88ab
-    note: V4L2 apple-jpeg (/dev/video10) 640x480 NV12->JPEG HW enc (19,927 B, PSNR
-      39.50 dB) + apple-jpeg-dec (/dev/video11) 640x480 HW dec (460,800 B, PSNR 72.53
-      dB); 0 faults.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   nfc:
     aura: 1.0.0b23
@@ -255,13 +241,9 @@ features:
     state: working
   prores:
     aura: 1.0.0b23
-    by: RyanTheTide
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-refresh.md#prores-apple-prores-decode--apple-prores
-    kernel: 07adaadd88ab
-    note: V4L2 apple-prores-decode (/dev/video13) 640x480 HW dec (PSNR 64.63 dB);
-      ffmpeg prores_v4l2m2m HQ 1080p 30f (11.5 MB, dec rc=0) + GStreamer v4l2proresenc
-      1080p 30f (2.96 MB, dec rc=0); 0 faults.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   reboot:
     aura: 1.0.0b23
@@ -281,13 +263,10 @@ features:
       x1 PASS (suspend_stats success 0->1, fail 0->0, rc=0), 0 kernel faults.'
     state: working
   scaler:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: V4L2 apple-scaler 640x360->320x180 NV12 60
-      frames (5,184,000 B as expected), PSNR 35.77 dB vs ffmpeg bilinear.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   secure-boot:
     aura: dev-8785b07e4bf4
@@ -393,22 +372,16 @@ features:
       TB5 dock re-attached (hands, MORNING.md); 12-15 07adaadd sweep shows no TB device.'
     state: working
   video:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames
-      BIT-EXACT vs reference YUV, 0 faults.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   video-enc:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: AVE V4L2 H.264 (669,617 B, 60f, PSNR 21.53
-      dB) + H.265 (790,196 B, 60f, PSNR 21.52 dB) rc=0.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-b1-media-ane-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   wake-on-lan:
     aura: 1.0.0b23
