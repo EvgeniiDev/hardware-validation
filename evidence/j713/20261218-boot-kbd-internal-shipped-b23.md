@@ -10,7 +10,9 @@ All three legs ran as reversible one-shot `/boot/efi/aura-try` trials over saved
 |---|---|---|---|---|---|---|
 | Arch (`payload-arch-minimal-50205075115-stage1b23`, `boot-ctxr-j713.bin` `a3b97c80bff7`) | `c0f0ae9f-2e41-42e7-bea6-8d2d6923f96f` | `1.0.0b21.3` | `2026.07-aurora-src.20261217203151-g2b7cca5bb0c8` | `mtpkbd ready` | `mtp_sid=0`, `remap=[1,0,2,0,3,0]`, `mtp-live-v1`, `rtkit-inherited=[1]`, `Apple MTP keyboard` (`event3`), `multi-touch` (`event4`), `Force Click` (`event2`) | `0` |
 | Debian (`payload-debian-minimal-50211715251-stage1b23`, `boot-ctxr-j713.bin` `069a21a71b91`) | `8f2f05fc-da99-4d56-ab2d-252e2a49316d` | `1.0.0b21.3-ga50b4a4c` | `2026.07-aurora-src.20261217203151-g2b7cca5bb0c8` | `mtpkbd ready` | `mtp_sid=0`, `remap=[1,0,2,0,3,0]`, `mtp-live-v1`, `rtkit-inherited=[1]`, `Apple MTP keyboard` (`event3`), `multi-touch` (`event4`), `Force Click` (`event2`) | `0` |
-| NixOS (`payload-nixos-minimal-50212948813-stage1b23`, `boot-ctxr-j713.bin` `85735070a370`) | `62d71044-80d9-46b1-b57f-6fa1d2b87e96` | `1.0.0b21-gf05476d7` | `2026.07` | `mtpkbd ready` | `mtp_sid=0`, `remap=[1,0,2,0,3,0]`, `mtp-live-v1`, `rtkit-inherited=[1]`, `Apple MTP keyboard` (`event3`), `multi-touch` (`event4`), `Force Click` (`event2`) | `0` |
+| NixOS (`payload-nixos-minimal-50212948813-stage1b23`, `boot-ctxr-j713.bin` `85735070a370`) | `62d71044-80d9-46b1-b57f-6fa1d2b87e96` | `1.0.0b21-gf05476d7` | `2026.07` (`4fbeba8c79ef`, unstamped `2b7cca5bb0c8` Nix build) | `mtpkbd ready` | `mtp_sid=0`, `remap=[1,0,2,0,3,0]`, `mtp-live-v1`, `rtkit-inherited=[1]`, `Apple MTP keyboard` (`event3`), `multi-touch` (`event4`), `Force Click` (`event2`) | `0` |
+
+*Note on NixOS version strings:* `nixos-aurora` (`cfac43b279d2`) builds the same `u-boot` `2b7cca5bb0c8` source (`Dec 17 2026 - 20:31:51 +0000`, `u-boot-nodtb.bin` SHA-256 `4fbeba8c79ef5215b79979227bc0c2ba1f59545b1ed2135daced530597d24d7d`) without a `.git` commit suffix in `PLAIN_VERSION`, so the U-Boot banner reports `U-Boot 2026.07 (Dec 17 2026 - 20:31:51 +0000) 2026.07-2-asahi` (`chosen/u-boot,version = 2026.07`) and Stage 2 reports `1.0.0b21-gf05476d7`.
 
 ## Representative same-boot U-Boot and Linux excerpts (`c0f0ae9f-2e41-42e7-bea6-8d2d6923f96f`)
 
@@ -28,5 +30,5 @@ All three legs ran as reversible one-shot `/boot/efi/aura-try` trials over saved
 
 ## Scope and limits
 
-- Paired U-Boot (`mtpkbd ready`) and Linux (`Apple MTP keyboard`) initialization verified on both warm and cold boots (`20261218-uboot-2b7cca5b.md`) and across all three shipped `stage1b23` distro Stage 2 payloads above; physical Limine arrows/Enter and U-Boot prompt typing were previously confirmed on 2026-12-16 (`20261216-boot-kbd.md`).
+- Paired U-Boot (`mtpkbd ready`) and Linux (`Apple MTP keyboard`) initialization verified on both warm and cold boots (`20261218-uboot-2b7cca5b.md`) and across all three shipped `stage1b23` distro Stage 2 payloads above; physical Limine arrows/Enter and U-Boot prompt typing were previously confirmed on 2026-12-16 (`20261216-boot-kbd.md`). `boot-kbd-internal` remains `partial` (keeping `hardware-validation#122`) pending one physical arrow/Enter selection in GRUB at `2b7cca5bb0c8`.
 - USB boot keyboard (`boot-kbd-usb`) remains `broken` separately (`u-boot#126`).

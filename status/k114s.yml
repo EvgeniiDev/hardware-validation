@@ -72,15 +72,17 @@ features:
     by: RyanTheTide
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-boot-kbd-internal-shipped-b23.md
+    issue: https://github.com/aurora-silicon/u-boot/issues/100
     kernel: 07adaadd88ab
     note: 27.2 stub. Shipped stage1b23 Arch (856d3829), Debian (48516ba3), and NixOS
-      (76677b9f) Stage 2 one-shots carrying U-Boot 2026.07-aurora-src.20261217203151-g2b7cca5bb0c8
-      all recorded bootstage mtpkbd ready before main_loop/efi_install_fdt; Linux
-      retained mtp-dart-pt and mtp-rtkit, adopted 3 buffers, and brought up Apple
-      MTP keyboard (event6), multi-touch, Force Click, and touch screen with 0 errors.
-      Clean restore to saved 546f9831. Replaces 2026-12-14 g5c0d5fe1a222 broken entry
-      (u-boot#100).
-    state: working
+      (76677b9f; unstamped 2026.07 Nix build 4fbeba8c79ef of 2b7cca5bb0c8) Stage 2
+      one-shots carrying U-Boot 2b7cca5bb0c8 all recorded bootstage mtpkbd ready before
+      main_loop/efi_install_fdt; Linux retained mtp-dart-pt and mtp-rtkit, adopted
+      3 buffers, and brought up Apple MTP keyboard (event6), multi-touch, Force Click,
+      and touch screen with 0 errors. Clean restore to saved 546f9831. Moves broken
+      -> partial (replaces 2026-12-14 g5c0d5fe1a222 entry); physical GRUB arrow/Enter
+      selection at 2b7cca5bb0c8 still pending.
+    state: partial
   boot-kbd-usb:
     by: RyanTheTide
     date: '2026-12-16'
