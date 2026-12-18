@@ -186,15 +186,15 @@ features:
       available'' instead of failure; CLI 19/19.'
     state: working
   display:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/linux/pull/6724#issuecomment-7821570110
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
     issue: https://github.com/aurora-silicon/linux/pull/6724
-    kernel: df26727ee026
-    note: 'RTB-1 #6724 one-shot passed two dark deep wakes at actual 0 and one lit
-      wake at 20/20 before display correction. Saved 07adaadd88ab restored unchanged.
-      Pending packaged default verification.'
+    kernel: b06c27f1b913
+    note: 'Packaged F45 fedora-aurora#905 (7.3.0-73, rtb-1 b06c27f1 incl. #6724) +
+      Aura 1.0.0b23 one-shot PASS: eDP-1 2880x1864 dpms=On 20/20 bl_power=0 across
+      boot and 2 lit deep wakes (BOTH_WAKE_WINDOWS_CONSISTENT, 0 DCP faults). Saved
+      default 07adaadd88ab restored; pending signed Testing promotion to default.'
     state: partial
   display-audio:
     aura: dev-8785b07e4bf4
