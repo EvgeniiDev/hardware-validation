@@ -448,16 +448,14 @@ features:
       dB) + H.265 (790,196 B, 60f, PSNR 21.52 dB) rc=0.'
     state: working
   wake-on-lan:
-    aura: dev-048369eb64c8
+    aura: dev-8785b07e4bf4
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'tg3 end0 Wake-on g + wakeup=enabled; UDP magic packet (ports 9/7) woke
-      s2idle in +4.5 s (total 10.5 s vs 60 s rtc1 fallback), suspend_stats/success
-      1->2 fail=0, pm_wakeup_irq=136 (PCIe PME) 12-15 BOARD-SYNC: Not re-rowed on
-      07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd
-      sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-wol-wifi6g.md#wake-on-lan-end0-tg3
+    kernel: 07adaadd88ab
+    note: tg3 end0 Wake-on g + wakeup=enabled; UDP magic packet (ports 9/7) woke s2idle
+      in 4 s before 60 s rtc1 fallback (suspend_stats 0->1, fail=0, pm_wakeup_irq=136
+      PCIe PME); 0 kernel faults.
     state: working
   wifi:
     aura: dev-8785b07e4bf4
@@ -468,13 +466,12 @@ features:
     note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   wifi-6ghz:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-wifi-6ghz.md
-    kernel: 735485e60c8c
-    note: 'brcmfmac fw 01-875a2d8a stock regdom: 5975 MHz ch5 LPI HE20 WPA3-SAE join
-      (-37 dBm, RX 286.7 / TX 216.6 Mbps HE-MCS 9 NSS 2), 20/20 ping 0% loss (9.25
-      ms avg), clean teardown on promoted EDGE 735485e6 12-15 BOARD-SYNC: Not re-rowed
-      on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd
-      sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-wol-wifi6g.md#wi-fi-6-ghz-wld0-brcmfmac
+    kernel: 07adaadd88ab
+    note: 'brcmfmac fw 01-875a2d8a stock regdom: passive 5975 MHz scan hit on attempt
+      1, ch5 LPI HE20 WPA3-SAE join (-30 dBm, RX 286.7 / TX 258.0 MBit/s), 20/20 ping
+      0% loss (avg 12.10 ms); 0 faults.'
     state: working
