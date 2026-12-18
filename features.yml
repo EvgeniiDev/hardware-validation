@@ -88,3 +88,4 @@ features:
   - {id: bench-gpu, name: "Geekbench 6 GPU (Vulkan + OpenCL)"}
   - {id: boot-kbd-internal, name: "Bootloader keyboard: internal (U-Boot and GRUB)", boards: [j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700]}
   - {id: boot-kbd-usb, name: "Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock)"}
+  - {id: desktop-smooth, name: "Desktop frame pacing and hardware cursor (GNOME and KDE Wayland)"}
