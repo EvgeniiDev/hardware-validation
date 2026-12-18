@@ -13533,12 +13533,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j713.md#boot-kbd-internal",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-uboot-2b7cca5b.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-boot-kbd-internal-shipped-b23.md",
      "issue": "https://github.com/aurora-silicon/hardware-validation/issues/122",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-uboot-2b7cca5b.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-boot-kbd-internal-shipped-b23.md",
      "kernel": "07adaadd88ab",
      "aura": "1.0.0b21.3-ga50b4a4c",
-     "note": "27.2 stub. U-Boot 2b7cca5bb0c8 + Aura 1.0.0b21.3 + shipped SID-0 DTB (e5f975cb94da) Stage 2 one-shots passed both warm (72ec5f88) and cold (44d94228) boots: mtpkbd ready, DART retained T8132 MTP bypass, Linux adopted 3 retained buffers, keyboard + trackpad + Force Click + haptics live (0 errors), clean return. Prior 2026-12-16 hands-on confirmed Limine arrows/Enter and U-Boot prompt typing; physical GRUB menu keypress still pending.",
+     "note": "27.2 stub. Warm (72ec5f88) and cold (44d94228) U-Boot 2b7cca5bb0c8 one-shots plus all three shipped stage1b23 Arch (c0f0ae9f), Debian (8f2f05fc), and NixOS (62d71044; unstamped 2026.07 Nix build 4fbeba8c79ef of 2b7cca5bb0c8) Stage 2 payloads recorded bootstage mtpkbd ready before main_loop/efi_install_fdt; Linux retained T8132 SID-0 MTP bypass (mtp-live-v1), adopted 3 buffers, and registered Apple MTP keyboard (event3), multi-touch, Force Click, and haptics with 0 errors. Prior 2026-12-16 hands-on confirmed Limine arrows/Enter and U-Boot prompt typing; physical GRUB arrow/Enter selection at 2b7cca5bb0c8 still pending.",
      "matches_pin": false
     },
     "boot-kbd-usb": {
@@ -16720,8 +16720,8 @@
    ],
    "counts": {
     "working": 64,
-    "partial": 8,
-    "broken": 3,
+    "partial": 9,
+    "broken": 2,
     "untested": 5,
     "na": 0,
     "applicable": 80,
@@ -17555,14 +17555,15 @@
      "matches_pin": false
     },
     "boot-kbd-internal": {
-     "state": "broken",
+     "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#boot-kbd-internal",
-     "date": "2026-12-14",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-boot-kbd-internal-shipped-b23.md",
      "issue": "https://github.com/aurora-silicon/u-boot/issues/100",
-     "url": "https://github.com/aurora-silicon/u-boot/issues/100",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "U-Boot 2026.07-g5c0d5fe1a222 skips MTP keyboard startup. Built-in arrows cannot select a GRUB entry. Linux keyboard and touch input verified after restore.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-boot-kbd-internal-shipped-b23.md",
+     "kernel": "07adaadd88ab",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "27.2 stub. Shipped stage1b23 Arch (856d3829), Debian (48516ba3), and NixOS (76677b9f; unstamped 2026.07 Nix build 4fbeba8c79ef of 2b7cca5bb0c8) Stage 2 one-shots carrying U-Boot 2b7cca5bb0c8 all recorded bootstage mtpkbd ready before main_loop/efi_install_fdt; Linux retained mtp-dart-pt and mtp-rtkit, adopted 3 buffers, and brought up Apple MTP keyboard (event6), multi-touch, Force Click, and touch screen with 0 errors. Clean restore to saved 546f9831. Moves broken -> partial (replaces 2026-12-14 g5c0d5fe1a222 entry); physical GRUB arrow/Enter selection at 2b7cca5bb0c8 still pending.",
      "matches_pin": false
     },
     "boot-kbd-usb": {
