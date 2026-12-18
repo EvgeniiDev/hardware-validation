@@ -1,39 +1,33 @@
 # Status for j473. Edit with tools/hv set; history: git log -p status/j473.yml
 features:
   ane:
-    aura: dev-048369eb64c8
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'H14 ANE (/dev/accel/accel0): add (512/512 p50 105.0 us), mul (477/512 p50
-      105.0 us), relu (512/512 p50 92.2 us) 50/50 runs max 0 ulp; mobilenet (50176/50176
-      p50 408.2 us) 16/16 runs max 0 ulp PASS 12-15 BOARD-SYNC: Not re-rowed on 07adaadd
-      yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from
-      20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-refresh.md#ane-h14-devaccelaccel0
+    kernel: 07adaadd88ab
+    note: 'H14 ANE (/dev/accel/accel0): add 50x (512/512, p50 105.5 us), mul 50x (477/512,
+      p50 104.4 us), relu 50x (512/512, p50 102.1 us), mobilenet 16x (50176/50176,
+      p50 391.5 us), all max 0 ulp PASS; 0 faults.'
     state: working
   bench-cpu:
-    aura: dev-048369eb64c8
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://browser.geekbench.com/v6/cpu/19592891
-    kernel: 735485e60c8c
-    note: 'Geekbench 6.7.1 Linux/AArch64 CPU 32/32 workloads PASS on promoted EDGE
-      735485e60c8c (default cmdline); sweep https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-      12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473
-      (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    date: '2026-12-18'
+    evidence: https://browser.geekbench.com/v6/cpu/19610938
+    kernel: 07adaadd88ab
+    note: Geekbench 6.7.1 Linux/AArch64 CPU 32/32 workloads PASS on saved 07adaadd88ab
+      (stub 27.2, F45); 0 kernel faults.
     state: working
   bench-gpu:
-    aura: dev-048369eb64c8
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://browser.geekbench.com/v6/compute/7014909
-    kernel: 735485e60c8c
-    note: 'Stub 27.2, promoted EDGE 735485e60c8c, Mesa 26.3.0-46 (git-e186063e44),
-      Apple M2 (G14G B0). Borealis Vulkan 8/8 workloads and Rusticl OpenCL 8/8 workloads
-      (https://browser.geekbench.com/v6/compute/7014915) PASS. 12-15 BOARD-SYNC: Not
-      re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its
-      07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    date: '2026-12-18'
+    evidence: https://browser.geekbench.com/v6/compute/7020001
+    kernel: 07adaadd88ab
+    note: Geekbench 6.7.1 GPU Vulkan Apple M2 G14G B0 8/8 PASS (compute/7020001) +
+      OpenCL rusticl 26.3.0-devel git-e186063e44 8/8 PASS (https://browser.geekbench.com/v6/compute/7020005);
+      0 kernel faults.
     state: working
   bluetooth:
     aura: dev-8785b07e4bf4
@@ -230,15 +224,14 @@ features:
     note: 'Mac mini: no built-in keyboard or trackpad'
     state: na
   jpeg:
-    aura: dev-048369eb64c8
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'V4L2 apple-jpeg HW encode 640x360 mjpeg rc=0 + apple-jpeg-dec (/dev/video15)
-      HW decode 640x480 NV12 PSNR 27.96 dB 12-15 BOARD-SYNC: Not re-rowed on 07adaadd
-      yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from
-      20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-refresh.md#jpeg-apple-jpeg--apple-jpeg-dec
+    kernel: 07adaadd88ab
+    note: V4L2 apple-jpeg (/dev/video10) 640x480 NV12->JPEG HW enc (19,927 B, PSNR
+      39.50 dB) + apple-jpeg-dec (/dev/video11) 640x480 HW dec (460,800 B, PSNR 72.53
+      dB); 0 faults.
     state: working
   nfc:
     aura: dev-8785b07e4bf4
@@ -282,16 +275,14 @@ features:
     note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   prores:
-    aura: dev-048369eb64c8
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-edge-735485e6-sweep.md
-    kernel: 735485e60c8c
-    note: 'V4L2 apple-prores-decode (/dev/video12) HW decode PSNR 64.02 dB; HW encode
-      ffmpeg prores_v4l2m2m HQ 1080p (30/30f yuv422p10le, 0 decode errs) + GStreamer
-      v4l2proresenc Proxy 1080p (30/30f yuv422p10le, 0 decode errs) 12-15 BOARD-SYNC:
-      Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for
-      its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-refresh.md#prores-apple-prores-decode--apple-prores
+    kernel: 07adaadd88ab
+    note: V4L2 apple-prores-decode (/dev/video13) 640x480 HW dec (PSNR 64.63 dB);
+      ffmpeg prores_v4l2m2m HQ 1080p 30f (11.5 MB, dec rc=0) + GStreamer v4l2proresenc
+      1080p 30f (2.96 MB, dec rc=0); 0 faults.
     state: working
   reboot:
     aura: dev-8785b07e4bf4
