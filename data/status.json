@@ -4743,14 +4743,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 39,
-    "partial": 2,
+    "working": 40,
+    "partial": 1,
     "broken": 0,
     "untested": 7,
     "na": 1,
     "applicable": 48,
     "working_on_pin": 0,
-    "stale_working": 39
+    "stale_working": 40
    },
    "features": {
     "boot": {
@@ -4809,14 +4809,14 @@
      "matches_pin": false
     },
     "display-audio": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#display-audio",
-     "date": "2026-12-09",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log",
-     "kernel": "7.3.0-j274-sleep+",
-     "aura": "1.0.0b20",
-     "note": "Completes silent 1 s 48 kHz S32_LE stereo PCM playback (rc=0) on both card 8 (Apple HDMI, plughw:8,0) and card 9 (Apple USB-C DisplayPort, plughw:9,0); audible sink playback not separately verified.",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261218-display-audio.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261218-display-audio.md",
+     "kernel": "7.3.0-10-aurora",
+     "aura": "1.0.0b21.3-ga50b4a4c",
+     "note": "Audibly verified 48 kHz stereo HDMI audio playback (speaker-test Front Left/Right) through EIZO EV2780 on native HDMI-A-1 via PipeWire 1.6.9 / aurora-audio 4.1.aurora2-14 (card 8 Apple HDMI, HiFi__HDMI1__sink); card 9 USB-C DisplayPort PCM playback also previously verified.",
      "matches_pin": false
     },
     "gpu": {
