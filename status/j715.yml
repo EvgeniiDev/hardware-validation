@@ -1,0 +1,54 @@
+# Status for j715. Edit with tools/hv set; history: git log -p status/j715.yml
+features:
+  battery:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. macsmc-battery Full 100% (96.7% of design, 32 cycles), charge limit 100 (read only), macsmc-ac online.'
+    state: working
+  boot:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2. Omarchy edge, linux-aurora 7.3.0.aurora18-2 (omacom/linux-aurora
+      18caeca80831 = main 1ade2939537b + carries), default cmdline, own DTB: Hyprland
+      desktop; LUKS passphrase on the built-in keyboard; systemctl --failed empty (system
+      and user).'
+    state: working
+  cpuidle:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. apple_idle + menu; 2 WFI states per CPU, counters advance; cpu0 state1 in use.'
+    state: working
+  display:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. eDP-1 2880x1864@60; brightnessctl 10/50/100% read back 50/250/500 of 500, panel visibly changed; idle blank and wake OK.'
+    state: working
+  input:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2. Apple MTP keyboard, multi-touch and Force Click registered; used
+      for the LUKS passphrase and the whole session.'
+    state: working
+  wifi:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. brcmfmac on 5 GHz ch44 80 MHz, VHT-MCS 9 NSS 2 (866 Mbit/s), gateway ping 10/10, 10.8 MB download; 6 GHz not tested.'
+    state: working
