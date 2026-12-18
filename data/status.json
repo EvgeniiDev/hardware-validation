@@ -13734,14 +13734,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 7,
-    "partial": 1,
+    "working": 12,
+    "partial": 3,
     "broken": 0,
-    "untested": 58,
+    "untested": 51,
     "na": 0,
     "applicable": 66,
     "working_on_pin": 0,
-    "stale_working": 7
+    "stale_working": 12
    },
    "features": {
     "boot": {
@@ -13766,15 +13766,59 @@
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. eDP-1 2880x1864@60; brightnessctl 10/50/100% read back 50/250/500 of 500, panel visibly changed; idle blank and wake OK.",
      "matches_pin": false
     },
+    "ext-display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#ext-display",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB-C DP monitor as DP-1 2560x1600@59 beside eDP-1, desktop shown; unplug back to eDP-1.",
+     "matches_pin": false
+    },
     "gpu": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#gpu",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
      "kernel": "18caeca80831",
      "aura": "1.0.0b21-69-g8785b07e",
-     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Vulkan compute load 8.1 s, 43 submits, results verified, no faults; Hyprland composites on the GPU. GPU clock not exposed, GL not tested.",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Vulkan compute 8.1 s and GLES 3.2 heavy shader 5 s, results verified, no faults. GPU clock and desktop GL not shown.",
+     "matches_pin": false
+    },
+    "headphones": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#headphones",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Jack Headphones/Headset nodes on plug; owner heard music; headset mic -27 dBFS speech.",
+     "matches_pin": false
+    },
+    "mics": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#mics",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Built-in capture: quiet -66 dBFS, speech -32 dBFS RMS. HQ default / LP hidden not checked.",
+     "matches_pin": false
+    },
+    "camera": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#camera",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Image in Google Meet via PipeWire V4L2 source, light on. Direct ffmpeg V4L2 capture and list_formats time out.",
      "matches_pin": false
     },
     "wifi": {
@@ -13786,6 +13830,17 @@
      "kernel": "18caeca80831",
      "aura": "1.0.0b21-69-g8785b07e",
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. brcmfmac on 5 GHz ch44 80 MHz, VHT-MCS 9 NSS 2 (866 Mbit/s), gateway ping 10/10, 10.8 MB download; 6 GHz not tested.",
+     "matches_pin": false
+    },
+    "bluetooth": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#bluetooth",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Earbuds connected as bluez_output; test tone heard; 32 devices in a 10 s scan.",
      "matches_pin": false
     },
     "input": {
@@ -13830,6 +13885,28 @@
      "kernel": "18caeca80831",
      "aura": "1.0.0b21-69-g8785b07e",
      "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. apple_idle + menu; 2 WFI states per CPU, counters advance; cpu0 state1 in use.",
+     "matches_pin": false
+    },
+    "s2idle": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#s2idle",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. One rtcwake freeze cycle (31 s, RTC wake); Wi-Fi, BT, display and MTP input back.",
+     "matches_pin": false
+    },
+    "usb": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#usb",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. USB 3 NVMe enclosure at 5000 Mbit/s on both ports (Thunderbolt cable). 10 Gbit/s, USB4/TB not tested.",
      "matches_pin": false
     }
    }
