@@ -13562,7 +13562,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-desktop.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Stub 27.2, internal 60 Hz GNOME 51.1: animation 59.71 Hz (2 >25 ms), pointer 59.86 Hz (1000 moves, 1 >25 ms), overview 4/4 60 Hz; 0 DRM cursor planes (SW cursor fallback, apple,iomfb-surfaces absent). Measured internal DCP latch cliff at ~2.08 ms (15/15 hit >=2.100 ms vs 39/39 miss <=2.067 ms). GPU baseline, window drag, native KDE, and HW cursor plane pending.",
+     "note": "Stub 27.2, internal 60 Hz GNOME 51.1: animation 59.71-59.86 Hz, pointer 59.86 Hz (1000 moves, 1 >25 ms), overview 4/4 60 Hz, glmark2-wayland 8641 FPS (0.116 ms, Apple M4 G16G B0); 0 DRM cursor planes (T8132 uses single-surface v26_6 path, apple,iomfb-surfaces absent; excluded by linux#5668). Internal DCP latch cliff ~2.08 ms. Window drag, native KDE, and T8132 HW cursor pending.",
      "matches_pin": false
     }
    }
