@@ -75,21 +75,18 @@ features:
       control rejected. Default boot and remote challenge pending.
     state: partial
   boot-kbd-internal:
-    aura: dev-048369eb64c8
+    aura: 1.0.0b21.3-ga50b4a4c
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261215-boot-kbd-stage2-rows.md
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-uboot-2b7cca5b.md
     issue: https://github.com/aurora-silicon/hardware-validation/issues/122
-    kernel: 735485e60c8c
-    note: '27.2 stub. U-Boot #105 (86f81f143560) and M5/0x14 (c63243bc2b8b) Stage
-      2 one-shots confirmed mtpkbd ready, DART retained T8132 MTP bypass, Linux adopted
-      3 retained buffers and restored cleanly. Physical arrow keys in GRUB still pending
-      hands-on verification. Hands-on 2026-12-16 by kaczordodgers on stub 26.6.2,
-      uboot-aurora 2026.07.aurora12-1 (84382f65f672, before u-boot#105), kernel 508e6329d3ba
-      (evidence/j713/20261216-boot-kbd.md): arrows and Enter on the internal keyboard
-      work in Limine. With a temporary uboot.env (bootdelay=3) Space stopped U-Boot
-      at =>, typing worked, and Linux kept the internal keyboard and trackpad after
-      boot. GRUB still not tested.'
+    kernel: 07adaadd88ab
+    note: '27.2 stub. U-Boot 2b7cca5bb0c8 + Aura 1.0.0b21.3 + shipped SID-0 DTB (e5f975cb94da)
+      Stage 2 one-shots passed both warm (72ec5f88) and cold (44d94228) boots: mtpkbd
+      ready, DART retained T8132 MTP bypass, Linux adopted 3 retained buffers, keyboard
+      + trackpad + Force Click + haptics live (0 errors), clean return. Prior 2026-12-16
+      hands-on confirmed Limine arrows/Enter and U-Boot prompt typing; physical GRUB
+      menu keypress still pending.'
     state: partial
   boot-kbd-usb:
     aura: 1.0.0b20-g28a8bc29
@@ -193,9 +190,13 @@ features:
     by: RyanTheTide
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-desktop.md
+    issue: https://github.com/aurora-silicon/linux/pull/5668
     kernel: 07adaadd88ab
-    note: Stub 27.2, internal 60 Hz. GNOME GTK 59.86 Hz with one long gap. VT test
-      reset. Nested KWin 60.00 and 51.71 Hz. Native KDE, cursor and drag pending.
+    note: 'Stub 27.2, internal 60 Hz GNOME 51.1: animation 59.71 Hz (2 >25 ms), pointer
+      59.86 Hz (1000 moves, 1 >25 ms), overview 4/4 60 Hz; 0 DRM cursor planes (SW
+      cursor fallback, apple,iomfb-surfaces absent). Measured internal DCP latch cliff
+      at ~2.08 ms (15/15 hit >=2.100 ms vs 39/39 miss <=2.067 ms). GPU baseline, window
+      drag, native KDE, and HW cursor plane pending.'
     state: partial
   device-security:
     aura: dev-8785b07e4bf4
