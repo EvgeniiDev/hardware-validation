@@ -583,12 +583,13 @@ features:
   sme:
     aura: dev-8785b07e4bf4
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-sme-6775-556655a9.md
-    kernel: 556655a98e83
-    note: 'linux#6775 (556655a98e83, 7.3.0-aurora-sme6775, default cmdline, boot 5b7a829a):
-      SME/SME2/SME2p1 enabled by default (VL=64B); pre-deep + deep x1 + post-deep
-      PASS across sme-tests-v2 (za-fork 1/0/0, za-ptrace 19/0/32, zt-ptrace 3/0/0),
-      libyuv r1922 (0x6703, 14/14), OpenBLAS neoversen1/ARMV8 & FFmpeg-scale; 0 faults.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-smeoff-6809-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 'rtb-1 b06c27f1 (linux#6809 / fedora-aurora#905 F44 7.3.0-73): SME hidden
+      by default for beta (SYS_ID_AA64PFR1_EL1 forced to 0, 0 SIGILL on vp8-cntd-repro
+      & libyuv 0x703 14/14, deep x1 PASS, apfs.ko modprobe PASS); opt-in id_aa64pfr1.sme=2
+      exposes SME/SME2 VL=64 with za-fork 1/0/0, za-ptrace 19/0/32 (#6777 kept), zt-ptrace
+      3/0/0, fp-stress 90/90 PASS, libyuv 0x6703 14/14, OpenBLAS/FFmpeg 3/3, 0 faults.'
     state: working
   speakers:
     aura: dev-8785b07e4bf4
