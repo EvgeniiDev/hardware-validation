@@ -4,56 +4,54 @@ features:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   av1:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   battery:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc-battery 100% Full (13.352
-      V, 7 cycles), charge_control_end_threshold round-trip 100->80->100 verified.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   bench-cpu:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://browser.geekbench.com/v6/cpu/19611001
-    kernel: 07adaadd88ab
-    note: Geekbench 6.7.1 CPU refresh (boot dd6ed740)
+    evidence: https://browser.geekbench.com/v6/cpu/19612216
+    kernel: b06c27f1b913
+    note: Geekbench 6.7.1 CPU on F44 7.3.0-73 rtb-1 b06c27f1 + aura 1.0.0b23 (boot
+      d9dc8a59, 0 faults)
     state: working
   bench-gpu:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://browser.geekbench.com/v6/compute/7020009
-    kernel: 07adaadd88ab
-    note: Geekbench 6.7.1 Vulkan (7020009) + OpenCL rusticl (7020010), Mesa 26.3.0-46
+    evidence: https://browser.geekbench.com/v6/compute/7020328
+    kernel: b06c27f1b913
+    note: Geekbench 6.7.1 Vulkan (7020328) + OpenCL rusticl (7020329) on F44 7.3.0-73
+      rtb-1 b06c27f1 + aura 1.0.0b23 (boot d9dc8a59, 0 faults)
     state: working
   bluetooth:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   boot:
-    aura: 1.0.0b21.3
-    by: MAC-K114S
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md
-    kernel: e5ad5200035c
-    note: tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit
-      row, HANDSON witnessed
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   boot-attestation:
     aura: dev-3924ed24 (aura#904 trial)
@@ -103,19 +101,15 @@ features:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   capture-privacy-overlay:
-    aura: dev-048369eb64c8
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7676885762
-    kernel: 49cfa2995edc7a5d5b15b9502297aff497a7401c
-    note: 'linux#5295 merged at 49cfa2995edc (exact-head 6daadb0cab1c PROLED pill
-      row PASS: mode=1 camera=auto style=auto panel_off=revoke, card1-eDP-1/video0/pcmC0D{0,1}c=kernel,
-      admission+mixed+style flip+panel-off revoke+dark reopen refusal+relight PASS,
-      24 dcp_capture_indicator events / 13 presents, GPU smoke PASS, uncovered=0;
-      eye-checked at 71f306d9).'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   center-stage:
     aura: dev-10f2289c6eb7
@@ -132,57 +126,50 @@ features:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   cpufreq:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   cpuidle:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   crypto-aes:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   deep-sleep:
     aura: 1.0.0b23
+    by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-cursor-6801-bbcf660e.md
-    kernel: bbcf660e16ec
-    note: 'linux#6801 (bbcf660e16ec, 7.3.0-aurora-ci + aura 1.0.0b23 + U-Boot 2b7cca5bb0c8,
-      boot bb62f058): detached deep x1 via apple-pmu-rtc (rtc1, 15s) PASS (suspend_stats/success
-      0->1, fail=0, same boot, 0 faults, 5 HW cursor planes preserved post-deep).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   device-security:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261217-f44-signed-devsec.md
-    kernel: 07adaadd88ab
-    note: Signed F44 Testing fwupd 2.1.10-1.fc44.aurora4 + gnome-control-center 50.4-1.fc44.aurora7;
-      19/19 unique HSI AppstreamIds verified zero-reboot
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   display:
     aura: 1.0.0b23
+    by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-cursor-6801-bbcf660e.md
-    kernel: bbcf660e16ec
-    note: 'linux#6801 (bbcf660e16ec, 7.3.0-aurora-ci + aura 1.0.0b23 + U-Boot 2b7cca5bb0c8,
-      boot bb62f058): all 5 T6050 DCP nodes declare apple,iomfb-surfaces=<1 1 0 0>
-      with camera-indicator-surface=3, /dev/dri/card1 (apple-drm) exposes 5 hardware
-      cursor planes pre- and post-deep (rtc1 15s, success 0->1, fail=0, 0 faults);
-      desktop pointer cadence deferred (gdm-greeter only).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -273,33 +260,25 @@ features:
       all CRTCs active, DPMS on, saved default.'
     state: working
   gpu:
-    aura: 1.0.0b21.3
-    by: MAC-K114S
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md
-    kernel: e5ad5200035c
-    note: tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit
-      row, HANDSON witnessed
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   gpu-neural:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2556#issuecomment-7659064160
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35a842 + signed Mesa 26.3.0-45 (G17S B1): Borealis cooperative-matrix
-      CTS 224/364 PASS (0 diffs, 0 GPU faults on baseline & mesa#2556 candidate; prior
-      f5f6446c0265 native 3/3 fp16/sint8/uint8 receipt in 20261208-hw-validate-night-r2.log).'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   gpu-rt-mesh:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-rt-6127.md
-    kernel: 699f7a28af6ef68ba31a00916a52b7617860d8f7
-    note: '27.2 M5 Pro. Linux #6127 GPU module with Mesa #2662 overlay retained all
-      RT extensions and mesh/task. 176/176 targeted cases passed. RT scene matched
-      2304 pixels and 708 rays. No GPU recoveries. Prior signed default results linked
-      in receipt.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -347,14 +326,11 @@ features:
       modes on f5f6446c (#4806).'
     state: working
   hdr:
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: evidence/k114s/20261210-hdmi-gamebar-promoted-0bb278a5.log
-    issue: https://github.com/aurora-silicon/linux/pull/5386
-    kernel: 0bb278a539f2
-    note: 'Internal OLED HDR OK; external HDR over native HDMI on the saved default
-      0bb278a5: timing 191 colour 213 PQ, output_pq 1, Game Bar HDR ON (Ryan 12-10).
-      DP HDR (#4682) not re-checked on this kernel.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   headphones:
     aura: 048369eb64c8
@@ -374,54 +350,39 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: Apple MTP keyboard, multi-touch,
-      Force Click, and Apple SMC power/lid events bound.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   jpeg:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/linux/pull/6225#issuecomment-7713944021
-    kernel: 79bf2c2b6f62cf317c962be17a547ced564f2b85
-    note: 'Hardware JPEG encode and decode both working on main (linux#6225 merged
-      79bf2c2b6f62, closing linux#4463; verified at exact head f139374b6be6 on K114s
-      across both 2281000000.jpeg and 2281060000.jpeg engines: 4:2:0/4:2:2/4:4:4/greyscale,
-      640x480..3840x2160 + non-MCU 642x478 max diff <=1, 1080p encode->decode round-trip,
-      0 faults; pending next EDGE cut above 07adaadd).'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   kbd-backlight:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   magsafe:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc-ac online=1, tps6598x-source-psy-1-08
-      online=1, battery 100% Full.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   mic-lid-disconnect:
-    aura: 20261210-main-10f2289c
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-mic-lid-promoted-0bb278a5.log
-    kernel: 0bb278a539f2
-    note: 'Packaged default install on promoted 0bb278a539f2 (#4833 lid jack) + speakerguardd-v2
-      0.71 sg377 (no overlay, no reboot): Internal Mic Jack toggles on->off->on on
-      uinput SW_LID; PipeWire sgv2.mic.k114 source removed on lid close (chain=1)
-      and restored on lid open (chain=2); raw capture -63.5/-62.6 dBFS; rpm -V clean,
-      0 pageflip failures. Dock S/PDIF default-source priority tracked separately
-      in speakerguardd#381 (fixed by asahi-audio#63 / fedora-aurora#715).'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   mics:
     aura: dev-8785b07e4bf4
@@ -436,120 +397,99 @@ features:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   nfc:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-stockholm 3-09 NCI 1.0
-      controller (manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off).'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   notch:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-fractional-pill-topbar-735485e6.md
-    kernel: 735485e60c8c
-    note: 'EDGE 735485e60c8c + Aura 048369eb + gnome-shell aurora13 + aurora-gnome-topbar
-      44-72: 96 px PROLED pill cutout shown, Ryan visual PASS on fractional-scale
-      pill placement (11:44, video kept private); earlier DisplayConfig readback showed
-      Mutter scales 1.0/1.5/2.0 with invariant native cutout_geometry 3024 1986 1453
-      16 118 64 32 32 96. Supplemental linux#6121 (0739ec41a73b) panel_geometry +
-      macro corner calibration + BLUE2 thickness PASS & flashlight macro (16:37-16:45,
-      corner_radius 62 62 62 62, 0 inset, pill 1453 16 118 64 32 32, inward 3-px curve
-      stroke 20,812 rendered px; slight ~45-deg gap noted, non-circular corner shape
-      pending 1-px diagonal ruler check; no DT change): evidence/k114s/20261214-panel-geometry-6121-blue2.md.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   nvme:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   nvram:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   perf-pmu:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   power-profiles:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: tuned 2.29.0 + tuned-ppd +
-      aurora-power-budget 0.1.13-12 drives platform_profile balanced->low-power->balanced
-      cleanly.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   prores:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   reboot:
-    aura: 048369eb64c8
-    by: MAC-K114S
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-735485e6-promote.log
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd):
-      guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing,
-      0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK;
-      rtc1 deep 10/10 with O_DIRECT + fs check.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   refresh:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: card1-eDP-1 exposes 26 modes
-      including 3024x1986 and 5040x3312 with vrr_capable=1.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   s2idle:
-    aura: 1.0.0b21.3
-    by: MAC-K114S
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0bf010ebe64d5dac2bdae1eedfd1ccc365d8393f/evidence/k114s/20261217-b21.3-tag-release-credit.md
-    kernel: e5ad5200035c
-    note: tagged b21.3 (1545d23f) + hosted RTB-1 e5ad5200 one-shot, release-credit
-      row, HANDSON witnessed
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   scaler:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   sdcard:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   secure-boot:
     aura: 1.0.0b17
-    by: MAC-K114S
-    date: '2026-12-17'
+    by: Ryan Murray
+    date: '2026-12-18'
     evidence: evidence/k114s/20261217-secure-boot-default-readback.md
+    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
     kernel: 07adaadd88ab
     note: measurements present, SB off (setup mode); enforce row owned by SECBOOT-SHIP
     state: partial
@@ -557,28 +497,22 @@ features:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   sep:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple_sep 502600000.sep ready
-      in 1451 ms (13 endpoints, key store open), aurora-sep status PASS 23/23 (0 warn/fail/log-errors),
-      hwrng 64 B read, 2 Touch ID identities restored across reboot.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   smc:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc_hwmon (fan1/fan2), macsmc_soc_die,
-      macsmc_battery, macsmc_ac, 3 thermal zones, macsmc-rtc (rtc0) and apple-pmu-rtc
-      (rtc1) live.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   sme:
     aura: dev-8785b07e4bf4
@@ -602,13 +536,11 @@ features:
       microphone device, no processed built-in source. 0 s audible.
     state: partial
   stub-272:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: os-fw-version 27.2, system-fw-version
-      27.2, Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-048369eb64c8.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
@@ -658,52 +590,39 @@ features:
       Touch ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: 048369eb64c8
-    by: MAC-K114S
-    date: '2026-12-14'
-    evidence: evidence/k114s/20261214-touchid-735485e6.log
-    kernel: 735485e60c8c
-    note: 'Saved EDGE 735485e6 + Stage 2 048369eb: SEP_OK (+S2IDLE_OK), fprintd active
-      with the Apple SEP sensor, 2 enrolled prints, sensor data-ready IRQ configured,
-      Touch ID unlock preflight gate passed; verify waits for the first password after
-      boot (as macOS). Live finger unlock last proven 12-06 by Ryan; re-check with
-      a finger is queued. CLI fprintd-verify error: linux#4684.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   touchid-lid-disable:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: emulated uinput SW_LID under
-      systemd-inhibit hides fprintd Device/0 on close and restores Device/1 with 2
-      enrolled fingers on open.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   touchscreen:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: Apple MTP touch screen bound
-      alongside MTP keyboard, multi-touch and Force Click.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   usb:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   usb-pd:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: tps6598x-source-psy contracts
-      live on 1-08/1-0a/1-0c (online=1) and 2-0c (online=0) with port0/port1/port3
-      partners.'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -722,25 +641,22 @@ features:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   video-enc:
     aura: 1.0.0b23
     by: Ryan Murray
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-refresh-07adaadd-b23.md
-    kernel: 07adaadd88ab
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   vrr:
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: evidence/k114s/20261210-hdmi-gamebar-promoted-0bb278a5.log
-    issue: https://github.com/aurora-silicon/linux/pull/5386
-    kernel: 0bb278a539f2
-    note: 'HDMI VRR 48-144 Hz on the saved default 0bb278a5: vrr_enabled 1, Game Bar
-      VRR ON with 4K144 HDR (Ryan 12-10). GNOME desktop keeps external VRR off outside
-      fullscreen (mutter policy).'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   wake-on-lan:
     aura: 048369eb64c8
@@ -754,21 +670,18 @@ features:
       cmds'
     state: partial
   wifi:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4
-      + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only)'
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   wifi-6ghz:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-wifi-6ghz.log
-    kernel: f5f6446c0265
-    note: WPA3-SAE join at 5975 MHz (6 GHz ch 5), DHCP + 0% ping loss, auto-restored
-      home Wi-Fi
+    aura: 1.0.0b23
+    by: Ryan Murray
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
     state: working
   wifi7:
     aura: 1.0.0b19
