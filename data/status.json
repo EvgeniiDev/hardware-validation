@@ -16754,12 +16754,12 @@
     "display": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#display",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261215-promote-07adaadd.md",
-     "kernel": "07adaadd88ab",
-     "aura": "dev-8785b07e4bf4",
-     "note": "Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 776328c4 + saved 44097090 PASS: GPU 3/3, compute.heavy 4/4, awake-only) Supplemental linux#6141 + aurora-gnome-topbar 44-76 (f04338eeea6b) bare-metal scanout PASS on saved 07adaadd88ab (boot 44097090, zero reboot): safe_area_top_insets 62 62 shifts left/right top-bar pills +62/+62 native px (x_left_min 30->92, right_edge_dist 26->88, 0/0 px in R=62 corner boxes, 0 fg px in PROLED pill [1453..1571, 16..80] across split/right/reenabled): evidence/fleet/20261214-topbar-safe-area-insets-6141-44-76.md.",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-cursor-6801-bbcf660e.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-cursor-6801-bbcf660e.md",
+     "kernel": "bbcf660e16ec",
+     "aura": "1.0.0b23",
+     "note": "linux#6801 (bbcf660e16ec, 7.3.0-aurora-ci + aura 1.0.0b23 + U-Boot 2b7cca5bb0c8, boot bb62f058): all 5 T6050 DCP nodes declare apple,iomfb-surfaces=<1 1 0 0> with camera-indicator-surface=3, /dev/dri/card1 (apple-drm) exposes 5 hardware cursor planes pre- and post-deep (rtc1 15s, success 0->1, fail=0, 0 faults); desktop pointer cadence deferred (gdm-greeter only).",
      "matches_pin": false
     },
     "refresh": {
@@ -17253,11 +17253,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/k114s.md#deep-sleep",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-sme-6775-556655a9.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-sme-6775-556655a9.md",
-     "kernel": "556655a98e83",
-     "aura": "dev-8785b07e4bf4",
-     "note": "linux#6775 (556655a98e83, 7.3.0-aurora-sme6775, boot 5b7a829a): detached deep x1 via apple-pmu-rtc (rtc1, 15s) passed cleanly (suspend_stats/success 0->1, fail=0, 0.644s, same boot, 0 faults) with EG02+A380 attached and full post-deep SME/libyuv/OpenBLAS/FFmpeg verification PASS.",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-cursor-6801-bbcf660e.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261218-cursor-6801-bbcf660e.md",
+     "kernel": "bbcf660e16ec",
+     "aura": "1.0.0b23",
+     "note": "linux#6801 (bbcf660e16ec, 7.3.0-aurora-ci + aura 1.0.0b23 + U-Boot 2b7cca5bb0c8, boot bb62f058): detached deep x1 via apple-pmu-rtc (rtc1, 15s) PASS (suspend_stats/success 0->1, fail=0, same boot, 0 faults, 5 HW cursor planes preserved post-deep).",
      "matches_pin": false
     },
     "reboot": {
