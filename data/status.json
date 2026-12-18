@@ -2238,11 +2238,11 @@
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j316s.md#gpu",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-6738-pcie-deep.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-6738-pcie-deep.md",
-     "kernel": "1e4a79d6f570",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-saved-vk-repeat.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261218-saved-vk-repeat.md",
+     "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "FW 27.2 linux#6738. 6/6 post-wake GL/Vulkan records after two deep wakes. G13S C0 Mesa e186063e44, Vulkan device identity per boot.",
+     "note": "27.2 saved on AC, G13S C0 Borealis e186063e44. Five VK render.light triangle repeats passed, 437.06 us/submit median. Linked #6738 post-wake six-test evidence. Headless, desktop timing outstanding.",
      "matches_pin": false
     },
     "speakers": {
@@ -8473,12 +8473,12 @@
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j615.md#mics",
      "date": "2026-12-18",
-     "evidence": "https://github.com/aurora-silicon/speakerguardd/issues/431#issuecomment-7824354951",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mic-continuity.md",
      "issue": "https://github.com/aurora-silicon/speakerguardd/issues/431",
-     "url": "https://github.com/aurora-silicon/speakerguardd/issues/431#issuecomment-7824354951",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mic-continuity.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Firmware 27.2, Fedora 45 SGV2 0.82. The default microphone supplied 893440 frames at 48 kHz to an in-memory counter. Four 55.31–56.25 ms runs of zeros after startup coincided with four changes from 1024 to 512 frames during two muted speaker cycles. Cleanup check exited 1 on pw-dump.",
+     "note": "Firmware 27.2, Fedora 45 SGV2 0.82. Four 55.31–56.25 ms zero runs after startup during two muted protection cycles on the default install. Two attempts to test PR 432 stopped before capture. Default speaker output restored to muted zero and verified twice.",
      "matches_pin": false
     },
     "mic-lid-disconnect": {
@@ -13656,16 +13656,83 @@
     "boot-kbd-usb"
    ],
    "counts": {
-    "working": 0,
+    "working": 6,
     "partial": 0,
     "broken": 0,
-    "untested": 65,
+    "untested": 59,
     "na": 0,
     "applicable": 65,
     "working_on_pin": 0,
-    "stale_working": 0
+    "stale_working": 6
    },
-   "features": {}
+   "features": {
+    "boot": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#boot",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2. Omarchy edge, linux-aurora 7.3.0.aurora18-2 (omacom/linux-aurora 18caeca80831 = main 1ade2939537b + carries), default cmdline, own DTB: Hyprland desktop; LUKS passphrase on the built-in keyboard; systemctl --failed empty (system and user).",
+     "matches_pin": false
+    },
+    "display": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#display",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. eDP-1 2880x1864@60; brightnessctl 10/50/100% read back 50/250/500 of 500, panel visibly changed; idle blank and wake OK.",
+     "matches_pin": false
+    },
+    "wifi": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#wifi",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. brcmfmac on 5 GHz ch44 80 MHz, VHT-MCS 9 NSS 2 (866 Mbit/s), gateway ping 10/10, 10.8 MB download; 6 GHz not tested.",
+     "matches_pin": false
+    },
+    "input": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#input",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2. Apple MTP keyboard, multi-touch and Force Click registered; used for the LUKS passphrase and the whole session.",
+     "matches_pin": false
+    },
+    "battery": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#battery",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. macsmc-battery Full 100% (96.7% of design, 32 cycles), charge limit 100 (read only), macsmc-ac online.",
+     "matches_pin": false
+    },
+    "cpuidle": {
+     "state": "working",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j715.md#cpuidle",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md",
+     "kernel": "18caeca80831",
+     "aura": "1.0.0b21-69-g8785b07e",
+     "note": "Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. apple_idle + menu; 2 WFI states per CPU, counters advance; cpu0 state1 in use.",
+     "matches_pin": false
+    }
+   }
   },
   "j773g": {
    "name": "Mac mini M4",
