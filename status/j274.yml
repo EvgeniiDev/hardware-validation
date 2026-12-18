@@ -116,15 +116,16 @@ features:
       found); Settings Device Security panel verified offscreen on Xvfb.'
     state: working
   display-audio:
-    aura: 1.0.0b20
+    aura: 1.0.0b21.3-ga50b4a4c
     by: sithglan
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261209-wave6-display-pd.log
-    kernel: 7.3.0-j274-sleep+
-    note: Completes silent 1 s 48 kHz S32_LE stereo PCM playback (rc=0) on both card
-      8 (Apple HDMI, plughw:8,0) and card 9 (Apple USB-C DisplayPort, plughw:9,0);
-      audible sink playback not separately verified.
-    state: partial
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261218-display-audio.md
+    kernel: 7.3.0-10-aurora
+    note: 'Audibly verified 48 kHz stereo HDMI audio playback (speaker-test Front Left/Right)
+      through EIZO EV2780 on native HDMI-A-1 via PipeWire 1.6.9 / aurora-audio 4.1.aurora2-14
+      (card 8 Apple HDMI, HiFi__HDMI1__sink); card 9 USB-C DisplayPort PCM playback also
+      previously verified.'
+    state: working
   ethernet:
     aura: 1.0.0b20
     by: sithglan
