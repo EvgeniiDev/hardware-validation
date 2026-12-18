@@ -1,22 +1,22 @@
 # Status for j713. Edit with tools/hv set; history: git log -p status/j713.yml
 features:
   ane:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab: ane_t6021 + H16 modules loaded, /dev/accel/accel0
-      open OK.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: ane_t6021 + ane_fw_pages + ane_h16_{preload,program,load,hwx} loaded; /dev/accel/accel0
+      open O_RDWR PASS.
     state: working
   av1:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab: AV1 VAAPI/v4l2request HW decode via /dev/video16
-      [avd] PASS, 0 faults.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: avd stateless AV1 HW decode (v4l2slav1dec) bit-exact I420 MD5 vs ffmpeg
+      sw (7cf6d864ca23); libva-v4l2request Request API decoder detected.
     state: working
   battery:
     aura: 1.0.0b23
@@ -116,23 +116,23 @@ features:
       frames. Visual LED proof from the earlier linked run only.
     state: working
   camera:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md
-    kernel: 07adaadd88ab
-    note: 27.2 stub, saved EDGE. 20/20 frames each at 3040×2880, Desk View 1920×1440
-      and main 1920×1080. Earlier three-resume gate linked.
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: V4L2 NV12 capture on apple-isp PASS 20/20 frames each across /dev/video0
+      3040x2880, /dev/video1 Desk View 1920x1440, and /dev/video0 1920x1080 (boot
+      9c5c7f25, 0 faults).
     state: working
   capture-privacy-overlay:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab (boot 785796b2, fw 27.2, includes #5295): capture_privacy
-      mode 1 (strict), style auto, panel off: revoke, camera: auto; card1-eDP-1 capture_indicator
-      live, 10-frame discarded stream PASS, 0 faults.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 'capture_privacy mode 0 (desktops show own indicator), panel off: revoke,
+      camera: auto; /sys/class/drm/card1-eDP-1/capture_indicator live (boot 9c5c7f25).'
     state: working
   center-stage:
     aura: dev-8785b07e4bf4
@@ -207,15 +207,13 @@ features:
       Window drag and fractional scaling pending.'
     state: partial
   device-security:
-    aura: dev-8785b07e4bf4
-    by: MAC-J713
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-f45-signed-settings.md
-    issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
-    kernel: 07adaadd88ab
-    note: '27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings
-      aurora8 via dnf: installed Settings shows all 19 checks, overall rating ''not
-      available'' instead of failure; CLI 19/19.'
+    aura: 1.0.0b23
+    by: RyanTheTide
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: fwupdmgr security --force --json reports 17 distinct HSI attributes (Iommu=enabled,
+      Apple.Sep=found, Apple.Stage1Manifest=found, Kernel.Tainted=not-tainted, BootserviceVars=locked).
     state: working
   display:
     aura: 1.0.0b23
@@ -268,14 +266,13 @@ features:
       pre- and post-sleep; glmark2-wayland build:use-vbo=true 8513 FPS (0.117 ms).
     state: working
   gpu-rt-mesh:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab + Mesa 26.3.0-46 (git-e186063e44): Borealis
-      Apple M4 (G16G B0) exposes VK_EXT_mesh_shader, VK_KHR_acceleration_structure,
-      VK_KHR_ray_query, VK_KHR_ray_tracing_pipeline.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Apple M4 (G16G B0) Borealis (Mesa 27.0.0-devel git-e26a82586e) exposes VK_EXT_mesh_shader,
+      VK_KHR_acceleration_structure, VK_KHR_ray_query, and VK_KHR_ray_tracing_pipeline.
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -317,13 +314,14 @@ features:
       in /proc/bus/input/devices.
     state: working
   jpeg:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md
-    kernel: 07adaadd88ab
-    note: 27.2 stub, saved EDGE. FFprobe counted all 15 MJPEG frames from v4l2jpegenc
-      at 640×360.
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-jpeg (/dev/video12) 640x480 NV12->JPEG encode (19927 B, PSNR 39.50
+      dB) and apple-jpeg-dec (/dev/video14) JPEG->NV12 decode (460800 B, PSNR 72.53
+      dB) PASS.
     state: working
   kbd-backlight:
     aura: 1.0.0b23
@@ -342,14 +340,13 @@ features:
     note: macsmc-ac online=1 with macsmc-battery Full 100%.
     state: working
   mic-lid-disconnect:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab + speakerguardd-v2 0.75: emulated uinput SW_LID
-      under systemd-inhibit removes sgv2.mic.j713 (11->0) on close and restores (0->11)
-      on open.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Emulated uinput SW_LID under systemd-inhibit cleanly disconnects and restores
+      PipeWire sgv2.mic.j713 (11 -> 0 -> 11).
     state: working
   mics:
     aura: dev-8785b07e4bf4
@@ -414,13 +411,14 @@ features:
     note: tuned-adm active reports balanced profile.
     state: working
   prores:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md
-    kernel: 07adaadd88ab
-    note: 27.2 stub, saved EDGE. V4L2 ProRes decode produced 5,529,600 bytes from
-      a half-second 640×360 clip at 24 fps.
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-prores-decode (/dev/video11) 640x480 PRES->NV16 (PSNR 64.63 dB) and
+      ffmpeg prores_v4l2m2m (/dev/video10) 1080p 30f HQ encode (11530696 B, sw decode
+      rc=0) PASS.
     state: working
   reboot:
     aura: 1.0.0b23
@@ -442,13 +440,13 @@ features:
       boot 9a3fd514, 0 faults).
     state: working
   scaler:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab: apple-scaler (/dev/video19) live v4l2convert
-      640x360->320x180 NV12 M2M scale PASS, 0 faults.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-scaler v4l2convert 640x360->384x216 NV12 30f PASS (3732480/3732480
+      B, PSNR 39.00 dB vs bilinear ref).
     state: working
   secure-boot:
     aura: dev-8785b07e4bf4
@@ -550,23 +548,23 @@ features:
       evidence/j713/20261206-touchid.log.
     state: working
   touchid-lid-disable:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab: emulated uinput SW_LID under systemd-inhibit
-      hides fprintd Device/0 on close (ao 0) and restores Device/1 on open.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Emulated uinput SW_LID under systemd-inhibit cleanly hides and restores
+      fprintd (Device/0 -> ao 0 -> Device/1).
     state: working
   usb:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md
-    kernel: 07adaadd88ab
-    note: 27.2 stub, saved EDGE. Both dwc3-apple ports have a host-default role switch
-      and share each reset with its USB2 PHY. Earlier transfers linked. No role swap
-      or preboot input tested here.
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Both dwc3-apple controllers (402280000.usb, 40a280000.usb) bound with DT
+      dr_mode=otg, role-switch-default-mode=host, usb-role-switch=yes; retains transfer
+      receipt evidence/j713/20261214-edge-735485e6-usb-host-device.md.
     state: working
   usb-pd:
     aura: 1.0.0b23
@@ -588,22 +586,22 @@ features:
       (EG02 on the J473 tonight).'
     state: working
   video:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261215-edge-07adaadd-refresh.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab: H.264 VAAPI/v4l2request HW decode via /dev/video16
-      [avd] PASS, 0 faults.'
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: avd stateless HW decode bit-exact I420 MD5 vs ffmpeg sw on H.264 (b60d5168129b),
+      HEVC (d9f40d713bf2), and VP9 (d07a2f66496d), 0 faults.
     state: working
   video-enc:
-    aura: dev-8785b07e4bf4
+    aura: 1.0.0b23
     by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261217-saved-camera-media.md
-    kernel: 07adaadd88ab
-    note: 27.2 stub, saved EDGE. FFprobe counted all 15 H.264 frames from v4l2h264enc
-      at 640×360.
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-b1-func-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 'apple-ave 640x360 30f HW encode PASS: v4l2h264enc (431118 B, PSNR 50.80
+      dB) and v4l2h265enc (435874 B, PSNR 58.76 dB).'
     state: working
   wake-on-lan:
     aura: dev-8785b07e4bf4
