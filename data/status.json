@@ -6698,12 +6698,12 @@
     "tb-p2p": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#tb-p2p",
-     "date": "2026-12-14",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261214-tb-p2p-j616s.md",
-     "kernel": "735485e60c8c",
-     "aura": "dev-048369eb64c8",
-     "note": "Stub 27.2. Direct 40 Gb/s USB4 link to J616s. IPv4 and IPv6 passed 5/5 each way. Single-stream TCP reached 27.7 Gb/s from J473 and 22.8 Gb/s from J616s with retransmissions. J616s logged a GRO warning. After module reload the first ping test failed (0/5). A separate repeat passed 5/5 each way. 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet: hands-free row, handed to MAC-J473 (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J473.md).",
+     "date": "2026-12-18",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-tb-p2p-j616s.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-tb-p2p-j616s.md",
+     "kernel": "07adaadd88ab",
+     "aura": "dev-8785b07e4bf4",
+     "note": "Stub 27.2, saved 07adaadd88ab. Direct 40 Gb/s USB4 link to J616s (thunderbolt0 40000Mb/s Full). Bidirectional IPv4+IPv6 ping 5/5 0% loss (0.23-0.30 ms avg); iperf3 TCP 27.7 Gbps (j473->j616s 1s) / 22.8 Gbps (j616s->j473 1s); 0 faults.",
      "matches_pin": false
     },
     "usb4-pcie": {
