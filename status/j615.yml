@@ -18,12 +18,11 @@ features:
       62-66 fps, scaler; Enforcing, 0 failed, 0 oops)
     state: working
   battery:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: macsmc-battery Full 100% reported on packaged F45 b06c27f1.
     state: working
   bench-cpu:
     aura: dev-8785b07e4bf4
@@ -51,12 +50,13 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   boot:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
-      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: Packaged F45 fedora-aurora#905 (7.3.0-73.fc45.aurora.aarch64, rtb-1 b06c27f1)
+      + Aura 1.0.0b23 one-shot PASS (notes OK, 2008 modules incl. apfs load/unload,
+      Enforcing, 0 failed, restored byte-exact).
     state: working
   boot-attestation:
     aura: 1.0.0b22
@@ -130,20 +130,19 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   cpufreq:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: apple-cpufreq policy0 4056 MHz / policy1 2748 MHz active on packaged F45
+      b06c27f1.
     state: working
   cpuidle:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: apple_idle active on packaged F45 b06c27f1.
     state: working
   crypto-aes:
     aura: dev-8785b07e4bf4
@@ -154,14 +153,13 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   deep-sleep:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261217-pr6570-cdf881cb.md
-    kernel: 6c7b5e31918a
-    note: '27.2. Linux #6570 cdf881cb plus drm_aurora config only. Matched DTB, default
-      options. Same boot 3/3 deep, GPU warm restarts 1–3, 16/16 Vulkan benchmarks,
-      32/32 smoke. Restored saved 07adaadd88ab.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: 2 consecutive rtc1 (apple-pmu-rtc) deep cycles PASS on packaged F45 b06c27f1
+      + Aura 1.0.0b23 (boot object resumes 0->1->2, suspend_stats 2/0, BOTH_WAKE_WINDOWS_CONSISTENT,
+      post-deep display/MTP/glmark2/0 faults).
     state: working
   desktop-smooth:
     aura: 1.0.0b23
@@ -234,15 +232,12 @@ features:
       were disconnected on 16 Dec, so a current display retest is pending.
     state: partial
   gpu:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-gnome-baseline.md
-    kernel: 07adaadd88ab
-    note: Firmware 27.2. Saved Fedora 45 GNOME Wayland, 2880x1864 60 Hz, Mesa DRI
-      26.3.0-46. GTK steady window gave 419 unique presentation timestamps at 59.86
-      Hz and one 33.36 ms gap. Earlier Fedora and signed ALARM process tests matched
-      all 624 outcomes with passing readbacks and zero faults.
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: Apple M3 (G15G C0) Borealis Vulkan 1.4.363 + glmark2 10977/11367/11378 (use-vbo
+      7980 FPS) + desktop-smooth v2 PASS across deep x2, 0 GPU faults.
     state: working
   gpu-rt-mesh:
     aura: dev-8785b07e4bf4
@@ -289,12 +284,12 @@ features:
       measurement.
     state: untested
   input:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: MTP keyboard, multi-touch and Force Click present pre/post deep x2 on packaged
+      F45 b06c27f1.
     state: working
   jpeg:
     aura: dev-8785b07e4bf4
@@ -314,12 +309,12 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   magsafe:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: macsmc-ac online=1 AC power verified across boot and deep x2 on packaged
+      F45 b06c27f1.
     state: working
   mic-lid-disconnect:
     aura: dev-8785b07e4bf4
@@ -350,20 +345,20 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   notch:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: asahi,show-notch=1, internal eDP-1 2880x1864 full height on packaged F45
+      b06c27f1 + Aura 1.0.0b23.
     state: working
   nvme:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: nvme_apple root + ESP + /boot partitions active across boot and deep x2
+      on packaged F45 b06c27f1.
     state: working
   nvram:
     aura: dev-8785b07e4bf4
@@ -374,20 +369,18 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   perf-pmu:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: apple_t8122_pmu event source registered on packaged F45 b06c27f1.
     state: working
   power-profiles:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: powerprofilesctl balanced active on packaged F45 b06c27f1.
     state: working
   prores:
     aura: dev-8785b07e4bf4
@@ -398,12 +391,12 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   reboot:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Clean saved-default boot verified on promoted 07adaadd88ab + dev-8785b07e4bf4
-      (boot_success=1, next_entry empty, Enforcing, 0 failed)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: Clean reboot into packaged F45 b06c27f1 + Aura 1.0.0b23 and clean restore
+      reboot to saved default.
     state: working
   s2idle:
     aura: dev-8785b07e4bf4
@@ -453,12 +446,11 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   smc:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: macsmc AC/battery/hwmon/input/reboot bound on packaged F45 b06c27f1.
     state: working
   speakers:
     aura: dev-8785b07e4bf4
@@ -539,12 +531,11 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   usb-pd:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Promoted 07adaadd88ab (7.3.0+) + Aura dev-8785b07e4bf4 zero-reboot silent
-      sweep PASS (Enforcing, 0 failed, 0 oops)
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: tps6598x-source-psy-1-{08,0a,0c} bound (1-08 online=1) on packaged F45 b06c27f1.
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -585,12 +576,12 @@ features:
       sweep PASS (Enforcing, 0 failed, 0 oops)
     state: working
   wifi:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 5185cf33
-      + saved 520357e1 PASS: glmark2 10763->10766, compute.heavy 4/4, s2idle PASS)'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7834415182
+    kernel: b06c27f1b913
+    note: wld0 UP (brcmfmac_wcc, AU regdom) with live SSH across boot and deep x2
+      on packaged F45 b06c27f1.
     state: working
   wifi-6ghz:
     aura: dev-8785b07e4bf4
