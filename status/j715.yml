@@ -31,9 +31,10 @@ features:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-io.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18-camera.md
+    issue: https://github.com/omacom/omarchy-mac-installer/issues/321
     kernel: 18caeca80831
-    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Image in Google Meet via PipeWire V4L2 source, light on. Direct ffmpeg V4L2 capture and list_formats time out.'
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Image in Google Meet and direct ffmpeg V4L2 capture work (the earlier V4L2 timeout did not recur). Default install lacks the IMX958 setfile isp_2224_01XX.dat, so it streams without sensor tuning (installer gap).'
     state: partial
   cpufreq:
     aura: 1.0.0b21-69-g8785b07e
