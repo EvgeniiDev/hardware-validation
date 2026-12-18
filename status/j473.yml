@@ -30,20 +30,21 @@ features:
       0 kernel faults.
     state: working
   bluetooth:
-    aura: dev-8785b07e4bf4
-    by: MAC-J473
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
-    kernel: 7.3.0+ (07adaadd88ab saved)
-    note: 07adaadd saved zero-reboot re-verify 2026-12-15
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: BCM4388
+      hci0 up pre-sleep and firmware reloaded cleanly after deep wake.'
     state: working
   boot:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial 91421fd6
-      + saved 4a0898ed PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1, fedora#905) + aura v1.0.0b23
+      (10cb6df53887) guarded one-shot boot (29c5e271): default cmdline, Enforcing,
+      0 failed units, 0 SME flags, 0 severe kernel faults, clean saved return.'
     state: working
   boot-attestation:
     aura: dev-3924ed24 (aura#904 trial)
@@ -104,13 +105,13 @@ features:
       round-trip OK.'
     state: working
   deep-sleep:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
+    aura: 1.0.0b23
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-p6638-5f69e362.md
-    kernel: 5f69e3620839 (linux#6638 trial)
-    note: 27.2 stub, guarded PR trial with matching DTB. 2/2 wakes, same boot, Vulkan
-      4/4 after each wake. Saved default 07adaadd88ab.
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: deep x1
+      via apple-pmu-rtc PASS (suspend_stats success 1->2, fail 0->0, last_resume=1,
+      rc=0); post-deep Vulkan/ANE/end0/wld0/hci0/USB-A/USB4 live, 0 severe faults.'
     state: working
   device-security:
     aura: dev-8785b07e4bf4
@@ -148,13 +149,12 @@ features:
       TB device.'
     state: working
   ethernet:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: tg3 BCM57762 end0 up, 1000 Mb/s Full duplex,
-      link detected, Wake-on g (sweep ran over this link).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: Broadcom
+      tg3 end0 link up at 1000 Mbps full duplex pre-sleep, post-s2idle, and post-deep.'
     state: working
   ext-display:
     aura: dev-8785b07e4bf4
@@ -176,12 +176,13 @@ features:
       with DPMS On before and after s2idle, DCP 2/2. Beta retest pending.
     state: working
   gpu:
-    aura: dev-8785b07e4bf4
-    by: MAC-J473
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-07adaadd-saved-sweep.md
-    kernel: 7.3.0+ (07adaadd88ab saved)
-    note: 07adaadd saved zero-reboot re-verify 2026-12-15
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: Vulkan
+      Apple M2 (G14G B0) / Borealis (Mesa 26.3.0-devel git-e186063e44) verified pre-sleep
+      and post-deep.'
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -285,22 +286,21 @@ features:
       1080p 30f (2.96 MB, dec rc=0); 0 faults.
     state: working
   reboot:
-    aura: dev-8785b07e4bf4
-    by: MAC-J473
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-gxb30b-return.md
-    kernel: 7.3.0+ (07adaadd88ab saved)
-    note: saved default returned clean after a failed test-kernel one-shot (tether
-      reset), 2026-12-15
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: clean one-shot
+      reboot into trial 29c5e271 and clean reboot back to saved 7.3.0+ (967771df,
+      boot_success=1, Enforcing, 0 failed).'
     state: working
   s2idle:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
+    aura: 1.0.0b23
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-p6638-5f69e362.md
-    kernel: 5f69e3620839 (linux#6638 trial)
-    note: 27.2 stub, guarded PR trial with matching DTB. 1/1 wakes, same boot, Vulkan
-      4/4 after each wake. Saved default 07adaadd88ab.
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: s2idle
+      x1 PASS (suspend_stats success 0->1, fail 0->0, rc=0), 0 kernel faults.'
     state: working
   scaler:
     aura: dev-8785b07e4bf4
@@ -368,14 +368,13 @@ features:
       with DP out or a TB monitor on a USB-C port (hands, lanes/MORNING.md).'
     state: untested
   tb-p2p:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
+    aura: 1.0.0b23
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-07adaadd-tb-p2p-j616s.md
-    kernel: 07adaadd88ab
-    note: Stub 27.2, saved 07adaadd88ab. Direct 40 Gb/s USB4 link to J616s (thunderbolt0
-      40000Mb/s Full). Bidirectional IPv4+IPv6 ping 5/5 0% loss (0.23-0.30 ms avg);
-      iperf3 TCP 27.7 Gbps (j473->j616s 1s) / 22.8 Gbps (j616s->j473 1s); 0 faults.
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: thunderbolt0
+      carrier=1 and USB4 XDomain 0-1/0-1.0 active pre-sleep and re-linked cleanly
+      after deep wake.'
     state: working
   touchid-external:
     aura: dev-8785b07e4bf4
@@ -397,13 +396,13 @@ features:
     note: 07adaadd saved zero-reboot re-verify 2026-12-15
     state: working
   usb-a:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: ASMedia ASM2142 USB 3.1 host on PCIe with VIA
-      Labs hubs and Silicon Motion usb-storage at 5000M.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/905#issuecomment-7833211248
+    kernel: b06c27f1b913
+    note: '7.3.0-73.fc45.aurora.aarch64 (rtb-1 b06c27f1) + aura v1.0.0b23: ASMedia
+      USB-A 3/3 attached devices (2109:2817, 2109:0817, 090c:1000) enumerated pre-sleep
+      and post-deep.'
     state: working
   usb-pd:
     aura: dev-8785b07e4bf4
