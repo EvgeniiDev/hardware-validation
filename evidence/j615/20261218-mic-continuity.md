@@ -39,3 +39,5 @@ The verifier exited 1 on restoration. The original configuration hash matched, t
 ## Recovery after the measurement
 
 One staggered restart of the user audio services restored real-time scheduling. The recovery script exited 1 because I required all seven units to stay active. The graph generator runs once and exits successfully. An independent read-only check confirmed that it completed successfully, the other six units were active and there were no failed system or user units. The named speaker thread and all five data loops were RR/20. The default output changed numeric ID and was verified by name at zero volume and muted. No second restart or audio test was needed. The microphone remains partial pending a packaged default retest.
+
+The independent check completed at 11:32:43 AEDT on 18 December. Both reservations were released at 11:32:59 AEDT.
