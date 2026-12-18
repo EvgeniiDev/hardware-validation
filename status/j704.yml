@@ -23,24 +23,21 @@ features:
     note: AV1 decoded through /dev/video15 (avd); VP9 also decodes through avd
     state: working
   battery:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/upower.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: charging, 61 cycles, 96.3% health; charge_control_end_threshold exists (100)
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: AC online, 19 cycles, ~99.7% capacity, charge_control_end_threshold=80 enforced
     state: working
   bluetooth:
-    aura: 1.0.0b20.r20261213-1
-    by: tony-nexartis
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-bluetooth-acc5677327eb.log
-    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
-    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2: hci_bcm4377 (01:00.1,
-      BCM4388 [14e4:5f72], hci0) powered (SSP, BR/EDR, LE, secure-conn, ll-privacy);
-      6 s live bluetoothctl discovery scan found 9 devices (3 paired + 6 discovered)
-      with 0 HCI errors; firmware reset recovery also verified across two deep suspend/resume
-      cycles.'
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: hci_bcm4377 (01:00.1, 14e4:5f72, hci0) powered and completed post-deep-sleep
+      FLR hardware reset recovery cleanly
     state: working
   boot:
     aura: 1.0.0b19
@@ -55,13 +52,13 @@ features:
       old installer protocol linux entry was the 1-CPU path (#551).
     state: working
   camera:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-11'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/06-camera/full-res-capture.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: apple-isp captures and previews 1280x720 NV12; 1440x1080 and 1920x1080 frames
-      also captured (1440 uses a 1472-byte stride; dim room, size/stride check only)
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: apple-isp 4a0000000.isp (/dev/video0) captured 5/5 1280x720 JPEG frames
+      via PipeWire pipewiresrc in 1.08 s (mean luma 129.9)
     state: working
   center-stage:
     aura: 1.0.0b19
@@ -110,37 +107,31 @@ features:
       vs aes-ce with HW decrypt roundtrip OK and mapped_refcnt=2 (0 kernel errors)'
     state: working
   deep-sleep:
-    aura: 1.0.0b20.r20261213-1
-    by: tony-nexartis
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-deep-sleep-acc5677327eb.log
-    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
-    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (default kernel
-      and DTB): mem_sleep defaults to s2idle [deep], apple-pmu-rtc registered as rtc0
-      with wakealarm, and two consecutive lid-close deep suspend/resume cycles (76
-      s on battery and 207 s on AC) completed cleanly (10 coprocessors stopped, TEST:
-      SMC notice after peer stops: 0, boot object resumes 0 -> 1 -> 2, 135/222 AP
-      pins restored, radio PCIe retrained, apple_sep/GPU/NVMe/Bluetooth/MTP haptics
-      recovered, suspend_stats fail=0, 0 failed units).'
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: mem_sleep s2idle [deep]; 25 s unplugged lid-close cycle passed (suspend_stats
+      success=1, fail=0); SEP/BT FLR/Wi-Fi/NVMe/GPU/DCP recovered with 0 faults
     state: working
   display:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/backlight.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: eDP-1 3024x1964@120 XRGB8888 cm=srgb, backlight 250/600, 0 XR24 errors in
+      dmesg
     state: working
   display-audio:
-    aura: 1.0.0b20.r20261213-1
-    by: tony-nexartis
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-display-audio-acc5677327eb.log
-    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
-    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2: card 8 (Apple HDMI,
-      hw:HDMI,0) and card 9 (Apple USB-C DisplayPort) bound by apple_dcp; PipeWire
-      sink alsa_output.platform-audio-controller-2.HiFi__HDMI1__sink (SAMSUNG, s24-32le
-      2ch 48000Hz, UCM) completed 2.0 s 48 kHz stereo PCM playback cleanly with 0
-      XRUNs and 0 kernel audio errors.'
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: card 8 (Apple HDMI) and card 9 (Apple USB-C DisplayPort) bound by apple-dcp
+      and active in PipeWire
     state: working
   ext-display:
     aura: 1.0.0b19
@@ -156,12 +147,14 @@ features:
       displays remain untested.
     state: partial
   gpu:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/04-gpu/vulkan-summary.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: Vulkan 1.4.363 Borealis, GL 4.6 core/compat, GLES 3.2; vkmark 16640
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: Apple M5 (G17G C0), Mesa 27.0.0-devel git-e26a82586e Borealis, Vulkan 1.4.370;
+      1024x1024 matmul+softmax fp32 1.66 ms (1.29 TFLOPS) / fp16 1.51 ms (1.42 TFLOPS),
+      0 GPU faults
     state: working
   gpu-neural:
     aura: 1.0.0b20.r20261213-1
@@ -210,15 +203,14 @@ features:
       no J704 tracker yet, so left untested
     state: untested
   hdmi-out:
-    aura: 1.0.0b20.r20261213-1
-    by: tony-nexartis
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-hdmi-out-acc5677327eb.log
-    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
-    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2: native HDMI-A-1
-      (3aae00000.dcp) connected and enabled to Samsung 4K display (EDID parsed, 47
-      modes including 3840x2160@60..23.98 and 4096x2160@60..23.98), active 3840x2160@60
-      Hz desktop scanout with 0 pageflip failures (hot-plug not cycled in this run).'
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: Native HDMI-A-1 (3aae00000.dcp) 3840x2160@60 (8-bit+dither, HDMI 2.0 18
+      Gbps link) + clamshell lid-close (DPMS deferred) and reopen; USB-C DP-2 4K60
+      10-bit also passed
     state: working
   hdr:
     aura: 1.0.0b19
@@ -256,13 +248,13 @@ features:
     note: brightness 0/128/255 written to /sys/class/leds/kbd_backlight (max 255)
     state: working
   mics:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/05-audio/mic-record.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 3 s capture from the HPAI microphone array; ambient level only (max -45.5
-      dB), not speech
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: pw-record on sgv2.mic.j704 captured 1.94 s 48 kHz mono (peak 294/32767,
+      rms 73.6)
     state: working
   mte:
     aura: 1.0.0b19
@@ -275,11 +267,12 @@ features:
       and tag storage only, no MTE program run
     state: partial
   notch:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/03-display/diag-notch.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: notch=shown active on eDP-1; Hyprland reserved top 32 px
     state: working
   nvme:
     aura: 1.0.0b20.r20261213-1
@@ -309,14 +302,14 @@ features:
     kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
     state: working
   prores:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-11'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/raw-v4l2-prores-jpeg-scaler.txt
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
     issue: https://github.com/aurora-silicon/linux/issues/4094
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: raw V4L2 NV16 1280x720 -> PRES works and the decoder round-trips it; prores_v4l2m2m
-      still returns EINVAL for nv12/yuv422p10le
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: apple-prores (/dev/video15) 1280x720@30 30-frame nv16 encode via prores_v4l2m2m
+      passed (55.5x, yuv422p10le); still requires explicit nv16 input (#4094)
     state: partial
   reboot:
     by: EliasJernberg
@@ -376,25 +369,22 @@ features:
       quaternion at 50 Hz)'
     state: working
   sep:
-    aura: 1.0.0b20.r20261213-1
-    by: tony-nexartis
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-sep-touchid-acc5677327eb.log
-    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
-    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (default release
-      DTB, no custom DTB needed): apple_sep 30a600000.sep ready in 1453 ms with 12
-      endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), diag/keystore:
-      open, diag/xart_guard: 1 (0 guard refusals), aurora-sep.service and aurora-sep-ready.service
-      active.'
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: apple_sep 30a600000.sep ready with 12 endpoints; survived lid-reopen and
+      deep sleep (the enclave is back from its sleep request)
     state: working
   smc:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/09-smc-power/diag-sensors.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: 68 temperature channels, 1 fan (0 rpm idle), power/lid events and macsmc-rtc
-      bound
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: macsmc 38c600000.smc active (59 temp channels, fan 0 rpm idle, lid/accel/gyro/ALS
+      269 lux 5340 K)
     state: working
   sme:
     aura: 1.0.0b19
@@ -406,34 +396,31 @@ features:
       workload run; CPU flags only, no SME workload run
     state: partial
   speakers:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/05-audio/speakers-working.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: speakers play after aurora-speaker-upgrade switched the Mac to v2 (speakerguardd-v2
-      running, amps 1, default sink sgv2.voicing.j704)
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: speakerguardd-v2 1.0.0alpha.2-36 + aurora-audio 4.1.aurora2-32 (sgv2.voicing.j704)
+      440 Hz playback passed with Speaker protection granted/withdrawn
     state: working
   stub-272:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/01-machine/machine.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: Stub 27.2 (GPU/AVE fw 26B123), linux-aurora 7.3.0.aurora1-76 / aura 1.0.0b23-1
+      / uboot-aurora 2026.07.aurora15-16
     state: working
   touchid-internal:
-    aura: 1.0.0b20.r20261213-1
-    by: tony-nexartis
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-sep-touchid-acc5677327eb.log
-    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
-    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (default release
-      DTB, aurora-sep 1-32, fprintd-aurora 1.94.5-6, libfprint-aurora 1.94.100-11):
-      sealed mesacal-j704.bin (132130 B) and msrk-j704.bin (12551 B) verified byte-for-byte
-      (0600), apple-mesa bound at 8 MHz (data-ready IRQ 184), full fprintd-enroll
-      -> fprintd-verify (TemplatesUpdated + SAVE_LOCKOUT) -> sudo Touch ID -> cold
-      reboot -> fprintd-list restore -> post-reboot fprintd-verify + sudo Touch ID
-      passed with diag/xart_guard: 1 and 0 guard refusals.'
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: Enrolled Touch ID matched on unlock, lid-reopen, and post-deep-sleep with
+      SAVE_LOCKOUT + TemplatesUpdated persisted (562-572 ms)
     state: working
   usb:
     aura: 1.0.0b19
@@ -456,40 +443,40 @@ features:
       cmdline, stub 27.2
     state: working
   video:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/decode-vp9-av1.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: H.264 and VP9 decode through /dev/video15 (avd)
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: avd (/dev/video17) H.264 VAAPI (v4l2_request) 50.6x and GStreamer v4l2slh264dec
+      (0.031 s) / v4l2slh265dec (0.025 s) decode passed
     state: working
   video-enc:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/12-codec/encode.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: h264_v4l2m2m and hevc_v4l2m2m both produced playable 720p60 files (ffprobe
-      reads 60 frames back)
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: 'apple-ave (/dev/video18) 1280x720@30 nv12 60-frame encode passed: h264_v4l2m2m
+      7.05x (0.27 s) and hevc_v4l2m2m 5.09x (0.38 s)'
     state: working
   vrr:
-    aura: 1.0.0b20.r20261213-1
-    by: tony-nexartis
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261216-vrr-acc5677327eb.log
-    kernel: acc5677327eb01f2ae9c0411d46c4ce13666cfa3
-    note: 'Stock Wave 7 linux-aurora 7.3.0.aurora1-61 / Stub 27.2 (Hyprland 0.57.2):
-      internal eDP-1 (3024x1964@120 Hz) exposes vrr_capable=1; live desktop toggle
-      switched hyprctl eDP-1 vrr False -> True -> False and DRM CRTC VRR_ENABLED 0
-      -> 1 -> 0 with 0 modeset errors and 0 DCP crashes.'
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: 'eDP-1 vrrCapable=yes; Hyprland misc:vrr=2 fullscreen YouTube playback verified
+      vrr: true with 0 scanout errors'
     state: working
   wifi:
-    aura: 1.0.0b19
-    by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/07-wireless/iw-link.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: BCM4388/6, firmware 23.10.1042.0.41.51.242, associated on 5 GHz
+    aura: 1.0.0b23
+    by: rjianwei
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j704/20261218-b06c27f1-live-sweep.md
+    kernel: b06c27f1b913f0993baccfb5a29d00a80d2e64f1
+    note: brcmfmac (01:00.0, 14e4:4434) associated on 5 GHz (ch 149, 80 MHz, ~867
+      Mbit/s) and reconnected cleanly after deep sleep
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
