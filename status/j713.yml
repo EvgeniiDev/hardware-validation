@@ -192,13 +192,15 @@ features:
     by: RyanTheTide
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261218-desktop.md
-    issue: https://github.com/aurora-silicon/linux/pull/5668
+    issue: https://github.com/aurora-silicon/linux/pull/6801
     kernel: 07adaadd88ab
-    note: 'Stub 27.2, internal 60 Hz GNOME 51.1: animation 59.71-59.86 Hz, pointer
-      59.86 Hz (1000 moves, 1 >25 ms), overview 4/4 60 Hz, glmark2-wayland 8641 FPS
-      (0.116 ms, Apple M4 G16G B0); 0 DRM cursor planes (T8132 uses single-surface
-      v26_6 path, apple,iomfb-surfaces absent; excluded by linux#5668). Internal DCP
-      latch cliff ~2.08 ms. Window drag, native KDE, and T8132 HW cursor pending.'
+    note: 'Stub 27.2, internal 60 Hz GNOME 51.1: saved EDGE animation 59.71-59.86
+      Hz, pointer 59.86 Hz (1000 moves, 1 >25 ms), overview 4/4 60 Hz, glmark2-wayland
+      8641 FPS (0.116 ms, Apple M4 G16G B0), 0 DRM cursor planes (apple,iomfb-surfaces
+      absent). One-shot trial of linux#6801 (bbcf660e16ec) passed: 3 DRM HW cursor
+      planes, cursor active 174/174 during motion pre/post deep x1, 60.0 Hz control,
+      8468 FPS, 0 Mutter fallbacks, 0 faults (awaits merge/EDGE refresh). Internal
+      DCP latch cliff ~2.08 ms. Window drag and native KDE/KWin A/B pending.'
     state: partial
   device-security:
     aura: dev-8785b07e4bf4
