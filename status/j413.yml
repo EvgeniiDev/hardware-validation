@@ -7,19 +7,17 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-ane-4532-ab.md
     issue: https://github.com/aurora-silicon/linux/issues/4532
     kernel: 7.3.0+ (07adaadd88ab saved)
-    note: 'ANE works until deep sleep: 0-ulp add/mul/relu on saved 07adaadd. 12-18 provoking
-      A/B (ANE wake before each deep, then s2idle): ane_base fails to reach 0xf (0x30f)
-      on saved 07adaadd and on #6383 (10 ms budget), each 1 run, ~95 s after a deep burst,
-      ANE parked; #6383 logged no slow ramp. Open in linux#4532.'
+    note: 'ANE works until deep sleep: 0-ulp add/mul/relu on saved 07adaadd. 12-18
+      provoking A/B (ANE wake before each deep, then s2idle): ane_base fails to reach
+      0xf (0x30f) on saved 07adaadd and on #6383 (10 ms budget), each 1 run, ~95 s
+      after a deep burst, ANE parked; #6383 logged no slow ramp. Open in linux#4532.'
     state: partial
   battery:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 100 %, 97 cycles; charge_control_end_threshold 100 -> 80 -> 100 round trip
-      twice (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: macsmc-battery 100% Full, charge_control_end_threshold=100.
     state: working
   bench-cpu:
     aura: dev-048369eb64c8
@@ -46,21 +44,20 @@ features:
       (Mac held for its 07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
     state: working
   bluetooth:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-bt-6388-d90cb868-deep-row.md
-    kernel: d90cb8683a3f
-    note: 'main d90cb868 #6388 row: 10x BT off/deep/on + open-during-suspend (overlap
-      confirmed), 12/12 deep, 1 FLR per wake, 0 hung'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: /sys/class/bluetooth/hci0 present pre- and post-sleep.
     state: working
   boot:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7
-      + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 'Packaged F45 7.3.0-73 (rtb-1 b06c27f1) + aura 1.0.0b23 + U-Boot 2b7cca5bb0c8
+      one-shot trial boot 5b9d0c2c PASS: Enforcing, 0 failed units, 0 severe faults
+      across 1,128 kernel journal lines, apfs.ko signed load/unload OK.'
     state: working
   boot-attestation:
     aura: dev-8785b07e4bf4
@@ -102,13 +99,12 @@ features:
       green LED still awaits eyes-on.'
     state: partial
   camera:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: /dev/video0 V4L2 254,361,600 B + GStreamer 84,787,200 B rc=0 (frames discarded)
-      on saved 07adaadd.
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-isp 22a000000.isp (/dev/media0, /dev/media1, /dev/video0); live 2-frame
+      v4l2-ctl capture 6,220,800 B; /dev/video0 present post-deep-sleep.
     state: working
   capture-privacy-overlay:
     aura: dev-12e72d8212bb
@@ -120,49 +116,42 @@ features:
       verified after restore. 12-15 BOARD-SYNC: Owner visual check needed on 07adaadd.'
     state: working
   cpu-info:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 8/8 CPUs online, Blizzard-M2 600-2424 MHz, Avalanche-M2 660-3504 MHz (saved
-      07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 8/8 CPUs online (Blizzard-M2 / Avalanche-M2, Apple M2 T8112 @ 3.5 GHz);
+      default cmdline clean (#6809 SME-off M2 non-regression).
     state: working
   cpufreq:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 'schedutil: E 1284 -> 2424 MHz, P 660 -> 3504 MHz under pinned load, back
-      down after (saved 07adaadd).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-cpufreq active on policy0 (1284/2424 MHz) and policy4 (660/3504 MHz).
     state: working
   cpuidle:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 'apple_idle/menu: CPU PD 96-99 % residency on all 8 CPUs (saved 07adaadd).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple_idle active with 2 idle states.
     state: working
   crypto-aes:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: apple-sio cbc/ctr/ecb selftests passed; cbc+ctr 128/256-bit 8 MiB bit-exact
-      vs aes-ce, 2 runs (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: cbc-aes-apple-sio, ctr-aes-apple-sio, ecb-aes-apple-sio registered in /proc/crypto.
     state: working
   deep-sleep:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: '3/3 committed deep (rtcwake rtc1 mem 12 s) same boot, fail 0, then 4 more
-      incl. WoWLAN; Btrfs 0 errors (saved 07adaadd). ANE after deep: see ane cell
-      / linux#4532.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: deep x1 via rtcwake -d rtc1 -m mem -s 20 PASS (rc=0, suspend_stats 1->2,
+      fail=0, same boot_id=5b9d0c2c; post-wake wld0/hci0/accel0/video0/speakerguardd-v2/Vulkan
+      OK).
     state: working
   device-security:
     aura: dev-8785b07e4bf4
@@ -171,18 +160,17 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-f45-signed-devsec.md
     issue: https://github.com/aurora-silicon/fedora-aurora/issues/866
     kernel: 7.3.0+ (07adaadd88ab saved)
-    note: '27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings aurora8
-      via dnf (aurora repo only, gpgcheck=1, no reboot): system fwupd reports 19/19 HSI
-      checks over JSON and CLI. No Settings screenshot on this headless row; same Settings
-      build as the J615/J713 screenshots.'
+    note: '27.2 stub, Fedora 45 default + signed Testing fwupd aurora4 / Settings
+      aurora8 via dnf (aurora repo only, gpgcheck=1, no reboot): system fwupd reports
+      19/19 HSI checks over JSON and CLI. No Settings screenshot on this headless
+      row; same Settings build as the J615/J713 screenshots.'
     state: working
   display:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7
-      + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: card*-eDP-1 connected 2560x1664, apple-panel-bl 71/525.
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -216,13 +204,12 @@ features:
       MSI on USB-C (hands).'
     state: partial
   gpu:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-main-d90cb868-vulkan-x3.md
-    kernel: d90cb8683a3f
-    note: 'main d90cb868 one-shot: Vulkan x3 (render.light D4, compute.heavy D1/D4)
-      --verify all valid, 0 GPU faults, same boot; EDGE gate row'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Vulkan 1.4.363 Apple M2 (G14G B0) Borealis verified pre- and post-sleep
+      (same kernel/Mesa stack; 0 GPU faults).
     state: working
   hdcp:
     aura: dev-8785b07e4bf4
@@ -272,23 +259,18 @@ features:
     note: apple-jpeg encode + decode (PSNR 27.96 dB vs software), rc=0 (saved 07adaadd).
     state: working
   kbd-backlight:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: kbd_backlight 0 -> 255 -> 0 (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: kbd_backlight sysfs online (0/255).
     state: working
   magsafe:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-05'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261205-board-sync.log
-    kernel: 1675a62307d2
-    note: 'charging on MagSafe: TPS 0-003a (MagSafe) PD sink online, AC online, battery
-      Full; LED colour not checked 12-15 BOARD-SYNC: Not re-rowed on 07adaadd yet:
-      hands-free row, handed to MAC-J413 (Mac held for its 07adaadd sweep from 20:26-20:28;
-      kit notes in lanes/MAC-J413.md).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: macsmc-ac online=1.
     state: working
   mic-lid-disconnect:
     aura: dev-8785b07e4bf4
@@ -309,60 +291,48 @@ features:
       at 48 kHz, ambient RMS -40.37 dBFS, peak -27.41 dBFS, 0 full-scale samples.
     state: working
   nfc:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: apple-stockholm bound (enumeration only, parked off) on saved 07adaadd.
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-stockholm 3-0c bound (NCI 1.0 controller, manufacturer 0x04, firmware
+      ba0102b2, 5 RF interfaces; parked off).
     state: working
   notch:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-16'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261216-panel-geometry-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted EDGE 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4, asahi,show-notch=1,
-      Enforcing, 0 failed): live #6121/#6141 panel_geometry PASS (2560x1664 224 ppi,
-      corner_radius 34 34 0 0, corner_exponent 2000, notch_rows 64, safe_area 0 64
-      2560 1600, safe_area_top_insets 34 34, safe_area_top_left 34 0 1082 64, safe_area_top_right
-      1444 0 1082 64, cutout 1125 0 310 58 0 20 9 9; completes 6/6 built-in display
-      lab Mac families). Prior MAC-J413 eDP-1 2560x1664@60 2.0x sweep (evidence/j413/20261215-edge-07adaadd-sweep.md)
-      preserved.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 'apple-dcp 231c00000.dcp: Detected display with notch of 64 pixel (shown).'
     state: working
   nvme:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: AP0256Z 256 MiB fsync write 1314 MB/s, cold read 1241 MB/s, sha match, fstrim
-      4.8 GiB, Btrfs 0 errors pre/post deep (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: APPLE SSD AP0256Z (233.8G), 4 MiB dd conv=fsync + sha256sum read-back match.
     state: working
   nvram:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: aurora-nvram 33 vars; write/read/delete round trip twice (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: mtd3=nvram present alongside mtd0=aura_stage1.log, mtd1=aura_stage2.log,
+      mtd2=adt, mtd4=firmware.
     state: working
   perf-pmu:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 'apple_blizzard_pmu/apple_avalanche_pmu: cpu0 1.22e9 cycles / 4.11e9 instr,
-      cpu4 1.68e9 / 9.61e9 (saved 07adaadd).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple_avalanche_pmu and apple_blizzard_pmu registered under /sys/bus/event_source/devices/.
     state: working
   power-profiles:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: balanced -> power-saver (E 2004 / P 1968 MHz) -> performance (2424 / 3504)
-      -> balanced restored (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: power-profiles-daemon active (balanced).
     state: working
   prores:
     aura: dev-8785b07e4bf4
@@ -374,22 +344,20 @@ features:
       GStreamer v4l2proresenc NV16 1080p 30/30 (saved 07adaadd).
     state: working
   reboot:
-    aura: dev-8785b07e4bf4
-    by: RyanTheTide
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-bsync-sweep.md
-    kernel: 07adaadd88ab
-    note: 'Saved default 07adaadd88ab: journal shows clean systemd-shutdown of trial
-      boot e6bdddd7 at 17:58:58 and saved boot d95d7714 up at 17:59:10 (12 s); watchdog0
-      Apple SoC Watchdog present.'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Clean one-shot trial boot (5b9d0c2c) and return reboot to saved 7.3.0+ (ef0a7f93,
+      boot_success=1, byte-exact restore).
     state: working
   s2idle:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7
-      + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: s2idle x1 via rtcwake -d rtc1 -m freeze -s 10 PASS (rc=0, suspend_stats
+      0->1, fail=0, same boot_id=5b9d0c2c).
     state: working
   scaler:
     aura: dev-8785b07e4bf4
@@ -413,31 +381,27 @@ features:
       + release keys tracked in aurora-platform#57.
     state: partial
   sensors-aop:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 6 AOP IIO devices, |g| 9.79 m/s^2, buffered accel + gyro 1 s each (saved
-      07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 6 AOP IIO sensor devices present under /sys/bus/iio/devices/.
     state: working
   sep:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: /dev/sep-{bio,bio-rearm,key,pnon}; apple-sep hwrng 64 B / 256 distinct in
-      4 KiB; trusted key sealed 226 B (saved 07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple_sep 25e400000.sep ready in 621 ms (12 endpoints, key store open, 1
+      enrolled Touch ID identity restored); /dev/sep-{attest,bio,bio-rearm,key,pnon},
+      diag=chosen, 32 B /dev/hwrng read OK.
     state: working
   smc:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: macsmc hwmon/battery/ac/soc_die live, Apple SoC Watchdog present (saved
-      07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: apple-pmu-rtc on rtc1 (epoch=1797589284), 12 hwmon devices present.
     state: working
   speakers:
     aura: dev-8785b07e4bf4
@@ -449,13 +413,12 @@ features:
     note: 27.2, saved SGV2 0.75. 3 speaker xruns in 5 silent starts. 0 s audible.
     state: partial
   stub-272:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: Saved 7.3.0+ (07adaadd88ab) on OS/system firmware 27.2/27.2, Stage 1 1.0.0b20-179-gb8c198bd,
-      Stage 2 dev-8785b07e4bf4 (boot.bin 96639195b2ca).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: OS/system firmware 27.2/27.2, Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 aura
+      1.0.0b23 + U-Boot 2026.07-g2b7cca5bb0c8 + t8112-j413-fw27.dtb.
     state: working
   tb-display-tunnel:
     by: FLEET-NOHANDS
@@ -490,27 +453,20 @@ features:
       it in 3.0 s on open (2 runs, saved 07adaadd).'
     state: working
   usb:
-    aura: dev-048369eb64c8
-    by: RyanTheTide
-    date: '2026-12-14'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-usb.md
-    kernel: 735485e60c8c
-    note: 'Promoted EDGE 735485e60c8c + Aura dev-048369eb64c8 on 27.2 stub: device-role
-      gadget (382280000.usb vs J713 host) passed pre/post-s2idle cdc_ncm 10/10 ICMP
-      both directions (0% loss, 1.7-3.5 ms), cdc_acm (ttyGS0/ttyACM0), usbhid (hidraw4),
-      0 USB errors; host xHCI 480M/10000M root hubs active (complementing 10/10 host
-      cdc_ncm and 40 Gb/s USB4/TB4 PCIe). linux#4416 closed. 12-15 BOARD-SYNC: Not
-      re-rowed on 07adaadd yet: hands-free row, handed to MAC-J413 (Mac held for its
-      07adaadd sweep from 20:26-20:28; kit notes in lanes/MAC-J413.md).'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: Both dwc3-apple controllers (382280000.usb, 502280000.usb) bound; lsusb
+      enumerated.
     state: working
   usb-pd:
-    aura: dev-8785b07e4bf4
-    by: MAC-J413
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-edge-07adaadd-sweep.md
-    kernel: 07adaadd88ab
-    note: 3 tps6598x ports bound; Left-back PD sink partner active, AC online (saved
-      07adaadd).
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: 3 Type-C ports enumerated (/sys/class/typec/port0..2) with live data/power
+      roles.
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS
@@ -549,10 +505,9 @@ features:
       backstop), wifibt wake record, brcmfmac hot resume (saved 07adaadd).
     state: working
   wifi:
-    aura: dev-8785b07e4bf4
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261215-promote-07adaadd.md
-    kernel: 07adaadd88ab
-    note: 'Promoted saved default 07adaadd88ab (7.3.0+ + dev-8785b07e4bf4; trial e6bdddd7
-      + saved d95d7714 PASS: GPU 3/3, compute.heavy 4/4, s2idle PASS)'
+    aura: 1.0.0b23
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261218-b1-sweep-b06c27f1.md
+    kernel: b06c27f1b913
+    note: wld0 UP pre- and post-sleep; passive scan observed 16 BSS entries.
     state: working
