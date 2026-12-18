@@ -189,6 +189,17 @@ features:
       -> 0 on trial -> 0 on saved return (4 device/sink roles; cause and USB function
       unconfirmed).'
     state: working
+  desktop-smooth:
+    aura: dev-8785b07e4bf4
+    by: RyanTheTide
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261218-desktop-smooth.md
+    issue: https://github.com/aurora-silicon/linux/pull/5668
+    kernel: 07adaadd88ab
+    note: 'Stub 27.2, internal 120 Hz GNOME 51.1: animation 120.0 Hz (0 >1.5p), pointer
+      119.93 Hz (1 >1.5p), overview 120 Hz steady; 0 DRM cursor planes (SW cursor
+      fallback). Native KDE and HW cursor plane pending.'
+    state: partial
   device-security:
     aura: dev-8785b07e4bf4
     date: '2026-12-17'
