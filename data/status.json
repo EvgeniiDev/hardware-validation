@@ -8507,7 +8507,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mic-continuity.md",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "Firmware 27.2, Fedora 45 SGV2 0.82. Four 55.31–56.25 ms zero runs after startup during two muted protection cycles on the default install. Temporary 92b74006 eliminated those gaps over 912384 frames. Rollback restored the config and muted zero, but the speaker thread lost RR/20.",
+     "note": "Firmware 27.2, Fedora 45 SGV2 0.82. Four 55.31–56.25 ms zero runs after startup during two muted protection cycles on the default install. Temporary 92b74006 had none in 912384 frames. After rollback the speaker thread lost RR/20. One staggered restart restored RR/20 and muted zero. Awaiting packaged retest.",
      "matches_pin": false
     },
     "mic-lid-disconnect": {
