@@ -19,6 +19,14 @@ features:
       desktop; LUKS passphrase on the built-in keyboard; systemctl --failed empty (system
       and user).'
     state: working
+  cpufreq:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2, balanced/schedutil. One busy thread: P 4464, E 2892 MHz (max); unloaded P back to 912 MHz. All 10 busy: P 3468-3984, E 2172-2892. Requested freq only.'
+    state: working
   cpuidle:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet
@@ -35,6 +43,14 @@ features:
     kernel: 18caeca80831
     note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. eDP-1 2880x1864@60; brightnessctl 10/50/100% read back 50/250/500 of 500, panel visibly changed; idle blank and wake OK.'
     state: working
+  gpu:
+    aura: 1.0.0b21-69-g8785b07e
+    by: kazuhidet
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j715/20261218-omarchy-edge-aurora18.md
+    kernel: 18caeca80831
+    note: 'Stub 26.6.2, Omarchy M linux-aurora 7.3.0.aurora18-2. Vulkan compute load 8.1 s, 43 submits, results verified, no faults; Hyprland composites on the GPU. GPU clock not exposed, GL not tested.'
+    state: partial
   input:
     aura: 1.0.0b21-69-g8785b07e
     by: kazuhidet

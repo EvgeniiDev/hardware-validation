@@ -11,7 +11,7 @@ Software under test, installed 2026-12-17:
   `t8132-j715.dtb`. Its `/chosen` carries the MTP halted handoff (#2745); no overlay.
 - Default Omarchy kernel command line, with no local additions.
 
-This covers what was checked on 2026-12-17 and 2026-12-18 (the row checks: 2026-12-18 00:01Z, on AC). It is not a full checklist pass;
+This covers what was checked on 2026-12-17 and 2026-12-18 (the row checks: 2026-12-18 00:01Z and 00:19Z, on AC). It is not a full checklist pass;
 the other rows stay untested.
 
 ## Working rows
@@ -44,18 +44,28 @@ the other rows stay untested.
   (96.7 %), 32 cycles, 13.3 V; `charge_control_end_threshold` 100 (read only); `macsmc-ac`
   online; three `tps6598x` sources, one online. Charging from a low level and changing
   the charge limit were not exercised.
+- **CPU frequency scaling:** `apple-cpufreq`, governor `schedutil`, `balanced` power profile
+  (00:19Z run). policy0 (P-cores, cpus 0,7-9) 912-4464 MHz; policy1 (E-cores, cpus 1-6)
+  900-2892 MHz. Requested frequency (`scaling_cur_freq`), sampled every 0.25 s:
+  - one busy thread on cpu0: policy0 held 4464 MHz; one busy thread on cpu1: policy1 held 2892 MHz;
+  - unloaded: policy0 back to 912 MHz at once; policy1 1080-1860 MHz (the sampling loop itself
+    keeps the E-cores lightly busy);
+  - all 10 cores busy: P 3468-3984 MHz, E 2172-2892 MHz.
+  The actual (not requested) frequency needs root and was not read.
+
+## Partial rows
+
+- **GPU (`gpu`, partial):** `aurora-g16` drives `card0` and `renderD128`, `apple-drm` drives
+  `card1`; Hyprland composites on `card1` + `renderD128`. Vulkan lists `Apple M4 (G16G B0)`
+  (Vulkan 1.4.370, mesa-aurora 27.0.0-devel 20261215). A compute shader (an integer-mix loop
+  over 1,048,576 invocations) ran for 8.1 s of GPU time in 43 submits of 187-193 ms, with
+  no slowdown from first to last, and 32 sampled results matched a CPU computation both
+  after calibration and at the end. No GPU fault or timeout in the kernel log.
+  Not shown: the GPU clock (no frequency entry is exposed under the device in sysfs), and
+  GL (no GL test was run).
 
 ## Seen, not recorded as rows
 
-- **GPU:** `aurora-g16` drives `card0` and `renderD128`, `apple-drm` drives `card1`;
-  Hyprland renders on `card1` + `renderD128`. Vulkan lists `Apple M4 (G16G B0)` (Vulkan
-  1.4.370, mesa-aurora 27.0.0-devel 20261215), and one command buffer submitted to the
-  graphics queue completed. No GPU fault or timeout in the kernel log. No GL or Vulkan
-  rendering benchmark and no clock check, so the row stays untested.
-- **CPU frequency:** `apple-cpufreq`; policy0 (P, cpus 0,7-9) 912-4464 MHz, policy1 (E,
-  cpus 1-6) 900-2892 MHz. Under a 10-thread busy load for 6 s: P 3468 MHz, E 2892 MHz.
-  The run used the `performance` profile, so idle-down and single-core maximum were not
-  shown; the row stays untested.
 - **Thermal and power:** `macsmc_soc_die`, `macsmc_hwmon`, `apple_pmp`, `macsmc_battery`
   and `macsmc_ac` are present. Nothing was exercised.
 - **Speakers:** the six amps probe, but the speakers stay disabled: Omarchy ships no J715
