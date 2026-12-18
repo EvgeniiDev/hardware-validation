@@ -164,14 +164,17 @@ features:
       32/32 smoke. Restored saved 07adaadd88ab.'
     state: working
   desktop-smooth:
-    aura: dev-8785b07e4bf4
-    by: MAC-J615
+    aura: 1.0.0b23
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-desktop-smooth.md
-    kernel: 07adaadd88ab
-    note: 'desktop-smooth v2 control+pointer+gpu: 60 Hz, 0-1 gaps >1.5p, 0 DRM cursor
-      planes (0/233, 0/495, 0/481), glmark2 vbo 8243 FPS. Needs linux#5663+#5668 for
-      HW cursor; window drag and KDE unmeasured.'
+    evidence: https://github.com/aurora-silicon/linux/pull/6801#issuecomment-7833260901
+    issue: https://github.com/aurora-silicon/linux/pull/6801
+    kernel: bbcf660e16ec
+    note: 'Stub 27.2, internal 60 Hz GNOME Wayland: linux#6801 (bbcf660e16ec + Aura
+      1.0.0b23 one-shot) PASS with dcp@28ec00000 apple,iomfb-surfaces=[1,1,0,0], 1
+      DRM cursor plane active during motion 174/174 (201/496 pointer, 479/479 gpu),
+      pointer DCP 59.86 Hz (1 >1.5p), glmark2 8075 FPS, deep x1 PASS. Saved default
+      07adaadd88ab restored (0 cursor planes until #6801 ships); window drag and KDE
+      unmeasured.'
     state: partial
   device-security:
     aura: dev-8785b07e4bf4
