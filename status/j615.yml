@@ -163,6 +163,16 @@ features:
       options. Same boot 3/3 deep, GPU warm restarts 1–3, 16/16 Vulkan benchmarks,
       32/32 smoke. Restored saved 07adaadd88ab.'
     state: working
+  desktop-smooth:
+    aura: dev-8785b07e4bf4
+    by: MAC-J615
+    date: '2026-12-18'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-gnome-baseline.md
+    kernel: 07adaadd88ab
+    note: 'GNOME presentation timing only: 59.86 Hz, 1 gap over 25 ms, 419 intervals,
+      5 overview toggles. HW cursor plane + pointer/KDE frame pacing not yet measured
+      (desktop-smooth v2 pending HANDSON GO).'
+    state: partial
   device-security:
     aura: dev-8785b07e4bf4
     by: MAC-J615
