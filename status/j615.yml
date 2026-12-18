@@ -320,13 +320,13 @@ features:
     aura: dev-8785b07e4bf4
     by: MAC-J615
     date: '2026-12-18'
-    evidence: https://github.com/aurora-silicon/speakerguardd/issues/431#issuecomment-7824354951
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261218-mic-continuity.md
     issue: https://github.com/aurora-silicon/speakerguardd/issues/431
     kernel: 07adaadd88ab
-    note: Firmware 27.2, Fedora 45 SGV2 0.82. The default microphone supplied 893440
-      frames at 48 kHz to an in-memory counter. Four 55.31–56.25 ms runs of zeros
-      after startup coincided with four changes from 1024 to 512 frames during two
-      muted speaker cycles. Cleanup check exited 1 on pw-dump.
+    note: Firmware 27.2, Fedora 45 SGV2 0.82. Four 55.31–56.25 ms zero runs after
+      startup during two muted protection cycles on the default install. Two attempts
+      to test PR 432 stopped before capture. Default speaker output restored to muted
+      zero and verified twice.
     state: partial
   nfc:
     aura: dev-8785b07e4bf4
