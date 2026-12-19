@@ -146,6 +146,18 @@ features:
       off-0 / entry 0x300->0x300, drm_aurora Stage A warm restart gen=1..3, quarantined=0
       leaked_as=0, post-S2R api.smoke 8/8 + gpubench-vk ok, 0 faults).'
     state: working
+  desktop-smooth:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-desktop-smooth.md
+    issue: https://github.com/aurora-silicon/linux/pull/5668
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2, GNOME 51.1 Wayland: internal 120 Hz VRR 119.65 Hz (2 >1.5p),
+      118.2 Hz with pointer motion; external Dell 4K60 over DP 59.79 Hz still, but
+      50.9-54.9 Hz (9-18 % frames doubled) while the mouse moves. HW cursor disabled
+      (software cursor). glmark2 12483 FPS. KDE not tested.'
+    state: partial
   device-security:
     aura: 1.0.0b21.3
     by: oleksandr-antonenko
