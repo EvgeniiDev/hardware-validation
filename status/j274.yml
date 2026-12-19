@@ -121,10 +121,10 @@ features:
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261218-display-audio.md
     kernel: 7.3.0-10-aurora
-    note: 'Audibly verified 48 kHz stereo HDMI audio playback (speaker-test Front Left/Right)
+    note: Audibly verified 48 kHz stereo HDMI audio playback (speaker-test Front Left/Right)
       through EIZO EV2780 on native HDMI-A-1 via PipeWire 1.6.9 / aurora-audio 4.1.aurora2-14
-      (card 8 Apple HDMI, HiFi__HDMI1__sink); card 9 USB-C DisplayPort PCM playback also
-      previously verified.'
+      (card 8 Apple HDMI, HiFi__HDMI1__sink); card 9 USB-C DisplayPort PCM playback
+      also previously verified.
     state: working
   ethernet:
     aura: 1.0.0b20
@@ -271,15 +271,21 @@ features:
     note: scaler@263000000 bound to apple-scaler cleanly on 9259190d.
     state: working
   secure-boot:
-    aura: 1.0.0b21-g500e5111
+    aura: 1.0.0b23
     by: sithglan
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-secure-boot-baseline.md
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261219-272-secure-boot-enforce.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 7.3.0-10-aurora
-    note: 'Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with
-      5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off,
-      lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.'
+    kernel: 87d21ba7
+    note: 'Sys fw 27.2; full enforcing chain proven on Debian 7.3.0-10-aurora (7.3.0-21,
+      rtb-1 87d21ba7) via guarded aura-try (Aura v1.0.0b23 11f47bfd SECBOOT=enforce
+      secure + owner TEST keys + signed UKI + aurora.vendorfw digest): SecureBoot=1,
+      SetupMode=0, lockdown=[integrity], uefi_secure_boot=enforcing, 22/22 DMA IOMMU,
+      signed addon verified, unsigned/stranger addons rejected, 7/7 runtime refusals
+      + signed dummy.ko control PASS, all 4 negative trials refused & self-reverted
+      (48.8-56.8 s), re-signed tampered DTB control PASS (58.9 s), stock restored
+      bit-for-bit (failed=0). Kept partial pending M1 attestation-verifier (aaBlob)
+      policy decision (aurora-platform#57).'
     state: partial
   sep:
     aura: 1.0.0b21-g500e5111

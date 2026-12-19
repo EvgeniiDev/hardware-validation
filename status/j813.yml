@@ -393,16 +393,21 @@ features:
       and upscale (1280x720) with non-zero output frames and 0 DART/scaler faults.
     state: working
   secure-boot:
-    aura: 1.0.0b21.3-ga50b4a4c
+    aura: 1.0.0b23
     by: sithglan
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-secure-boot-baseline.md
-    issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 7.3.0-10-aurora
-    note: 'Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with
-      5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off,
-      lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.'
-    state: partial
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261219-272-secure-boot-enforce.md
+    kernel: 87d21ba7
+    note: 'Sys fw 27.2; full enforcing chain proven on Debian 7.3.0-10-aurora (7.3.0-21,
+      rtb-1 87d21ba7) via guarded aura-try (Aura v1.0.0b23 11f47bfd SECBOOT=enforce
+      secure + owner TEST keys + signed UKI + aurora.vendorfw digest): SecureBoot=1,
+      SetupMode=0, lockdown=[integrity], uefi_secure_boot=enforcing, 30/30 DMA IOMMU,
+      signed addon verified, unsigned/stranger addons rejected (bad-signature), 7/7
+      runtime refusals + signed dummy.ko control PASS. All 4 negative trials (unsigned/stranger/tampered
+      UKI, tampered Stage 2 payload) refused & self-reverted cleanly (30.4-51.6 s);
+      re-signed tampered DTB control booted cleanly (46.2 s). Stock boot-ctxr.bin
+      & GRUB restored bit-for-bit (failed=0).'
+    state: working
   sensors-aop:
     aura: 1.0.0b21-g500e5111
     by: sithglan
