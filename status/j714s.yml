@@ -147,16 +147,16 @@ features:
       leaked_as=0, post-S2R api.smoke 8/8 + gpubench-vk ok, 0 faults).'
     state: working
   device-security:
-    aura: 1.0.0b21
-    by: DjDeveloperr
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-device-security.md
-    issue: https://github.com/aurora-silicon/linux/issues/4021
-    kernel: '7.3.0-m5-pr67 #171'
-    note: 27.2 stub on saved Arch Linux ARM. Isolated fwupdtool reported 15 distinct
-      attributes including six Apple checks. GNOME Settings 50.4-1 installed. Daemon
-      and panel reporting unverified.
-    state: partial
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-device-security.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2, stock fwupd 2.1.10-2.4 (D-Bus activated) + gnome-control-center-aurora
+      51.1: the live GNOME Settings Device Security panel listed the same 17 checks
+      as fwupdmgr, including the Apple SEP and Stage 1 manifest checks. Linux Swap
+      reads Not Encrypted although the swap file is inside LUKS.'
+    state: working
   display:
     aura: 1.0.0b21
     by: DjDeveloperr

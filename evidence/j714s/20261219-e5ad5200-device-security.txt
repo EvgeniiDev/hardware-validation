@@ -1,0 +1,53 @@
+j714s device-security: 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+packages: fwupd 2.1.10-2.4 gnome-control-center-aurora 51.1.aurora4-4 
+fwupd.service: D-Bus activated on demand (stock install, no extracted tools, no sandbox)
+
+GNOME Settings -> Device Security (gnome-control-center device-security), live on the internal panel, GNOME Wayland:
+  rendered without errors. Header: 'Security Checks: No overall security rating is available' and
+  'Secure Boot is Off'. 17 checks listed, same values as fwupdmgr below (screenshots -1.png, -2.png).
+  Only wording differs: Locked MTD = 'Unknown' in the panel, 'Not supported' in the CLI.
+
+Accuracy notes:
+  - Linux Swap 'Not Encrypted' is wrong for this setup. Swap is /swap/swapfile on btrfs inside LUKS:
+      /dev/mapper/root[/root] btrfs
+      root        crypt btrfs
+      └─nvme0n1p6 part  crypto_LUKS
+        └─nvme0n1 disk  
+    fwupd appears not to recognise a swap file on an encrypted filesystem.
+  - Secure Boot, Stage 2 signature, Full Security, lockdown and the iBoot kernel text lock policy read
+    'not enabled'/'not found', which matches this machine (Permissive policy, no UEFI Secure Boot).
+
+## fwupdmgr security --force
+Idle…
+Host Security ID: HSI:INVALID:arch[aarch64] (v2.1.10)
+
+HSI-1
+✔ UEFI bootservice variables:    Locked
+✘ BIOS firmware updates:         Disabled
+✘ TPM v2.0:                      Not found
+
+HSI-2
+✔ IOMMU:                         Enabled
+✘ Locked MTD:                    Not supported
+
+Runtime Suffix -!
+✔ Root mount on LUKS:            Enabled
+✔ Secure Enclave driver:         Found
+✔ Stage 1 manifest hash:         Found
+✔ fwupd plugins:                 Untainted
+✔ Linux kernel:                  Untainted
+✘ Bootloader verification:       Disabled
+✘ Full Security (Permissive policy):Disabled
+✘ Stage 2 signature:             Not found
+✘ iBoot kernel text lock policy: Disabled
+✘ Linux kernel lockdown:         Disabled
+✘ Linux swap:                    Unencrypted
+✘ UEFI secure boot:              Disabled
+
+This system has a low HSI security level.
+ » https://fwupd.github.io/hsi.html#low-security-level
+
+This system has HSI runtime issues.
+ » https://fwupd.github.io/hsi.html#hsi-runtime-suffix
+
