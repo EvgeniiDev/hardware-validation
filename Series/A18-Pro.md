@@ -16,7 +16,7 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-hdcp-msi-735485e6.md) |
 | GPU full clocks + GL/Vulkan | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md) |
-| Speakers (speakerguardd v2) | [⚠️](https://github.com/aurora-silicon/speakerguardd/issues/417) |
+| Speakers (speakerguardd v2) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md) |
 | Headphone jack | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-headphones-h3-735485e6.md) |
 | Microphones (HQ default, LP hidden) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261218-sgv2-saved.md) |
 | Mic hardware disconnect on lid close (capture recovers on open) | [✅⏳](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md) |
@@ -66,11 +66,10 @@ Target pin (27.2 stable gate — pending kernel pin lock): kernel `TBD` · Aura 
 | Bootloader keyboard: USB (U-Boot and GRUB, direct and via dock) | ⬜ |
 | Desktop frame pacing and hardware cursor (GNOME and KDE Wayland) | [⚠️](https://github.com/aurora-silicon/linux/pull/5668) |
 
-0 of 57 applicable cells working on target pin (50 stale working, 0 not applicable).
+0 of 57 applicable cells working on target pin (51 stale working, 0 not applicable).
 
 ## Not working / partial
 
-- ⚠️ **j700** Speakers (speakerguardd v2): speakerguardd-v2.service active, Volume: 0.00 [MUTED] (silent check only on b06c27f1; audible playback deferred for quiet time). (https://github.com/aurora-silicon/speakerguardd/issues/417)
 - ⚠️ **j700** Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote): /dev/sep-attest present with 5 boot-security measurements on b06c27f1 + CTXR aura 1.0.0b23; verifier rollout tracked in aurora-platform#57. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 - ⚠️ **j700** Arm SME matrix unit (M4 / A18 Pro and later): SME-off default verified on rtb-1 b06c27f1 (no sme/sme2/sve/sve2 in /proc/cpuinfo); opt-in SME+SME2 tracked in linux#6775. (https://github.com/aurora-silicon/linux/pull/6775)
 - ⚠️ **j700** Bootloader keyboard: internal (U-Boot and GRUB): U-Boot 2026.07-aurora-src.20261217203151-g2b7cca5bb0c8 booted cleanly with MTP keyboard+touchpad handoff and 0 DART faults; interactive menu keypresses require hands-on. (https://github.com/aurora-silicon/u-boot/pull/119)

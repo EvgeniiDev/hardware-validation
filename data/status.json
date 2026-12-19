@@ -22413,14 +22413,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 50,
-    "partial": 5,
+    "working": 51,
+    "partial": 4,
     "broken": 0,
     "untested": 2,
     "na": 0,
     "applicable": 57,
     "working_on_pin": 0,
-    "stale_working": 50
+    "stale_working": 51
    },
    "features": {
     "boot": {
@@ -22513,15 +22513,14 @@
      "matches_pin": false
     },
     "speakers": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j700.md#speakers",
      "date": "2026-12-18",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md",
-     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/417",
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md",
      "kernel": "b06c27f1b913",
      "aura": "1.0.0b23",
-     "note": "speakerguardd-v2.service active, Volume: 0.00 [MUTED] (silent check only on b06c27f1; audible playback deferred for quiet time).",
+     "note": "Full protected speaker playback via speakerguardd-v2 (sgv2.voicing.j700); 2026-12-18 100% sweep -24.89/-24.24 dBFS, THD 0.54/0.95%, 0 full-scale samples (evidence/20261218-sgv2-saved.md) and speakerguardd-v2.service active on b06c27f1.",
      "matches_pin": false
     },
     "headphones": {

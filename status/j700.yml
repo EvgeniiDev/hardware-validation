@@ -374,11 +374,11 @@ features:
     aura: 1.0.0b23
     date: '2026-12-18'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261218-b1-sweep-b06c27f1.md
-    issue: https://github.com/aurora-silicon/speakerguardd/issues/417
     kernel: b06c27f1b913
-    note: 'speakerguardd-v2.service active, Volume: 0.00 [MUTED] (silent check only
-      on b06c27f1; audible playback deferred for quiet time).'
-    state: partial
+    note: 'Full protected speaker playback via speakerguardd-v2 (sgv2.voicing.j700);
+      2026-12-18 100% sweep -24.89/-24.24 dBFS, THD 0.54/0.95%, 0 full-scale samples
+      (evidence/20261218-sgv2-saved.md) and speakerguardd-v2.service active on b06c27f1.'
+    state: working
   stub-272:
     aura: 1.0.0b23
     date: '2026-12-18'
