@@ -3081,13 +3081,13 @@
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j313.md#secure-boot",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-secure-boot-baseline.md",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261219-272-secure-boot-enforce.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261217-secure-boot-baseline.md",
-     "kernel": "7.3.0-10-aurora",
-     "aura": "1.0.0b21-g500e5111",
-     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j313/20261219-272-secure-boot-enforce.md",
+     "kernel": "87d21ba7",
+     "aura": "1.0.0b23",
+     "note": "Sys fw 27.2; full enforcing chain proven on Debian 7.3.0-10-aurora (7.3.0-21, rtb-1 87d21ba7) via guarded aura-try (Aura v1.0.0b23 11f47bfd SECBOOT=enforce secure + owner TEST keys + signed UKI + aurora.vendorfw digest): SecureBoot=1, SetupMode=0, lockdown=[integrity], uefi_secure_boot=enforcing, 23/23 DMA IOMMU, signed addon verified, unsigned/stranger addons rejected, 7/7 runtime refusals + signed dummy.ko control PASS, all 4 negative trials refused & self-reverted (34.8-41.8 s), re-signed tampered DTB control PASS (51.6 s), stock restored bit-for-bit (failed=0). Kept partial pending M1 attestation-verifier (aaBlob) policy decision (aurora-platform#57).",
      "matches_pin": false
     },
     "device-security": {
@@ -4895,13 +4895,13 @@
     "secure-boot": {
      "state": "partial",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j274.md#secure-boot",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-secure-boot-baseline.md",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261219-272-secure-boot-enforce.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261217-secure-boot-baseline.md",
-     "kernel": "7.3.0-10-aurora",
-     "aura": "1.0.0b21-g500e5111",
-     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j274/20261219-272-secure-boot-enforce.md",
+     "kernel": "87d21ba7",
+     "aura": "1.0.0b23",
+     "note": "Sys fw 27.2; full enforcing chain proven on Debian 7.3.0-10-aurora (7.3.0-21, rtb-1 87d21ba7) via guarded aura-try (Aura v1.0.0b23 11f47bfd SECBOOT=enforce secure + owner TEST keys + signed UKI + aurora.vendorfw digest): SecureBoot=1, SetupMode=0, lockdown=[integrity], uefi_secure_boot=enforcing, 22/22 DMA IOMMU, signed addon verified, unsigned/stranger addons rejected, 7/7 runtime refusals + signed dummy.ko control PASS, all 4 negative trials refused & self-reverted (48.8-56.8 s), re-signed tampered DTB control PASS (58.9 s), stock restored bit-for-bit (failed=0). Kept partial pending M1 attestation-verifier (aaBlob) policy decision (aurora-platform#57).",
      "matches_pin": false
     },
     "device-security": {
@@ -17604,14 +17604,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 54,
-    "partial": 2,
+    "working": 55,
+    "partial": 1,
     "broken": 2,
     "untested": 12,
     "na": 0,
     "applicable": 70,
     "working_on_pin": 0,
-    "stale_working": 54
+    "stale_working": 55
    },
    "features": {
     "boot": {
@@ -17869,15 +17869,14 @@
      "matches_pin": false
     },
     "secure-boot": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j813.md#secure-boot",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-secure-boot-baseline.md",
-     "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261217-secure-boot-baseline.md",
-     "kernel": "7.3.0-10-aurora",
-     "aura": "1.0.0b21.3-ga50b4a4c",
-     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261219-272-secure-boot-enforce.md",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j813/20261219-272-secure-boot-enforce.md",
+     "kernel": "87d21ba7",
+     "aura": "1.0.0b23",
+     "note": "Sys fw 27.2; full enforcing chain proven on Debian 7.3.0-10-aurora (7.3.0-21, rtb-1 87d21ba7) via guarded aura-try (Aura v1.0.0b23 11f47bfd SECBOOT=enforce secure + owner TEST keys + signed UKI + aurora.vendorfw digest): SecureBoot=1, SetupMode=0, lockdown=[integrity], uefi_secure_boot=enforcing, 30/30 DMA IOMMU, signed addon verified, unsigned/stranger addons rejected (bad-signature), 7/7 runtime refusals + signed dummy.ko control PASS. All 4 negative trials (unsigned/stranger/tampered UKI, tampered Stage 2 payload) refused & self-reverted cleanly (30.4-51.6 s); re-signed tampered DTB control booted cleanly (46.2 s). Stock boot-ctxr.bin & GRUB restored bit-for-bit (failed=0).",
      "matches_pin": false
     },
     "device-security": {
@@ -21710,14 +21709,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 45,
-    "partial": 2,
+    "working": 46,
+    "partial": 1,
     "broken": 2,
     "untested": 10,
     "na": 1,
     "applicable": 59,
     "working_on_pin": 0,
-    "stale_working": 45
+    "stale_working": 46
    },
    "features": {
     "boot": {
@@ -21905,15 +21904,15 @@
      "matches_pin": false
     },
     "secure-boot": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j873g.md#secure-boot",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-secure-boot-baseline.md",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261219-272-secure-boot-enforce.md",
      "issue": "https://github.com/aurora-silicon/aurora-platform/issues/57",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-secure-boot-baseline.md",
-     "kernel": "7.3.0-10-aurora",
-     "aura": "1.0.0b21-g500e5111",
-     "note": "Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with 5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off, lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261219-272-secure-boot-enforce.md",
+     "kernel": "4fdf64f14feb",
+     "aura": "1.0.0b23-4-g772fbfdd",
+     "note": "Sys fw 27.2; full enforcing chain proven on T8152 via guarded aura-try on the shipped SEP handoff path (Aura 1.0.0b23-4-g772fbfdd merged aura#944 SECBOOT=enforce secure + Linux linux#6911 4fdf64f14feb + owner TEST keys + signed UKI + aurora.vendorfw digest): SecureBoot=1, SetupMode=0, lockdown=[integrity], uefi_secure_boot=enforcing, 31/31 DMA IOMMU, signed addon verified, unsigned/stranger addons rejected (bad-signature), 7/7 runtime refusals + signed dummy.ko control PASS, apple_sep bound (handoff_active=1, csr_slot_flags=0x00000006, mbl=728 B, /dev/sep-attest). All 4 negative trials refused & self-reverted (50.5-56.5 s); re-signed tampered DTB control PASS (52.6 s); stock boot-ctxr.bin & GRUB restored bit-for-bit (failed=0). Shipping enablement tracked in aurora-platform#57.",
      "matches_pin": false
     },
     "device-security": {

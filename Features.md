@@ -41,7 +41,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | <a id="touchid-external"></a>Touch ID on an external Magic Keyboard with Touch ID | `touchid-external` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
 | <a id="touchid-lid-disable"></a>Touch ID disabled while the lid is closed (clamshell; re-enabled on open) (only j316s, j313, j293, j314s, j314c, j316c, j413, j415, j493, j414s, j414c, j416s, j416c, j613, j615, j504, j514s, j516s, j514c, j516c, j514m, j516m, j616s, j713, j604, j715, j614s, j614c, j616c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, k114c, k116s, k116c, j804, j700) | `touchid-lid-disable` | 3/6 | 1/7 | 3/9 | 3/7 | 2/11 | 0/1 | 1/1 |  |
 | <a id="sep"></a>Secure Enclave: mailbox, secure storage, TRNG | `sep` | 4/11 | 2/12 | 4/12 | 5/12 | 5/14 | 1/3 | 1/1 |  |
-| <a id="secure-boot"></a>Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | `secure-boot` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 1/1 |  |
+| <a id="secure-boot"></a>Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused) | `secure-boot` | 0/11 | 0/12 | 0/12 | 0/12 | 1/14 | 1/3 | 1/1 |  |
 | <a id="device-security"></a>Device Security reporting in GNOME Settings (individual fwupd checks) | `device-security` | 3/11 | 2/12 | 1/12 | 2/12 | 2/14 | 1/3 | 1/1 |  |
 | <a id="boot-attestation"></a>Remote boot attestation on saved Linux (monitor TPM, SEP keys, measured log and verified quote) | `boot-attestation` | 0/11 | 0/12 | 0/12 | 0/12 | 0/14 | 0/3 | 0/1 |  |
 | <a id="smc"></a>SMC: sensors/thermals, fans, AC adapter, lid + power button, RTC wake | `smc` | 4/11 | 2/12 | 3/12 | 5/12 | 6/14 | 1/3 | 1/1 |  |
