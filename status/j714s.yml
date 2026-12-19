@@ -496,15 +496,16 @@ features:
       b21 or paired b22.1 EFI. The direct boot had all 18 CPUs online.
     state: broken
   touchid-internal:
-    aura: 1.0.0b21
-    by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: /dev/sep-bio present, spi:mesa-fingerprint
-      bound, aurora-diag reports 1 user enrolled and pam_fprintd configured; interactive
-      finger touch not exercised remotely.'
-    state: partial
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-touchid.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2: enrolled a finger with fprintd, verify matched and a different
+      finger was rejected; sudo and the GNOME lock screen unlocked by finger; after
+      a reboot the enrolment was restored and matched again (aurora-sep 22/22 PASS).
+      Polkit and suspend not tested.'
+    state: working
   usb:
     aura: 1.0.0b21
     by: DjDeveloperr

@@ -1,0 +1,270 @@
+j714s touchid-internal: 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+packages: fprintd-aurora 1.94.5-6, aurora-sep 1-32
+PAM: pam_fprintd in sudo, polkit-1 and gdm-fingerprint (stock)
+
+Interactive checks (performed by the owner at the machine):
+  boot 1: fprintd-enroll right-index-finger                -> enrolled
+  boot 1: fprintd-verify, enrolled finger                  -> verify-match
+  boot 1: fprintd-verify, a different finger               -> verify-no-match
+  boot 1: sudo -k; sudo true                               -> finger prompt, passed without password
+  boot 1: loginctl lock-session, unlock on the GNOME lock screen with the finger -> unlocked
+  reboot
+  boot 2: enrolment restored by the kernel ("enrolment survived reboot")
+  boot 2: first password since boot armed Touch ID (require_password_after_boot)
+  boot 2: fprintd-verify, enrolled finger                  -> verify-match
+          (one earlier attempt timed out because no finger was placed within 30 s; not a failure)
+
+Note: aurora-sep status on boot 1 reported 1 FAIL (log-errors: "matching unavailable this boot ...")
+and 1 WARN (catacomb/lockout file absent). That boot started with no finger enrolled, so there was
+nothing to restore; enrolment and matching on that boot still worked. On boot 2 status is 22 PASS, 0 FAIL.
+
+Not tested: polkit prompt by finger, suspend/resume.
+
+================ boot 1 raw log ================
+Linux alarm 7.3.0-1-73-ARCH #1 SMP PREEMPT_DYNAMIC Thu, 17 Dec 2026 05:57:11 +0000 aarch64 GNU/Linux
+linux-aurora 7.3.0.aurora1-73
+fprintd-aurora 1.94.5-6
+aurora-sep 1-32
+
+fprintd-enroll right-index-finger: ok
+fprintd-verify enrolled finger: verify-match
+fprintd-verify other finger: verify-no-match
+sudo -k; sudo true: finger prompt, passed without password
+loginctl lock-session -> unlocked with finger: ok
+
+## device
+crw------- 1 root root 10, 262 Dec 19 01:22 /dev/sep-bio
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user <user> on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+
+## pam
+/etc/pam.d/sudo:3:-auth      sufficient   pam_fprintd.so
+/etc/pam.d/polkit-1:4:-auth      sufficient   pam_fprintd.so
+/usr/lib/pam.d/gdm-fingerprint:6:auth       required                    pam_fprintd.so
+
+## aurora-sep status
+PASS driver               apple_sep bound to 502600000.sep
+INFO profile              T6050/J714s, K116s, J716c  (platform profile the driver chose)
+INFO bootstrap            warm  (cold: the driver boots the SEP; warm: iBoot left it running)
+INFO protocol             variant5  (key-store protocol)
+PASS attach               attached  (the SEP advertised its endpoints)
+PASS endpoints            12: cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac  (all 12 expected endpoints, as macOS lists them)
+INFO endpoint-clients     cntl=control, hwrng, sbio=Touch ID, scrd=credentials, sks=key store, xarm=xART store  (no Linux client yet: sse hdcp xars hibe pnon skdl stac)
+INFO attach_ms            618  (probe to attach)
+INFO ready_ms             1450  (probe to the end of the bring-up)
+PASS keystore             open  (key store open)
+PASS keybag               present  (identity keybag present)
+PASS xart                 enabled  (the enclave's state writes reach the disk)
+PASS os-identity          chosen  (the xART exchange has an OS identity)
+PASS hwrng                registered  (the enclave's random source)
+INFO live                 skipped  (needs root to read /dev/hwrng)
+PASS node/sep-bio         present  (Touch ID)
+PASS node/sep-key         present  (enclave keys)
+PASS touchid              ready  (Touch ID activated and the sensor online)
+PASS sensor               online  (fingerprint sensor on SPI)
+PASS sensor-attach        attached
+PASS restore              empty  (no fingerprint enrolled)
+PASS matching             unverified  (the xART guard runs and has refused nothing)
+PASS xart-guard-refusals  0  (xART guard level 1)
+PASS xarm-failures        0  (xART requests the driver failed (guard refusals included))
+PASS unhandled-messages   0  (messages on endpoints without a handler)
+PASS sleep                awake  (sleep cycles since probe: 0)
+PASS aurora-sep-ready     active/success  (boot-time Touch ID activation)
+FAIL log-errors           1  (apple_sep 502600000.sep: matching unavailable this boot: cold-match preparation, SCRD credential, Catacomb restore, or identity proof did not complete; template)
+WARN log-warnings         2  (apple_sep 502600000.sep: sbio: at least one catacomb/lockout file is absent; match readiness depends on the user restore and device-view proof)
+aurora-sep: FAIL  pass 20 warn 1 fail 1  [log-errors]
+
+## journal
+Dec 19 01:49:58 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 175 ms after the last touch ended (waited 148 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 10 02 a1 00 06 00 00 00 00 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:49:59 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 132 ms after the last touch ended (waited 76 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 10 02 a1 00 06 00 00 00 00 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:49:59 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 116 ms after the last touch ended (waited 57 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 10 02 a1 00 06 00 00 00 00 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:50:00 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 111 ms after the last touch ended (waited 41 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 10 02 a1 00 06 00 00 00 00 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:50:00 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 127 ms after the last touch ended (waited 53 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 10 02 a1 00 06 00 00 00 00 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:50:01 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 90 ms after the last touch ended (waited 0 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:50:01 alarm kernel: apple_sep 502600000.sep: enrol: capture 6 is not usable for enrolment: a bad image (damaged blocks)
+Dec 19 01:50:01 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 71 ms after the last touch ended (waited 47 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 10 02 a1 00 06 00 00 00 00 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:50:01 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 60 ms after the last touch ended (waited 0 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:50:02 alarm kernel: apple_sep 502600000.sep: enrol: finger off the sensor 103 ms after the last touch ended (waited 24 ms, 0 late frame(s) dropped; status 80 20 00 10 00 00 00 10 02 a1 00 06 00 00 00 00 then 80 20 00 10 00 00 00 00 00 a1 00 0c 56 33 02 02); arming the capture
+Dec 19 01:50:02 alarm kernel: apple_sep 502600000.sep: enrol: opt-in opt-in completed user catacomb state Some(7)
+Dec 19 01:50:02 alarm kernel: apple_sep 502600000.sep: enrol: opt-in opt-in post-user master catacomb state Some(7)
+Dec 19 01:50:14 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 01:50:14 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 1
+Dec 19 01:50:23 alarm fprintd[38876]: Authorization denied to :1.202 to call method 'Claim' for device 'Apple secure enclave fingerprint sensor': Device was already claimed
+Dec 19 01:50:37 alarm kernel: apple_sep 502600000.sep: verify: enclave matched identity <redacted> (host index present)
+Dec 19 01:50:37 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 19 01:50:37 alarm kernel: apple_sep 502600000.sep: scrd: unlock policy after the match: satisfied true, generation 1
+Dec 19 01:50:37 alarm kernel: apple_sep 502600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 19 01:50:38 alarm kernel: apple_sep 502600000.sep: sbio: the enclave has a background operation result ready
+Dec 19 01:50:38 alarm kernel: apple_sep 502600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 19 01:50:38 alarm kernel: apple_sep 502600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 19 01:50:38 alarm kernel: apple_sep 502600000.sep: sbio: template update persisted (user, then master)
+Dec 19 01:50:38 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 563 ms after the touch was finished
+Dec 19 01:50:58 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 01:50:58 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+Dec 19 01:51:09 alarm fprintd[38876]: Authorization denied to :1.204 to call method 'Claim' for device 'Apple secure enclave fingerprint sensor': Device was already claimed
+Dec 19 01:51:17 alarm kernel: apple_sep 502600000.sep: verify: retry pass the result asked for: 0 further frame(s) of the touch relayed; MATCH_RETRY_FINALIZE answered status 0x0, 0 bytes
+Dec 19 01:51:17 alarm kernel: apple_sep 502600000.sep: verify: no enrolled finger matched the capture (enclave answered user -1, Linux enrolments use user 1000)
+Dec 19 01:51:17 alarm kernel: apple_sep 502600000.sep: verify: no match; the match operation stays open for the next touch of this authentication
+Dec 19 01:51:17 alarm kernel: apple_sep 502600000.sep: sbio: the enclave has a background operation result ready
+Dec 19 01:51:17 alarm kernel: apple_sep 502600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 19 01:51:17 alarm kernel: apple_sep 502600000.sep: sbio: background result (after a match result): TemplateListNotUpdated
+Dec 19 01:51:17 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 198 ms after the touch was finished
+Dec 19 01:51:33 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL) at a fresh sensor registration
+Dec 19 01:51:33 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 01:51:33 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 3
+Dec 19 01:51:37 alarm kernel: apple_sep 502600000.sep: verify: enclave matched identity <redacted> (host index present)
+Dec 19 01:51:37 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 19 01:51:37 alarm kernel: apple_sep 502600000.sep: scrd: unlock policy after the match: satisfied true, generation 3
+Dec 19 01:51:37 alarm kernel: apple_sep 502600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 19 01:51:38 alarm kernel: apple_sep 502600000.sep: sbio: the enclave has a background operation result ready
+Dec 19 01:51:38 alarm kernel: apple_sep 502600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 19 01:51:38 alarm kernel: apple_sep 502600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 19 01:51:38 alarm kernel: apple_sep 502600000.sep: sbio: template update persisted (user, then master)
+Dec 19 01:51:38 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 568 ms after the touch was finished
+Dec 19 01:51:56 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 01:51:56 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 4
+Dec 19 01:51:57 alarm kernel: apple_sep 502600000.sep: verify: enclave matched identity <redacted> (host index present)
+Dec 19 01:51:57 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 19 01:51:57 alarm kernel: apple_sep 502600000.sep: scrd: unlock policy after the match: satisfied true, generation 4
+Dec 19 01:51:57 alarm kernel: apple_sep 502600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 19 01:51:57 alarm kernel: apple_sep 502600000.sep: sbio: the enclave has a background operation result ready
+Dec 19 01:51:57 alarm kernel: apple_sep 502600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 19 01:51:57 alarm kernel: apple_sep 502600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 19 01:51:58 alarm kernel: apple_sep 502600000.sep: sbio: template update persisted (user, then master)
+Dec 19 01:51:58 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 561 ms after the touch was finished
+Dec 19 01:52:51 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 01:52:51 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 5
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: verify: enclave matched identity <redacted> (host index present)
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: scrd: unlock policy after the match: satisfied true, generation 5
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: sbio: the enclave has a background operation result ready
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: sbio: template update persisted (user, then master)
+Dec 19 01:52:53 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 564 ms after the touch was finished
+Dec 19 01:54:10 alarm fprintd[38876]: Authorization denied to :1.217 to call method 'ListEnrolledFingers' for device 'Apple secure enclave fingerprint sensor': Not Authorized: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: The connection does not exist
+Dec 19 01:54:10 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 01:54:10 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 6
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: verify: enclave matched identity <redacted> (host index present)
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: scrd: unlock policy after the match: satisfied true, generation 6
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: sbio: the enclave has a background operation result ready
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: sbio: template update persisted (user, then master)
+Dec 19 01:54:11 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 558 ms after the touch was finished
+
+================ boot 2 raw log ================
+boot: 2026-12-19 02:13:51
+Linux alarm 7.3.0-1-73-ARCH #1 SMP PREEMPT_DYNAMIC Thu, 17 Dec 2026 05:57:11 +0000 aarch64 GNU/Linux
+linux-aurora 7.3.0.aurora1-73
+fprintd-aurora 1.94.5-6
+aurora-sep 1-32
+
+fprintd-verify enrolled finger after reboot: verify-match (first attempt timed out with no touch, retry matched)
+
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user <user> on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+
+## aurora-sep status
+PASS driver               apple_sep bound to 502600000.sep
+INFO profile              T6050/J714s, K116s, J716c  (platform profile the driver chose)
+INFO bootstrap            warm  (cold: the driver boots the SEP; warm: iBoot left it running)
+INFO protocol             variant5  (key-store protocol)
+PASS attach               attached  (the SEP advertised its endpoints)
+PASS endpoints            12: cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac  (all 12 expected endpoints, as macOS lists them)
+INFO endpoint-clients     cntl=control, hwrng, sbio=Touch ID, scrd=credentials, sks=key store, xarm=xART store  (no Linux client yet: sse hdcp xars hibe pnon skdl stac)
+INFO attach_ms            623  (probe to attach)
+INFO ready_ms             1456  (probe to the end of the bring-up)
+PASS keystore             open  (key store open)
+PASS keybag               present  (identity keybag present)
+PASS xart                 enabled  (the enclave's state writes reach the disk)
+PASS os-identity          chosen  (the xART exchange has an OS identity)
+PASS hwrng                registered  (the enclave's random source)
+INFO live                 skipped  (needs root to read /dev/hwrng)
+PASS node/sep-bio         present  (Touch ID)
+PASS node/sep-key         present  (enclave keys)
+PASS touchid              ready  (Touch ID activated and the sensor online)
+PASS sensor               online  (fingerprint sensor on SPI)
+PASS sensor-attach        attached
+PASS restore              restored  (enrolled fingerprints restored)
+PASS matching             unverified  (the xART guard runs and has refused nothing)
+PASS xart-guard-refusals  0  (xART guard level 1)
+PASS xarm-failures        0  (xART requests the driver failed (guard refusals included))
+PASS unhandled-messages   0  (messages on endpoints without a handler)
+PASS sleep                awake  (sleep cycles since probe: 0)
+PASS aurora-sep-ready     active/success  (boot-time Touch ID activation)
+PASS log-errors           0  (no apple_sep error lines this boot)
+PASS log-warnings         0  (no apple_sep warning lines this boot)
+aurora-sep: PASS  pass 22 warn 0 fail 0
+
+## journal
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+Dec 19 02:14:01 alarm systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+Dec 19 02:14:01 alarm systemd[1]: Started Initialize Aurora SEP after the root filesystem is available.
+Dec 19 02:14:01 alarm systemd[1]: Aurora Mesa graphics provider for FEX (x86 guest) skipped, unmet condition check ConditionPathIsDirectory=/usr/share/guestos/fex-mesa
+Dec 19 02:14:01 alarm systemd[1]: Starting Recover a truncated SEP host-state store...
+Dec 19 02:14:01 alarm systemd[1]: Check the Secure Enclave key store copy in the initramfs skipped, unmet condition check ConditionPathExists=/run/aurora-sep/initrd-keystore.sha256
+Dec 19 02:14:01 alarm systemd[1]: aurora-touchid-setup.service: Skipped due to 'exec-condition'.
+Dec 19 02:14:01 alarm systemd[1]: Finished Recover a truncated SEP host-state store.
+Dec 19 02:14:01 alarm systemd[1]: Starting Aurora SEP services...
+Dec 19 02:14:01 alarm aurora-sep-load[1476]: Joined session keyring: 244167257
+Dec 19 02:14:01 alarm kernel: platform 502600000.sep: Adding to iommu group 37
+Dec 19 02:14:01 alarm kernel: apple_sep 502600000.sep: SEP platform profile: T6050/J714s, K116s, J716c
+Dec 19 02:14:01 alarm kernel: apple_sep: xART guard level 1: 9 session records exist, 0 created by Linux; the other 9 are protected
+Dec 19 02:14:01 alarm kernel: apple_sep 502600000.sep: xART: APFS-resolved .gl extent (base 0x4df000); 170 slots, 11 live records, max revision 20582, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+Dec 19 02:14:01 alarm kernel: apple_sep 502600000.sep: trusted-keys: registering "trusted" key type backed by the SEP ref-key seal
+Dec 19 02:14:01 alarm kernel: trusted_key: trusted_key: source 'applesep' registered
+Dec 19 02:14:02 alarm kernel: apple_sep 502600000.sep: ready in 1456 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+Dec 19 02:14:03 alarm aurora-sep-load[1476]: aurora-sep-load: trusted keys work after 1 s
+Dec 19 02:14:03 alarm aurora-sep-load[1476]: aurora-sep-load: /dev/sep-bio is available
+Dec 19 02:14:03 alarm systemd[1]: Finished Aurora SEP services.
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: master catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: restore master catacomb state Some(1) outcome Restored
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: owner catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: restore owner catacomb state Some(1) outcome Restored
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: user catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: restore user catacomb state Some(1) outcome Restored
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: restore lockout outcome EmptyTolerated
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: device-view identity count Some(1), restore-ready before proof false
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: Touch ID: restored 1 enrolled identity/identities; enrolment survived reboot
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: sbio: restore-ready after device-view proof true
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: Touch ID: unlock preflight gate passed for user 1000
+Dec 19 02:14:03 alarm aurora-sep-ready[3092]: aurora-sep-ready: Touch ID is restored, matching UNVERIFIED, after 0 s: the enrolled fingerprints are restored; the xART guard (level 1) has refused nothing yet, but whether it allows every record a match rewrites is untested on this Mac. If a verify fails with an "xART guard: refused" kernel message, see XART-SAFETY.md
+Dec 19 02:14:03 alarm aurora-touchid-rearm[3108]: Touch ID waits for the first password since boot (require_password_after_boot = yes)
+Dec 19 02:14:03 alarm kernel: apple_sep 502600000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+Dec 19 02:14:17 alarm systemd[1]: Created slice Slice /system/aurora-touchid-rearm.
+Dec 19 02:14:17 alarm kernel: apple_sep 502600000.sep: Touch ID: armed by the first password since this boot
+Dec 19 02:14:17 alarm kernel: apple_sep 502600000.sep: sbio: lockout record loaded after the first password: Restored
+Dec 19 02:14:17 alarm aurora-touchid-rearm[4118]: Touch ID armed by the first password since boot (<user>)
+Dec 19 02:14:17 alarm systemd[1]: aurora-touchid-rearm@0-45061-3814_65869-0.service: Deactivated successfully.
+Dec 19 02:15:45 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 02:15:45 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+Dec 19 02:16:15 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 19 02:16:15 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 16 ms after the touch was finished
+Dec 19 02:16:18 alarm kernel: apple_sep 502600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+Dec 19 02:16:18 alarm kernel: apple_sep 502600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 3
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: verify: enclave matched identity <redacted> (host index present)
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: verify: match operation ended (MATCH_CANCEL)
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: scrd: unlock policy after the match: satisfied true, generation 3
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: verify: the match is reported before the post-result state is persisted
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: sbio: the enclave has a background operation result ready
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: sbio: background result (after a match result): TemplatesUpdated
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: sbio: template update persisted (user, then master)
+Dec 19 02:16:25 alarm kernel: apple_sep 502600000.sep: verify: post-result steps done 559 ms after the touch was finished
