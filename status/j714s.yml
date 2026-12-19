@@ -266,6 +266,17 @@ features:
     note: 'OS FW 27.2 / Aura 1.0.0b21: /sys/class/leds/kbd_backlight (max=255) live
       write/readback verified (128 -> 64 -> 128).'
     state: working
+  mic-lid-disconnect:
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-mic-lid-disconnect.txt
+    issue: https://github.com/aurora-silicon/speakerguardd/issues/433
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2 / stub 27.2: lid close turns Internal Mic Jack off and capture
+      goes silent; on reopen the jack comes back on, but a stream started before close
+      stays silent (2/2). A new stream works.'
+    state: partial
   mics:
     aura: 1.0.0b21
     by: DjDeveloperr

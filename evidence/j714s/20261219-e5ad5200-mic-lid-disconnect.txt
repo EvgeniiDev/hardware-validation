@@ -1,0 +1,48 @@
+j714s mic-lid-disconnect — 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+packages: aurora-audio 4.1.aurora2-31;pipewire 1:1.6.11-2.7;wireplumber 0.5.21-1;
+method: pw-record --target sgv2.mic.j714 (one continuous stream, 50 s) under systemd-inhibit handle-lid-switch; user snapped fingers before close, during close, and for 10 s after open. Per-second RMS/peak of s16 mono.
+
+=== journal
+Dec 19 01:44:28.788706 alarm kernel: macsmc 28c600000.smc: RTKit: syslog message: smc/apComms.cpp:354: SMC HID Event: 03 01 00
+Dec 19 01:44:28.788635 alarm systemd-logind[1338]: Lid closed.
+Dec 19 01:44:28.800996 alarm pipewire[5540]: speakerguardd-session: mic: Internal Mic Jack off: the microphone is off
+Dec 19 01:44:36.492824 alarm systemd-logind[1338]: Lid opened.
+Dec 19 01:44:36.495125 alarm kernel: macsmc 28c600000.smc: RTKit: syslog message: smc/apComms.cpp:354: SMC HID Event: 03 00 01
+Dec 19 01:44:36.496855 alarm pipewire[5540]: speakerguardd-session: mic: Internal Mic Jack on: the microphone is on
+Dec 19 01:44:36.499376 alarm wireplumber[5481]: s-monitors: ALSA node alsa_input.platform-sound.RawMics disabled
+
+=== levels (continuous stream)
+01:44:18.8 rms= -55.4 dBFS peak= 1138
+01:44:20.8 rms= -53.4 dBFS peak= 1151
+01:44:22.8 rms= -54.7 dBFS peak= 1250
+01:44:24.8 rms= -56.6 dBFS peak= 1059
+01:44:26.8 rms= -61.3 dBFS peak=  294
+01:44:28.8 rms= -80.6 dBFS peak=   68
+01:44:30.8 rms= -81.5 dBFS peak=   72
+01:44:32.8 rms= -79.9 dBFS peak=   71
+01:44:34.8 rms= -81.5 dBFS peak=   67
+01:44:36.8 rms= -83.5 dBFS peak=   47
+01:44:38.8 rms= -84.1 dBFS peak=   42
+01:44:40.8 rms= -81.1 dBFS peak=   63
+01:44:42.8 rms= -82.1 dBFS peak=   81
+01:44:44.8 rms= -86.4 dBFS peak=   39
+01:44:46.8 rms= -85.2 dBFS peak=   27
+01:44:48.8 rms= -87.2 dBFS peak=   16
+01:44:50.8 rms= -81.7 dBFS peak=   43
+01:44:52.8 rms= -88.4 dBFS peak=    8
+01:44:54.8 rms= -88.9 dBFS peak=    5
+01:44:56.8 rms= -84.7 dBFS peak=   16
+01:44:58.8 rms= -86.9 dBFS peak=    7
+01:45:00.8 rms= -88.2 dBFS peak=    5
+01:45:02.8 rms= -85.9 dBFS peak=   24
+01:45:04.8 rms= -89.2 dBFS peak=    5
+01:45:06.8 rms= -89.2 dBFS peak=   16
+
+=== result
+- lid closed 01:44:28: "Internal Mic Jack off", stream level drops from snaps (-52..-57 dBFS, peaks ~1000) to ~-80 dBFS  -> disconnect OK
+- lid opened 01:44:36: "Internal Mic Jack on", but the SAME stream stays at -81..-89 dBFS (peaks <=81) while the user snapped for 10 s -> capture does NOT recover
+- reproduced twice (01:42:32/01:42:40 and 01:44:28/01:44:36)
+- a NEW pw-record stream after reopen works: snaps at -51 dBFS, peaks ~2100 (01:43:29)
+- on every reopen wireplumber logs "s-monitors: ALSA node alsa_input.platform-sound.RawMics disabled"
+  hypothesis (unverified): the raw mic node is recreated on jack-on and the running sgv2.mic.j714 chain is not relinked
