@@ -416,16 +416,23 @@ features:
       conversions verified on J873g.
     state: working
   secure-boot:
-    aura: 1.0.0b21-g500e5111
+    aura: 1.0.0b23-4-g772fbfdd
     by: sithglan
-    date: '2026-12-17'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261217-secure-boot-baseline.md
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261219-272-secure-boot-enforce.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: 7.3.0-10-aurora
-    note: 'Sys fw 27.2, saved Debian Testing default: aurora,boot-security-v1 with
-      5 measurements (measurement@0..4), flavour=dev, policy=off, uefi-secure-boot=off,
-      lockdown=[none], SecureBoot=0 SetupMode=1; enforcement pending.'
-    state: partial
+    kernel: 4fdf64f14feb
+    note: 'Sys fw 27.2; full enforcing chain proven on T8152 via guarded aura-try
+      on the shipped SEP handoff path (Aura 1.0.0b23-4-g772fbfdd merged aura#944 SECBOOT=enforce
+      secure + Linux linux#6911 4fdf64f14feb + owner TEST keys + signed UKI + aurora.vendorfw
+      digest): SecureBoot=1, SetupMode=0, lockdown=[integrity], uefi_secure_boot=enforcing,
+      31/31 DMA IOMMU, signed addon verified, unsigned/stranger addons rejected (bad-signature),
+      7/7 runtime refusals + signed dummy.ko control PASS, apple_sep bound (handoff_active=1,
+      csr_slot_flags=0x00000006, mbl=728 B, /dev/sep-attest). All 4 negative trials
+      refused & self-reverted (50.5-56.5 s); re-signed tampered DTB control PASS (52.6
+      s); stock boot-ctxr.bin & GRUB restored bit-for-bit (failed=0). Shipping enablement
+      tracked in aurora-platform#57.'
+    state: working
   sep:
     aura: 1.0.0b19-g4d795572
     by: sithglan
