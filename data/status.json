@@ -19166,14 +19166,14 @@
     "desktop-smooth"
    ],
    "counts": {
-    "working": 49,
-    "partial": 9,
+    "working": 52,
+    "partial": 8,
     "broken": 3,
-    "untested": 18,
+    "untested": 16,
     "na": 0,
     "applicable": 79,
     "working_on_pin": 0,
-    "stale_working": 49
+    "stale_working": 52
    },
    "features": {
     "boot": {
@@ -19317,6 +19317,18 @@
      "note": "OS FW 27.2 / Aura 1.0.0b21: AppleJ714Mic HQAI default / LP hidden; aurora-diag mic-standard 14/14 PASS (output sinks kept Volume 0.00 MUTED).",
      "matches_pin": false
     },
+    "mic-lid-disconnect": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#mic-lid-disconnect",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-mic-lid-disconnect.txt",
+     "issue": "https://github.com/aurora-silicon/speakerguardd/issues/433",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-mic-lid-disconnect.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2 / stub 27.2: lid close turns Internal Mic Jack off and capture goes silent; on reopen the jack comes back on, but a stream started before close stays silent (2/2). A new stream works.",
+     "matches_pin": false
+    },
     "camera": {
      "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#camera",
@@ -19329,14 +19341,14 @@
      "matches_pin": false
     },
     "capture-privacy-overlay": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#capture-privacy-overlay",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
-     "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: kernel capture_privacy active (mode 1 strict, style auto, panel off: revoke, camera: auto); Hyprland desktop on ALARM (GNOME visual overlay not exercised).",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-capture-privacy-overlay.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-capture-privacy-overlay.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2, GNOME Wayland, capture_privacy mode 0 (desktop indicator): the GNOME top-bar mic indicator showed for pw-record and Meet; the camera indicator showed while Snapshot streamed through PipeWire and cleared when it closed. Chrome by default reads /dev/video0 directly, so GNOME shows no camera indicator for it. The kernel overlay (capture_privacy mode=1) was not re-run on GNOME.",
      "matches_pin": false
     },
     "center-stage": {
@@ -19419,14 +19431,14 @@
      "matches_pin": false
     },
     "touchid-internal": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#touchid-internal",
-     "date": "2026-12-15",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-validation.log",
-     "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
-     "aura": "1.0.0b21",
-     "note": "OS FW 27.2 / Aura 1.0.0b21: /dev/sep-bio present, spi:mesa-fingerprint bound, aurora-diag reports 1 user enrolled and pam_fprintd configured; interactive finger touch not exercised remotely.",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-touchid.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-touchid.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2: enrolled a finger with fprintd, verify matched and a different finger was rejected; sudo and the GNOME lock screen unlocked by finger; after a reboot the enrolment was restored and matched again (aurora-sep 22/22 PASS). Polkit and suspend not tested.",
      "matches_pin": false
     },
     "sep": {
@@ -19453,15 +19465,14 @@
      "matches_pin": false
     },
     "device-security": {
-     "state": "partial",
+     "state": "working",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#device-security",
-     "date": "2026-12-17",
-     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-device-security.md",
-     "issue": "https://github.com/aurora-silicon/linux/issues/4021",
-     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261217-device-security.md",
-     "kernel": "7.3.0-m5-pr67 #171",
-     "aura": "1.0.0b21",
-     "note": "27.2 stub on saved Arch Linux ARM. Isolated fwupdtool reported 15 distinct attributes including six Apple checks. GNOME Settings 50.4-1 installed. Daemon and panel reporting unverified.",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-device-security.txt",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-device-security.txt",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2, stock fwupd 2.1.10-2.4 (D-Bus activated) + gnome-control-center-aurora 51.1: the live GNOME Settings Device Security panel listed the same 17 checks as fwupdmgr, including the Apple SEP and Stage 1 manifest checks. Linux Swap reads Not Encrypted although the swap file is inside LUKS.",
      "matches_pin": false
     },
     "smc": {
@@ -19847,6 +19858,18 @@
      "kernel": "8537edfad77b4630dee9668293cc67d10619ee74",
      "aura": "1.0.0b21",
      "note": "OS FW 27.2 / Aura 1.0.0b21: Geekbench 6.7.1 Preview Linux/AArch64 GPU Vulkan PASS on Apple M5 Pro (G17S B1, Borealis Mesa 27.0.0-devel, 8/8 workloads, 0 faults; OpenCL/rusticl not installed on ALARM); log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log.",
+     "matches_pin": false
+    },
+    "desktop-smooth": {
+     "state": "partial",
+     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j714s.md#desktop-smooth",
+     "date": "2026-12-19",
+     "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-desktop-smooth.md",
+     "issue": "https://github.com/aurora-silicon/linux/pull/5668",
+     "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-desktop-smooth.md",
+     "kernel": "e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0",
+     "aura": "1.0.0b21.3",
+     "note": "OS FW 27.2, GNOME 51.1 Wayland: internal 120 Hz VRR 119.65 Hz (2 >1.5p), 118.2 Hz with pointer motion; external Dell 4K60 over DP 59.79 Hz still, but 50.9-54.9 Hz (9-18 % frames doubled) while the mouse moves. HW cursor disabled (software cursor). glmark2 12483 FPS. KDE not tested.",
      "matches_pin": false
     }
    }
