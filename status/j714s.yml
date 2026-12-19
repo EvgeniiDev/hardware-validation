@@ -75,15 +75,17 @@ features:
       /dev/video0) live 3-frame v4l2-ctl --stream-mmap capture PASS, 0 ISP errors.'
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b21
-    by: DjDeveloperr
-    date: '2026-12-15'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261216-8537edfa-wave2.log
-    kernel: 8537edfad77b4630dee9668293cc67d10619ee74
-    note: 'OS FW 27.2 / Aura 1.0.0b21: kernel capture_privacy active (mode 1 strict,
-      style auto, panel off: revoke, camera: auto); Hyprland desktop on ALARM (GNOME
-      visual overlay not exercised).'
-    state: partial
+    aura: 1.0.0b21.3
+    by: oleksandr-antonenko
+    date: '2026-12-19'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j714s/20261219-e5ad5200-capture-privacy-overlay.txt
+    kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0
+    note: 'OS FW 27.2, GNOME Wayland, capture_privacy mode 0 (desktop indicator):
+      the GNOME top-bar mic indicator showed for pw-record and Meet; the camera indicator
+      showed while Snapshot streamed through PipeWire and cleared when it closed. Chrome
+      by default reads /dev/video0 directly, so GNOME shows no camera indicator for it.
+      The kernel overlay (capture_privacy mode=1) was not re-run on GNOME.'
+    state: working
   center-stage:
     aura: 1.0.0b21
     by: DjDeveloperr

@@ -1,0 +1,26 @@
+j714s capture-privacy-overlay: 2026-12-19
+kernel: e5ad5200035c3c17ee2f90e7a7be6af5b41b91c0 (linux-aurora 7.3.0.aurora1-73); Aura stage2 1.0.0b21.3; OS FW 27.2
+desktop: GNOME Wayland, gnome-shell-aurora 1:51.1.aurora5-1; pipewire 1:1.6.11-2.7; xdg-desktop-portal camera: IsCameraPresent=true
+kernel capture_privacy (default, untouched): mode=0 camera=auto style=auto panel_off=revoke 
+  boot log: "capture_privacy: mode 0 (off: desktops show their own indicator)", so this checks the GNOME indicator
+  not covered: the kernel overlay (capture_privacy mode=1, strict) was not re-run on GNOME; the previous
+  entry (8537edfa, Hyprland) exercised it. Raising mode is one-way until reboot, so it was left at 0.
+
+Microphone:
+  pw-record from "MacBook Pro Microphone", 15 s           -> GNOME top-bar mic indicator shown (orange; also seen earlier during the audio tests)
+  Google Meet in Chrome (mic via PipeWire)               -> mic indicator shown
+
+Camera, app using the PipeWire camera (GNOME Snapshot 51.0, flatpak, via portal):
+  Video/Source v4l2_input.platform-580000000.isp            = running
+  Video/Source aurora_camera_denoise.v4l2_input...isp       = running
+  /dev/video0 held by pipewire only; client stream org.gnome.Snapshot running
+  -> GNOME top-bar camera indicator shown (orange), alongside the mic indicator
+  Snapshot closed -> both Video/Source nodes idle, 0 open /dev/video handles
+  -> camera indicator gone (the mic indicator stayed while Meet still held the mic)
+
+Side notes (not failures of this feature):
+  - Chrome 159 by default opens /dev/video0 directly (V4L2), not through PipeWire. The camera works
+    and the privacy LED lights, but GNOME shows no camera indicator, as on any Linux machine.
+  - Chrome 159 with chrome://flags#enable-webrtc-pipewire-camera: the VideoCaptureService utility
+    process crashes with SIGSEGV in pw_node_info_free (libpipewire-0.3.so.0) while listing cameras,
+    11 times in a row, and Meet reports "Camera not found".
