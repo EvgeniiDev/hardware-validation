@@ -58,9 +58,9 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#usb-keyboard
     issue: https://github.com/aurora-silicon/hardware-validation/issues/169
     kernel: 07adaadd88ab
-    note: 27.2 stub, saved default. No usb_start bootstage marker. U-Boot 118 trial
-      booted with USB hubs intact. Direct and docked GRUB keypresses still untested.
-    state: partial
+    note: 27.2 stub, saved default. No usb_kbd mark. The separate U-Boot 118 hub
+      check provides no paired keyboard registration or GRUB navigation result.
+    state: untested
   cpu-info:
     aura: 1.0.0b23
     date: '2026-12-18'
