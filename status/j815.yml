@@ -9,6 +9,19 @@ features:
     note: Cold boot from macOS 27.2.1 (stub 27.2) into Aurora 45 / niri 26.04 Wayland
       desktop; systemctl --failed empty (system and user).
     state: working
+  camera:
+    aura: 1.0.0b23
+    by: EvgeniiDev
+    date: '2026-12-20'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j815/20261220-camera-pr7008-pr7056.md
+    issue: https://github.com/aurora-silicon/linux/issues/7057
+    kernel: 38465f177e24
+    note: 'Works on J815 starting with linux PR #7008 (meta_exposure + fps60: 60.14
+      fps, live gain/exposure) and PR #7056 (clean IMX958 16:9/4:3 crops + 1280x960
+      preset9). Marked partial until merged and H17 AlgoCtrl crash under slow-consumer
+      buffer starvation (#7057) is addressed; aurora-camera-denoise masked (no H17
+      ANE model yet).'
+    state: partial
   cpufreq:
     aura: 1.0.0b20
     by: EvgeniiDev
