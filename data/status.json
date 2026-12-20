@@ -6271,9 +6271,9 @@
    ],
    "counts": {
     "working": 43,
-    "partial": 4,
+    "partial": 3,
     "broken": 1,
-    "untested": 3,
+    "untested": 4,
     "na": 1,
     "applicable": 51,
     "working_on_pin": 0,
@@ -6804,7 +6804,7 @@
      "matches_pin": false
     },
     "boot-kbd-usb": {
-     "state": "partial",
+     "state": "untested",
      "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j473.md#boot-kbd-usb",
      "date": "2026-12-18",
      "evidence": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#usb-keyboard",
@@ -6812,7 +6812,7 @@
      "url": "https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261218-saved-boot.md#usb-keyboard",
      "kernel": "07adaadd88ab",
      "aura": "dev-8785b07e4bf4",
-     "note": "27.2 stub, saved default. No usb_start bootstage marker. U-Boot 118 trial booted with USB hubs intact. Direct and docked GRUB keypresses still untested.",
+     "note": "27.2 stub, saved default. No usb_kbd mark. The separate U-Boot 118 hub check provides no paired keyboard registration or GRUB navigation result.",
      "matches_pin": false
     }
    }
